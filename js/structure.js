@@ -25,7 +25,7 @@
         'every night', 'every day', 'every morning', 'one stormy evening', 'long ago', 'once upon a time', 'the day before', 'nowadays'],
     },
     addition: {
-      label: 'Adding more', colour: '#2B8A3E', soft: '#EBFBEE',
+      label: 'Adding more', colour: '#237032', soft: '#EBFBEE',
       explain: 'adds another idea or piece of information',
       words: ['also', 'furthermore', 'moreover', 'in addition', 'additionally', 'as well as', 'what is more', 'besides', 'too', 'another'],
     },
@@ -63,6 +63,8 @@
   const bare = (s) => lower(s).replace(/[^a-z'-]/g, '').replace(/'s$/, '');
 
   function analyse(analysis, tenses) {
+    if (!tenses && typeof window !== "undefined" && window.Tenses) tenses = window.Tenses.analyse(analysis);
+    if (!tenses && typeof require === "function") { try { tenses = require("./tenses.js").analyse(analysis); } catch (e) { /* run without tense information */ } }
     const tokens = analysis.tokens;
     const paras = analysis.paragraphs.filter((p) => !p.blank && p.tokens.length);
     const devices = [];
@@ -169,6 +171,8 @@
         if (pr.length) links.push(`It uses ${q(pr[0].text)} to refer back to something from before.`);
         const rep = repeats.filter((r) => r.para === pi).map((r) => q(r.word));
         if (rep.length) links.push(`It repeats key words from earlier: ${rep.slice(0, 4).join(', ')}.`);
+        const speech = /^\s*["“‘']/.test(p.tokens[0].pre + p.tokens[0].text);
+        if (speech) links.unshift('It starts on a new line because it is direct speech. In stories, each new speaker starts a new line – this helps the reader follow the conversation.');
         if (!links.length) links.push('There is no obvious link to the paragraph before. Could you add a linking word or phrase at the start?');
       }
       return {

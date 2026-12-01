@@ -7,23 +7,62 @@ A classroom text tool for teachers and pupils that works in any web browser and 
 The menu has three areas, each with an icon and a label:
 * **🔍 Explore words**: Glorious Grammar and Vivid Vocabulary
 * **✍️ Improve my writing**: Level Up!, Figurative Language and Alan Peat Sentences
-* **📓 My Notebook**
+* **📓 My Notebook**: always in the top right corner (it is not a card on the home page)
 
 Tabs under the top bar switch between the pages in an area.
 
 ### ✏️ Glorious Grammar
-* Pupils type or paste any text, then press **Colour my words**.
-* Every word is highlighted in the colour of its word class: noun, proper noun, verb, adjective, adverb, pronoun, determiner, preposition, conjunction or interjection. A short label (N, V, Adj…) can be shown under each word.
+Pupils type or paste any text: a sentence, a paragraph or a whole piece of writing. Then they choose one of three options and can switch between them with the tabs at the top.
+
+**✏️ Language: punctuation and capital letters**
+* Every punctuation mark and capital letter is picked out in its own colour. The key shows how many of each there are, and tapping a type shows only those marks.
+* Tap any mark to see what it is, **why it is used in this sentence**, what it is for in general, and another example. The reasons depend on the sentence, for example:
+  * a comma after a fronted adverbial, after a subordinate clause, between items in a list, before direct speech ends, or around a relative clause
+  * an apostrophe for a contraction (*they're = they are*) or for possession (*the dog's bone*, *the dogs' bones*)
+  * an exclamation mark for an interjection, a *What…!* or *How…!* exclamation, a sound word or an urgent command
+  * capital letters for the start of a sentence, *I*, the start of speech, names, places, days, months and titles
+* Inverted commas, colons, semi-colons, dashes, hyphens, brackets, ellipses and bullet points are explained too.
+* **Things to check** points out common mistakes: a sentence starting with a lower-case letter, a missing full stop, a lower-case *i*, spaces in the wrong place, or *!!*.
+
+**🧩 Grammar: word classes and tenses**
+* **Word classes:** every word is highlighted in the colour of its word class: noun, proper noun, verb, adjective, adverb, pronoun, determiner, preposition, conjunction or interjection. A short label (N, V, Adj…) can be shown under each word.
 * Tap a word class in the key to show **only** those words, e.g. "find all the adjectives".
 * Tap any word to open its card. The card shows:
-  * the word class, including the type where it helps (e.g. *past tense verb*, *possessive determiner*, *coordinating conjunction*)
+  * the word class, including the type where it helps (e.g. *past tense verb*, *possessive determiner*)
   * a child-friendly explanation of that word class
-  * **why** the word belongs to that class in *this* sentence (e.g. "It comes after the determiner 'the'", "It describes the noun 'rows'", "It ends in -ly…"), plus a "Test it" tip
+  * **why** the word belongs to that class in *this* sentence, plus a "Test it" tip
   * the sentence it came from
-  * a dictionary definition for the word as it is used here, with an example sentence
-  * synonyms (for nouns, verbs, adjectives and adverbs), changed to match the original form: *raced* → *dashed, rushed, sprinted*
-  * **Hear it** (read aloud), **Word lab** (opens Vivid Vocabulary) and **Add to notebook**
-* There are also controls for text size, labels, colours, reading the whole text aloud, and printing.
+  * a dictionary definition with an example sentence
+  * synonyms, changed to match the original form: *raced* → *dashed, rushed, sprinted*
+  * **Hear it**, **Word lab** (opens Vivid Vocabulary) and **Add to notebook**
+* **Tenses:** every verb, with its helping verbs, is highlighted in the colour of its tense:
+  * simple present and past
+  * present and past progressive
+  * present and past perfect, including the progressive forms
+  * future with *will* and with *going to*
+  * modal verbs and commands
+* A summary says which tense the text is mostly written in and why, e.g. past tense for stories and recounts. It also notes speech, the past perfect and the passive voice.
+* Tap a verb to see how the tense is made (e.g. *had + past participle*), when we use it, why it is used here, and another example.
+
+**🏗️ Structure: paragraphs and cohesion**
+* The text is shown paragraph by paragraph. Each paragraph shows:
+  * its topic sentence
+  * how many sentences and words it has
+  * a label on every sentence: simple, compound or complex
+* Between paragraphs, a box explains **how each paragraph links to the one before**: a linking word or phrase, a fronted adverbial, a pronoun that refers back, a repeated key word, or a new line for a new speaker.
+* Linking words and phrases are coloured by job: time, addition, contrast, cause and effect, example, summing up. Pronouns that refer back and key words repeated across paragraphs are underlined. Tap any of them to find out how it helps the reader.
+* A summary counts:
+  * paragraphs and sentences
+  * average sentence length
+  * sentence types: simple, compound, complex
+  * statements, questions, exclamations and commands
+* **Ideas to improve the structure** may suggest:
+  * splitting a very long paragraph
+  * mixing sentence types
+  * varying sentence openers
+  * linking paragraphs together
+
+All three views have read aloud, text size, print and **Level up this text**.
 
 ### 📖 Vivid Vocabulary
 Pupils first choose **Lower primary** or **Upper primary**. The choice is remembered, and they can switch at any time.
@@ -109,6 +148,9 @@ and open http://localhost:8000.
 | --- | --- |
 | `js/grammar.js` | Tags each word with [compromise](https://github.com/spencermountain/compromise) (MIT licence, bundled in `vendor/`), then applies primary-school grammar conventions (e.g. *their helmets* → determiner, *eighty men* → determiner, *lining up* → adverb) and writes the "why" explanations. This runs on the device, so colouring works offline. |
 | `js/lookup.js` | Gets definitions from the [Free Dictionary API](https://dictionaryapi.dev) (Wiktionary data) and synonyms from [Datamuse](https://www.datamuse.com/api/). Example sentences also come from [Wiktionary](https://en.wiktionary.org). All are free and need no API key. **They need an internet connection.** |
+| `js/punctuation.js` | Finds every punctuation mark and capital letter, works out why each one is used in its sentence, and spots common mistakes (Glorious Grammar → Language). |
+| `js/tenses.js` | Groups verbs with their helping verbs and names the tense of each, with the reason it is used (Glorious Grammar → Grammar → Tenses). |
+| `js/structure.js` | Finds paragraphs, topic sentences, sentence types (simple, compound, complex) and the linking words, pronouns and repeated words that join ideas together (Glorious Grammar → Structure). |
 | `js/levelup.js` | The plain-word lists and upgrade suggestions for Level Up!, and the rules for spotting them. |
 | `js/figurative.js` | All the Figurative Language content (definitions, examples, themes) and the "Try it yourself" checks. |
 | `js/peat.js` | The Alan Peat sentence types, examples and checklist rules. |

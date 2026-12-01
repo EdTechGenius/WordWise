@@ -15,7 +15,7 @@
 
   const TENSES = {
     'simple-present': {
-      name: 'Simple present tense', group: 'present', colour: '#2B8A3E', soft: '#EBFBEE',
+      name: 'Simple present tense', group: 'present', colour: '#237032', soft: '#EBFBEE',
       formula: 'the verb on its own (add -s or -es after he, she or it)', example: 'She walks to school. Water boils at 100°C.',
       use: 'for things that happen regularly, facts that are always true, and things that are true now.',
     },
@@ -201,7 +201,7 @@
   function isPassive(ws) {
     const main = ws[ws.length - 1];
     const aux = ws.slice(0, -1);
-    return aux.length > 0 && ['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'].includes(aux[aux.length - 1]) && !isIng(main) && isParticiple(main) && !['am', 'is', 'are', 'was', 'were', 'be', 'been'].includes(main);
+    return aux.length > 0 && !['gone', 'finished', 'done'].includes(main) && ['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'].includes(aux[aux.length - 1]) && !isIng(main) && isParticiple(main) && !['am', 'is', 'are', 'was', 'were', 'be', 'been'].includes(main);
   }
 
   function classify(ws, mainTok, tokens, ids, start, allWords) {

@@ -342,6 +342,14 @@
   // words that can be adverbs without -ly: "fell straight into", "builds up underground"
   const FLAT_ADVERBS = new Set('straight underground fast hard high low late early deep far upstairs downstairs home outside inside overseas abroad back forward backward overhead'.split(' '));
   const VERB_SUBS = ['present', 'base', 'command', null];
+  const BE_FORMS = new Set(['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being', "i'm", "he's", "she's", "it's", "we're", "they're", "you're"]);
+  const ING_ADJECTIVES = new Set(('amazing interesting boring exciting terrifying frightening surprising annoying charming stunning astonishing ' +
+    'disappointing embarrassing fascinating thrilling tiring worrying relaxing confusing shocking satisfying pleasing inviting appealing alarming ' +
+    'challenging demanding refreshing encouraging entertaining inspiring overwhelming puzzling rewarding soothing startling striking tempting ' +
+    'touching welcoming horrifying petrifying chilling daunting deafening blinding dazzling breathtaking heartbreaking mind-blowing ' +
+    'spine-chilling hair-raising nail-biting jaw-dropping eye-catching mouth-watering awe-inspiring loving caring willing outstanding ' +
+    'interesting dashing disgusting revolting appalling sickening humiliating terrifying gripping enchanting captivating intriguing ' +
+    'thought-provoking promising convincing misleading upsetting distressing depressing irritating exhausting energising amusing').split(/\s+/));
 
   /**
    * Second pass: fix patterns the tagger gets wrong, now that every word has a first label.
@@ -354,6 +362,18 @@
       const prev2 = same(t, tokens[i - 2]) ? tokens[i - 2] : null;
       const next = same(t, tokens[i + 1]) ? tokens[i + 1] : null;
       const nextOK = next && !/[,.;:!?]/.test(t.post);
+
+      // "the sun was shining": after a form of 'be', an -ing word is usually the verb (progressive), not an adjective –
+      // except for common -ing adjectives ("the film was amazing") or when a noun follows ("a shining star")
+      if (t.cls === 'adjective' && /ing$/.test(word(t)) && !ING_ADJECTIVES.has(word(t)) && !(nextOK && next.cls === 'noun')) {
+        let k = i - 1;
+        while (k >= 0 && same(t, tokens[k]) && (tokens[k].cls === 'adverb' || word(tokens[k]) === 'not') && !/[,.;:!?]/.test(tokens[k].post)) k--;
+        const be = same(t, tokens[k]) ? tokens[k] : null;
+        if (be && BE_FORMS.has(word(be)) && !/[,.;:!?]/.test(be.post)) {
+          t.cls = 'verb'; t.sub = 'ing';
+          if (be.cls === 'verb') be.sub = 'auxiliary';
+        }
+      }
 
       // "was" before an adjective is a being verb, not a helping verb
       if (t.cls === 'verb' && t.sub === 'auxiliary' && has(t, 'Copula') && next && next.cls === 'adjective') t.sub = 'being';

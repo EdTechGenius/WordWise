@@ -33,7 +33,7 @@
       example: 'What a fantastic goal! Stop right there!',
     },
     comma: {
-      name: 'Comma', symbol: ',', colour: '#2B8A3E', soft: '#EBFBEE',
+      name: 'Comma', symbol: ',', colour: '#237032', soft: '#EBFBEE',
       what: 'A comma separates parts of a sentence to make the meaning clear. It often shows where to take a short pause.',
       example: 'After lunch, we played football, tennis and rounders.',
     },
@@ -163,7 +163,7 @@
       }
       const eg = /\b[a-z]\.[a-z]$/i.test(text.slice(Math.max(0, i - 3), i));               // e.g. / i.e.
       if (!after.length || /^\s*$/.test(after) || /^\s+["“‘'(]*[A-Z0-9]/.test(after) || /^\n/.test(after) ||
-          (/^\s+[a-z]/.test(after) && !eg && c !== '…' && !(c === '.' && j > i))) {
+          (/^\s+[a-z]/.test(after) && !eg && c !== '…' && !(c === '.' && j > i) && k === j)) {   // "Help!" she cried. – the reporting clause stays in the sentence
         push(k + 1);
         i = k;
       } else {

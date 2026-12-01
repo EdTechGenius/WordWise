@@ -419,8 +419,8 @@
       </div>
       <div class="toolbar" role="toolbar" aria-label="Reading tools">
         <button class="btn small" id="edit">✏️ Change text</button>
-        ${mode === 'grammar' && state.gsub !== 'tenses' ? `<button class="toggle" id="labels" aria-pressed="${state.labels}">🏷️ Labels</button>
-        <button class="toggle" id="colour" aria-pressed="${state.colour}">🎨 Colours</button>` : ''}
+        ${mode === 'grammar' ? `<button class="toggle" id="labels" aria-pressed="${state.labels}">🏷️ Labels</button>` : ''}
+        ${mode === 'grammar' && state.gsub !== 'tenses' ? `<button class="toggle" id="colour" aria-pressed="${state.colour}">🎨 Colours</button>` : ''}
         <span class="seg" role="group" aria-label="Text size">
           <button id="smaller" aria-label="Smaller text">A−</button><button id="bigger" aria-label="Bigger text">A+</button>
         </span>
@@ -684,7 +684,7 @@
         }
       });
       return `
-        ${pi > 0 ? `<div class="st-link"><strong>🔗 How paragraph ${pi + 1} links to paragraph ${pi}</strong><ul>${info.links.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+        ${pi > 0 ? `<div class="st-between"><strong>🔗 How paragraph ${pi + 1} links to paragraph ${pi}</strong><ul>${info.links.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
         <section class="card st-para">
           <header><span class="st-num">¶ ${pi + 1}</span> <span class="muted small">${info.sentences.length} sentence${info.sentences.length === 1 ? '' : 's'} · ${info.words} words</span>
             ${info.sentences.length > 1 ? '<span class="st-key st-topic-key">topic sentence</span>' : ''}</header>
@@ -727,7 +727,7 @@
     const S = window.Structure;
     const sent = sentenceOfTokens(d.sentence);
     const title = d.type === 'link' ? S.LINKS[d.func].label : d.type === 'pronoun' ? 'Referring back' : 'Repeated key word';
-    const colour = d.type === 'link' ? S.LINKS[d.func].colour : d.type === 'pronoun' ? '#5F3DC4' : '#2B8A3E';
+    const colour = d.type === 'link' ? S.LINKS[d.func].colour : d.type === 'pronoun' ? '#5F3DC4' : '#237032';
     const soft = d.type === 'link' ? S.LINKS[d.func].soft : d.type === 'pronoun' ? '#F3F0FF' : '#EBFBEE';
     const more = d.type === 'link'
       ? `Other ${S.LINKS[d.func].label.toLowerCase()} words and phrases: ${S.LINKS[d.func].words.filter((w) => w !== d.text.toLowerCase()).slice(0, 8).join(', ')}.`

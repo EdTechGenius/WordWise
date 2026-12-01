@@ -787,16 +787,16 @@ mark.pm-mark { background: var(--ps); color: var(--pc); font-weight: 800; paddin
 .st-dev { border: 0; font: inherit; color: inherit; padding: 0 .12em; border-radius: .2em; cursor: pointer; }
 .st-dev.st-link { background: var(--ss); box-shadow: inset 0 -.14em 0 var(--sc); font-weight: 700; }
 .st-dev.st-pronoun { background: transparent; text-decoration: underline dotted #5F3DC4; text-decoration-thickness: 3px; text-underline-offset: .2em; }
-.st-dev.st-repeat { background: transparent; text-decoration: underline #2B8A3E; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.st-dev.st-repeat { background: transparent; text-decoration: underline #237032; text-decoration-thickness: 3px; text-underline-offset: .2em; }
 .st-pronoun-key { text-decoration: underline dotted #5F3DC4; text-decoration-thickness: 3px; font-weight: 700; }
-.st-repeat-key { text-decoration: underline #2B8A3E; text-decoration-thickness: 3px; font-weight: 700; }
+.st-repeat-key { text-decoration: underline #237032; text-decoration-thickness: 3px; font-weight: 700; }
 .st-badge {
   display: inline-block; vertical-align: middle; font: inherit; font-size: 12px; font-weight: 700; line-height: 1; padding: 5px 8px;
   border-radius: 999px; border: 1.5px solid; cursor: pointer; background: #fff; text-transform: uppercase; letter-spacing: .04em;
 }
 .st-badge.st-simple { color: #1864AB; border-color: #74C0FC; }
-.st-badge.st-compound { color: #2B8A3E; border-color: #8CE99A; }
+.st-badge.st-compound { color: #237032; border-color: #8CE99A; }
 .st-badge.st-complex { color: #862E9C; border-color: #E599F7; }
-.st-link { margin: 10px 0 10px 24px; padding: 10px 14px; border-left: 4px solid var(--accent); background: #fff; border-radius: 0 12px 12px 0; font-size: 16px; }
-.st-link ul { margin: 4px 0 0; padding-left: 18px; }
+.st-between { margin: 10px 0 10px 24px; padding: 10px 14px; border-left: 4px solid var(--accent); background: #fff; border-radius: 0 12px 12px 0; font-size: 16px; }
+.st-between ul { margin: 4px 0 0; padding-left: 18px; }
 @media print { .gm-tabs, .gm-sub { display: none !important; } }

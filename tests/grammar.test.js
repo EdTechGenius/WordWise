@@ -162,6 +162,62 @@ console.log('Alan Peat sentence checks passed.');
   }
 }
 
+// Language: punctuation and capital letters
+{
+  const PU = require('../js/punctuation.js');
+  const types = (t) => PU.analyse(t, G).marks.map((m) => m.type + ':' + m.text);
+  const reason = (t, type, n = 0) => PU.analyse(t, G).marks.filter((m) => m.type === type)[n].reason;
+  const checks = (t) => PU.analyse(t, G).checks.map((c) => c.message);
+  assert.deepStrictEqual(types('Stop!'), ['capital:S', 'exclamation:!']);
+  assert.match(reason('When the bell rang, we ran outside.', 'comma'), /subordinate clause/);
+  assert.match(reason('After lunch, we played.', 'comma'), /fronted adverbial/);
+  assert.match(reason('I bought eggs, milk and bread.', 'comma'), /list/);
+  assert.match(reason('They’re late.', 'apostrophe'), /contraction/);
+  assert.match(reason('The dog’s bone was gone.', 'apostrophe'), /belongs|possession/);
+  assert.match(reason('Where are you going?', 'question'), /question/);
+  assert.match(reason('On Monday we went to London.', 'capital', 1), /day/);
+  // correct speech is not flagged
+  assert.deepStrictEqual(checks('"What happened?" asked Sam. "Help!" she cried.'), []);
+  assert.deepStrictEqual(checks('The sun was shining. We went to the park.'), []);
+  // common mistakes are flagged
+  assert.ok(checks('the cat sat on the mat.').some((m) => /lower-case/.test(m)));
+  assert.ok(checks('Then i ran home.').some((m) => /‘I’/.test(m)));
+  assert.ok(checks('We ran all the way home').some((m) => /end/.test(m)));
+  assert.ok(checks('It was amazing!!').length);
+  console.log('Punctuation checks passed.');
+}
+
+// Grammar: tenses
+{
+  const T = require('../js/tenses.js');
+  const keys = (t) => T.analyse(G.analyse(t)).phrases.map((p) => p.text + '=' + p.key);
+  assert.deepStrictEqual(keys('The storm had raged all night.'), ['had raged=past-perfect']);
+  assert.deepStrictEqual(keys('She was running home.'), ['was running=past-progressive']);
+  assert.deepStrictEqual(keys('I have finished my work.'), ['have finished=present-perfect']);
+  assert.deepStrictEqual(keys('We will help them.'), ['will help=future-will']);
+  assert.deepStrictEqual(keys('Don’t touch the glass.'), ['Don’t touch=command']);
+  assert.deepStrictEqual(keys('He walks to school.'), ['walks=simple-present']);
+  assert.match(T.analyse(G.analyse('The fox crept closer. The crow watched. It flew away.')).summary.message, /past tense/);
+  console.log('Tense checks passed.');
+}
+
+// Structure: paragraphs and cohesion
+{
+  const T = require('../js/tenses.js');
+  const S = require('../js/structure.js');
+  const an = G.analyse('Volcanoes are mountains. They can erupt.\n\nHowever, most volcanoes are asleep. Because of this, people live near them.');
+  const r = S.analyse(an, T.analyse(an));
+  assert.strictEqual(r.summary.paragraphs, 2);
+  assert.strictEqual(r.summary.sentences, 4);
+  assert.ok(r.devices.some((d) => d.type === 'link' && d.func === 'contrast' && d.text === 'However'));
+  assert.ok(r.devices.some((d) => d.type === 'pronoun' && d.text === 'They'));
+  assert.ok(r.paragraphs[1].links.some((l) => /However/.test(l)));
+  const an2 = G.analyse('I ran. I ran and she walked. When it rained, we hid.');
+  const shapes = S.analyse(an2, T.analyse(an2)).sentences.map((s) => s.shape);
+  assert.deepStrictEqual(shapes, ['simple', 'compound', 'complex']);
+  console.log('Structure checks passed.');
+}
+
 // word parts (with a tiny pretend dictionary)
 const WP = require('../js/wordparts.js');
 const known = new Set(['petrify', 'happy', 'unhappy', 'hope', 'port', 'transport', 'comfortable']);
