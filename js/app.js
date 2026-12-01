@@ -35,6 +35,12 @@
     labels: store.get('labels', true),
     colour: true,
     size: store.get('size', 26),
+    gmode: store.get('gmode', 'grammar'),
+    gsub: store.get('gsub', 'classes'),
+    pfilter: new Set(),
+    tenses: null,
+    punct: null,
+    structure: null,
     dyslexic: store.get('dyslexic', false),
   };
 
@@ -263,7 +269,7 @@
           <span class="corner-icon" aria-hidden="true">✏️</span>
           <h2>Glorious Grammar</h2>
           <div class="sample" aria-hidden="true">${sample.map(([w, c]) => `<span class="c-${c}">${w}</span>`).join('')}</div>
-          <p>Type or paste any text. Every word lights up in the colour of its word class. Tap a word to find out what it is, why, and what it means.</p>
+          <p>Paste any text and explore its <strong>language</strong> (punctuation), <strong>grammar</strong> (word classes and tenses) and <strong>structure</strong> (paragraphs and links).</p>
           <span class="go">Start exploring →</span>
         </a>
         <a class="corner vocab" href="#/vocab">
@@ -293,13 +299,6 @@
           <p>All the sentence types in one place: how each one works, examples, and your own sentences with a checklist.</p>
           <span class="go">Build sentences →</span>
         </a>
-        <a class="corner bank" href="#/notebook">
-          <span class="corner-icon" aria-hidden="true">📓</span>
-          <h2>My Notebook</h2>
-          <div class="sample" aria-hidden="true"><span class="nb-demo">📖 Word bank</span><span class="nb-demo">✍️ Sentences</span></div>
-          <p>Your word bank of interesting words, plus all the brilliant sentences you have written and saved.</p>
-          <span class="go">Open my notebook →</span>
-        </a>
       </section>
       <p class="home-foot">Tip for iPad: tap the Share button in Safari, then “Add to Home Screen” to use What’s That Word? like an app.</p>`;
   }
@@ -311,29 +310,56 @@
     { title: 'The Fox and the Crow', text: 'A hungry fox spotted a crow sitting on a branch with a piece of cheese in its beak. "What beautiful feathers you have!" said the fox sweetly. "I am sure your voice is even lovelier." The proud crow opened her beak to sing, and the cheese fell straight into the clever fox\'s mouth. Oh dear!' },
   ];
 
+  const GMODES = {
+    language: { icon: '✏️', label: 'Language', sub: 'Punctuation & capital letters', blurb: 'Find every punctuation mark and capital letter, and find out why it is used.', go: '✏️ Check the punctuation' },
+    grammar: { icon: '🧩', label: 'Grammar', sub: 'Word classes & tenses', blurb: 'Colour every word by its word class, and spot the tenses of the verbs.', go: '🎨 Colour my words' },
+    structure: { icon: '🏗️', label: 'Structure', sub: 'Paragraphs & cohesion', blurb: 'See how the text is organised: paragraphs, linking words and types of sentence.', go: '🏗️ Show the structure' },
+  };
+
   function renderGrammar() {
     document.title = 'Glorious Grammar · What’s That Word?';
     if (state.text && !state.analysis) {
-      try { state.analysis = window.Grammar.analyse(state.text); state.editing = false; } catch (e) { state.editing = true; }
+      try { analyseGrammarText(state.text); state.editing = false; } catch (e) { state.editing = true; }
     }
     if (state.editing || !state.analysis) renderGrammarInput();
-    else renderGrammarReading();
+    else renderGrammarResult();
   }
 
+  function analyseGrammarText(text) {
+    state.analysis = window.Grammar.analyse(text);
+    state.tenses = null;
+    state.punct = null;
+    state.structure = null;
+  }
+  // the extra analyses are only worked out when a tab needs them
+  function tensesOf() { if (!state.tenses) state.tenses = window.Tenses.analyse(state.analysis); return state.tenses; }
+  function punctOf() { if (!state.punct) state.punct = window.Punctuation.analyse(state.text, window.Grammar); return state.punct; }
+  function structureOf() { if (!state.structure) state.structure = window.Structure.analyse(state.analysis, tensesOf()); return state.structure; }
+
   function renderGrammarInput() {
+    const mode = GMODES[state.gmode] ? state.gmode : 'grammar';
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">✏️ Word classes in colour</p>
+          <p class="eyebrow">✏️ Language · grammar · structure</p>
           <h1>Glorious <em>Grammar</em></h1>
         </div>
       </div>
-      <p class="lead">Write or paste a piece of text below, then press <strong>Colour my words</strong>. Every word will be highlighted by its word class.</p>
+      <p class="lead">What would you like to explore? Choose one, then write or paste a sentence, a paragraph or a whole piece of writing.</p>
+      <div class="gm-options" role="radiogroup" aria-label="What to explore">
+        ${Object.entries(GMODES).map(([k, m]) => `
+          <button class="gm-option ${k === mode ? 'on' : ''}" role="radio" aria-checked="${k === mode}" data-gmode="${k}">
+            <span class="gm-icon" aria-hidden="true">${m.icon}</span>
+            <strong>${m.label}</strong>
+            <span class="gm-sub">${m.sub}</span>
+            <span class="gm-blurb">${m.blurb}</span>
+          </button>`).join('')}
+      </div>
       <div class="card input-card">
-        <label for="text-in" class="sr-only" hidden>Your text</label>
+        <label for="text-in" class="sr-only">Your text</label>
         <textarea id="text-in" placeholder="Type or paste your text here…" spellcheck="true">${esc(state.text)}</textarea>
         <div class="input-actions">
-          <button class="btn primary" id="go">🎨 Colour my words</button>
+          <button class="btn primary" id="go">${GMODES[mode].go}</button>
           <button class="btn ghost" id="clear">Clear</button>
           <span class="spacer"></span>
           <span class="muted small" id="wc"></span>
@@ -350,6 +376,13 @@
     };
     wc();
     ta.addEventListener('input', () => { wc(); store.set('text', ta.value); });
+    $$('[data-gmode]').forEach((b) => {
+      b.onclick = () => {
+        state.gmode = b.dataset.gmode; store.set('gmode', state.gmode);
+        $$('[data-gmode]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+        $('#go').textContent = GMODES[state.gmode].go;
+      };
+    });
     $('#clear').onclick = () => { ta.value = ''; store.set('text', ''); wc(); ta.focus(); };
     $$('[data-sample]').forEach((b) => { b.onclick = () => { ta.value = SAMPLES[b.dataset.sample].text; wc(); store.set('text', ta.value); }; });
     $('#go').onclick = () => {
@@ -358,38 +391,36 @@
       if (text.length > 20000) { toast('That text is very long – try a shorter piece (under 20,000 characters).'); return; }
       state.text = ta.value;
       store.set('text', state.text);
-      state.analysis = window.Grammar.analyse(state.text);
+      analyseGrammarText(state.text);
       state.filter.clear();
+      state.pfilter.clear();
       state.editing = false;
-      renderGrammarReading();
+      renderGrammarResult();
       window.scrollTo(0, 0);
     };
   }
 
-  function renderGrammarReading() {
-    const a = state.analysis;
-    const counts = {};
-    a.tokens.forEach((t) => { counts[t.cls] = (counts[t.cls] || 0) + 1; });
-    const wordCount = a.tokens.filter((t) => t.cls !== 'other' || /[a-z0-9]/i.test(t.text)).length;
-
-    const body = a.paragraphs.filter((p) => !p.blank).map((p) => '<p>' + p.tokens.map((t) => {
-      const lead = esc(t.pre);
-      const trail = esc(t.post);
-      if (!/[a-z0-9]/i.test(t.text)) return lead + esc(t.text) + trail;
-      return `${lead}<button class="w c-${t.cls}" data-id="${t.id}" aria-label="${esc(t.text)}, ${esc(clsInfo(t.cls).label)}"><span class="wt">${esc(t.text)}</span><span class="wl" aria-hidden="true">${esc(clsInfo(t.cls).short)}</span></button>${trail}`;
-    }).join('') + '</p>').join('');
-
+  function renderGrammarResult() {
+    const mode = GMODES[state.gmode] ? state.gmode : 'grammar';
+    const head = {
+      language: 'Tap a mark to find out <em>why</em>',
+      grammar: state.gsub === 'tenses' ? 'Tap a verb to explore its <em>tense</em>' : 'Tap any word to <em>explore it</em>',
+      structure: 'How is this text <em>built</em>?',
+    }[mode];
     app.innerHTML = `
       <div class="page-head">
         <div>
           <p class="eyebrow">✏️ Glorious Grammar</p>
-          <h1>Tap any word to <em>explore it</em></h1>
+          <h1>${head}</h1>
         </div>
+      </div>
+      <div class="lu-modes gm-tabs" role="tablist" aria-label="Language, grammar or structure">
+        ${Object.entries(GMODES).map(([k, m]) => `<button role="tab" aria-selected="${k === mode}" data-gtab="${k}">${m.icon} ${m.label}<span class="lu-count">${m.sub}</span></button>`).join('')}
       </div>
       <div class="toolbar" role="toolbar" aria-label="Reading tools">
         <button class="btn small" id="edit">✏️ Change text</button>
-        <button class="toggle" id="labels" aria-pressed="${state.labels}">🏷️ Labels</button>
-        <button class="toggle" id="colour" aria-pressed="${state.colour}">🎨 Colours</button>
+        ${mode === 'grammar' && state.gsub !== 'tenses' ? `<button class="toggle" id="labels" aria-pressed="${state.labels}">🏷️ Labels</button>
+        <button class="toggle" id="colour" aria-pressed="${state.colour}">🎨 Colours</button>` : ''}
         <span class="seg" role="group" aria-label="Text size">
           <button id="smaller" aria-label="Smaller text">A−</button><button id="bigger" aria-label="Bigger text">A+</button>
         </span>
@@ -398,6 +429,51 @@
         <button class="btn small ghost" id="to-levelup">⚡ Level up this text</button>
         <button class="btn small ghost no-print" id="print">🖨️ Print</button>
       </div>
+      <div id="gm-body"></div>`;
+
+    $$('[data-gtab]').forEach((b) => { b.onclick = () => { state.gmode = b.dataset.gtab; store.set('gmode', state.gmode); renderGrammarResult(); }; });
+    $('#edit').onclick = () => { state.editing = true; renderGrammarInput(); $('#text-in').focus(); };
+    $('#smaller').onclick = () => { state.size = Math.max(16, state.size - 3); store.set('size', state.size); applyView(); };
+    $('#bigger').onclick = () => { state.size = Math.min(56, state.size + 3); store.set('size', state.size); applyView(); };
+    $('#read-all').onclick = () => speak(state.text);
+    $('#to-levelup').onclick = () => { startLevelUp(state.text); lu.editing = false; location.hash = '#/levelup'; };
+    $('#print').onclick = () => window.print();
+    const lab = $('#labels'); if (lab) lab.onclick = () => { state.labels = !state.labels; store.set('labels', state.labels); applyView(); };
+    const col = $('#colour'); if (col) col.onclick = () => { state.colour = !state.colour; applyView(); };
+
+    if (mode === 'language') renderLanguageView();
+    else if (mode === 'structure') renderStructureView();
+    else renderGrammarView();
+    applyView();
+  }
+
+  // ---------------------------------------------------------- GRAMMAR tab: word classes / tenses
+  function renderGrammarView() {
+    const body = $('#gm-body');
+    const sub = state.gsub === 'tenses' ? 'tenses' : 'classes';
+    body.innerHTML = `
+      <div class="seg gm-sub" role="group" aria-label="Word classes or tenses">
+        <button data-gsub="classes" aria-pressed="${sub === 'classes'}">🎨 Word classes</button>
+        <button data-gsub="tenses" aria-pressed="${sub === 'tenses'}">⏰ Tenses</button>
+      </div>
+      <div id="gm-inner"></div>`;
+    $$('[data-gsub]').forEach((b) => { b.onclick = () => { state.gsub = b.dataset.gsub; store.set('gsub', state.gsub); renderGrammarResult(); }; });
+    if (sub === 'tenses') renderTensesView($('#gm-inner'));
+    else renderClassesView($('#gm-inner'));
+  }
+
+  function renderClassesView(el) {
+    const a = state.analysis;
+    const counts = {};
+    a.tokens.forEach((t) => { counts[t.cls] = (counts[t.cls] || 0) + 1; });
+    const wordCount = a.tokens.filter((t) => t.cls !== 'other' || /[a-z0-9]/i.test(t.text)).length;
+    const body = a.paragraphs.filter((p) => !p.blank).map((p) => '<p>' + p.tokens.map((t) => {
+      const lead = esc(t.pre);
+      const trail = esc(t.post);
+      if (!/[a-z0-9]/i.test(t.text)) return lead + esc(t.text) + trail;
+      return `${lead}<button class="w c-${t.cls}" data-id="${t.id}" aria-label="${esc(t.text)}, ${esc(clsInfo(t.cls).label)}"><span class="wt">${esc(t.text)}</span><span class="wl" aria-hidden="true">${esc(clsInfo(t.cls).short)}</span></button>${trail}`;
+    }).join('') + '</p>').join('');
+    el.innerHTML = `
       <div class="legend ${state.filter.size ? 'filtering' : ''}" id="legend" role="group" aria-label="Word classes – tap to show only that class">
         ${ORDER.filter((c) => counts[c]).map((c) => `<button class="c-${c} ${state.filter.has(c) ? 'on' : ''}" data-cls="${c}" aria-pressed="${state.filter.has(c)}"><span class="swatch"></span>${esc(CLASSES[c].label)} <span class="n">${counts[c]}</span></button>`).join('')}
         ${state.filter.size ? '<button class="c-other on" id="show-all">✕ Show all</button>' : ''}
@@ -405,29 +481,15 @@
       <p class="legend-hint">Tap a word class above to spot only those words. Tap a word in the text to open its card.</p>
       <div class="stats">${wordCount} words</div>
       <article class="reading ${state.filter.size ? 'filtering' : ''}" id="reading" lang="en">${body}</article>`;
-
-    applyView();
-    $('#edit').onclick = () => { state.editing = true; renderGrammarInput(); $('#text-in').focus(); };
-    $('#labels').onclick = () => { state.labels = !state.labels; store.set('labels', state.labels); applyView(); };
-    $('#colour').onclick = () => { state.colour = !state.colour; applyView(); };
-    $('#smaller').onclick = () => { state.size = Math.max(16, state.size - 3); store.set('size', state.size); applyView(); };
-    $('#bigger').onclick = () => { state.size = Math.min(56, state.size + 3); store.set('size', state.size); applyView(); };
-    $('#read-all').onclick = () => speak(state.text);
-    $('#to-levelup').onclick = () => {
-      startLevelUp(state.text);
-      lu.editing = false;
-      location.hash = '#/levelup';
-    };
-    $('#print').onclick = () => window.print();
     $$('#legend [data-cls]').forEach((b) => {
       b.onclick = () => {
         const c = b.dataset.cls;
         if (state.filter.has(c)) state.filter.delete(c); else state.filter.add(c);
-        renderGrammarReading();
+        renderGrammarResult();
       };
     });
     const all = $('#show-all');
-    if (all) all.onclick = () => { state.filter.clear(); renderGrammarReading(); };
+    if (all) all.onclick = () => { state.filter.clear(); renderGrammarResult(); };
     $('#reading').addEventListener('click', (ev) => {
       const w = ev.target.closest('.w');
       if (!w) return;
@@ -436,6 +498,281 @@
       w.classList.add('sel');
       openWordCard(tok, w);
     });
+  }
+
+  function renderTensesView(el) {
+    const T = window.Tenses.TENSES;
+    const r = tensesOf();
+    const a = state.analysis;
+    const owner = new Map();
+    r.phrases.forEach((p, n) => { for (let k = p.span[0]; k <= p.span[1]; k++) owner.set(k, n); });
+    const keys = Object.keys(T).filter((k) => r.summary.counts[k]);
+    const body = a.paragraphs.filter((p) => !p.blank).map((p) => '<p>' + p.tokens.map((t) => {
+      const i = a.tokens.indexOf(t);
+      const n = owner.get(i);
+      if (n == null) return esc(t.pre + t.text + t.post);
+      const ph = r.phrases[n];
+      const first = i === ph.span[0];
+      const last = i === ph.span[1];
+      const inner = esc(t.text) + (last ? '' : esc(t.post));
+      return `${esc(t.pre)}${first ? `<button class="tv" data-ph="${n}" style="--tc:${T[ph.key].colour};--ts:${T[ph.key].soft}" aria-label="${esc(ph.text)}: ${esc(T[ph.key].name)}">` : ''}${inner}${last ? `<span class="tv-l" aria-hidden="true">${esc(shortTense(ph.key))}</span></button>${esc(t.post)}` : ''}`;
+    }).join('') + '</p>').join('');
+    el.innerHTML = `
+      <section class="card gm-summary">
+        <h2>⏰ Tenses in this text</h2>
+        <p>${esc(r.summary.message)}</p>
+        <div class="chips">${keys.map((k) => `<span class="chip tense-chip" style="--tc:${T[k].colour};--ts:${T[k].soft}"><span class="tdot"></span>${esc(T[k].name)} <strong>${r.summary.counts[k]}</strong></span>`).join('') || '<span class="muted">No verbs found.</span>'}</div>
+        ${r.summary.notes.length ? `<ul class="gm-notes">${r.summary.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      </section>
+      <p class="legend-hint">Each verb (and its helping verbs) is highlighted in the colour of its tense. Tap one to find out how the tense is made and why it is used.</p>
+      <article class="reading tense-reading" id="reading" lang="en">${body}</article>`;
+    $('#reading').addEventListener('click', (ev) => {
+      const b = ev.target.closest('.tv');
+      if (b) openTenseCard(r.phrases[+b.dataset.ph]);
+    });
+  }
+  function shortTense(key) {
+    return { 'simple-present': 'present', 'simple-past': 'past', 'present-progressive': 'pres. prog.', 'past-progressive': 'past prog.',
+      'present-perfect': 'pres. perfect', 'past-perfect': 'past perfect', 'present-perfect-progressive': 'pres. perf. prog.',
+      'past-perfect-progressive': 'past perf. prog.', 'future-will': 'future', 'future-going-to': 'future', 'future-progressive': 'future prog.',
+      'future-perfect': 'future perfect', modal: 'modal', 'modal-perfect': 'modal + have', command: 'command' }[key] || key;
+  }
+
+  function sentenceOfTokens(sid) {
+    const ts = state.analysis.tokens.filter((t) => t.sentence === sid);
+    return ts.map((t, k) => (k ? t.pre : '') + t.text + (k === ts.length - 1 ? t.post.trimEnd() : t.post)).join('').trim();
+  }
+
+  function openTenseCard(ph) {
+    const T = window.Tenses.TENSES[ph.key];
+    const sent = sentenceOfTokens(ph.sentence);
+    const modal = openModal(`
+      <div class="modal-head" style="--c:${T.soft};--cl:${T.colour}">
+        <div>
+          <h2 id="modal-title">${esc(ph.text)}</h2>
+          <span class="badge" style="--c:${T.soft};--cl:${T.colour}">${esc(T.name)}${ph.passive ? ' · passive voice' : ''}</span>
+        </div>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <section><h3>📝 In your text</h3><div class="context">${highlightInSentence(sent, ph.text, 'verb')}</div></section>
+        <section><h3>🔍 Why is it used here?</h3><p class="why-box">${esc(ph.why)}</p></section>
+        <section><h3>🛠️ How it is made</h3><p style="margin:0">${esc(T.formula)}</p></section>
+        <section><h3>📘 When we use it</h3><p style="margin:0">We use the ${esc(T.name.toLowerCase())} ${esc(T.use)}</p></section>
+        ${ph.passive ? '<section class="note">💡 This verb is in the <strong>passive voice</strong>: the subject has the action done to it (e.g. <em>The cake was eaten by the dog</em>), instead of doing the action (<em>The dog ate the cake</em>).</section>' : ''}
+        <section><h3>📌 Another example</h3><p class="example" style="margin:0">${esc(T.example)}</p></section>
+      </div>
+      <div class="modal-foot"><button class="btn wide" id="hear">🔊 Hear the sentence</button></div>`, 'verb');
+    $('#hear', modal).onclick = () => speak(sent);
+  }
+
+  // ---------------------------------------------------------- LANGUAGE tab: punctuation & capital letters
+  function renderLanguageView() {
+    const P = window.Punctuation;
+    const r = punctOf();
+    const counts = {};
+    r.marks.forEach((m) => { counts[m.type] = (counts[m.type] || 0) + 1; });
+    const types = P.ORDER.filter((k) => counts[k]);
+    const filtering = state.pfilter.size > 0;
+    // text with every mark as a button
+    const starts = new Map(r.marks.map((m, n) => [m.start, n]));
+    const checkAt = new Set();
+    r.checks.forEach((c) => { for (let k = c.start; k < c.end; k++) checkAt.add(k); });
+    let html = '';
+    for (let i = 0; i < r.text.length; i++) {
+      const n = starts.get(i);
+      if (n != null) {
+        const m = r.marks[n];
+        const T = P.TYPES[m.type];
+        const dim = filtering && !state.pfilter.has(m.type);
+        html += `<button class="pm pm-${m.type} ${dim ? 'dim' : ''} ${checkAt.has(i) ? 'pm-check' : ''}" data-mark="${n}" style="--pc:${T.colour};--ps:${T.soft}" aria-label="${esc(T.name)}">${esc(m.text)}</button>`;
+        i = m.end - 1;
+        continue;
+      }
+      const c = r.text[i];
+      if (c === '\n') { html += r.text[i + 1] === '\n' ? '</p><p>' : '<br>'; if (r.text[i + 1] === '\n') i++; continue; }
+      html += checkAt.has(i) && c !== ' ' ? `<span class="chk">${esc(c)}</span>` : esc(c);
+    }
+    const body = $('#gm-body');
+    body.innerHTML = `
+      <section class="card gm-summary">
+        <h2>✏️ Punctuation and capital letters</h2>
+        <p style="margin-top:0">This text uses <strong>${r.marks.length}</strong> punctuation marks and capital letters. Tap a type to spot only those, or tap any mark in the text.</p>
+        <div class="legend pm-legend ${filtering ? 'filtering' : ''}" role="group" aria-label="Types of punctuation">
+          ${types.map((k) => `<button class="${state.pfilter.has(k) ? 'on' : ''}" data-ptype="${k}" aria-pressed="${state.pfilter.has(k)}" style="--c:${P.TYPES[k].soft};--cl:${P.TYPES[k].colour}"><span class="pm-sym">${esc(P.TYPES[k].symbol)}</span>${esc(P.TYPES[k].name)} <span class="n">${counts[k]}</span></button>`).join('')}
+          ${filtering ? '<button class="on" id="p-all" style="--c:#fff;--cl:var(--ink)">✕ Show all</button>' : ''}
+        </div>
+        ${r.checks.length
+          ? `<div class="gm-checks"><h3>🔍 Things to check</h3><ul>${r.checks.map((c) => `<li><span class="chk-snip">“${esc(snippet(r.text, c.start))}”</span> ${esc(c.message)}</li>`).join('')}</ul></div>`
+          : '<p class="gm-ok">✅ No common punctuation mistakes found. Well done!</p>'}
+      </section>
+      <article class="reading punct-reading" id="reading" lang="en"><p>${html}</p></article>`;
+    $$('[data-ptype]').forEach((b) => {
+      b.onclick = () => { const k = b.dataset.ptype; if (state.pfilter.has(k)) state.pfilter.delete(k); else state.pfilter.add(k); renderGrammarResult(); };
+    });
+    const all = $('#p-all'); if (all) all.onclick = () => { state.pfilter.clear(); renderGrammarResult(); };
+    $('#reading').addEventListener('click', (ev) => {
+      const b = ev.target.closest('.pm');
+      if (b) openMarkCard(r, r.marks[+b.dataset.mark]);
+    });
+  }
+  function snippet(text, pos) {
+    const s = Math.max(0, text.lastIndexOf(' ', Math.max(0, pos - 12)));
+    return text.slice(s, Math.min(text.length, pos + 14)).replace(/\s+/g, ' ').trim();
+  }
+
+  function openMarkCard(r, m) {
+    const T = window.Punctuation.TYPES[m.type];
+    const s = r.sentences[m.sentence];
+    let context = '';
+    if (s) {
+      const rel = m.start - s.start;
+      const len = m.type === 'capital' ? (m.word || m.text).length : m.end - m.start;
+      context = esc(s.text.slice(0, rel)) + `<mark class="pm-mark" style="--pc:${T.colour};--ps:${T.soft}">${esc(s.text.slice(rel, rel + len))}</mark>` + esc(s.text.slice(rel + len));
+    }
+    const modal = openModal(`
+      <div class="modal-head" style="--c:${T.soft};--cl:${T.colour}">
+        <div>
+          <h2 id="modal-title"><span class="pm-big" style="color:${T.colour}">${esc(m.type === 'capital' ? m.text : m.text)}</span> ${esc(T.name)}</h2>
+          <span class="badge" style="--c:#fff;--cl:${T.colour}">${m.type === 'capital' ? 'Capital letter' : 'Punctuation'}</span>
+        </div>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        ${context ? `<section><h3>📝 In your text</h3><div class="context">${context}</div></section>` : ''}
+        <section><h3>🔍 Why is it used here?</h3><p class="why-box">${esc(m.reason)}</p></section>
+        <section><h3>📘 What is it for?</h3><p style="margin:0">${esc(T.what)}</p></section>
+        ${T.example ? `<section><h3>📌 Another example</h3><p class="example" style="margin:0">${esc(T.example)}</p></section>` : ''}
+      </div>
+      <div class="modal-foot"><button class="btn wide" id="hear">🔊 Hear the sentence</button></div>`, 'other');
+    $('#hear', modal).onclick = () => speak(s ? s.text : m.text);
+  }
+
+  // ---------------------------------------------------------- STRUCTURE tab: paragraphs & cohesion
+  function renderStructureView() {
+    const S = window.Structure;
+    const r = structureOf();
+    const a = state.analysis;
+    const sum = r.summary;
+    const devAt = new Map();
+    r.devices.forEach((d, n) => d.ids.forEach((id) => { if (!devAt.has(id)) devAt.set(id, n); }));
+    const sentById = new Map(r.sentences.map((s) => [s.id, s]));
+    const paras = a.paragraphs.filter((p) => !p.blank && p.tokens.length);
+    const linkLegend = Object.entries(sum.funcs).map(([f, n]) => `<span class="chip st-chip" style="--sc:${S.LINKS[f].colour};--ss:${S.LINKS[f].soft}"><span class="tdot"></span>${esc(S.LINKS[f].label)} <strong>${n}</strong></span>`).join('');
+
+    const paraHtml = paras.map((p, pi) => {
+      const info = r.paragraphs[pi];
+      const firstSid = p.tokens[0].sentence;
+      let html = '';
+      p.tokens.forEach((t, k) => {
+        const i = a.tokens.indexOf(t);
+        const isFirstInSent = k === 0 || p.tokens[k - 1].sentence !== t.sentence;
+        const isLastInSent = k === p.tokens.length - 1 || p.tokens[k + 1].sentence !== t.sentence;
+        if (isFirstInSent) html += `<span class="st-sent ${t.sentence === firstSid && info.sentences.length > 1 ? 'st-topic' : ''}">`;
+        const d = devAt.get(i);
+        let word = esc(t.text);
+        if (d != null) {
+          const dev = r.devices[d];
+          const style = dev.type === 'link' ? `--sc:${S.LINKS[dev.func].colour};--ss:${S.LINKS[dev.func].soft}` : '';
+          word = `<button class="st-dev st-${dev.type}" data-dev="${d}" style="${style}">${word}</button>`;
+        }
+        html += esc(isFirstInSent ? t.pre.trimStart() : t.pre) + word + esc(isLastInSent ? t.post.trimEnd() : t.post);
+        if (isLastInSent) {
+          const s = sentById.get(t.sentence);
+          html += '</span>';
+          if (s) html += ` <button class="st-badge st-${s.shape}" data-sent="${s.id}" aria-label="${esc(S.SHAPES[s.shape].name)}">${esc(s.shape)}</button> `;
+        }
+      });
+      return `
+        ${pi > 0 ? `<div class="st-link"><strong>🔗 How paragraph ${pi + 1} links to paragraph ${pi}</strong><ul>${info.links.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+        <section class="card st-para">
+          <header><span class="st-num">¶ ${pi + 1}</span> <span class="muted small">${info.sentences.length} sentence${info.sentences.length === 1 ? '' : 's'} · ${info.words} words</span>
+            ${info.sentences.length > 1 ? '<span class="st-key st-topic-key">topic sentence</span>' : ''}</header>
+          <p class="st-text">${html}</p>
+        </section>`;
+    }).join('');
+
+    $('#gm-body').innerHTML = `
+      <section class="card gm-summary">
+        <h2>🏗️ The structure of this text</h2>
+        <div class="st-tiles">
+          <div><strong>${sum.paragraphs}</strong><span>paragraph${sum.paragraphs === 1 ? '' : 's'}</span></div>
+          <div><strong>${sum.sentences}</strong><span>sentence${sum.sentences === 1 ? '' : 's'}</span></div>
+          <div><strong>${sum.avg}</strong><span>words per sentence</span></div>
+        </div>
+        <p class="sub-h">Types of sentence</p>
+        <div class="chips">
+          ${Object.entries(sum.shapes).filter(([, n]) => n).map(([k, n]) => `<button class="chip" data-shape="${k}"><span class="st-badge st-${k}" aria-hidden="true">${k}</span> ${esc(S.SHAPES[k].name)}s <strong>${n}</strong></button>`).join('')}
+          ${Object.entries(sum.kinds).filter(([, n]) => n).map(([k, n]) => `<span class="chip">${esc(S.KINDS[k].name)}s <strong>${n}</strong></span>`).join('')}
+        </div>
+        ${linkLegend ? `<p class="sub-h">Linking words and phrases (cohesion)</p><div class="chips">${linkLegend}
+          <span class="chip"><span class="st-pronoun-key">he</span> pronouns that refer back</span>
+          <span class="chip"><span class="st-repeat-key">key</span> words repeated across paragraphs</span></div>` : ''}
+        ${sum.tips.length ? `<div class="gm-checks"><h3>💡 Ideas to improve the structure</h3><ul>${sum.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '<p class="gm-ok">✅ This text is well organised, with linked ideas and a mix of sentences.</p>'}
+      </section>
+      <p class="legend-hint">Tap a highlighted word to see how it links ideas together. Tap a sentence label (simple, compound, complex) to find out what it means.</p>
+      <div class="structure-reading" id="reading">${paraHtml}</div>`;
+
+    $('#gm-body').addEventListener('click', (ev) => {
+      const d = ev.target.closest('[data-dev]');
+      if (d) { openDeviceCard(r, r.devices[+d.dataset.dev]); return; }
+      const sb = ev.target.closest('[data-sent]');
+      if (sb) { openSentenceCard(r.sentences.find((s) => s.id === +sb.dataset.sent)); return; }
+      const sh = ev.target.closest('[data-shape]');
+      if (sh) openShapeCard(sh.dataset.shape);
+    });
+  }
+
+  function openDeviceCard(r, d) {
+    const S = window.Structure;
+    const sent = sentenceOfTokens(d.sentence);
+    const title = d.type === 'link' ? S.LINKS[d.func].label : d.type === 'pronoun' ? 'Referring back' : 'Repeated key word';
+    const colour = d.type === 'link' ? S.LINKS[d.func].colour : d.type === 'pronoun' ? '#5F3DC4' : '#2B8A3E';
+    const soft = d.type === 'link' ? S.LINKS[d.func].soft : d.type === 'pronoun' ? '#F3F0FF' : '#EBFBEE';
+    const more = d.type === 'link'
+      ? `Other ${S.LINKS[d.func].label.toLowerCase()} words and phrases: ${S.LINKS[d.func].words.filter((w) => w !== d.text.toLowerCase()).slice(0, 8).join(', ')}.`
+      : d.type === 'pronoun' ? 'Pronouns (he, she, it, they…) and words like ‘this’ and ‘these’ link sentences together by pointing back to something already mentioned.'
+        : 'Repeating a key word, or using a synonym for it, reminds the reader what the text is about and links the paragraphs.';
+    const modal = openModal(`
+      <div class="modal-head" style="--c:${soft};--cl:${colour}">
+        <div><h2 id="modal-title">${esc(d.text)}</h2><span class="badge" style="--c:#fff;--cl:${colour}">${esc(title)}</span></div>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <section><h3>📝 In your text</h3><div class="context">${highlightInSentence(sent, d.text, 'adverb')}</div></section>
+        <section><h3>🔗 How does it help the structure?</h3><p class="why-box">${esc(d.explain)}</p></section>
+        <section><h3>💡 Good to know</h3><p style="margin:0">${esc(more)}</p></section>
+      </div>
+      <div class="modal-foot"><button class="btn wide" id="hear">🔊 Hear the sentence</button></div>`, 'other');
+    $('#hear', modal).onclick = () => speak(sent);
+  }
+
+  function openSentenceCard(s) {
+    const S = window.Structure;
+    const sh = S.SHAPES[s.shape];
+    const k = S.KINDS[s.kind];
+    const modal = openModal(`
+      <div class="modal-head">
+        <div><h2 id="modal-title">${esc(sh.name)}</h2><span class="badge c-other">${esc(k.name)}</span></div>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <section><h3>📝 In your text</h3><div class="context">${esc(s.text)}</div></section>
+        <section><h3>🏗️ What kind of sentence is it?</h3><p class="why-box">This is a ${esc(sh.name.toLowerCase())}: it ${esc(sh.explain)}</p>
+          <p style="margin:8px 0 0">It is also a ${esc(k.name.toLowerCase())}: it ${esc(k.explain)}</p></section>
+        <section><h3>📌 Example</h3><p class="example" style="margin:0">${esc(sh.example)}</p></section>
+      </div>
+      <div class="modal-foot"><button class="btn wide" id="hear">🔊 Hear the sentence</button></div>`, 'other');
+    $('#hear', modal).onclick = () => speak(s.text);
+  }
+  function openShapeCard(shape) {
+    const sh = window.Structure.SHAPES[shape];
+    openModal(`
+      <div class="modal-head"><div><h2 id="modal-title">${esc(sh.name)}</h2></div><button class="close" data-close aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <section><p class="why-box">A ${esc(sh.name.toLowerCase())} ${esc(sh.explain)}</p></section>
+        <section><h3>📌 Example</h3><p class="example" style="margin:0">${esc(sh.example)}</p></section>
+      </div>`, 'other');
   }
 
   function applyView() {
