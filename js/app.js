@@ -1083,6 +1083,7 @@
     out.innerHTML = `
       ${wordHead(info)}
       <div class="can-be"><span class="muted">“${esc(info.word)}” can be ${classes.length > 1 ? 'used as' : 'a'}:</span> ${classes.map((c) => badge(c)).join(' ')}</div>
+      ${wordHistCard()}
       <div class="vocab-grid">
         <div id="meanings">
           ${info.meanings.map((m) => meaningCard(info, m, forms)).join('')}
@@ -1094,6 +1095,7 @@
       </div>
       <p class="source">Definitions from the Free Dictionary API (Wiktionary, CC BY-SA). Thesaurus from Datamuse.</p>`;
     wireWordPage(info, out);
+    fillWordHistory(info, false);
 
     window.Lookup.thesaurus(info.word).then((t) => {
       const el = $('#thesaurus');
@@ -1257,6 +1259,7 @@
     out.innerHTML = `
       ${wordHead(info, '<div class="meter" id="meter" hidden></div>')}
       <div class="can-be"><span class="muted">“${esc(info.word)}” can be ${classes.length > 1 ? 'used as' : 'a'}:</span> ${classes.map((c) => badge(c)).join(' ')}</div>
+      ${wordHistCard()}
       <div class="vocab-grid">
         <div>
           ${info.meanings.map((m) => upperMeaningCard(info, m, forms)).join('')}
@@ -1283,6 +1286,7 @@
       <p class="source">Definitions and example sentences from the Free Dictionary API and Wiktionary (CC BY-SA). Thesaurus, word levels and word families from Datamuse.</p>`;
     wireWordPage(info, out);
     wireYourTurn(info, classes, forms);
+    fillWordHistory(info, true);
 
     // how ambitious is this word?
     window.Lookup.frequency(info.word).then((f) => {
@@ -1361,6 +1365,149 @@
     el.innerHTML = html;
   }
 
+  // ---------------------------------------------------------- spelling and word history (both levels)
+  function wordHistCard() {
+    return `<section class="card wordhist" id="wordhist" aria-label="Spelling and word history">
+      <div class="loading"><span class="spinner"></span> Looking at the spelling and history…</div>
+    </section>`;
+  }
+
+  async function fillWordHistory(info, upper) {
+    const WH = window.WordHistory;
+    const word = info.word.toLowerCase();
+    const card = $('#wordhist');
+    if (!card) return;
+    let entry = null; let parts = null;
+    const isWord = (w, min) => window.Lookup.isWord(w, min == null ? 0.3 : min).catch(() => false);
+    const draw = (loadingHistory) => {
+      const x = $('#wordhist');
+      if (!x || !$('#vocab-out') || !$('#vocab-out').contains(x)) return;
+      const ipa = (entry && entry.ipa) || info.phonetic || '';
+      const morph = parts && parts.parts.length > 1 ? parts.parts.map((p) => p.text) : null;
+      const syl = WH.syllables(word, entry || (ipa ? { ipa } : null), morph && morph.join('').replace(/-/g, '') === word ? morph : null);
+      const tips = WH.tips(word, ipa, (entry && entry.parts) || (morph || []));
+      const sum = entry ? WH.summary(info.word, entry, { proto: upper }) : null;
+
+      // the word, letter by letter, with the tricky bits numbered
+      let letters = '';
+      for (let i = 0; i < word.length;) {
+        const n = tips.findIndex((t) => t.start === i);
+        if (n >= 0) {
+          const t = tips[n];
+          letters += `<span class="wh-tricky" title="Tip ${n + 1}"><span>${esc(word.slice(t.start, t.end))}</span><sup>${n + 1}</sup></span>`;
+          i = t.end;
+        } else { letters += esc(word[i]); i++; }
+      }
+      const sylHtml = syl.parts.map((p) => `<span class="wh-syl">${esc(p)}</span>`).join('<span class="wh-dot" aria-hidden="true">·</span>');
+      const nSyl = syl.parts.length;
+
+      // word parts: the word detective's parts, or the parts from the word's history
+      let partsHtml = '';
+      if (parts && parts.parts.length) {
+        partsHtml = `<div class="parts">${parts.parts.map((p) => `
+          <div class="part part-${p.type}">
+            <span class="pt">${esc(p.text)}</span>
+            <span class="pk">${{ prefix: 'prefix', suffix: 'suffix', root: 'root', base: 'base word' }[p.type]}</span>
+            ${p.meaning && p.type !== 'base' ? `<span class="pm">${esc(p.meaning)}${p.origin ? ` <em>(${esc(p.origin)})</em>` : ''}</span>` : ''}
+          </div>`).join('<span class="plus" aria-hidden="true">+</span>')}</div>`;
+      } else if (entry && entry.parts.length > 1) {
+        partsHtml = `<div class="parts">${entry.parts.map((p) => {
+          const type = /-$/.test(p) ? 'prefix' : /^-/.test(p) ? 'suffix' : 'base';
+          return `<div class="part part-${type}"><span class="pt">${esc(p)}</span><span class="pk">${{ prefix: 'prefix', suffix: 'suffix', base: 'base word' }[type]}</span></div>`;
+        }).join('<span class="plus" aria-hidden="true">+</span>')}</div>`;
+      } else if (parts) {
+        partsHtml = `<p class="muted" style="margin:0">We didn’t find a prefix or suffix in <strong>${esc(word)}</strong>. Can you think of other words built from it?</p>`;
+      } else partsHtml = '<div class="loading"><span class="spinner"></span> Looking for prefixes and suffixes…</div>';
+
+      // history
+      let histHtml;
+      if (loadingHistory) histHtml = '<div class="loading"><span class="spinner"></span> Finding out where it comes from…</div>';
+      else if (!sum || (!sum.fact && !sum.timeline.length)) histHtml = `<p class="muted" style="margin:0">${entry === false ? 'The word’s history needs an internet connection.' : 'We couldn’t find the history of this word.'}</p>`;
+      else {
+        const steps = sum.timeline.map((t) => `
+          <li class="${t.proto ? 'proto' : ''}">
+            <span class="wh-lang">${esc(t.lang)}</span>
+            ${t.combo ? `<span class="wh-old">${t.combo.map((c) => `${c.word ? `<em>${esc(c.word)}</em> ` : ''}${c.gloss ? `‘${esc(c.gloss)}’` : ''}`).join(' + ')}</span>`
+              : `${t.word ? `<em class="wh-old">${esc(t.word)}</em>` : ''}${t.gloss && t.gloss.toLowerCase() !== word ? ` <span class="wh-gloss">‘${esc(t.gloss.replace(/;/g, ',').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 3).join(', '))}’</span>` : ''}`}
+            ${t.note ? `<span class="wh-note">${esc(t.note)}</span>` : ''}
+          </li>`).join('');
+        histHtml = `
+          ${sum.fact ? `<p class="wh-fact">${esc(sum.fact)}</p>` : ''}
+          ${sum.timeline.length ? `<ol class="wh-time">${steps}<li class="now"><span class="wh-lang">English today</span> <strong>${esc(info.word)}</strong></li></ol>` : ''}
+          ${upper && sum.text ? `<details class="wh-more"><summary>📖 The full story</summary><p>${esc(sum.text)}</p></details>` : ''}`;
+      }
+
+      x.innerHTML = `
+        <h3>🔤 Spelling and word history</h3>
+        <div class="wh-grid">
+          <div class="wh-box">
+            <h4>✏️ How to spell it</h4>
+            <div class="wh-word" id="wh-word" style="font-size:${word.length > 13 ? 24 : word.length > 10 ? 29 : word.length > 7 ? 34 : 38}px" aria-label="${esc(word.split('').join(' '))}">${letters}</div>
+            <p class="wh-syl-row"><span class="sub-h" style="margin:0">👏 Syllables:</span> ${sylHtml} <span class="muted small">(${nSyl} syllable${nSyl === 1 ? '' : 's'}${syl.sure ? '' : ' – clap it to check'})</span></p>
+            <div class="wh-actions">
+              <button class="btn small" id="wh-spell">🔡 Spell it out</button>
+              <button class="btn small" id="wh-cover">🙈 Look, cover, write, check</button>
+            </div>
+            <div id="wh-lcwc" hidden>
+              <p class="small" style="margin:8px 0 6px">Look at the word, say it, then cover it and write it from memory.</p>
+              <div class="input-actions" style="margin:0">
+                <input type="text" id="wh-try" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Write the word">
+                <button class="btn small primary" id="wh-check">✅ Check</button>
+              </div>
+              <div id="wh-result" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="wh-box">
+            <h4>🧩 Prefixes and suffixes</h4>
+            ${partsHtml}
+          </div>
+          <div class="wh-box">
+            <h4>📜 Where does it come from?</h4>
+            ${histHtml}
+          </div>
+        </div>
+        ${tips.length ? `<div class="wh-tips"><h4>💡 Spelling tips</h4><ol>${tips.map((t) => `<li><strong>${esc(word.slice(t.start, t.end))}</strong> – ${esc(t.tip)}${t.examples ? ` <span class="muted">e.g. ${esc(t.examples)}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
+        ${entry ? '<p class="source" style="margin:8px 0 0">Word history and syllables from Wiktionary (CC BY-SA).</p>' : ''}`;
+      wireWordHistory(word);
+    };
+
+    draw(true);
+    const partsP = window.WordParts.analyse(word, isWord).then((r) => { parts = r; }).catch(() => { parts = { parts: [], base: word }; });
+    const entryP = Promise.race([
+      WH.lookup(word).then((e) => { entry = e; }).catch(() => { entry = false; }),
+      new Promise((r) => setTimeout(r, 9000)),
+    ]);
+    await partsP; draw(true);
+    await entryP; draw(false);
+  }
+
+  function wireWordHistory(word) {
+    const on = (id, fn) => { const x = $('#' + id); if (x) x.onclick = fn; };
+    on('wh-spell', () => speak(word.split('').join(', ')));
+    on('wh-cover', () => {
+      const box = $('#wh-lcwc'); const w = $('#wh-word');
+      const open = box.hidden;
+      box.hidden = !open;
+      w.classList.toggle('covered', open);
+      $('#wh-cover').textContent = open ? '👀 Show the word again' : '🙈 Look, cover, write, check';
+      if (open) { $('#wh-try').value = ''; $('#wh-result').innerHTML = ''; $('#wh-try').focus(); }
+    });
+    const check = () => {
+      const t = $('#wh-try').value.trim().toLowerCase();
+      if (!t) return;
+      $('#wh-word').classList.remove('covered');
+      if (t === word) {
+        $('#wh-result').innerHTML = '<div class="feedback good">🎉 Perfect spelling!</div>';
+        celebrate();
+      } else {
+        const marked = t.split('').map((c, i) => (c === word[i] ? esc(c) : `<mark>${esc(c)}</mark>`)).join('');
+        $('#wh-result').innerHTML = `<div class="feedback try">Nearly! You wrote <span class="wh-attempt">${marked}</span>. Compare it with the word above – the highlighted letters are different. Cover it and try again!</div>`;
+      }
+    };
+    on('wh-check', check);
+    const inp = $('#wh-try'); if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter') check(); };
+  }
+
   async function upperDetective(info, alive) {
     const isWord = (w, min) => window.Lookup.isWord(w, min == null ? 0.3 : min).catch(() => false);
     const [parts, phr] = await Promise.all([
@@ -1372,16 +1519,6 @@
     const el = $('#detective');
     if (!alive() || !el) return;
     let html = '<h3>🕵️ Word detective</h3>';
-    if (parts.parts.length) {
-      html += `<p class="sub-h">🧩 Word parts</p>
-        <div class="parts">${parts.parts.map((p) => `
-          <div class="part part-${p.type}">
-            <span class="pt">${esc(p.text)}</span>
-            <span class="pk">${{ prefix: 'prefix', suffix: 'suffix', root: 'root', base: 'base word' }[p.type]}</span>
-            ${p.meaning && p.type !== 'base' ? `<span class="pm">${esc(p.meaning)}${p.origin ? ` <em>(${esc(p.origin)})</em>` : ''}</span>` : ''}
-          </div>`).join('<span class="plus" aria-hidden="true">+</span>')}</div>
-        <p class="small muted">Word parts are clues to what a word means, but they don’t always tell the whole story!</p>`;
-    }
     const famOthers = fam.filter((x) => x.word !== info.word);
     if (famOthers.length) {
       html += `<p class="sub-h">👪 Word family <span class="muted small" style="font-weight:400">– words built from the same root</span></p>
@@ -1391,7 +1528,7 @@
       html += `<p class="sub-h">🔗 Often found together</p>
         <div class="chips">${phr.map((p) => `<span class="chip phrase">${markWord(p.text, [info.word])}</span>`).join('')}</div>`;
     }
-    if (!parts.parts.length && !famOthers.length && !phr.length) html += '<p class="muted">No extra clues found for this word.</p>';
+    if (!famOthers.length && !phr.length) html += '<p class="muted">No extra clues found for this word.</p>';
     el.innerHTML = html;
   }
 

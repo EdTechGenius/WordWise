@@ -244,6 +244,46 @@ console.log('Alan Peat sentence checks passed.');
   console.log(`Sentence Builder checks passed (${total} possible sentences).`);
 }
 
+// Spelling and word history
+{
+  const WH = require('../js/wordhistory.js');
+  const page = [
+    '==English==', '', '===Etymology===',
+    'From {{inh|en|enm|knight}}, {{m|enm|knyght}}, from {{inh|en|ang|cniht||boy; servant, knight}}, from {{inh|en|gmw-pro|*kneht}}.', '',
+    '===Pronunciation===', '* {{IPA|en|/ˈnaɪ̯t/|a=GA,RP}}', '* {{hyph|en|knight}}', '', '===Noun===', '{{en-noun}}', '', '==German==', 'ignore me',
+  ].join('\n');
+  const e = WH.parseEntry(page, 'knight');
+  assert.deepStrictEqual(e.chain.map((x) => x.lang), ['Middle English', 'Old English', 'Proto-West Germanic']);
+  const sum = WH.summary('knight', e, { proto: false });
+  assert.deepStrictEqual(sum.timeline.map((x) => x.lang), ['Old English', 'Middle English']);
+  assert.match(sum.fact, /more than 1,000 years ago/);
+  assert.match(e.text, /^From Middle English knight, knyght, from Old English cniht \(‘boy; servant, knight’\)/);
+  // a word built from two Greek words
+  const hippo = WH.parseEntry("==English==\n===Etymology===\nFrom {{bor|en|la|-}} {{m|la|hippopotamus}}, from {{der|en|grc|ἱπποπόταμος}}, from {{m|grc|ἵππος||horse}} + {{m|grc|ποταμός||river}}. {{etydate|1560s}}.\n===Pronunciation===\n* {{hyph|en|hip|po|pot|a|mus}}", 'hippopotamus');
+  const hs = WH.summary('hippopotamus', hippo);
+  assert.deepStrictEqual(hs.timeline[0].combo.map((c) => c.gloss), ['horse', 'river']);
+  assert.deepStrictEqual(WH.syllables('hippopotamus', hippo).parts, ['hip', 'po', 'pot', 'a', 'mus']);
+  assert.match(hs.fact, /Ancient Greek.*1560s/);
+  // words made from parts
+  const happy = WH.parseEntry('==English==\n===Etymology===\n{{ety|en|:af|happy|-ness|text=+|tree=1}}\n', 'happiness');
+  assert.deepStrictEqual(happy.parts, ['happy', '-ness']);
+  assert.ok(WH.tips('happiness', '', happy.parts).some((t) => /change the ‘y’ to ‘i’/.test(t.tip)));
+  // syllables: counting vowel sounds, and best guesses
+  assert.strictEqual(WH.ipaSyllables('/ˈbjuːtɪ.fəl/'), 3);
+  assert.strictEqual(WH.ipaSyllables('/ˌʌnbɪˈliːvəbl̩/'), 5);
+  assert.deepStrictEqual(WH.guessSyllables('table'), ['ta', 'ble']);
+  assert.deepStrictEqual(WH.guessSyllables('castle'), ['cas', 'tle']);
+  assert.deepStrictEqual(WH.guessSyllables('happy'), ['hap', 'py']);
+  assert.deepStrictEqual(WH.guessSyllables('monster'), ['mon', 'ster']);
+  assert.deepStrictEqual(WH.syllables('photograph', { ipa: '/ˈfəʊ.tə.ɡɹɑːf/' }, ['photo-', '-graph']).parts, ['pho', 'to', 'graph']);
+  // spelling tips
+  const tipFor = (w, ipa) => WH.tips(w, ipa).map((t) => w.slice(t.start, t.end));
+  assert.deepStrictEqual(tipFor('bridge', '/bɹɪd͡ʒ/'), ['dge']);
+  assert.deepStrictEqual(tipFor('knight', '/naɪt/'), ['kn', 'igh']);
+  assert.deepStrictEqual(tipFor('station', '/ˈsteɪʃən/'), ['tion']);
+  console.log('Word history checks passed.');
+}
+
 // word parts (with a tiny pretend dictionary)
 const WP = require('../js/wordparts.js');
 const known = new Set(['petrify', 'happy', 'unhappy', 'hope', 'port', 'transport', 'comfortable']);

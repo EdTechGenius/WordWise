@@ -70,12 +70,31 @@ Pupils first choose **Lower primary** or **Upper primary**. The choice is rememb
 **Lower primary**
 * Type any word to get its pronunciation, every word class it can belong to, its main meaning with an example (tap **Show more meanings** for the rest), synonyms and opposites.
 * The thesaurus panel groups similar words by word class. For nouns it suggests **adjectives to describe** the noun, and for adjectives it lists the things they can describe.
+* **Spelling and word history** (for both lower and upper primary). It sits just under the word, in three boxes:
+  * ✏️ **How to spell it**:
+    * The word is shown large, with the tricky letters highlighted and numbered.
+    * Its syllables (*hip · po · pot · a · mus*), with **Spell it out** (reads the letters aloud).
+    * **Look, cover, write, check**: the word is blurred, the pupil writes it, and any wrong letters are highlighted.
+  * 🧩 **Prefixes and suffixes**: the word's parts and what they mean (*un- + believable*, *happy + -ness*).
+  * 📜 **Where does it come from?**:
+    * A child-friendly fact (*‘knight’ is a very old English word – people in England were using it more than 1,000 years ago!*).
+    * A timeline from the oldest form to today (*Old English cniht → Middle English knight → knight*), with a note on each language (*Old Norse – the language of the Vikings*).
+    * Words built from older words show what the parts meant (*hippopotamus*: Ancient Greek ‘horse’ + ‘river’).
+    * Upper primary also gets **The full story** and the very old reconstructed languages.
+  * 💡 **Spelling tips** from the primary spelling curriculum, matched to the highlighted letters:
+    * *-dge* after a short vowel
+    * silent *k* in *kn*
+    * *-tion*, *-ous*, *-ture*
+    * change *y* to *i* before a suffix
+    * *i before e except after c*
+    * and more
+  * Syllables and word history come from Wiktionary (CC BY-SA). When Wiktionary has no syllable breaks, the tool makes a best guess from spelling rules, checks it against the number of vowel sounds in the pronunciation, and says "clap it to check".
 
 **Upper primary** (everything above, plus):
 * A **word level** for the searched word: 👍 Everyday, ✨ Ambitious or 🚀 Challenge, based on how often it is used.
 * The two main meanings for each word class it can be (e.g. *petrified* as an adjective **and** as a verb), with more available on tap, **example sentences** in which the word is highlighted, and a grammar tip for using it (including the correct tenses, e.g. *petrifies / petrified / petrifying*).
 * A bigger thesaurus for **each** word class, sorted into 🚀 Challenge, ✨ Ambitious and 👍 Everyday words (up to 8 of each).
-* **Word detective**: word parts (e.g. *petr* (rock, Greek) + *-ify* (to make) + *-ed*), the word family, and phrases the word is often found in.
+* **Word detective**: the word family, and phrases the word is often found in. (Word parts such as *petr* (rock, Greek) + *-ify* (to make) + *-ed* are now in the Spelling and word history card, for everyone.)
 * **Your turn**: pupils write their own sentence using the word, and the grammar checker tells them which word class they used it as. It also reminds them about capital letters and end punctuation, and they can save the sentence to their notebook.
 
 Spelling suggestions ("Did you mean…?") appear when a word isn't found. Words and definitions fetched online are changed to British spellings (*fossilized* → *fossilised*, *color* → *colour*).
@@ -204,6 +223,7 @@ and open http://localhost:8000.
 | `js/tenses.js` | Groups verbs with their helping verbs and names the tense of each, with the reason it is used (Glorious Grammar → Grammar → Tenses). |
 | `js/structure.js` | Finds paragraphs, topic sentences, sentence types (simple, compound, complex) and the linking words, pronouns and repeated words that join ideas together (Glorious Grammar → Structure). |
 | `js/sentencebuilder.js` | The Sentence Builder key (colours, shapes and labels), the year groups and units, and the rules for which words fit together. |
+| `js/wordhistory.js` | Reads a word's etymology, syllables and British pronunciation from Wiktionary and turns them into a child-friendly timeline; guesses syllables when Wiktionary has none; matches spelling tips to the word. |
 | `js/levelup.js` | The plain-word lists and upgrade suggestions for Level Up!, and the rules for spotting them. |
 | `js/figurative.js` | All the Figurative Language content (definitions, examples, themes) and the "Try it yourself" checks. |
 | `js/peat.js` | The Alan Peat sentence types, examples and checklist rules. |
