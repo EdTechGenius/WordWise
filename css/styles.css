@@ -1013,3 +1013,9 @@ button.sb-tile:active { transform: translateY(1px); }
 .wh-tips ol { margin: 0; padding-left: 22px; }
 .wh-tips li { margin-bottom: 5px; }
 @media print { .wh-actions, #wh-lcwc { display: none !important; } }
+
+/* ---------- WordWise owl ---------- */
+.brand-owl { width: 46px; height: 46px; display: block; transform: rotate(-4deg); transition: transform .2s; }
+.brand:hover .brand-owl { transform: rotate(4deg) scale(1.05); }
+.hero-title { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.hero-owl { width: clamp(64px, 12vw, 104px); height: auto; flex: none; }

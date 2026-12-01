@@ -1,4 +1,4 @@
-# What's That Word?
+# WordWise
 
 A classroom text tool for teachers and students that works in any web browser and on iPad.
 

@@ -1,5 +1,5 @@
 /*
- * app.js — the What's That Word? interface.
+ * app.js — the WordWise interface.
  * Pages (hash routes):
  *   #/           home – choose an area
  *   #/grammar    Glorious Grammar – colour-coded text, tap a word for its card
@@ -245,12 +245,12 @@
 
   // ================================================================ HOME
   function renderHome() {
-    document.title = "What's That Word?";
+    document.title = 'WordWise';
     const sample = [['Marcus', 'propernoun'], ['woke', 'verb'], ['before', 'preposition'], ['the', 'determiner'], ['golden', 'adjective'], ['sun', 'noun']];
     app.innerHTML = `
       <section class="hero">
         <p class="eyebrow">Every student · every text</p>
-        <h1>What’s <em>that</em> word?</h1>
+        <h1 class="hero-title"><img class="hero-owl" src="icons/owl.svg" alt="" width="96" height="96"><span>Word<em>Wise</em></span></h1>
         <p class="lead">Explore any text word by word. See every word class in colour, find out what words mean, and collect brilliant words and sentences in your own notebook.</p>
       </section>
       <section class="font-option" aria-label="Reading options">
@@ -309,7 +309,7 @@
           <span class="go">Start building →</span>
         </a>
       </section>
-      <p class="home-foot">Tip for iPad: tap the Share button in Safari, then “Add to Home Screen” to use What’s That Word? like an app.</p>`;
+      <p class="home-foot">Tip for iPad: tap the Share button in Safari, then “Add to Home Screen” to use WordWise like an app.</p>`;
   }
 
   // ================================================================ GRAMMAR
@@ -326,7 +326,7 @@
   };
 
   function renderGrammar() {
-    document.title = 'Glorious Grammar · What’s That Word?';
+    document.title = 'Glorious Grammar · WordWise';
     if (state.text && !state.analysis) {
       try { analyseGrammarText(state.text); state.editing = false; } catch (e) { state.editing = true; }
     }
@@ -957,7 +957,7 @@
   ];
 
   function renderVocab(word) {
-    document.title = 'Vivid Vocabulary · What’s That Word?';
+    document.title = 'Vivid Vocabulary · WordWise';
     const level = store.get('level', null);
     if (!LEVELS[level]) { renderLevelChoice(word); return; }
     app.innerHTML = `
@@ -1617,7 +1617,7 @@
   }
 
   function renderLevelUp() {
-    document.title = 'Level Up! · What’s That Word?';
+    document.title = 'Level Up! · WordWise';
     const level = store.get('level', null);
     if (!LEVELS[level]) { renderLevelChoice('', 'levelup'); return; }
     if (lu.text && !lu.analysis) startLevelUp(lu.text);
@@ -2208,7 +2208,7 @@
   }
 
   function renderFigurative(arg) {
-    document.title = 'Figurative Language · What’s That Word?';
+    document.title = 'Figurative Language · WordWise';
     const d = arg && figDevice(arg);
     if (d) renderFigDevice(d); else renderFigHome();
   }
@@ -2397,7 +2397,7 @@
   }
 
   function renderPeat(arg) {
-    document.title = 'Alan Peat Sentences · What’s That Word?';
+    document.title = 'Alan Peat Sentences · WordWise';
     app.onclick = (ev) => {
       const say = ev.target.closest('[data-say]');
       if (say) speak(say.dataset.say);
@@ -2651,7 +2651,7 @@
   }
 
   function renderBuilderHome(soon) {
-    document.title = 'Sentence Builder · What’s That Word?';
+    document.title = 'Sentence Builder · WordWise';
     app.innerHTML = `
       <div class="page-head">
         <div>
@@ -2677,7 +2677,7 @@
   }
 
   function renderBuilderYear(year) {
-    document.title = `${year.name} · Sentence Builder · What’s That Word?`;
+    document.title = `${year.name} · Sentence Builder · WordWise`;
     app.innerHTML = `
       <div class="page-head">
         <div>
@@ -2985,7 +2985,7 @@
 
   function renderNotebook(tab) {
     tab = tab === 'sentences' ? 'sentences' : 'words';
-    document.title = 'My Notebook · What’s That Word?';
+    document.title = 'My Notebook · WordWise';
     const all = bank.all();
     const words = all.filter((e) => !isSentence(e));
     const sents = all.filter(isSentence);
