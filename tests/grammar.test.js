@@ -218,6 +218,32 @@ console.log('Alan Peat sentence checks passed.');
   console.log('Structure checks passed.');
 }
 
+// Sentence Builder: every path through every pattern leads to a full sentence, and the checks catch mistakes
+{
+  const SB = require('../js/sentencebuilder.js');
+  let total = 0;
+  for (const y of SB.YEARS.filter((x) => x.units)) for (const u of y.units) for (const p of u.patterns) {
+    (function walk(i, chosen) {
+      if (i === p.slots.length) { total++; return; }
+      const ok = SB.options(p, i, chosen).shown.filter((op) => !SB.problem(p, i, op, chosen));
+      assert.ok(ok.length, `${u.id}/${p.id}: nothing fits after “${SB.text(chosen)}”`);
+      ok.forEach((op) => walk(i + 1, chosen.concat([op])));
+    })(0, []);
+    p.slots.forEach((s) => { assert.ok(SB.PARTS[s.part], 'unknown part ' + s.part); s.opts.forEach((op) => assert.ok(SB.PARTS[SB.partOf(s, op)], 'unknown part for ' + op.w)); });
+  }
+  const P = (u, pid) => SB.unit('y2', u).patterns.find((x) => x.id === pid);
+  const pick = (p, words) => words.map((w, i) => p.slots[i].opts.find((o) => o.w === w));
+  const enp = P('enp', 'adj');
+  assert.match(SB.problem(enp, 1, enp.slots[1].opts.find((o) => o.w === 'enormous'), pick(enp, ['A'])), /an enormous/);
+  assert.match(SB.problem(enp, 1, enp.slots[1].opts.find((o) => o.w === 'tiny'), pick(enp, ['An'])), /a tiny/);
+  const prog = P('progressive', 'prog');
+  assert.match(SB.problem(prog, 2, prog.slots[2].opts.find((o) => o.w === 'is'), pick(prog, ['The', 'children'])), /more than one/);
+  const tense = P('tense', 'pp');
+  assert.match(SB.problem(tense, 3, tense.slots[3].opts.find((o) => o.w === 'walks'), pick(tense, ['Yesterday', ',', 'Ben'])), /past tense: ‘walked’/);
+  assert.strictEqual(SB.text(pick(P('types', 'question'), ['Where', 'did', 'the', 'cat', 'hide', '?'])), 'Where did the cat hide?');
+  console.log(`Sentence Builder checks passed (${total} possible sentences).`);
+}
+
 // word parts (with a tiny pretend dictionary)
 const WP = require('../js/wordparts.js');
 const known = new Set(['petrify', 'happy', 'unhappy', 'hope', 'port', 'transport', 'comfortable']);

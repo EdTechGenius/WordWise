@@ -71,6 +71,7 @@
     figurative: FIG_INFO, peat: PEAT_INFO,
     levelup: { label: 'Levelled-up writing', short: 'LU', emoji: '⚡', kid: '' },
     own: { label: 'My sentence', short: '✍️', emoji: '✍️', kid: '' },
+    builder: { label: 'Sentence Builder', short: 'SB', emoji: '🧩', kid: '' },
   };
   const clsInfo = (cls) => EXTRA_INFO[cls] || CLASSES[cls] || CLASSES.other;
   const badge = (cls, text) => `<span class="badge c-${esc(cls)}"><span class="swatch"></span>${esc(text || clsInfo(cls).label)}</span>`;
@@ -184,6 +185,7 @@
     else if (page === 'levelup') renderLevelUp();
     else if (page === 'figurative') renderFigurative(decodeURIComponent(arg || ''));
     else if (page === 'peat') renderPeat(decodeURIComponent(arg || ''));
+    else if (page === 'builder') renderBuilder(arg);
     else if (page === 'notebook') renderNotebook(arg);
     else if (page === 'bank') { location.replace('#/notebook'); return; }
     else renderHome();
@@ -195,7 +197,7 @@
   // ------------------------------------------------------------ main menu (3 areas)
   const AREAS = {
     explore: { label: '🔍 Explore words', pages: [['grammar', '✏️ Glorious Grammar'], ['vocab', '📖 Vivid Vocabulary']] },
-    write: { label: '✍️ Improve my writing', pages: [['levelup', '⚡ Level Up!'], ['figurative', '🎨 Figurative Language'], ['peat', '🧱 Alan Peat Sentences']] },
+    write: { label: '✍️ Improve my writing', pages: [['levelup', '⚡ Level Up!'], ['figurative', '🎨 Figurative Language'], ['peat', '🧱 Alan Peat Sentences'], ['builder', '🧩 Sentence Builder']] },
   };
   function closeMenus(except) {
     $$('.nav-group').forEach((g) => {
@@ -298,6 +300,13 @@
           <div class="sample" aria-hidden="true"><span class="peat-demo">2A</span><span class="peat-demo">, BOYS</span><span class="peat-demo">3 ___ed,</span></div>
           <p>All the sentence types in one place: how each one works, examples, and your own sentences with a checklist.</p>
           <span class="go">Build sentences →</span>
+        </a>
+        <a class="corner builder" href="#/builder">
+          <span class="corner-icon" aria-hidden="true">🧩</span>
+          <h2>Sentence Builder</h2>
+          <div class="sample" aria-hidden="true"><span class="sb-demo c-determiner">The</span><span class="sb-demo c-adjective">friendly</span><span class="sb-demo c-noun">pilot</span><span class="sb-demo c-verb">waved</span></div>
+          <p>Build sentences part by part with colour-coded, shaped pieces, then spot the parts in a sentence. From Early Years to Year 6.</p>
+          <span class="go">Start building →</span>
         </a>
       </section>
       <p class="home-foot">Tip for iPad: tap the Share button in Safari, then “Add to Home Screen” to use What’s That Word? like an app.</p>`;
@@ -2417,6 +2426,413 @@
     }
   }
 
+  // ================================================================ SENTENCE BUILDER
+  // Year groups → units → Build (choose a word for each coloured, shaped slot) and Spot it (match each part to the key).
+  const SB = window.SentenceBuilder;
+  const SB_COLOUR = { noun: 'noun', propernoun: 'propernoun', pronoun: 'pronoun', determiner: 'determiner', adjective: 'adjective', verb: 'verb',
+    adverb: 'adverb', preposition: 'preposition', conjunction: 'conjunction', interjection: 'interjection', main: 'main', sub: 'sub', punct: 'punct' };
+  const sb = { key: '', pattern: 0, chosen: [], feedback: null, spot: null, celebrated: false };
+
+  // one tile in the shape and colour of its part
+  function sbTile(part, w, o) {
+    o = o || {};
+    const P = SB.PARTS[part] || SB.PARTS.noun;
+    const tag = o.tag || 'span';
+    const cls = ['sb-tile', 'sh-' + P.shape, 'p-' + (SB_COLOUR[P.colour] || P.colour)];
+    if (o.cls) cls.push(o.cls);
+    if (o.emoji) cls.push('has-emo');
+    if (part === 'punct') cls.push('is-punct');
+    return `<${tag} class="${cls.join(' ')}" ${o.attrs || ''}>${o.emoji ? `<span class="sb-emo" aria-hidden="true">${o.emoji}</span>` : ''}<span class="sb-w">${esc(w)}</span></${tag}>`;
+  }
+  function sbMini(part) {
+    const P = SB.PARTS[part];
+    return `<span class="sb-tile sb-mini sh-${P.shape} p-${SB_COLOUR[P.colour] || P.colour}" aria-hidden="true"></span>`;
+  }
+  function sbLabel(part, w, text) {
+    return `<span class="sb-lab">${sbMini(part)}${esc(text || SB.label(part, w))}</span>`;
+  }
+  function sbCell(part, w, o) {
+    o = o || {};
+    return `<span class="sb-cell ${o.cellCls || ''}">${o.marker ? '<span class="sb-marker" aria-hidden="true">▼</span>' : ''}${sbTile(part, w, o)}${o.noLabel ? '' : sbLabel(part, w, o.labelText)}</span>`;
+  }
+  function sbRow(pairs) {
+    return `<div class="sb-row">${pairs.map(([w, p]) => sbCell(p, w)).join('')}</div>`;
+  }
+
+  function renderBuilder(arg) {
+    const [yearId, unitId, mode] = (arg || '').split('/');
+    if (!yearId) return renderBuilderHome();
+    const year = SB.YEARS.find((y) => y.id === yearId);
+    if (!year) { location.replace('#/builder'); return; }
+    if (!year.units) return renderBuilderHome(year);
+    if (!unitId) return renderBuilderYear(year);
+    const unit = SB.unit(yearId, unitId);
+    if (!unit) { location.replace('#/builder/' + yearId); return; }
+    renderBuilderUnit(year, unit, mode === 'spot' ? 'spot' : 'build');
+  }
+
+  function sbKeyHtml() {
+    return SB.KEY_GROUPS.map(([g, title, blurb]) => `
+      <section class="sb-key-group">
+        <h3>${esc(title)}</h3>
+        <p class="muted small">${esc(blurb)}</p>
+        <div class="sb-key-grid">
+          ${Object.entries(SB.PARTS).filter(([, P]) => P.group === g).map(([k, P]) => `
+            <button class="sb-key-item" data-part="${k}" aria-label="${esc(P.name)}: ${esc(P.kid)}. Tap to find out more.">
+              ${sbTile(k, k === 'punct' ? '.' : P.name)}
+              <span class="sb-key-kid">${esc(P.shapeName)} · “${esc(P.kid)}”</span>
+            </button>`).join('')}
+        </div>
+      </section>`).join('');
+  }
+  function wireKey(el) {
+    $$('[data-part]', el).forEach((b) => { b.onclick = () => openPartCard(b.dataset.part); });
+  }
+  function openPartCard(part) {
+    const P = SB.PARTS[part];
+    openModal(`
+      <div class="modal-head">
+        <div><h2 id="modal-title">${esc(cap(P.name))}</h2><span class="badge c-other">“${esc(P.kid)}”</span></div>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="sb-card-tile">${sbTile(part, part === 'punct' ? '. ? ! ,' : P.name)}</div>
+        <section><h3>📘 What is it?</h3><p style="margin:0">${esc(P.explain)}</p></section>
+        <section><h3>🔷 Its shape</h3><p style="margin:0"><strong>${esc(cap(P.shapeName))}.</strong> ${esc(P.shapeWhy)}</p></section>
+        <section><h3>📌 Example</h3>${sbRow(P.example)}</section>
+        <section class="note">🧪 <strong>Test it:</strong> ${esc(P.test)}</section>
+      </div>
+      <div class="modal-foot"><button class="btn wide" id="hear">🔊 Hear the example</button></div>`, 'other');
+    $('#hear', modalRoot).onclick = () => speak(SB.text(P.example.map(([w]) => ({ w }))));
+  }
+  function openKeyModal() {
+    const m = openModal(`
+      <div class="modal-head"><div><h2 id="modal-title">🔑 Colour, shape and label key</h2></div><button class="close" data-close aria-label="Close">×</button></div>
+      <div class="modal-body sb-key-modal">${sbKeyHtml()}</div>`, 'other');
+    m.classList.add('wide-modal');
+    $$('[data-part]', m).forEach((b) => { b.onclick = () => { closeModal(); openPartCard(b.dataset.part); }; });
+  }
+
+  function renderBuilderHome(soon) {
+    document.title = 'Sentence Builder · What’s That Word?';
+    app.innerHTML = `
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">✍️ Improve my writing</p>
+          <h1>Sentence <em>Builder</em></h1>
+        </div>
+      </div>
+      <p class="lead">Build sentences one part at a time, then spot the parts in a sentence. Every part of a sentence has its own colour, shape and label.</p>
+      <h2 class="sb-h2">Choose a year group</h2>
+      <div class="sb-years">
+        ${SB.YEARS.map((y) => y.units
+          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skills</span></a>`
+          : `<button class="sb-year" data-soon="${esc(y.name)}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">Coming soon</span></button>`).join('')}
+      </div>
+      <section class="card sb-key" aria-labelledby="key-h">
+        <h2 id="key-h">🔑 Colour, shape and label key</h2>
+        <p style="margin-top:0">Each part of a sentence keeps the same colour, shape and label in every year group, so colour is never the only clue. Tap any part to find out what it means.</p>
+        ${sbKeyHtml()}
+      </section>`;
+    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Year 2 is ready to use now!`); });
+    wireKey(app);
+    if (soon) toast(`${soon.name} is coming soon. Year 2 is ready to use now!`);
+  }
+
+  function renderBuilderYear(year) {
+    document.title = `${year.name} · Sentence Builder · What’s That Word?`;
+    app.innerHTML = `
+      <div class="page-head">
+        <div>
+          <p class="eyebrow"><a href="#/builder">🧩 Sentence Builder</a></p>
+          <h1>${esc(year.name)}</h1>
+        </div>
+        <button class="btn small" id="sb-key">🔑 Key</button>
+      </div>
+      <p class="lead">Choose a sentence skill. In each one you can <strong>build</strong> sentences and <strong>spot</strong> the parts.</p>
+      <div class="sb-units">
+        ${year.units.map((u) => {
+          const ex = SB.randomBuild(u.patterns[0], () => 0) || [];
+          const p = u.patterns[0];
+          return `<a class="card sb-unit" href="#/builder/${year.id}/${u.id}">
+            <span class="sb-unit-ico" aria-hidden="true">${u.icon}</span>
+            <h2>${esc(u.title)}</h2>
+            <div class="sb-unit-ex" aria-hidden="true">${ex.map((c, i) => sbTile(SB.partOf(p.slots[i], c), c.w, { cls: 'sb-small' })).join('')}</div>
+            <span class="go">Build and spot →</span>
+          </a>`;
+        }).join('')}
+      </div>`;
+    $('#sb-key').onclick = openKeyModal;
+  }
+
+  function renderBuilderUnit(year, unit, mode) {
+    const key = year.id + '/' + unit.id;
+    if (sb.key !== key) { sb.key = key; sb.pattern = 0; sb.chosen = []; sb.feedback = null; sb.spot = null; }
+    document.title = `${unit.short} · ${year.name} · Sentence Builder`;
+    app.innerHTML = `
+      <div class="page-head">
+        <div>
+          <p class="eyebrow"><a href="#/builder">🧩 Sentence Builder</a> · <a href="#/builder/${year.id}">${esc(year.name)}</a></p>
+          <h1>${esc(unit.title)}</h1>
+        </div>
+        <button class="btn small" id="sb-key">🔑 Key</button>
+      </div>
+      <details class="card sb-teach">
+        <summary>📘 Teach me: what do I need to know?</summary>
+        <ul>${unit.teach.map((t) => `<li>${t}</li>`).join('')}</ul>
+      </details>
+      <div class="lu-modes sb-modes" role="tablist" aria-label="Build or spot">
+        <button role="tab" aria-selected="${mode === 'build'}" data-sbmode="build">🧱 Build it<span class="lu-count">Make a sentence</span></button>
+        <button role="tab" aria-selected="${mode === 'spot'}" data-sbmode="spot">🔍 Spot it<span class="lu-count">Match the parts</span></button>
+      </div>
+      <div id="sb-body"></div>`;
+    $('#sb-key').onclick = openKeyModal;
+    $$('[data-sbmode]').forEach((b) => {
+      b.onclick = () => { location.hash = `#/builder/${year.id}/${unit.id}${b.dataset.sbmode === 'spot' ? '/spot' : ''}`; };
+    });
+    if (mode === 'spot') renderSpot(year, unit);
+    else renderBuild(year, unit);
+  }
+
+  // ---------------------------------------------------------- Build it
+  function renderBuild(year, unit) {
+    const p = unit.patterns[sb.pattern] || unit.patterns[0];
+    const chosen = sb.chosen;
+    const cur = chosen.length;
+    const done = cur >= p.slots.length;
+    const body = $('#sb-body');
+
+    // the frame: one cell per slot, with brackets under phrases
+    const cells = p.slots.map((slot, i) => {
+      const c = chosen[i];
+      if (c) return sbCell(SB.partOf(slot, c), c.w, { tag: 'button', emoji: c.emoji, attrs: `data-slot="${i}" aria-label="${esc(c.w)} (${esc(SB.label(SB.partOf(slot, c), c.w))}). Tap to change."` });
+      const lab = slot.label || SB.label(slot.part);
+      const inside = slot.part === 'punct' ? (slot.label === 'comma' ? ',' : '. ? !') : lab;
+      return sbCell(slot.part, inside, { cls: 'sb-empty' + (i === cur ? ' sb-cur' : ''), marker: i === cur, labelText: lab, cellCls: i === cur ? 'is-cur' : '' });
+    });
+    let frame = '';
+    for (let i = 0; i < cells.length; i++) {
+      const br = (p.brackets || []).find((b) => b.from === i);
+      if (br) {
+        frame += `<span class="sb-group">${cells.slice(br.from, br.to + 1).join('')}<span class="sb-group-lab">${esc(br.label)}</span></span>`;
+        i = br.to;
+      } else frame += cells[i];
+    }
+
+    let choose = '';
+    if (!done) {
+      const slot = p.slots[cur];
+      const { shown, hidden } = SB.options(p, cur, chosen);
+      const lab = slot.label || SB.label(slot.part);
+      choose = `
+        <div class="sb-choose">
+          <h3>Choose ${/^[aeiou]/i.test(lab) ? 'an' : 'a'} ${esc(lab)} ${hidden ? `<span class="sb-hidden">${hidden} hidden because they don’t fit with what you have chosen</span>` : ''}</h3>
+          <div class="sb-opts">${shown.map((op) => sbTile(SB.partOf(slot, op), op.w, { tag: 'button', emoji: op.emoji, attrs: `data-opt="${esc(op.w)}"` })).join('')}</div>
+        </div>`;
+    }
+    const fb = sb.feedback ? `<div class="sb-feedback ${sb.feedback.good ? 'good' : 'bad'}" role="status">${sb.feedback.good ? '💡' : '🤔'} ${esc(sb.feedback.msg)}</div>` : '<div class="sb-feedback-space"></div>';
+
+    body.innerHTML = `
+      ${unit.patterns.length > 1 ? `<div class="sb-patterns" role="group" aria-label="Type of sentence">${unit.patterns.map((q, i) => `<button class="chip ${i === sb.pattern ? 'on' : ''}" aria-pressed="${i === sb.pattern}" data-pat="${i}">${esc(q.name)}</button>`).join('')}</div>` : ''}
+      <p class="sb-blurb">${esc(p.blurb)}</p>
+      <div class="card sb-build">
+        <div class="sb-frame">${frame}</div>
+        <p class="sb-sofar" aria-live="polite">${chosen.length ? esc(SB.text(chosen)) : ''}${done ? '' : ' <span class="sb-dots">……</span>'}</p>
+      </div>
+      ${fb}
+      ${done ? `
+        <div class="card sb-done">
+          <p class="sb-done-big">🎉 Brilliant building!</p>
+          <p class="sb-done-sent">${esc(SB.text(chosen))}</p>
+          <p class="muted" style="margin:0 0 14px">${esc(p.blurb)}</p>
+          <div class="sb-actions">
+            <button class="btn primary" id="sb-hear">🔊 Hear it</button>
+            ${bankButton({ word: SB.text(chosen), cls: 'builder', kind: 'sentence', sub: `Sentence Builder · ${year.name} · ${unit.short}`, definition: '', example: '', sentence: '', synonyms: [] })}
+            <button class="btn" id="sb-tospot">🔍 Spot the parts in this sentence</button>
+            <button class="btn ghost" id="sb-again">🧱 Build another</button>
+          </div>
+        </div>` : choose}
+      <div class="sb-actions sb-tools">
+        ${!done && chosen.length ? '<button class="btn small ghost" id="sb-hear">🔊 Hear it</button>' : ''}
+        ${chosen.length ? '<button class="btn small ghost" id="sb-back">↶ Back one</button>' : ''}
+        ${!done ? '<button class="btn small ghost" id="sb-surprise">🎲 Surprise me</button>' : ''}
+        ${chosen.length ? '<button class="btn small ghost" id="sb-reset">↺ Start again</button>' : ''}
+      </div>`;
+
+    const rerender = () => renderBuild(year, unit);
+    $$('[data-pat]', body).forEach((b) => { b.onclick = () => { sb.pattern = +b.dataset.pat; sb.chosen = []; sb.feedback = null; rerender(); }; });
+    $$('[data-opt]', body).forEach((b) => {
+      b.onclick = () => {
+        const slot = p.slots[cur];
+        const op = slot.opts.find((x) => x.w === b.dataset.opt);
+        const why = SB.problem(p, cur, op, chosen);
+        if (why) {
+          sb.feedback = { good: false, msg: why };
+          rerender();
+          const again = $(`[data-opt="${CSS.escape(op.w)}"]`, body);
+          if (again) { again.classList.add('sb-shake'); again.focus(); }
+          return;
+        }
+        sb.chosen = chosen.concat([op]);
+        sb.feedback = op.note ? { good: true, msg: op.note } : null;
+        rerender();
+        if (sb.chosen.length >= p.slots.length) { celebrate(); speak(SB.text(sb.chosen)); }
+        const next = $('[data-opt]', body) || $('#sb-tospot', body);
+        if (next) next.focus({ preventScroll: true });
+      };
+    });
+    $$('[data-slot]', body).forEach((b) => { b.onclick = () => { sb.chosen = chosen.slice(0, +b.dataset.slot); sb.feedback = null; rerender(); }; });
+    const on = (id, fn) => { const el = $('#' + id, body); if (el) el.onclick = fn; };
+    on('sb-hear', () => speak(SB.text(sb.chosen)));
+    on('sb-back', () => { sb.chosen = chosen.slice(0, -1); sb.feedback = null; rerender(); });
+    on('sb-reset', () => { sb.chosen = []; sb.feedback = null; rerender(); });
+    on('sb-again', () => { sb.chosen = []; sb.feedback = null; rerender(); window.scrollTo(0, 0); });
+    on('sb-surprise', () => {
+      const rest = sbFinish(p, chosen);
+      if (!rest) { toast('Try going back one step – nothing fits from here.'); return; }
+      sb.chosen = rest; sb.feedback = null; rerender(); celebrate(); speak(SB.text(sb.chosen));
+    });
+    on('sb-tospot', () => {
+      sb.spot = sbSpotFrom(p, sb.chosen);
+      location.hash = `#/builder/${year.id}/${unit.id}/spot`;
+    });
+  }
+
+  // finish a sentence at random from what has been chosen so far
+  function sbFinish(p, start) {
+    for (let tries = 0; tries < 200; tries++) {
+      const chosen = start.slice();
+      let ok = true;
+      for (let i = chosen.length; i < p.slots.length; i++) {
+        const good = SB.options(p, i, chosen).shown.filter((op) => !SB.problem(p, i, op, chosen));
+        if (!good.length) { ok = false; break; }
+        chosen.push(good[Math.floor(Math.random() * good.length)]);
+      }
+      if (ok) return chosen;
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------- Spot it
+  const SPOT_EXTRAS = ['noun', 'verb', 'adjective', 'adverb', 'determiner', 'pronoun', 'preposition', 'propernoun', 'conjc', 'conjs'];
+  function sbSpotFrom(p, chosen) {
+    const items = chosen.map((c, i) => ({ w: c.w, part: SB.partOf(p.slots[i], c), emoji: c.emoji }));
+    items.forEach((it) => { it.done = it.part === 'punct'; it.miss = 0; });
+    const parts = Array.from(new Set(items.filter((it) => !it.done).map((it) => it.part)));
+    for (const x of SPOT_EXTRAS) { if (parts.length >= 6) break; if (!parts.includes(x)) parts.push(x); }
+    const order = Object.keys(SB.PARTS);
+    parts.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    return { text: SB.text(chosen), items, parts, sel: null, selPart: null, msg: null, good: null };
+  }
+  function renderSpot(year, unit) {
+    if (!sb.spot) {
+      const p = unit.patterns[Math.floor(Math.random() * unit.patterns.length)];
+      sb.spot = sbSpotFrom(p, SB.randomBuild(p));
+    }
+    const s = sb.spot;
+    const left = s.items.filter((it) => !it.done).length;
+    const total = s.items.filter((it) => it.part !== 'punct').length;
+    const firstTime = s.items.filter((it) => it.part !== 'punct' && it.miss === 0).length;
+    const body = $('#sb-body');
+    body.innerHTML = `
+      <p class="sb-blurb">${left ? 'Tap a part of the sentence, then tap its label below. Can you match them all?' : ''}</p>
+      <div class="card sb-build">
+        <div class="sb-frame">
+          ${s.items.map((it, i) => it.done
+            ? sbCell(it.part, it.w, { emoji: it.emoji, cellCls: 'is-done' })
+            : `<span class="sb-cell"><button class="sb-tile sh-rect sb-blank ${s.sel === i ? 'sel' : ''}" data-item="${i}" aria-pressed="${s.sel === i}">${it.emoji ? `<span class="sb-emo" aria-hidden="true">${it.emoji}</span>` : ''}<span class="sb-w">${esc(it.w)}</span></button><span class="sb-lab sb-q">?</span></span>`).join('')}
+        </div>
+      </div>
+      ${s.msg ? `<div class="sb-feedback ${s.good ? 'good' : 'bad'}" role="status">${s.good ? '✅' : '🤔'} ${esc(s.msg)}</div>` : '<div class="sb-feedback-space"></div>'}
+      ${left ? `
+        <div class="sb-choose">
+          <h3>Which part is it?</h3>
+          <div class="sb-palette">${s.parts.map((k) => `<button class="sb-pal ${s.selPart === k ? 'sel' : ''}" data-ppart="${k}" aria-pressed="${s.selPart === k}">${sbTile(k, SB.PARTS[k].name, { cls: 'sb-small' })}</button>`).join('')}</div>
+        </div>` : `
+        <div class="card sb-done">
+          <p class="sb-done-big">🌟 You spotted them all!</p>
+          <p class="sb-done-sent">${esc(s.text)}</p>
+          <p class="muted" style="margin:0 0 14px">${firstTime} out of ${total} right first time.</p>
+          <div class="sb-actions">
+            <button class="btn primary" id="sb-next">🔍 Next sentence</button>
+            <button class="btn" id="sb-hear">🔊 Hear it</button>
+            <button class="btn ghost" id="sb-build">🧱 Build my own</button>
+          </div>
+        </div>`}
+      <div class="sb-actions sb-tools">${left ? '<button class="btn small ghost" id="sb-hear2">🔊 Hear it</button><button class="btn small ghost" id="sb-skip">⏭️ New sentence</button>' : ''}</div>`;
+
+    const rerender = () => renderSpot(year, unit);
+    const tryMatch = () => {
+      if (s.sel == null || !s.selPart) return;
+      const it = s.items[s.sel];
+      const P = SB.PARTS[it.part];
+      if (s.selPart === it.part) {
+        it.done = true;
+        s.good = true;
+        s.msg = `Yes! ‘${it.w}’ is ${/^[aeiou]/i.test(P.name) ? 'an' : 'a'} ${P.name} – ${P.kid}.`;
+      } else {
+        it.miss++;
+        s.good = false;
+        const W = SB.PARTS[s.selPart];
+        s.msg = `Not quite – ‘${it.w}’ isn’t ${/^[aeiou]/i.test(W.name) ? 'an' : 'a'} ${W.name}. Clue: ${P.test}`;
+      }
+      s.sel = null; s.selPart = null;
+      rerender();
+      if (!s.items.some((x) => !x.done)) celebrate();
+    };
+    $$('[data-item]', body).forEach((b) => { b.onclick = () => { s.sel = s.sel === +b.dataset.item ? null : +b.dataset.item; s.msg = null; if (s.selPart) tryMatch(); else rerender(); }; });
+    $$('[data-ppart]', body).forEach((b) => {
+      b.onclick = () => {
+        s.selPart = b.dataset.ppart;
+        if (s.sel == null) {
+          // a part was chosen first – if only one part of the sentence is left, use it; otherwise wait for a word
+          const open = s.items.map((x, i) => (x.done ? -1 : i)).filter((i) => i >= 0);
+          if (open.length === 1) s.sel = open[0];
+          else { s.msg = 'Now tap the part of the sentence that matches.'; s.good = true; rerender(); return; }
+        }
+        tryMatch();
+      };
+    });
+    const on = (id, fn) => { const el = $('#' + id, body); if (el) el.onclick = fn; };
+    on('sb-hear', () => speak(s.text));
+    on('sb-hear2', () => speak(s.text));
+    on('sb-next', () => { sb.spot = null; rerender(); });
+    on('sb-skip', () => { sb.spot = null; rerender(); });
+    on('sb-build', () => { sb.chosen = []; sb.feedback = null; location.hash = `#/builder/${year.id}/${unit.id}`; });
+  }
+
+  // ---------------------------------------------------------- confetti
+  function celebrate() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.createElement('canvas');
+    c.className = 'confetti';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    const ctx = c.getContext('2d');
+    const W = c.width = window.innerWidth;
+    const H = c.height = window.innerHeight;
+    const colours = ['#F08C2E', '#2F9E44', '#E0B400', '#1C7ED6', '#D6336C', '#7048E8', '#0C8599', '#E03131'];
+    const bits = Array.from({ length: 140 }, () => ({
+      x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.35,
+      vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 14 - 4,
+      r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+      w: 6 + Math.random() * 6, h: 10 + Math.random() * 8, col: colours[Math.floor(Math.random() * colours.length)],
+    }));
+    const start = performance.now();
+    (function frame(t) {
+      const age = t - start;
+      ctx.clearRect(0, 0, W, H);
+      bits.forEach((b) => {
+        b.vy += 0.35; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+        ctx.globalAlpha = Math.max(0, 1 - age / 2600);
+        ctx.fillStyle = b.col; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+        ctx.restore();
+      });
+      if (age < 2600) requestAnimationFrame(frame); else c.remove();
+    })(start);
+  }
+
   // ================================================================ NOTEBOOK
   // My Notebook has two pages: a word bank of interesting words, and sentences.
   const SENTENCE_SOURCES = {
@@ -2424,8 +2840,9 @@
     peat: { label: 'Alan Peat sentence', chip: '🧱 Alan Peat' },
     figurative: { label: 'Figurative language', chip: '🎨 Figurative language' },
     levelup: { label: 'Levelled-up writing', chip: '⚡ Level Up!' },
+    builder: { label: 'Sentence Builder', chip: '🧩 Sentence Builder' },
   };
-  const isSentence = (e) => e.kind === 'sentence' || ['figurative', 'peat', 'levelup', 'own'].includes(e.cls);
+  const isSentence = (e) => e.kind === 'sentence' || ['figurative', 'peat', 'levelup', 'own', 'builder'].includes(e.cls);
   let nbFilter = { words: '', sentences: '' };
   let nbSearch = { words: '', sentences: '' };
 

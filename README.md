@@ -6,7 +6,7 @@ A classroom text tool for teachers and pupils that works in any web browser and 
 
 The menu has three areas, each with an icon and a label:
 * **🔍 Explore words**: Glorious Grammar and Vivid Vocabulary
-* **✍️ Improve my writing**: Level Up!, Figurative Language and Alan Peat Sentences
+* **✍️ Improve my writing**: Level Up!, Figurative Language, Alan Peat Sentences and Sentence Builder
 * **📓 My Notebook**: always in the top right corner (it is not a card on the home page)
 
 Tabs under the top bar switch between the pages in an area.
@@ -119,6 +119,58 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * **My sentence collection** shows every sentence a pupil has written, grouped by type, with a progress bar of the types they’ve tried. They can copy, print, or save sentences to their notebook.
 * All the content is in `js/peat.js`.
 
+### 🧩 Sentence Builder
+* Choose a year group: Early Years or Years 1 to 6. **Year 2 is ready**; the other year groups say "coming soon".
+* **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
+  * what it is
+  * why it has that shape
+  * an example
+  * a "Test it" question
+
+  The key is on the Sentence Builder page and behind the **🔑 Key** button everywhere else.
+
+| Part | Shape |
+| --- | --- |
+| noun | square box |
+| proper noun | box with a double line |
+| pronoun | pill |
+| determiner | box with cut corners |
+| adjective | leaf |
+| verb | arrow |
+| helping verb | arrow with a notch |
+| adverb | pointed at both ends |
+| preposition | banner |
+| co-ordinating conjunction | slanted box |
+| subordinating conjunction | box with a wide base |
+| question word and exclamation starter | arch |
+| time words | flag |
+| noun phrase and preposition phrase | dashed box |
+| main clause | box with a thick line under it |
+| subordinate clause | dotted box |
+| punctuation | circle |
+
+* **Year 2 skills:**
+  * statements, questions, exclamations and commands
+  * expanded noun phrases
+  * co-ordinating conjunctions (and, or, but)
+  * subordinating conjunctions (when, if, that, because)
+  * past and present tense
+  * progressive verb forms
+  * commas in a list
+
+  Each skill has a **Teach me** panel with the key points.
+* **🧱 Build it:** the sentence frame shows a shaped, striped slot for each part, and an arrow marks the next one.
+  * Pupils choose a word for each slot, including the punctuation. Words that don't make sense with earlier choices are hidden, and the tool says how many.
+  * Some choices are shown but not accepted, with a gentle explanation. These are the teaching moments:
+    * *a enormous* (an before a vowel)
+    * *Yesterday, Ben walks* (tense)
+    * *The children is* (singular and plural)
+    * a question mark on a statement
+    * *and* between the first items of a list
+  * Tap a finished slot to change it. There are also **Back one**, **Surprise me** (finishes the sentence at random) and **Start again**.
+  * A finished sentence gets confetti (not when the device asks for reduced motion) and is read aloud. It can be saved to My Notebook, or used straight away in Spot it.
+* **🔍 Spot it:** pupils tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
+
 ### 📓 My Notebook
 Each pupil's notebook has two pages:
 * **📖 Word bank:** interesting words saved from anywhere in the tool (word cards, Vivid Vocabulary, Level Up! swaps), or typed in by the pupil with an optional meaning. The word class is worked out automatically. Pupils can filter by word class, search, hear a word, look it up again, or remove it.
@@ -151,6 +203,7 @@ and open http://localhost:8000.
 | `js/punctuation.js` | Finds every punctuation mark and capital letter, works out why each one is used in its sentence, and spots common mistakes (Glorious Grammar → Language). |
 | `js/tenses.js` | Groups verbs with their helping verbs and names the tense of each, with the reason it is used (Glorious Grammar → Grammar → Tenses). |
 | `js/structure.js` | Finds paragraphs, topic sentences, sentence types (simple, compound, complex) and the linking words, pronouns and repeated words that join ideas together (Glorious Grammar → Structure). |
+| `js/sentencebuilder.js` | The Sentence Builder key (colours, shapes and labels), the year groups and units, and the rules for which words fit together. |
 | `js/levelup.js` | The plain-word lists and upgrade suggestions for Level Up!, and the rules for spotting them. |
 | `js/figurative.js` | All the Figurative Language content (definitions, examples, themes) and the "Try it yourself" checks. |
 | `js/peat.js` | The Alan Peat sentence types, examples and checklist rules. |
