@@ -38,7 +38,7 @@ a.tokens.forEach((t) => {
 });
 assert.strictEqual(G.inflect('awaken', 'past'), 'awakened');
 assert.strictEqual(G.inflect('warrior', 'plural'), 'warriors');
-// The sample texts pupils see first must be coloured correctly
+// The sample texts students see first must be coloured correctly
 {
   const check = (text, want) => {
     const toks = G.analyse(text).tokens;

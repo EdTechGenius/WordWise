@@ -2,7 +2,7 @@
  * peat.js — Alan Peat sentence types, as used in the school's sentence-type
  * cards. Each type has: a formula (with coloured parts), an explanation,
  * examples ([[double brackets]] mark the key parts) and a success-criteria
- * checklist. Most checks are automatic; ones marked `self` are for pupils
+ * checklist. Most checks are automatic; ones marked `self` are for students
  * to check themselves.
  * Works in the browser (window.Peat) and in Node for testing.
  */
@@ -447,7 +447,7 @@
     },
   ];
 
-  /** Check a pupil's sentence. Returns [{ text, ok (true/false/null for self-check) }] */
+  /** Check a student's sentence. Returns [{ text, ok (true/false/null for self-check) }] */
   function check(type, text, G) {
     const t = String(text || '');
     const list = type.checks.concat(type.id === '3bad' ? [CAPITAL] : [CAPITAL, END]);

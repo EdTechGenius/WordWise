@@ -12,7 +12,7 @@
  *          it is not accepted and the message explains why (a teaching moment).
  *   note:  a short explanation shown after it is chosen.
  *   part:  a different part from the slot's usual one.
- *   emoji: a picture clue for younger pupils.
+ *   emoji: a picture clue for younger students.
  *
  * Works in the browser (window.SentenceBuilder) and in Node (module.exports).
  */

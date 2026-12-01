@@ -249,7 +249,7 @@
     const sample = [['Marcus', 'propernoun'], ['woke', 'verb'], ['before', 'preposition'], ['the', 'determiner'], ['golden', 'adjective'], ['sun', 'noun']];
     app.innerHTML = `
       <section class="hero">
-        <p class="eyebrow">Every pupil · every text</p>
+        <p class="eyebrow">Every student · every text</p>
         <h1>What’s <em>that</em> word?</h1>
         <p class="lead">Explore any text word by word. See every word class in colour, find out what words mean, and collect brilliant words and sentences in your own notebook.</p>
       </section>
@@ -1683,7 +1683,7 @@
     };
   }
 
-  // the text of a unit as the pupil wrote it ("very big")
+  // the text of a unit as the student wrote it ("very big")
   function unitOriginal(u) {
     const ts = u.ids.map((i) => lu.analysis.tokens[i]);
     return ts.map((t, k) => (k ? ts[k - 1].post + t.pre : '') + t.text).join('');
@@ -2366,7 +2366,7 @@
 
   // ================================================================ ALAN PEAT SENTENCES
   let peatSet = '';
-  // pupils' Alan Peat sentences are kept in their notebook
+  // students' Alan Peat sentences are kept in their notebook
   const peatStore = {
     all() {
       const out = {};

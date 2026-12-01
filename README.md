@@ -1,6 +1,6 @@
 # What's That Word?
 
-A classroom text tool for teachers and pupils that works in any web browser and on iPad.
+A classroom text tool for teachers and students that works in any web browser and on iPad.
 
 ## The areas
 
@@ -12,7 +12,7 @@ The menu has three areas, each with an icon and a label:
 Tabs under the top bar switch between the pages in an area.
 
 ### ✏️ Glorious Grammar
-Pupils type or paste any text: a sentence, a paragraph or a whole piece of writing. Then they choose one of three options and can switch between them with the tabs at the top.
+Students type or paste any text: a sentence, a paragraph or a whole piece of writing. Then they choose one of three options and can switch between them with the tabs at the top.
 
 **✏️ Language: punctuation and capital letters**
 * Every punctuation mark and capital letter is picked out in its own colour. The key shows how many of each there are, and tapping a type shows only those marks.
@@ -65,7 +65,7 @@ Pupils type or paste any text: a sentence, a paragraph or a whole piece of writi
 All three views have read aloud, text size, print and **Level up this text**.
 
 ### 📖 Vivid Vocabulary
-Pupils first choose **Lower primary** or **Upper primary**. The choice is remembered, and they can switch at any time.
+Students first choose **Lower primary** or **Upper primary**. The choice is remembered, and they can switch at any time.
 
 **Lower primary**
 * Type any word to get its pronunciation, every word class it can belong to, its main meaning with an example (tap **Show more meanings** for the rest), synonyms and opposites.
@@ -74,7 +74,7 @@ Pupils first choose **Lower primary** or **Upper primary**. The choice is rememb
   * ✏️ **How to spell it**:
     * The word is shown large, with the tricky letters highlighted and numbered.
     * Its syllables (*hip · po · pot · a · mus*), with **Spell it out** (reads the letters aloud).
-    * **Look, cover, write, check**: the word is blurred, the pupil writes it, and any wrong letters are highlighted.
+    * **Look, cover, write, check**: the word is blurred, the student writes it, and any wrong letters are highlighted.
   * 🧩 **Prefixes and suffixes**: the word's parts and what they mean (*un- + believable*, *happy + -ness*).
   * 📜 **Where does it come from?**:
     * A child-friendly fact (*‘knight’ is a very old English word – people in England were using it more than 1,000 years ago!*).
@@ -95,7 +95,7 @@ Pupils first choose **Lower primary** or **Upper primary**. The choice is rememb
 * The two main meanings for each word class it can be (e.g. *petrified* as an adjective **and** as a verb), with more available on tap, **example sentences** in which the word is highlighted, and a grammar tip for using it (including the correct tenses, e.g. *petrifies / petrified / petrifying*).
 * A bigger thesaurus for **each** word class, sorted into 🚀 Challenge, ✨ Ambitious and 👍 Everyday words (up to 8 of each).
 * **Word detective**: the word family, and phrases the word is often found in. (Word parts such as *petr* (rock, Greek) + *-ify* (to make) + *-ed* are now in the Spelling and word history card, for everyone.)
-* **Your turn**: pupils write their own sentence using the word, and the grammar checker tells them which word class they used it as. It also reminds them about capital letters and end punctuation, and they can save the sentence to their notebook.
+* **Your turn**: students write their own sentence using the word, and the grammar checker tells them which word class they used it as. It also reminds them about capital letters and end punctuation, and they can save the sentence to their notebook.
 
 Spelling suggestions ("Did you mean…?") appear when a word isn't found. Words and definitions fetched online are changed to British spellings (*fossilized* → *fossilised*, *color* → *colour*).
 
@@ -103,7 +103,7 @@ Spelling suggestions ("Did you mean…?") appear when a word isn't found. Words 
 Switch on **Dyslexia-friendly font** on the home page, or tap **Aa** in the top bar on any page, to show the whole tool in [OpenDyslexic](https://opendyslexic.org) (SIL Open Font License, bundled in `fonts/`). The setting is remembered on that device.
 
 ### ⚡ Level Up!
-Pupils type or paste their writing and choose **Lower** or **Upper primary** (the same setting as Vivid Vocabulary).
+Students type or paste their writing and choose **Lower** or **Upper primary** (the same setting as Vivid Vocabulary).
 * Plain words such as *said, went, got, nice, big, good, scared, thing* are underlined.
 * Tap one to see why it could be improved, and pick a better word to swap in. The new word changes to fit the sentence: *said* → *bellowed*, *bigger* → *more colossal*, and *a big elephant* → *an immense elephant*.
   * **Lower primary:** one set of more exciting words.
@@ -113,7 +113,7 @@ Pupils type or paste their writing and choose **Lower** or **Upper primary** (th
 * Tap **any other** noun, verb, adjective or adverb to search for upgrades online.
 
 Level Up! has **four ways to level up**, as tabs:
-| Tab | What pupils do | Lower primary | Upper primary |
+| Tab | What students do | Lower primary | Upper primary |
 | --- | --- | --- | --- |
 | 🔁 Swap words | swap underlined plain words | more exciting words | ✨ ambitious and 🚀 challenge words |
 | ➕ Add adverbs | tap a ＋ next to a verb to add an adverb (one per sentence, placed before or after the verb) | *quietly, carefully, happily…* | *hesitantly, stealthily, ravenously…*, chosen to suit the verb (speaking, moving, eating, looking) |
@@ -121,21 +121,21 @@ Level Up! has **four ways to level up**, as tabs:
 | 🔗 Conjunctions | tap a ＋ at the end of a sentence to **join** it to the next one, or **add** a clause in their own words | *and, but, so, or* + *because, when, if, until* | coordinating (FANBOYS) + subordinating (*although, while, unless, whereas, even though…*) |
 
 Each tab shows how many upgrades have been made. Every upgrade can be tapped again to change or remove it.
-* Swapped words are highlighted, with stars to show progress and a **Before / After** comparison. Pupils can hear, copy, undo, or save their new words to the notebook.
+* Swapped words are highlighted, with stars to show progress and a **Before / After** comparison. Students can hear, copy, undo, or save their new words to the notebook.
 
 ### 🎨 Figurative Language
 Eleven techniques: **simile, metaphor, personification, alliteration, onomatopoeia, hyperbole, idioms, pathetic fallacy, oxymoron, assonance and imagery**, with 129 original examples.
 * Each technique has its own page with **What is it?**, **How to spot it**, **How to write your own** and **Why writers use it**.
 * Every example has the technique highlighted, **💭 what it means** and **✍️ when to use it**, plus 🔊 read aloud and ⭐ save to their notebook. Assonance examples name the vowel sound, and imagery examples name the sense.
 * **What are you writing about?** Pick a theme (weather, sea, spooky, battles, happy, sad, winter…) or search, and see suitable examples from every technique at once.
-* **Try it yourself:** a writing challenge for each technique. Similes, metaphors, alliteration and onomatopoeia are checked automatically. Pupils can save their own examples to the notebook.
+* **Try it yourself:** a writing challenge for each technique. Similes, metaphors, alliteration and onomatopoeia are checked automatically. Students can save their own examples to the notebook.
 * All the examples are in `js/figurative.js`, so teachers can add their own.
 
 ### 🧱 Alan Peat Sentences
 All 22 sentence types from the school's sentence-type cards, in the same colour sets (red, light blue, blue, green): 2A, …as a / …like a, BOYS, 3 ___ed, double ly, ___ing ___ed, verb person, emotion word, noun which/where/who, the more the more, ad same ad, last word first word, De: De, personification of weather, O. (I.), 3 bad – question, if if if then, 2 pairs, some; others, imagine 3 examples, P.C. and one word: definition.
 * Each type has its own page with the **formula** (parts in colour), **What is it?**, the **building blocks**, examples with the key parts highlighted (🔊 read aloud) and a top tip.
-* **Your turn:** as pupils type, a **success-criteria checklist** ticks off each part, e.g. “Starts with three words ending in -ed ✓”, “A dash after the third word ○”. Pupils then **add their sentence to their examples**.
-* **My sentence collection** shows every sentence a pupil has written, grouped by type, with a progress bar of the types they’ve tried. They can copy, print, or save sentences to their notebook.
+* **Your turn:** as students type, a **success-criteria checklist** ticks off each part, e.g. “Starts with three words ending in -ed ✓”, “A dash after the third word ○”. Students then **add their sentence to their examples**.
+* **My sentence collection** shows every sentence a student has written, grouped by type, with a progress bar of the types they’ve tried. They can copy, print, or save sentences to their notebook.
 * All the content is in `js/peat.js`.
 
 ### 🧩 Sentence Builder
@@ -179,7 +179,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 
   Each skill has a **Teach me** panel with the key points.
 * **🧱 Build it:** the sentence frame shows a shaped, striped slot for each part, and an arrow marks the next one.
-  * Pupils choose a word for each slot, including the punctuation. Words that don't make sense with earlier choices are hidden, and the tool says how many.
+  * Students choose a word for each slot, including the punctuation. Words that don't make sense with earlier choices are hidden, and the tool says how many.
   * Some choices are shown but not accepted, with a gentle explanation. These are the teaching moments:
     * *a enormous* (an before a vowel)
     * *Yesterday, Ben walks* (tense)
@@ -188,12 +188,12 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * *and* between the first items of a list
   * Tap a finished slot to change it. There are also **Back one**, **Surprise me** (finishes the sentence at random) and **Start again**.
   * A finished sentence gets confetti (not when the device asks for reduced motion) and is read aloud. It can be saved to My Notebook, or used straight away in Spot it.
-* **🔍 Spot it:** pupils tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
+* **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
 
 ### 📓 My Notebook
-Each pupil's notebook has two pages:
-* **📖 Word bank:** interesting words saved from anywhere in the tool (word cards, Vivid Vocabulary, Level Up! swaps), or typed in by the pupil with an optional meaning. The word class is worked out automatically. Pupils can filter by word class, search, hear a word, look it up again, or remove it.
-* **✍️ Sentences:** sentences from Alan Peat Sentences, Figurative Language examples, levelled-up writing (with the original shown underneath), and sentences pupils write straight into the notebook. Pupils can filter by where each sentence came from.
+Each student's notebook has two pages:
+* **📖 Word bank:** interesting words saved from anywhere in the tool (word cards, Vivid Vocabulary, Level Up! swaps), or typed in by the student with an optional meaning. The word class is worked out automatically. Students can filter by word class, search, hear a word, look it up again, or remove it.
+* **✍️ Sentences:** sentences from Alan Peat Sentences, Figurative Language examples, levelled-up writing (with the original shown underneath), and sentences students write straight into the notebook. Students can filter by where each sentence came from.
 * Both pages can be searched, copied and printed.
 * The notebook is saved on the device, in the browser (it is not shared between devices).
 
@@ -253,6 +253,6 @@ node tests/dictionary-check.mjs
 
 ## Read aloud
 
-* The 🔊 buttons on the Figurative Language and Alan Peat example sentences play **pre-recorded audio** made with the free [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice (Apache-2.0 licence, British voice *bf_emma*). The recordings are small MP3 files in `audio/`, so nothing extra is downloaded on pupils' devices.
-* Everything else (looked-up words, pupils' own writing) is read by the device's own voice, choosing a British voice when one is available.
+* The 🔊 buttons on the Figurative Language and Alan Peat example sentences play **pre-recorded audio** made with the free [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice (Apache-2.0 licence, British voice *bf_emma*). The recordings are small MP3 files in `audio/`, so nothing extra is downloaded on students' devices.
+* Everything else (looked-up words, students' own writing) is read by the device's own voice, choosing a British voice when one is available.
 * After adding or changing example sentences, record the new ones with `tools/make-audio.mjs` (instructions at the top of that file). Sentences without a recording simply use the device's voice.
