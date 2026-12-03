@@ -852,10 +852,11 @@
       ],
     },
     {
-      id: 'relative', codes: '6Wg.07', title: 'Relative clauses (who, which, whose, where, when, that)', short: 'Relative clauses', icon: '🔗',
+      id: 'relative', codes: '6Wg.07', title: 'Relative clauses (who, which, whose, where, when, that)', short: 'Relative clauses', icon: '🔗', mats: ['relpron'],
       teach: [
         'A <strong>relative clause</strong> adds detail about a noun. It starts with a <strong>relative pronoun</strong>.',
         '<strong>who</strong> – people · <strong>which</strong> – things and animals · <strong>whose</strong> – belonging · <strong>where</strong> – places · <strong>when</strong> – times · <strong>that</strong> – people or things.',
+        '<strong>whom</strong> is a more formal word for a person who has something done to them (the object): <em>The author, whom we met at the festival, signed our books.</em> (We met <em>him</em> → whom.)',
         'If the information is <strong>extra</strong>, put the relative clause between commas: <em>My grandad, who was born in Jamaica, tells amazing stories.</em> Don’t use ‘that’ between commas.',
         'If the information tells us <strong>which one</strong>, there are no commas: <em>I found the key that opens the shed.</em>',
       ],
@@ -2660,7 +2661,25 @@
   // the word mats shown at the top of some units
   const FANBOYS_SENT = Object.fromEntries(Object.keys(FANBOYS_DOES).map((w) => [w, fanboysSentence(FANBOYS_EX.find((e) => e[1] === w))]));
   const AWHITEBUS_SENT = Object.fromEntries(AWHITEBUS_EX.map((e) => [e[0], awhitebusSentence(e)]));
+  // the relative pronouns poster: [word, what it refers to, example, the relative clause to highlight, Build it pattern]
+  const RELPRON_CARDS = [
+    ['who', 'refers to a person', 'My grandad, who was born in Jamaica, tells amazing stories.', 'who was born in Jamaica', 'embedded', ['#C92A2A', '#FFF5F5']],
+    ['whose', 'is the possessive form of ‘who’ – it shows belonging', 'That is the girl whose cat went missing.', 'whose cat went missing', 'end', ['#E8590C', '#FFF4E6']],
+    ['whom', 'refers to a person when a verb is acting upon them', 'The author, whom we met at the book festival, signed every copy.', 'whom we met at the book festival', null, ['#2B8A3E', '#EBFBEE']],
+    ['that', 'refers to a person or a thing', 'I found the key that opens the shed.', 'that opens the shed', 'end', ['#862E9C', '#F8F0FC']],
+    ['which', 'refers to a thing (or an animal)', 'The castle, which was built over 900 years ago, stands on a steep hill.', 'which was built over 900 years ago', 'embedded', ['#1864AB', '#E7F5FF']],
+    ['when', 'refers to a time or time period', 'I remember the day when we moved house.', 'when we moved house', 'end', ['#5C7C0E', '#F4FCE3']],
+    ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
+  ];
   const MATS = {
+    relpron: {
+      title: '🔁 Relative pronouns', intro: 'A relative pronoun refers back to a noun that has just been mentioned. It starts a relative clause, which joins two parts of a complex sentence and describes people, things, places or ideas. Tap a card to see it in a sentence.',
+      types: Object.fromEntries(RELPRON_CARDS.map(([w, does, , , , [c, soft]]) => [w, { label: w, does, colour: c, soft, words: [w] }])),
+      order: RELPRON_CARDS.map(([w]) => w), cards: true,
+      example: (w) => (RELPRON_CARDS.find((x) => x[0] === w) || [])[2] || '',
+      highlight: (w) => (RELPRON_CARDS.find((x) => x[0] === w) || [])[3] || '',
+      patternId: (k) => (RELPRON_CARDS.find((x) => x[0] === k) || [])[4] || null, what: () => 'a relative pronoun',
+    },
     fanboys: {
       title: '🔗 FANBOYS – co-ordinating conjunctions', intro: 'These join two main clauses to make a compound sentence. Tap a word to see it in a sentence.',
       types: CONJ_TYPES.fanboys, order: Object.keys(FANBOYS_DOES), example: (w) => FANBOYS_SENT[w] || '', letters: true,

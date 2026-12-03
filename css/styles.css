@@ -1122,3 +1122,13 @@ button.sb-tile:active { transform: translateY(1px); }
 .mat-grid.letters .mat-word { font-size: 15px; }
 @media (max-width: 1000px) { .mat-grid.letters { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 520px) { .mat-grid.letters { grid-template-columns: repeat(2, 1fr); } }
+
+/* relative pronouns poster: one card per pronoun */
+.mat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 1000px) { .mat-cards { grid-template-columns: repeat(2, 1fr); } }
+.mat-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 30px 12px 14px; margin-top: 18px; border-radius: 16px; border: 3px solid var(--mc); background: var(--ms); color: var(--ink); font: inherit; cursor: pointer; text-align: center; min-height: 96px; }
+.mat-card .mc-word { position: absolute; top: -20px; padding: 2px 16px; border-radius: 12px; background: #fff; border: 3px solid var(--mc); font-size: 22px; font-weight: 800; color: var(--ink); }
+.mat-card .mc-does { font-size: 15px; font-weight: 600; }
+.mat-card:hover { transform: translateY(-2px); }
+.mat-card.on { box-shadow: 0 0 0 4px var(--mc); }
+.mat-card.on .mc-word { background: var(--ink); border-color: var(--ink); color: #fff; }

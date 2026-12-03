@@ -2976,13 +2976,17 @@
       const re = new RegExp(`(^|[.!?]\\s+)(${reEsc(word)}[^,.!?]*)(,)|\\b(${reEsc(word)})\\b`, 'i');
       const m = re.exec(ex);
       let html = esc(ex);
-      if (m) {
+      const given = M.highlight ? M.highlight(word) : '';
+      if (given && ex.includes(given)) {
+        const at = ex.indexOf(given);
+        html = esc(ex.slice(0, at)) + `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">${esc(given)}</mark>` + esc(ex.slice(at + given.length));
+      } else if (m) {
         const hit = m[2] || m[4];
         const at = m.index + (m[1] ? m[1].length : 0);
         html = esc(ex.slice(0, at)) + `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">${esc(hit)}</mark>` + esc(ex.slice(at + hit.length));
       }
       const pid = M.patternId(k, word);
-      const pi = unit.patterns.findIndex((q) => q.id === pid);
+      const pi = pid ? unit.patterns.findIndex((q) => q.id === pid) : -1;
       const does = M.wordDoes ? M.wordDoes(word) : C[k].does;
       const what = M.what(C[k].label.toLowerCase());
       info = `
@@ -2990,16 +2994,16 @@
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-mat-say>🔊 Hear it</button>
-          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with ${esc(M.letters ? `‘${word}’` : what)}</button>` : ''}
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with ${esc(M.letters || M.cards ? `‘${word}’` : what)}</button>` : ''}
         </div>`;
     }
     el.innerHTML = `
-      <div class="mat-grid ${M.letters ? 'letters' : ''} ${M.order.length === 5 ? 'five' : ''}" style="--n:${M.order.length}">${M.order.map((k) => `
+      ${M.cards ? `<div class="mat-cards">${M.order.map((k) => `<button class="mat-card ${C[k].words[0] === word ? 'on' : ''}" data-mat="${esc(C[k].words[0])}" aria-pressed="${C[k].words[0] === word}" style="--mc:${C[k].colour};--ms:${C[k].soft}"><span class="mc-word">${esc(C[k].label)}</span><span class="mc-does">${esc(C[k].does)}</span></button>`).join('')}</div>` : `<div class="mat-grid ${M.letters ? 'letters' : ''} ${M.order.length === 5 ? 'five' : ''}" style="--n:${M.order.length}">${M.order.map((k) => `
         <div class="mat-box" style="--mc:${C[k].colour};--ms:${C[k].soft}">
           <h3>${esc(C[k].label)}</h3>
           <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${esc(w)}</button>`).join('')}</div>
         </div>`).join('')}
-      </div>
+      </div>`}
       <div class="mat-info" aria-live="polite">${info}</div>`;
     $$('[data-mat]', el).forEach((b) => { b.onclick = () => { drawMat(year, unit, key, b.dataset.mat); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
     const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(M.example(word));

@@ -226,7 +226,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * Year 5 adds **contraction** and **modal verb** to the key. Year 5 also has Change it.
 * **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
   * parenthesis with commas, dashes and brackets (6Wg.01)
-  * relative clauses (6Wg.07)
+  * relative clauses (6Wg.07), with an interactive **relative pronouns** poster: who, whose, whom, that, which, when and where. Tap a card for a model sentence with the relative clause highlighted.
   * direct speech, including split speech, and reported speech (6Wg.02)
   * colons and semi-colons (6Wg.03)
   * simple, compound and complex sentences for effect (6Wg.04), with interactive **FANBOYS** (co-ordinating conjunctions) and **A WHITE BUS** (subordinating conjunctions) posters. Tap a word for a model sentence, or build with it. This unit is also in Year 4 (4Wg.05) and Year 5 (5Wg.04).
