@@ -1414,7 +1414,7 @@
         {
           id: 'contraction', name: 'Contraction', blurb: 'The apostrophe goes where the missing letters were.',
           slots: [
-            { part: 'contraction', opts: CONTRACT.map(([c, full]) => o(c, { note: `${c} = ${full}. The apostrophe shows where letters are missing.` })).concat([
+            { part: 'contraction', opts: CONTRACT.map(([c, full]) => o(c, { full: full.charAt(0).toUpperCase() + full.slice(1), note: `${c} = ${full}. The apostrophe shows where letters are missing.` })).concat([
               o('Were', bad('‘were’ is a different word. ‘we are’ is shortened to ‘we’re’ – with an apostrophe.')),
               o('Its', bad('‘its’ means ‘belonging to it’. ‘it is’ is shortened to ‘it’s’ – with an apostrophe.')),
               o('Dont', bad('Put the apostrophe where the letter is missing: do not → don’t.')),
@@ -1446,7 +1446,7 @@
           ['punct', '.'],
         ]),
         change('Its a lovely day and the dog is wagging it’s tail.', 'Correct the apostrophes.', [
-          ['contraction', 'It’s', [['Its', '‘It is’ needs an apostrophe: It’s.']]],
+          ['contraction', o('It’s', { full: 'It is' }), [['Its', '‘It is’ needs an apostrophe: It’s.']]],
           ['mainclause', 'a lovely day'],
           ['conjc', 'and'],
           ['nounphrase', 'the dog'],
@@ -1873,6 +1873,17 @@
     return s;
   }
 
+  // which letters of the full form were missed out in a contraction: [{ t, gone }]
+  function missing(short, full) {
+    const c = String(short).replace(/[’']/g, '').toLowerCase();
+    const out = []; let j = 0;
+    for (const ch of String(full)) {
+      if (j < c.length && ch.toLowerCase() === c[j]) { out.push({ t: ch, gone: false }); j++; }
+      else out.push({ t: ch, gone: ch !== ' ' });
+    }
+    return j === c.length ? out : [{ t: full, gone: false }];
+  }
+
   function label(part, w) {
     if (part === 'punct' && PUNCT_NAMES[w]) return PUNCT_NAMES[w];
     return (PARTS[part] || {}).name || part;
@@ -1910,6 +1921,14 @@
   const LINK_WORDS = LIST('however|on the other hand|nevertheless|nonetheless|furthermore|in addition|moreover|additionally|as a result|consequently|therefore|thus|meanwhile|finally|firstly|secondly|thirdly|lastly|in conclusion|despite this|similarly|likewise|for example|for instance|instead|otherwise|besides|later|afterwards|eventually|then|next|in contrast|on the contrary|as well as this|in fact|of course|overall|to sum up|after that|soon');
   const PREPS = LIST('in|on|under|over|near|beside|behind|between|through|across|along|around|at|by|from|into|onto|towards|to|with|without|inside|outside|above|below|beneath|after|before|during|since|until|than|up|down|off|past|against|among|amongst|beyond|within|throughout|upon|like|about|for|of');
   const TIME_RE = /^(yesterday|today|tomorrow|tonight|now|then|later|soon|recently|suddenly|meanwhile|finally|eventually|earlier|every|each|last|next|on|in|at|during|after|before|once|long|many|several|a few|one|two|three|four|five|that|this|the next|the following)\b|\b(ago|earlier|later|before|after|afterwards|day|days|week|weeks|month|months|year|years|morning|night|evening|afternoon|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?$/i;
+  const FULL = {
+    "i'm": 'I am', "i've": 'I have', "i'll": 'I will', "i'd": 'I would', "you're": 'you are', "you've": 'you have', "you'll": 'you will',
+    "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "we've": 'we have', "we'll": 'we will', "they're": 'they are',
+    "they've": 'they have', "they'll": 'they will', "that's": 'that is', "there's": 'there is', "what's": 'what is', "who's": 'who is', "let's": 'let us',
+    "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not',
+    "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not', "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not',
+    "shouldn't": 'should not', "mustn't": 'must not', "shan't": 'shall not', "mightn't": 'might not',
+  };
   const NOT_CAP = (w) => /^(I|I['’]m|I['’]ve|I['’]ll|I['’]d)$/.test(w);
 
   /**
@@ -1997,6 +2016,12 @@
       case 'prepphrase': if (!PREPS.has(words[0]) && !/^(than|to)$/.test(words[0])) bad = 'A preposition phrase starts with a preposition, e.g. in the park, under the bridge, to school.'; break;
       case 'parenthesis': if (words.length > 12) bad = 'Keep the parenthesis short – it is a little bit of extra information.'; break;
       case 'speech': break;
+      case 'contraction': {
+        const key = lower.replace(/’/g, "'");
+        if (!/['’]/.test(w)) bad = 'A contraction needs an apostrophe where the letters are missing, e.g. we’re, don’t, it’s.';
+        else if (!FULL[key]) bad = `I don’t know the contraction ‘${w}’. Check where the apostrophe goes: it replaces the missing letters.`;
+        break;
+      }
       case 'reporting':
         if (!words.some((x) => SPEECH_VERBS.has(x))) bad = 'A reporting clause needs a verb that tells us how it was said, e.g. said, asked, whispered, shouted.';
         else if (!hasSubject && words.length < 2) bad = 'Say who spoke, e.g. whispered Maya or the captain asked.';
@@ -2014,6 +2039,10 @@
     if (bad) return { ok: false, msg: bad };
     // a/an, is/are, tense and bullet-point rules, as for the suggestions
     const own = { w, part: undefined, own: true };
+    if (part === 'contraction') {
+      const f = FULL[lower.replace(/’/g, "'")];
+      if (f) own.full = /^[A-Z]/.test(w) ? f.charAt(0).toUpperCase() + f.slice(1) : f;
+    }
     if (/^(is|was)$/i.test(w)) own.num = 1;
     if (/^(are|were)$/i.test(w)) own.num = 2;
     const tensed = before.find((c) => c.tense);
@@ -2029,5 +2058,5 @@
     return { ok: true, msg: `Great – ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
   }
 
-  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn };
+  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing };
 });

@@ -280,6 +280,12 @@ console.log('Alan Peat sentence checks passed.');
   assert.match(own(sc, 2, 'because it was late', ['The sun was setting', ';']).msg, /subordinate clause/);
   const tn = SB.unit('y2', 'tense').patterns[0];
   assert.match(own(tn, 3, 'runs', ['Yesterday', ',', 'Ben']).msg, /past tense/);
+  // contractions in full, with the missing letters marked
+  const gone = (a, b) => SB.missing(a, b).map((x) => (x.gone ? '[' + x.t + ']' : x.t)).join('');
+  assert.strictEqual(gone('I’ve', 'I have'), 'I [h][a]ve');
+  assert.strictEqual(gone('Don’t', 'Do not'), 'Do n[o]t');
+  assert.strictEqual(gone('can’t', 'cannot'), 'can[n][o]t');
+  assert.strictEqual(SB.checkOwn(SB.unit('y5', 'apostrophes').patterns[0], 0, 'Shouldn’t', [], G).option.full, 'Should not');
   console.log(`Sentence Builder checks passed (${total} possible sentences, ${tasks} Change it tasks).`);
 }
 

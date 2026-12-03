@@ -197,7 +197,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
 * **Year 5 skills** (from the Stage 5 writing objectives, leaving out the ones the school highlighted):
-  * apostrophes for contraction and possession, including *its/it's* (5Wg.02)
+  * apostrophes for contraction and possession, including *its/it's* (5Wg.02). Contractions always show the full form: under the tile (*= I have*) and as an **In full** line under the sentence, with the missing letters highlighted (*I **ha**ve finished my homework*). This also works for contractions typed in Write your own, such as *can't = can**no**t*.
   * direct speech with a simpler reported speech section (5Wg.03 · 5Rg.01)
   * modal verbs and how likely something is, including *should have*, not *should of* (5Wg.05)
   * pronouns and possessive pronouns (5Wg.06 · 5Rg.04)

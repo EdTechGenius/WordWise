@@ -2591,7 +2591,7 @@
   }
   function sbCell(part, w, o) {
     o = o || {};
-    return `<span class="sb-cell ${o.cellCls || ''}">${o.marker ? '<span class="sb-marker" aria-hidden="true">▼</span>' : ''}${sbTile(part, w, o)}${o.noLabel ? '' : sbLabel(part, w, o.labelText)}</span>`;
+    return `<span class="sb-cell ${o.cellCls || ''}">${o.marker ? '<span class="sb-marker" aria-hidden="true">▼</span>' : ''}${sbTile(part, w, o)}${o.noLabel ? '' : sbLabel(part, w, o.labelText)}${o.full ? `<span class="sb-full">= ${esc(o.full)}</span>` : ''}</span>`;
   }
   function sbRow(pairs) {
     return `<div class="sb-row">${pairs.map(([w, p]) => sbCell(p, w)).join('')}</div>`;
@@ -2748,7 +2748,7 @@
     // the frame: one cell per slot, with brackets under phrases
     const cells = p.slots.map((slot, i) => {
       const c = chosen[i];
-      if (c) return sbCell(SB.partOf(slot, c), c.w, { tag: 'button', emoji: c.own ? '✍️' : c.emoji, attrs: `data-slot="${i}" aria-label="${esc(c.w)} (${esc(SB.label(SB.partOf(slot, c), c.w))}). Tap to change."` });
+      if (c) return sbCell(SB.partOf(slot, c), c.w, { tag: 'button', full: c.full, emoji: c.own ? '✍️' : c.emoji, attrs: `data-slot="${i}" aria-label="${esc(c.w)} (${esc(SB.label(SB.partOf(slot, c), c.w))}). Tap to change."` });
       const lab = slot.label || SB.label(slot.part);
       const marks = Array.from(new Set(slot.opts.filter((op) => SB.partOf(slot, op) === 'punct').map((op) => op.w))).slice(0, 3);
       const inside = slot.part === 'punct' ? (marks.length ? marks.join(' ') : '. ? !') : lab;
@@ -2791,6 +2791,7 @@
     }
     const fb = st.feedback ? `<div class="sb-feedback ${st.feedback.good ? 'good' : 'bad'}" role="status">${st.feedback.good ? '💡' : '🤔'} ${esc(st.feedback.msg)}</div>` : '<div class="sb-feedback-space"></div>';
     const txt = SB.text(chosen, p);
+    const inFull = chosen.some((c) => c && c.full) ? `<p class="sb-infull"><span class="sb-infull-lab">✨ In full:</span> ${fullHtml(chosen, p)}</p>` : '';
 
     body.innerHTML = `
       ${ctx ? ctx.intro : ''}
@@ -2799,12 +2800,14 @@
       <div class="card sb-build">
         <div class="sb-frame">${frame}</div>
         <p class="sb-sofar" aria-live="polite">${chosen.length ? esc(txt) : ''}${done ? '' : ' <span class="sb-dots">……</span>'}</p>
+        ${inFull}
       </div>
       ${fb}
       ${done ? (ctx ? ctx.done(txt) : `
         <div class="card sb-done">
           <p class="sb-done-big">🎉 Brilliant building!</p>
           <p class="sb-done-sent">${esc(txt)}</p>
+          ${inFull}
           <p class="muted" style="margin:0 0 14px">${esc(p.blurb)}</p>
           <div class="sb-actions">
             <button class="btn primary" id="sb-hear">🔊 Hear it</button>
@@ -2924,6 +2927,17 @@
     if (next) next.onclick = () => { c.i++; c.chosen = []; c.feedback = null; if (c.i >= list.length) c.order = null; renderChange(year, unit); window.scrollTo(0, 0); };
     const hear = $('#sb-hear-change', body);
     if (hear) hear.onclick = () => speak(SB.text(c.chosen, item));
+  }
+
+  // the sentence with each contraction written in full; the letters that were missed out are highlighted
+  function fullHtml(chosen, p) {
+    const bits = [];
+    const swapped = chosen.map((c) => {
+      if (!(c && c.full)) return c;
+      bits.push(SB.missing(c.w, c.full).map((x) => (x.gone ? `<mark>${esc(x.t)}</mark>` : esc(x.t))).join(''));
+      return Object.assign({}, c, { w: `@@${bits.length - 1}@@` });
+    });
+    return esc(SB.text(swapped, p)).replace(/@@(\d+)@@/g, (m, n) => bits[+n]);
   }
 
   function chooseLine(lab) {
