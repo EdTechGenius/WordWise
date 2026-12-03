@@ -2568,7 +2568,7 @@
   const SB = window.SentenceBuilder;
   const SB_COLOUR = { noun: 'noun', propernoun: 'propernoun', pronoun: 'pronoun', determiner: 'determiner', adjective: 'adjective', verb: 'verb',
     adverb: 'adverb', preposition: 'preposition', conjunction: 'conjunction', interjection: 'interjection', main: 'main', sub: 'sub', punct: 'punct',
-    rel: 'rel', paren: 'paren', speech: 'speech', report: 'report' };
+    rel: 'rel', paren: 'paren', speech: 'speech', report: 'report', contract: 'contract' };
   const sb = { key: '', pattern: 0, chosen: [], feedback: null, spot: null, celebrated: false, change: { i: 0, chosen: [], feedback: null, order: null } };
 
   // one tile in the shape and colour of its part
@@ -2954,7 +2954,7 @@
     const items = chosen.map((c, i) => ({ w: c.w, part: SB.partOf(p.slots[i], c), emoji: c.emoji }));
     items.forEach((it) => { it.done = it.part === 'punct'; it.miss = 0; });
     const parts = Array.from(new Set(items.filter((it) => !it.done).map((it) => it.part)));
-    for (const x of (yearId === 'y6' ? SPOT_EXTRAS_Y6 : SPOT_EXTRAS)) { if (parts.length >= 6) break; if (!parts.includes(x)) parts.push(x); }
+    for (const x of (['y5', 'y6'].includes(yearId) ? SPOT_EXTRAS_Y6 : SPOT_EXTRAS)) { if (parts.length >= 6) break; if (!parts.includes(x)) parts.push(x); }
     const order = Object.keys(SB.PARTS);
     parts.sort((a, b) => order.indexOf(a) - order.indexOf(b));
     return { text: SB.text(chosen, p), items, parts, sel: null, selPart: null, msg: null, good: null };

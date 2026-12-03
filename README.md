@@ -139,7 +139,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * All the content is in `js/peat.js`.
 
 ### 🧩 Sentence Builder
-* Choose a year group: Early Years or Years 1 to 6. **Years 2 and 6 are ready**; the other year groups say "coming soon".
+* Choose a year group: Early Years or Years 1 to 6. **Years 2, 5 and 6 are ready**; the other year groups say "coming soon".
 * **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
   * what it is
   * why it has that shape
@@ -196,6 +196,16 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 
   Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
+* **Year 5 skills** (from the Stage 5 writing objectives, leaving out the ones the school highlighted):
+  * apostrophes for contraction and possession, including *its/it's* (5Wg.02)
+  * direct speech with a simpler reported speech section (5Wg.03 · 5Rg.01)
+  * modal verbs and how likely something is, including *should have*, not *should of* (5Wg.05)
+  * pronouns and possessive pronouns (5Wg.06 · 5Rg.04)
+  * comparatives and superlatives, including irregular forms and adverbs (5Wg.07)
+  * keeping a consistent first- or third-person viewpoint (5Wc.03 · 5Wc.08)
+  * numbered instructions in order, and bulleted lists (5Ws.03)
+  * cohesion with sequence connectives and pronouns (5Ws.01 · 5Ws.02)
+* Year 5 adds **contraction** and **modal verb** to the key. Year 5 also has Change it.
 * **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
   * parenthesis with commas, dashes and brackets (6Wg.01)
   * relative clauses (6Wg.07)
@@ -209,7 +219,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * ellipsis and dashes for effect (6Rg.01)
   * lists with colons and bullet points (6Ws.04)
 * Year 6 adds new parts to the key: subject, object, relative pronoun, relative clause, parenthesis, spoken words, reporting clause and linking adverbial. Spot it uses harder choices (main clause, subordinate clause, relative clause…).
-* **🔄 Change it (Year 6):** students rewrite a given sentence, piece by piece. Examples:
+* **🔄 Change it (Years 5 and 6):** students rewrite a given sentence, piece by piece. Examples:
   * active → passive
   * direct → reported speech
   * add parenthesis

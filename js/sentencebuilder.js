@@ -151,6 +151,20 @@
       example: [['When the bell rang', 'subclause'], [',', 'punct'], ['we lined up', 'mainclause'], ['.', 'punct']],
       test: 'Does it start with when, if, that or because? Does it need the rest of the sentence to make sense?',
     },
+    contraction: {
+      name: 'contraction', kid: 'two words squeezed into one', group: 'words', shape: 'pinch', colour: 'contract',
+      shapeName: 'pinched box', shapeWhy: 'Two words are pinched together into one, with an apostrophe where letters are missing.',
+      explain: 'A contraction joins two words and leaves out some letters. An apostrophe shows where the letters were: we are → we’re, do not → don’t, it is → it’s.',
+      example: [['We’re', 'contraction'], ['going to the beach', 'mainclause'], ['.', 'punct']],
+      test: 'Can you split it back into two words?',
+    },
+    modal: {
+      name: 'modal verb', kid: 'how likely it is', group: 'words', shape: 'octa', colour: 'verb',
+      shapeName: 'octagon, like a dial', shapeWhy: 'Like a dial, a modal verb turns up or down how likely something is.',
+      explain: 'A modal verb helps the main verb and shows how likely or necessary something is: will, must, should, might, could, may, can, would.',
+      example: [['It', 'subject'], ['might', 'modal'], ['rain later', 'verb'], ['.', 'punct']],
+      test: 'Does it change how certain the sentence sounds?',
+    },
     subject: {
       name: 'subject', kid: 'who or what the sentence is about', group: 'groups', shape: 'subj', colour: 'noun',
       shapeName: 'box with a thick line on the left', shapeWhy: 'The subject usually comes first, so its thick line is at the start.',
@@ -215,7 +229,7 @@
       test: 'Is it a mark rather than a word?',
     },
   };
-  const PUNCT_NAMES = { '.': 'full stop', '?': 'question mark', '!': 'exclamation mark', ',': 'comma', ':': 'colon', ';': 'semi-colon', '–': 'dash', '…': 'ellipsis', '(': 'bracket', ')': 'bracket', '“': 'inverted commas', '”': 'inverted commas' };
+  const PUNCT_NAMES = { '.': 'full stop', '?': 'question mark', '!': 'exclamation mark', ',': 'comma', ':': 'colon', ';': 'semi-colon', '–': 'dash', '…': 'ellipsis', '(': 'bracket', ')': 'bracket', '“': 'inverted commas', '”': 'inverted commas', '’s': 'apostrophe + s', '’': 'apostrophe' };
   const KEY_GROUPS = [
     ['words', 'Word classes', 'Each type of word has its own colour and shape. The label is always written underneath.'],
     ['groups', 'Groups of words', 'Phrases and clauses are groups of words. A dashed outline means a phrase.'],
@@ -1357,13 +1371,425 @@
     },
   ];
 
+  // ------------------------------------------------------------------ Year 5
+  const DIRECT6 = Y6.find((u) => u.id === 'direct');
+  const CONTRACT = [
+    ['We’re', 'we are', 'going to the beach'], ['It’s', 'it is', 'raining again'], ['I’ve', 'I have', 'finished my homework'],
+    ['They’ll', 'they will', 'be here soon'], ['Don’t', 'do not', 'touch the wet paint'], ['She’s', 'she is', 'the fastest runner in our class'],
+  ];
+  const OWNERS = [
+    ['The girl', 'one', 'girl'], ['The girls', 'plural-s', 'girls'], ['The children', 'plural', 'children'],
+    ['My brother', 'one', 'brother'], ['The teachers', 'plural-s', 'teachers'], ['James', 'name-s', 'James'],
+  ];
+  const ownerOf = (k) => OWNERS.filter((x) => x[1] === k).map((x) => x[0]);
+  const PERSONS = [['I', 'my', 'first'], ['We', 'our', 'first'], ['She', 'her', 'third'], ['They', 'their', 'third']];
+  const VIEW_SCENES = [['opened the creaky door', 'held', 'breath'], ['crept down the dark stairs', 'clutched', 'torch']];
+  const STEPS = {
+    'How to plant a seed': ['Fill a pot with soil', 'Push the seed into the soil', 'Water it gently', 'Put the pot on a sunny windowsill'],
+    'How to make a jam sandwich': ['Take two slices of bread', 'Spread butter on one slice', 'Add a layer of jam', 'Put the other slice on top'],
+  };
+  const NOT_COMMANDS = { 'How to plant a seed': 'The seed goes in the soil', 'How to make a jam sandwich': 'You will need some bread' };
+  const RECOUNTS = [
+    ['we mixed the flour and butter', 'we rolled the dough into balls', 'we baked them for fifteen minutes'],
+    ['we arrived at the castle', 'we explored its towers and tunnels', 'we climbed back onto the coach'],
+  ];
+  const COMPARE = [
+    { subj: 'The cheetah', more: 'faster', most: 'fastest', wrongs: [['more faster', 'Don’t use ‘more’ and ‘-er’ together – just say ‘faster’.']], than: 'the lion' },
+    { subj: 'Jupiter', more: 'bigger', most: 'biggest', wrongs: [['more big', 'Short adjectives add ‘-er’: big → bigger (double the g!).'], ['biger', 'Double the last letter: big → bigger.']], than: 'Earth' },
+    { subj: 'This puzzle', more: 'more difficult', most: 'most difficult', wrongs: [['difficulter', 'Long adjectives use ‘more’: more difficult.']], than: 'that one' },
+    { subj: 'Your idea', more: 'better', most: 'best', wrongs: [['gooder', '‘good’ is irregular: good → better → best.'], ['more good', '‘good’ is irregular: good → better → best.']], than: 'mine' },
+  ];
+
+  const Y5 = [
+    {
+      id: 'apostrophes', codes: '5Wg.02', title: 'Apostrophes for contraction and possession', short: 'Apostrophes', icon: '❜',
+      teach: [
+        'An apostrophe for <strong>contraction</strong> shows where letters have been missed out: we are → we<strong>’</strong>re, do not → don<strong>’</strong>t.',
+        'An apostrophe for <strong>possession</strong> shows that something belongs to someone: the girl<strong>’s</strong> bag (one girl).',
+        'If the owner is a plural ending in <strong>s</strong>, just add an apostrophe: the girls<strong>’</strong> bags.',
+        'If the plural doesn’t end in s, add <strong>’s</strong>: the children<strong>’s</strong> toys.',
+        '<strong>it’s</strong> means ‘it is’. <strong>its</strong> (no apostrophe) means ‘belonging to it’.',
+      ],
+      patterns: [
+        {
+          id: 'contraction', name: 'Contraction', blurb: 'The apostrophe goes where the missing letters were.',
+          slots: [
+            { part: 'contraction', opts: CONTRACT.map(([c, full]) => o(c, { note: `${c} = ${full}. The apostrophe shows where letters are missing.` })).concat([
+              o('Were', bad('‘were’ is a different word. ‘we are’ is shortened to ‘we’re’ – with an apostrophe.')),
+              o('Its', bad('‘its’ means ‘belonging to it’. ‘it is’ is shortened to ‘it’s’ – with an apostrophe.')),
+              o('Dont', bad('Put the apostrophe where the letter is missing: do not → don’t.')),
+            ]) },
+            { part: 'mainclause', label: 'rest of the sentence', opts: CONTRACT.map(([c, , rest]) => o(rest, { need: [c] })) },
+            stop('A contraction is fine in speech and informal writing. In formal writing, use the full words.'),
+          ],
+        },
+        {
+          id: 'possession', name: 'Possession', blurb: 'Who does it belong to? One owner or more than one?',
+          slots: [
+            { part: 'nounphrase', label: 'owner', opts: OWNERS.map(([w, k]) => o(w, k === 'name-s' ? { note: 'For a name ending in s, you can add ’s (James’s) or just ’ (James’) – both are correct.' } : {})) },
+            { part: 'punct', label: 'apostrophe', opts: [
+              o('’s', { wrong: [wrongIf(ownerOf('plural-s'), 'This plural already ends in s, so just add an apostrophe after the s.')], note: 'Add ’s to show belonging.' }),
+              o('’', { wrong: [wrongIf(ownerOf('one'), 'There is only one owner, so add ’s.'), wrongIf(ownerOf('plural'), '‘children’ is plural but doesn’t end in s, so add ’s.')], note: 'The plural already ends in s, so the apostrophe goes after the s.' }),
+            ] },
+            { part: 'noun', opts: each(['football', 'lunch box', 'kite', 'pencil case']) },
+            { part: 'mainclause', label: 'rest of the sentence', opts: each(['was found under the bench', 'had a hole in it', 'was bright red', 'flew over the fence']) },
+            stop('The apostrophe shows who it belongs to.'),
+          ],
+        },
+      ],
+      changes: [
+        change('The childrens toys were everywhere.', 'Add the missing apostrophe.', [
+          ['nounphrase', 'The children'],
+          ['punct', '’s', [['’', '‘children’ is plural but doesn’t end in s, so add ’s.']]],
+          ['noun', 'toys'],
+          ['mainclause', 'were everywhere'],
+          ['punct', '.'],
+        ]),
+        change('Its a lovely day and the dog is wagging it’s tail.', 'Correct the apostrophes.', [
+          ['contraction', 'It’s', [['Its', '‘It is’ needs an apostrophe: It’s.']]],
+          ['mainclause', 'a lovely day'],
+          ['conjc', 'and'],
+          ['nounphrase', 'the dog'],
+          ['aux', 'is'],
+          ['verb', 'wagging'],
+          ['determiner', 'its', [['it’s', '‘it’s’ means ‘it is’. For ‘belonging to it’, use ‘its’ – no apostrophe.']], 'its or it’s?'],
+          ['noun', 'tail'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'speech', codes: '5Wg.03 · 5Rg.01', title: 'Direct and reported speech', short: 'Direct speech', icon: '💬',
+      teach: [
+        '<strong>Direct speech</strong> shows the exact words someone says, inside <strong>inverted commas</strong>.',
+        'The punctuation at the end of the speech goes <strong>inside</strong> the inverted commas: <em>“Watch out!” shouted Leo.</em>',
+        'If the speech comes first and the sentence carries on, end the speech with a comma (or ? or !): <em>“We need to leave now,” whispered Maya.</em>',
+        'If the reporting clause comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
+        '<strong>Reported speech</strong> tells us what someone said without their exact words – no inverted commas: <em>Maya said that she was hungry.</em>',
+      ],
+      patterns: DIRECT6.patterns.slice(0, 2).concat([{
+        id: 'reported', name: 'Reported speech', blurb: 'No inverted commas – tell the reader what was said.',
+        slots: [
+          { part: 'propernoun', label: 'who spoke', opts: each(['Maya', 'Leo']) },
+          { part: 'verb', label: 'reporting verb', opts: each(['said', 'asked']) },
+          { part: 'conjs', opts: [
+            o('that', { wrong: [wrongIf(['asked'], 'For a question, use ‘if’: Leo asked if…')] }),
+            o('if', { wrong: [wrongIf(['said'], 'For something someone said, use ‘that’.')] }),
+          ] },
+          { part: 'subclause', label: 'what was said', opts: merge([
+            o('she was hungry', { need: ['Maya&said'], note: 'Maya’s exact words were “I am hungry.” In reported speech, ‘I’ becomes ‘she’.' }),
+            o('I am hungry', { need: ['Maya&said', 'Leo&said'], part: 'speech', ...bad('These are the exact words. In reported speech, change ‘I’ to ‘she’ or ‘he’, e.g. she was hungry.') }),
+            o('he was hungry', { need: ['Leo&said'], note: 'Leo’s exact words were “I am hungry.” In reported speech, ‘I’ becomes ‘he’.' }),
+            o('she could play outside', { need: ['Maya&asked'], note: 'Maya asked, “Can I play outside?”' }),
+            o('he could play outside', { need: ['Leo&asked'], note: 'Leo asked, “Can I play outside?”' }),
+            o('can I play outside', { need: ['Maya&asked', 'Leo&asked'], part: 'speech', ...bad('In reported speech the question becomes a statement: …if she could play outside.') }),
+          ]) },
+          { part: 'punct', opts: [o('.'), o('?', bad('Reported speech isn’t a direct question, so it ends with a full stop.'))] },
+        ],
+      }]),
+      changes: DIRECT6.changes.slice(0, 2).concat([
+        change('“I am hungry,” said Leo.', 'Change it into reported speech.', [
+          ['propernoun', 'Leo'],
+          ['verb', 'said'],
+          ['conjs', 'that'],
+          ['subclause', 'he was hungry', [['I am hungry', 'In reported speech we don’t use the exact words: change ‘I’ to ‘he’.', 'speech']]],
+          ['punct', '.'],
+        ]),
+      ]),
+    },
+    {
+      id: 'modals', codes: '5Wg.05', title: 'Modal verbs: how likely is it?', short: 'Modal verbs', icon: '🎚️',
+      teach: [
+        '<strong>Modal verbs</strong> help the main verb. They show how likely something is, or give advice.',
+        '<strong>Certain:</strong> will, must · <strong>Likely:</strong> should · <strong>Possible:</strong> might, could, may · <strong>Impossible:</strong> won’t, can’t.',
+        'After a modal verb, use the verb without -s or -ed: it might <em>rain</em> (not it might rains).',
+        'Standard English: <strong>should have, could have, would have</strong> – never ‘should of’.',
+      ],
+      patterns: [
+        {
+          id: 'likely', name: 'How likely?', blurb: 'Choose a modal verb to show how likely it is.',
+          slots: [
+            { part: 'subject', opts: each(['It', 'Our team', 'The bus', 'You']) },
+            { part: 'modal', opts: [
+              o('will', { note: '‘will’ – it is certain to happen.' }), o('must', { note: '‘must’ – it has to happen, or we are sure it is true.' }),
+              o('should', { note: '‘should’ – it is likely, or it is good advice.' }), o('might', { note: '‘might’ – it is possible, but not certain.' }),
+              o('could', { note: '‘could’ – it is possible.' }), o('won’t', { note: '‘won’t’ (will not) – it is not going to happen.' }),
+            ] },
+            { part: 'verb', label: 'main verb (and the rest)', opts: [
+              o('rain later', { need: ['It'] }), o('win the match', { need: ['Our team'] }), o('arrive late', { need: ['The bus'] }), o('wear a coat', { need: ['You'] }),
+              o('rains later', { need: ['It'], ...bad('After a modal verb, use the verb without -s: it might rain.') }),
+              o('arrives late', { need: ['The bus'], ...bad('After a modal verb, use the verb without -s: the bus might arrive.') }),
+            ] },
+            stop('The modal verb shows how sure we are.'),
+          ],
+        },
+        {
+          id: 'have', name: 'Modal + have', blurb: 'Talking about the past: should have, could have, might have.',
+          slots: [
+            { part: 'subject', opts: each(['We', 'You', 'The explorers']) },
+            { part: 'modal', label: 'modal + have', opts: [
+              o('should have', { note: '‘should have’ – it would have been the right thing to do.' }), o('could have', { note: '‘could have’ – it was possible.' }), o('might have', { note: '‘might have’ – perhaps it happened.' }),
+              o('should of', bad('‘should of’ isn’t standard English – it only sounds like it. Write ‘should have’.')),
+              o('could of', bad('‘could of’ isn’t standard English. Write ‘could have’.')),
+            ] },
+            { part: 'verb', label: 'past participle (and the rest)', opts: [
+              o('left earlier', { need: ['We'] }), o('told me sooner', { need: ['You'] }), o('taken a different path', { need: ['The explorers'] }),
+              o('took a different path', { need: ['The explorers'], ...bad('After ‘have’, use the past participle: taken, not took.') }),
+            ] },
+            stop('Modal + have looks back at the past.'),
+          ],
+        },
+      ],
+      changes: [
+        change('It will rain this afternoon.', 'Make it sound possible, but not certain.', [
+          ['subject', 'It'],
+          ['modal', 'might', [['will', '‘will’ sounds certain. Use a modal verb that shows it is only possible.'], ['must', '‘must’ sounds certain. Use a modal verb that shows it is only possible.']]],
+          ['verb', 'rain this afternoon', [['rains this afternoon', 'After a modal verb, use the verb without -s.']]],
+          ['punct', '.'],
+        ]),
+        change('You should of told me.', 'Correct it into standard English.', [
+          ['subject', 'You'],
+          ['modal', 'should have', [['should of', '‘should of’ isn’t standard English. Write ‘should have’.']]],
+          ['verb', 'told me'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'pronouns', codes: '5Wg.06 · 5Rg.04', title: 'Pronouns and possessive pronouns', short: 'Pronouns', icon: '👉',
+      teach: [
+        '<strong>Pronouns</strong> (I, you, he, she, it, we, they, me, him, her, us, them) replace nouns so we don’t keep repeating them.',
+        'Make it <strong>clear</strong> who or what the pronoun refers to – and make it agree: one thing → it, more than one → they/them.',
+        '<strong>Possessive pronouns</strong> show who something belongs to: mine, yours, his, hers, its, ours, theirs.',
+        'Possessive pronouns <strong>never</strong> have an apostrophe: hers, yours, theirs (not her’s).',
+      ],
+      patterns: [
+        {
+          id: 'repeat', name: 'Avoid repetition', blurb: 'Use a pronoun so you don’t repeat the noun.',
+          slots: [
+            { part: 'mainclause', opts: each(['My sister found a kitten', 'Grandad planted some seeds', 'The twins built a den', 'The rocket blasted off']) },
+            { part: 'punct', opts: [o('.')] },
+            { part: 'pronoun', opts: [
+              o('She', { wrong: [wrongIf(['Grandad planted some seeds', 'The twins built a den', 'The rocket blasted off'], 'Check who the sentence is about. Which pronoun matches?')], note: '‘She’ refers back to ‘my sister’.' }),
+              o('He', { wrong: [wrongIf(['My sister found a kitten', 'The twins built a den', 'The rocket blasted off'], 'Check who the sentence is about. Which pronoun matches?')], note: '‘He’ refers back to ‘Grandad’.' }),
+              o('They', { wrong: [wrongIf(['My sister found a kitten', 'Grandad planted some seeds', 'The rocket blasted off'], '‘They’ is for more than one. Check who the sentence is about.')], note: '‘They’ refers back to ‘the twins’ – more than one.' }),
+              o('It', { wrong: [wrongIf(['My sister found a kitten', 'Grandad planted some seeds', 'The twins built a den'], 'We use ‘it’ for things, not people.')], note: '‘It’ refers back to ‘the rocket’.' }),
+            ] },
+            { part: 'mainclause', label: 'rest of the sentence', opts: [
+              o('took it home', { need: ['My sister found a kitten'], note: '‘it’ refers to the kitten.' }), o('watered them every day', { need: ['Grandad planted some seeds'], note: '‘them’ refers to the seeds – more than one.' }),
+              o('watered it every day', { need: ['Grandad planted some seeds'], ...bad('‘seeds’ is plural, so use ‘them’, not ‘it’.') }),
+              o('played in it all afternoon', { need: ['The twins built a den'] }), o('soared into space', { need: ['The rocket blasted off'] }),
+            ] },
+            stop('The pronoun avoids repeating the noun.'),
+          ],
+        },
+        {
+          id: 'possessive', name: 'Possessive pronouns', blurb: 'Whose is it? No apostrophe needed!',
+          slots: [
+            { part: 'nounphrase', opts: [o('That bike', { num: 1 }), o('This drawing', { num: 1 }), o('These books', { num: 2 }), o('Those trainers', { num: 2 })] },
+            { part: 'verb', opts: [o('is', { num: 1 }), o('are', { num: 2 })] },
+            { part: 'pronoun', label: 'possessive pronoun', opts: [
+              o('mine'), o('yours'), o('hers'), o('his'), o('ours'), o('theirs'),
+              o('her’s', bad('Possessive pronouns never have an apostrophe: hers.')), o('their’s', bad('Possessive pronouns never have an apostrophe: theirs.')),
+              o('mines', bad('‘mines’ isn’t standard English. Say ‘mine’.')),
+            ] },
+            stop('Possessive pronouns: mine, yours, his, hers, ours, theirs.'),
+          ],
+        },
+      ],
+      changes: [
+        change('The dog wagged the dog’s tail.', 'Use a pronoun to avoid repeating ‘the dog’.', [
+          ['nounphrase', 'The dog'],
+          ['verb', 'wagged'],
+          ['determiner', 'its', [['it’s', '‘it’s’ means ‘it is’. For ‘belonging to it’, use ‘its’.'], ['the dog’s', 'That repeats ‘the dog’. Use a pronoun word instead.', 'nounphrase']], 'its or it’s?'],
+          ['noun', 'tail'],
+          ['punct', '.'],
+        ]),
+        change('That pencil case belongs to me.', 'Rewrite it using a possessive pronoun.', [
+          ['nounphrase', 'That pencil case'],
+          ['verb', 'is'],
+          ['pronoun', 'mine', [['mines', '‘mines’ isn’t standard English. Say ‘mine’.'], ['my', '‘my’ needs a noun after it (my pencil case). On its own, use ‘mine’.', 'determiner']]],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'compare', codes: '5Wg.07', title: 'Comparatives and superlatives', short: 'Comparing', icon: '📏',
+      teach: [
+        '<strong>Comparatives</strong> compare two things: short words add <strong>-er</strong> (faster), long words use <strong>more</strong> (more difficult). Use <strong>than</strong>.',
+        '<strong>Superlatives</strong> say something is the most of all: <strong>-est</strong> (fastest) or <strong>most</strong> (most difficult), usually with <strong>the</strong>.',
+        'Never use both: <em>more faster</em> ✘. Double the last letter after a short vowel: big → bigger.',
+        'Irregular: good → better → best; bad → worse → worst.',
+        'Adverbs compare with more/most: Sam ran <em>more quickly</em> than Ava.',
+      ],
+      patterns: [
+        {
+          id: 'comparative', name: 'Comparing two', blurb: 'Comparative + than.',
+          slots: [
+            { part: 'subject', opts: COMPARE.map((c) => o(c.subj)) },
+            { part: 'verb', opts: [o('is')] },
+            { part: 'adjective', label: 'comparative', opts: merge(COMPARE.flatMap((c) => [o(c.more, { need: [c.subj] }), o(c.most, { need: [c.subj], ...bad('We are comparing two things, so use the comparative (-er or more), not the superlative.') })]
+              .concat(c.wrongs.map(([w, m]) => o(w, { need: [c.subj], ...bad(m) }))))) },
+            { part: 'prepphrase', label: 'than…', opts: COMPARE.map((c) => o('than ' + c.than, { need: [c.subj] })) },
+            stop('Comparative + than compares two things.'),
+          ],
+        },
+        {
+          id: 'superlative', name: 'The most of all', blurb: 'the + superlative.',
+          slots: [
+            { part: 'subject', opts: each(['Jupiter', 'The blue whale', 'Today', 'Science']) },
+            { part: 'verb', opts: [o('is')] },
+            { part: 'determiner', opts: [o('the')] },
+            { part: 'adjective', label: 'superlative', opts: [
+              o('biggest', { need: ['Jupiter'] }), o('bigger', { need: ['Jupiter'], ...bad('Comparing all the planets needs the superlative: biggest.') }),
+              o('largest', { need: ['The blue whale'] }), o('most large', { need: ['The blue whale'], ...bad('Short adjectives add -est: largest.') }),
+              o('best', { need: ['Today'] }), o('goodest', { need: ['Today'], ...bad('‘good’ is irregular: good → better → best.') }),
+              o('most interesting', { need: ['Science'] }), o('interestingest', { need: ['Science'], ...bad('Long adjectives use ‘most’: most interesting.') }),
+            ] },
+            { part: 'nounphrase', label: 'what kind', opts: [o('planet in the solar system', { need: ['Jupiter'] }), o('animal on Earth', { need: ['The blue whale'] }), o('day of the holidays', { need: ['Today'] }), o('lesson of the week', { need: ['Science'] })] },
+            stop('the + superlative = the most of all.'),
+          ],
+        },
+        {
+          id: 'adverbs', name: 'Comparing adverbs', blurb: 'more / most + an -ly adverb.',
+          slots: [
+            { part: 'subject', opts: each(['Sam', 'The tortoise']) },
+            { part: 'verb', opts: [o('ran', { need: ['Sam'] }), o('moved', { need: ['The tortoise'] })] },
+            { part: 'adverb', label: 'comparative adverb', opts: [
+              o('more quickly', { need: ['Sam'] }), o('quicklier', { need: ['Sam'], ...bad('Adverbs ending in -ly use ‘more’: more quickly.') }),
+              o('more slowly', { need: ['The tortoise'] }), o('slowlier', { need: ['The tortoise'], ...bad('Adverbs ending in -ly use ‘more’: more slowly.') }),
+            ] },
+            { part: 'prepphrase', label: 'than…', opts: [o('than Ava', { need: ['Sam'] }), o('than the hare', { need: ['The tortoise'] })] },
+            stop('more + adverb + than.'),
+          ],
+        },
+      ],
+      changes: [
+        change('Jupiter is more big than Earth.', 'Correct the comparative.', [
+          ['subject', 'Jupiter'], ['verb', 'is'],
+          ['adjective', 'bigger', [['more big', 'Short adjectives add -er: bigger.'], ['biggest', 'Comparing two things needs the comparative: bigger.']]],
+          ['prepphrase', 'than Earth'], ['punct', '.'],
+        ]),
+        change('This is the goodest cake ever.', 'Correct the superlative.', [
+          ['subject', 'This'], ['verb', 'is'], ['determiner', 'the'],
+          ['adjective', 'best', [['goodest', '‘good’ is irregular: good → better → best.'], ['better', 'It is the most of all, so use the superlative: best.']]],
+          ['nounphrase', 'cake ever'], ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'viewpoint', codes: '5Wc.03 · 5Wc.08', title: 'Viewpoint: first and third person', short: 'Viewpoint', icon: '👁️',
+      teach: [
+        '<strong>First person</strong> (I, we, my, our): the narrator is in the story, telling it from their own viewpoint.',
+        '<strong>Third person</strong> (he, she, they, his, her, their): the narrator tells the story from the outside.',
+        '<strong>Keep the viewpoint consistent</strong> – don’t switch from ‘I’ to ‘she’ halfway through.',
+        'Rewriting events from another character’s viewpoint can change how the reader feels.',
+      ],
+      patterns: [{
+        id: 'consistent', name: 'Keep it consistent', blurb: 'Choose a viewpoint, then stick to it.',
+        slots: [
+          { part: 'subject', opts: PERSONS.map(([p]) => o(p)) },
+          { part: 'mainclause', label: 'what happened', opts: VIEW_SCENES.map(([a]) => o(a)) },
+          { part: 'punct', opts: [o('.')] },
+          { part: 'subject', label: 'same viewpoint', opts: PERSONS.map(([p, , pv]) => o(p, { wrong: PERSONS.filter((x) => x[0] !== p).map(([q, , qv]) => wrongIf([q], qv === pv ? `Keep the same narrator: you started with ‘${q}’, so carry on with ‘${q}’.` : `You started in the ${qv} person (‘${q}’). Keep the viewpoint consistent – carry on with ‘${q}’.`)) })) },
+          { part: 'verb', opts: VIEW_SCENES.map(([a, v]) => o(v, { need: [a] })) },
+          { part: 'object', opts: merge(VIEW_SCENES.flatMap(([a, , thing]) => PERSONS.map(([p, pos]) => o(`${pos} ${thing}`, { need: [`${a}&${p}`] })))) },
+          stop('One viewpoint all the way through.'),
+        ],
+      }],
+      changes: [
+        change('I opened the creaky door. She held her breath.', 'Keep the second sentence in the first person.', [
+          ['subject', 'I'], ['mainclause', 'opened the creaky door'], ['punct', '.'],
+          ['subject', 'I', [['She', 'The story is in the first person (I), so keep using ‘I’.']]],
+          ['verb', 'held'],
+          ['object', 'my breath', [['her breath', 'In the first person, it is ‘my’ breath.']]],
+          ['punct', '.'],
+        ]),
+        change('We packed our bags and set off.', 'Rewrite it in the third person, about the explorers.', [
+          ['subject', 'The explorers', [['We', '‘We’ is first person. Use the third person: The explorers.']]],
+          ['verb', 'packed'],
+          ['object', 'their bags', [['our bags', '‘our’ is first person. In the third person, use ‘their’.']]],
+          ['conjc', 'and'],
+          ['mainclause', 'set off'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'lists5', codes: '5Ws.03', title: 'Numbered and bulleted lists', short: 'Lists', icon: '🔢',
+      teach: [
+        '<strong>Numbered lists</strong> are for steps that must be done <strong>in order</strong>, e.g. instructions.',
+        'Each instruction starts with a <strong>command (imperative) verb</strong>: Fill, Push, Water, Spread…',
+        '<strong>Bulleted lists</strong> are for items where the order doesn’t matter. Introduce them with a colon.',
+        'Keep bullet points consistent – all in lower case with no full stops, or all as sentences.',
+      ],
+      patterns: [
+        {
+          id: 'numbered', name: 'Numbered instructions', blurb: 'Steps in the right order, each starting with a command verb.', layout: 'numbered',
+          slots: [
+            { part: 'nounphrase', label: 'title', opts: Object.keys(STEPS).map((t) => o(t)) },
+            ...[1, 2, 3, 4].map((n) => ({
+              part: 'mainclause', label: `step ${n}`, unique: true,
+              opts: merge(Object.entries(STEPS).flatMap(([t, steps]) => steps.map((s, k) => o(s, { need: [t], order: k + 1 }))
+                .concat(n === 1 ? [o(NOT_COMMANDS[t], { need: [t], ...bad('Instructions start with a command (imperative) verb, e.g. Fill, Push, Water.') })] : []))),
+            })),
+          ],
+        },
+        Y6.find((u) => u.id === 'lists').patterns[1],
+      ],
+      changes: [
+        Object.assign(change('How to plant a seed: water it gently, fill a pot with soil, push the seed into the soil.', 'Put the instructions in the right order as a numbered list.', [
+          ['nounphrase', 'How to plant a seed'],
+          ['mainclause', o('Fill a pot with soil', { order: 1 }), [['Water it gently', 'You can’t water the seed yet – what do you need first?'], ['Push the seed into the soil', 'You need a pot of soil first!']], 'step 1'],
+          ['mainclause', o('Push the seed into the soil', { order: 2 }), [['Water it gently', 'Is the seed in the soil yet?']], 'step 2'],
+          ['mainclause', o('Water it gently', { order: 3 }), [], 'step 3'],
+        ]), { layout: 'numbered' }),
+      ],
+    },
+    {
+      id: 'cohesion', codes: '5Ws.01 · 5Ws.02', title: 'Cohesion: linking sentences', short: 'Cohesion', icon: '🧵',
+      teach: [
+        '<strong>Cohesion</strong> means the sentences link together, so the writing flows.',
+        '<strong>Time and sequence connectives</strong> show the order: First, To begin with → Next, Then, After that → Finally, In the end.',
+        '<strong>Pronouns</strong> link back to things already mentioned: we rolled the dough into balls… we baked <em>them</em>.',
+        'Put a comma after a connective at the start of a sentence.',
+      ],
+      patterns: [{
+        id: 'recount', name: 'A linked recount', blurb: 'Three sentences, linked with connectives and pronouns.',
+        slots: [
+          { part: 'linker', label: 'start', opts: [o('First'), o('To begin with'), o('Finally', bad('‘Finally’ is for the last thing. How do we start?'))] },
+          { part: 'punct', label: 'comma', opts: [o(',')] },
+          { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[0])) },
+          { part: 'punct', opts: [o('.')] },
+          { part: 'linker', label: 'middle', opts: [o('Next'), o('After that'), o('Then'), o('First', bad('We have already started! Use a connective like Next or After that.'))] },
+          { part: 'punct', label: 'comma', opts: [o(',')] },
+          { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[1], { need: [r[0]], note: r[1].includes(' its ') ? '‘its’ links back to the castle.' : '' })) },
+          { part: 'punct', opts: [o('.')] },
+          { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('First', bad('This is the last thing that happened – use Finally or In the end.'))] },
+          { part: 'punct', label: 'comma', opts: [o(',')] },
+          { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[2], { need: [r[1]], note: r[2].includes('them') ? '‘them’ links back to the balls of dough – cohesion!' : '' })) },
+          stop('Three sentences linked together.'),
+        ],
+      }],
+      changes: [
+        change('We went to the beach. We had lunch in the beach café.', 'Link the second sentence with a connective, and use a pronoun instead of repeating ‘the beach’.', [
+          ['mainclause', 'We went to the beach'], ['punct', '.'],
+          ['linker', 'After that', [['First', 'This happened next, so use a connective like After that.']]],
+          ['punct', ','],
+          ['mainclause', 'we had lunch in its café', [['we had lunch in the beach café', 'Use a pronoun (its) so you don’t repeat ‘the beach’.']]],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+  ];
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
     { id: 'y1', name: 'Year 1', icon: '🐣', units: null },
     { id: 'y2', name: 'Year 2', icon: '🚀', units: Y2 },
     { id: 'y3', name: 'Year 3', icon: '⭐', units: null },
     { id: 'y4', name: 'Year 4', icon: '🌍', units: null },
-    { id: 'y5', name: 'Year 5', icon: '🔭', units: null },
+    { id: 'y5', name: 'Year 5', icon: '🔭', units: Y5 },
     { id: 'y6', name: 'Year 6', icon: '🎓', units: Y6 },
   ];
 
@@ -1393,6 +1819,12 @@
     const have = words(before);
     for (const r of opt.wrong || []) {
       if (r.if.includes('*') || r.if.some((x) => have.has(x))) return r.msg;
+    }
+    // numbered instructions must be in order
+    if (opt.order) {
+      const last = Math.max(0, ...before.map((c) => c.order || 0));
+      if (opt.order < last) return 'That step should come earlier. Instructions must be in the right order.';
+      if (opt.order > last + 1) return 'Have you missed a step? Think about what needs to happen before this.';
     }
     // bullet points must all be written the same way
     if (opt.style) {
@@ -1424,6 +1856,9 @@
   // join the chosen pieces into a sentence: no space before closing punctuation or after an opening one
   function text(chosen, pattern) {
     const items = chosen.filter(Boolean).map((c) => c.w);
+    if (pattern && pattern.layout === 'numbered' && items.length) {
+      return items[0] + items.slice(1).map((x, k) => `\n${k + 1}. ${x}.`).join('');
+    }
     if (pattern && pattern.layout === 'bullets') {
       const k = items.indexOf(':');
       if (k >= 0) return items.slice(0, k + 1).join(' ').replace(/ :$/, ':') + items.slice(k + 1).map((x) => '\n• ' + x).join('');
@@ -1431,7 +1866,7 @@
     let s = '';
     items.forEach((w, i) => {
       const prev = items[i - 1];
-      if (/^[.,!?;:…”)]$/.test(w)) s += w;
+      if (/^[.,!?;:…”)]$/.test(w) || /^’s?$/.test(w)) s += w;
       else if (prev === '“' || prev === '(') s += w;
       else s += (s ? ' ' : '') + w;
     });

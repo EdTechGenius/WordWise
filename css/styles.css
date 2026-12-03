@@ -1049,3 +1049,10 @@ button.sb-tile:active { transform: translateY(1px); }
 .sb-step { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #364FC7; color: #fff; }
 .sb-given-text { margin: 0; font-size: 24px; font-weight: 600; }
 .sb-sofar, .sb-done-sent { white-space: pre-line; }
+
+/* ---------- Sentence Builder: Year 5 parts ---------- */
+.p-contract { --c: #C3FAE8; --cl: #087F5B; }
+.sh-pinch { border-radius: 999px 8px 999px 8px; padding-left: 24px; padding-right: 24px; }
+.sh-octa { border: 0; background: var(--cl); clip-path: var(--shape); --shape: polygon(var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k)); padding-left: 24px; padding-right: 24px; }
+.sh-octa::before { content: ''; position: absolute; inset: 3px; z-index: -1; background: var(--fill); clip-path: var(--shape); }
+.sb-tile.sb-mini.sh-octa::before { inset: 2px; }
