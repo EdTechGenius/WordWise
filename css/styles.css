@@ -1105,3 +1105,6 @@ button.sb-tile:active { transform: translateY(1px); }
 .mat-info-type strong { padding: 1px 8px; border-radius: 8px; border: 2px solid var(--mc); }
 .mat-info-ex { margin: 0 0 10px; font-size: 21px; font-weight: 600; }
 .mat-info-ex mark { background: var(--ms); color: var(--ink); box-shadow: inset 0 -4px 0 var(--mc); border-radius: 4px; padding: 0 2px; }
+
+/* Year 4: stage directions */
+.p-stage { --c: #F8F0FC; --cl: #9C36B5; }

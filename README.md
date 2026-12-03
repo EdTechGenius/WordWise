@@ -139,7 +139,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * All the content is in `js/peat.js`.
 
 ### 🧩 Sentence Builder
-* Choose a year group: Early Years or Years 1 to 6. **Years 2, 5 and 6 are ready**; the other year groups say "coming soon".
+* Choose a year group: Early Years or Years 1 to 6. **Years 2, 4, 5 and 6 are ready**; the other year groups say "coming soon".
 * **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
   * what it is
   * why it has that shape
@@ -196,6 +196,17 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 
   Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
+* **Year 4 skills** (from the Stage 4 writing objectives, leaving out the ones the school highlighted):
+  * varying verb forms, including in direct speech (4Wg.07)
+  * the verb *to be* and subject–verb agreement, including *there is / there are* and *we were* (not *we was*) (4Wg.08)
+  * quantifiers: *both…and, either…or, neither…nor, each, every, all* (4Wg.09)
+  * bulleted and numbered lists (4Ws.04)
+  * story beginnings and endings: setting, action, dialogue and question openers; cliffhanger and happy endings (4Wc.05)
+  * characters' opinions using traditional tales (4Wc.06)
+  * playscripts: name and colon, stage directions in brackets in the present tense, no inverted commas (4Wc.07)
+  * character profiles: appearance, and personality with evidence (4Wc.03)
+
+  Year 4 adds **stage direction** to the key, and has Change it.
 * **Year 5 skills** (from the Stage 5 writing objectives, leaving out the ones the school highlighted):
   * apostrophes for contraction and possession, including *its/it's* (5Wg.02). Contractions always show the full form: under the tile (*= I have*) and as an **In full** line under the sentence, with the missing letters highlighted (*I **ha**ve finished my homework*). This also works for contractions typed in Write your own, such as *can't = can**no**t*.
   * direct speech with a simpler reported speech section (5Wg.03 · 5Rg.01)
@@ -223,7 +234,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * ellipsis and dashes for effect (6Rg.01)
   * lists with colons and bullet points (6Ws.04)
 * Year 6 adds new parts to the key: subject, object, relative pronoun, relative clause, parenthesis, spoken words, reporting clause and linking adverbial. Spot it uses harder choices (main clause, subordinate clause, relative clause…).
-* **🔄 Change it (Years 5 and 6):** students rewrite a given sentence, piece by piece. Examples:
+* **🔄 Change it (Years 4, 5 and 6):** students rewrite a given sentence, piece by piece. Examples:
   * active → passive
   * direct → reported speech
   * add parenthesis

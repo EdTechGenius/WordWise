@@ -151,6 +151,13 @@
       example: [['When the bell rang', 'subclause'], [',', 'punct'], ['we lined up', 'mainclause'], ['.', 'punct']],
       test: 'Does it start with when, if, that or because? Does it need the rest of the sentence to make sense?',
     },
+    stagedir: {
+      name: 'stage direction', kid: 'how to say or do it', group: 'groups', shape: 'paren', colour: 'stage',
+      shapeName: 'box with curved sides, like brackets', shapeWhy: 'Stage directions always go inside brackets.',
+      explain: 'In a playscript, a stage direction tells the actor how to say a line or what to do. It goes in brackets and is written in the present tense.',
+      example: [['Jack', 'propernoun'], [':', 'punct'], ['(', 'punct'], ['whispering', 'stagedir'], [')', 'punct'], ['Where am I', 'speech'], ['?', 'punct']],
+      test: 'Is it an instruction to the actor, in brackets, in the present tense?',
+    },
     contraction: {
       name: 'contraction', kid: 'two words squeezed into one', group: 'words', shape: 'pinch', colour: 'contract',
       shapeName: 'pinched box', shapeWhy: 'Two words are pinched together into one, with an apostrophe where letters are missing.',
@@ -2011,12 +2018,442 @@
     },
   ];
 
+  // ------------------------------------------------------------------ Year 4
+  const VF_TIMES = [
+    ['Yesterday afternoon', 'past', 'has already happened, so use a past form'],
+    ['At this very moment', 'now', 'is happening now, so use the present progressive (am/is/are + -ing)'],
+    ['Tomorrow morning', 'future', 'hasn’t happened yet, so use a future form (will… or going to…)'],
+    ['Before the storm arrived', 'before', 'happened before another past event, so use the past perfect (had…)'],
+  ];
+  const VF_SCENES = [
+    { subj: 'Sam', rest: 'the windows', forms: [['closed', ['past', 'before'], 'simple past'], ['was closing', ['past'], 'past progressive – it was going on for a while'], ['is closing', ['now'], 'present progressive – it is happening now'], ['will close', ['future'], 'future with ‘will’'], ['is going to close', ['future'], 'future with ‘going to’ – it is planned'], ['had closed', ['before'], 'past perfect – it happened before something else']] },
+    { subj: 'Grandma', rest: 'a chocolate cake', forms: [['baked', ['past', 'before'], 'simple past'], ['was baking', ['past'], 'past progressive – it was going on for a while'], ['is baking', ['now'], 'present progressive – it is happening now'], ['will bake', ['future'], 'future with ‘will’'], ['is going to bake', ['future'], 'future with ‘going to’ – it is planned'], ['had baked', ['before'], 'past perfect – it happened before something else']] },
+    { subj: 'my brothers', rest: 'a den in the garden', forms: [['built', ['past', 'before'], 'simple past'], ['were building', ['past'], 'past progressive – it was going on for a while'], ['are building', ['now'], 'present progressive – it is happening now'], ['will build', ['future'], 'future with ‘will’'], ['are going to build', ['future'], 'future with ‘going to’ – it is planned'], ['had built', ['before'], 'past perfect – it happened before something else']] },
+  ];
+  function vfVerbs() {
+    return merge(VF_SCENES.flatMap((sc) => sc.forms.map(([w, ok, name]) => o(w, {
+      need: [sc.subj], note: `‘${w}’ is the ${name}.`,
+      wrong: VF_TIMES.filter(([, k]) => !ok.includes(k)).map(([t, , why]) => wrongIf([t], `‘${t}’ ${why}.`)),
+    }))));
+  }
+  const BE_SUBJ = [['I', 'I'], ['You', 'pl'], ['She', 'sg'], ['It', 'sg'], ['We', 'pl'], ['They', 'pl'], ['The dog', 'sg'], ['The children', 'pl']];
+  const beRule = (form, ok) => o(form, { wrong: BE_SUBJ.filter(([, k]) => !ok.includes(k)).map(([w, k]) => wrongIf([w], k === 'I'
+    ? `With ‘I’, use ${form === 'are' || form === 'is' ? '‘am’' : '‘was’'}.`
+    : k === 'sg' ? `‘${w}’ is just one, so use ${['are', 'am'].includes(form) ? '‘is’' : '‘was’'}.`
+      : `‘${w}’ ${w === 'You' ? 'always takes' : 'is more than one, so it takes'} ${['is', 'am'].includes(form) ? '‘are’' : '‘were’'}${form === 'was' && w !== 'You' ? ' (‘we was’ and ‘they was’ aren’t standard English)' : ''}.`)) });
+  const PAIRS = [['Sam', 'Ali', 'in the school football team'], ['the cat', 'the dog', 'asleep by the fire'], ['my sister', 'my brother', 'good at chess']];
+  const STORY_OPENERS = {
+    setting: [['Deep in the forest', 'an old cottage', 'stood', 'beside a frozen lake'], ['High on a windswept cliff', 'a crumbling lighthouse', 'leaned', 'over the crashing waves'], ['At the bottom of the ocean', 'a forgotten shipwreck', 'lay', 'half-buried in the sand']],
+    action: [['Zara', 'sprinted', 'across the slippery rooftops'], ['Kai', 'dived', 'into the icy river'], ['The fox', 'scrambled', 'under the farmyard fence']],
+  };
+  const OPINIONS = [
+    ['Goldilocks', 'the cottage was cosy', 'it smelled of warm porridge'],
+    ['The wolf', 'the three little pigs were foolish', 'they had built houses of straw and sticks'],
+    ['Jack', 'the giant was terrifying', 'his footsteps shook the whole castle'],
+    ['Cinderella', 'her stepsisters were cruel', 'they laughed at her ragged clothes'],
+  ];
+  const SCRIPT = {
+    Jack: [['Where am I', '?'], ['I only wanted to see the castle', '.']],
+    'The Giant': [['Who is hiding in my kitchen', '?'], ['I can smell a boy', '!']],
+    Maya: [['Is anyone there', '?'], ['We need to find the key', '.']],
+  };
+  const DIRECTIONS = [['whispering', null], ['nervously', ['Jack', 'Maya']], ['stamping his feet', ['The Giant', 'Jack']], ['looking around the dark room', null]];
+  const PROFILES = [
+    ['Captain Sharp', 'a bushy grey beard and a patched eye', 'brave', 'he sailed through the fiercest storm in history'],
+    ['Granny Flo', 'twinkling eyes and silver curls', 'kind', 'she always shares her biscuits with everyone'],
+    ['The Snow Queen', 'skin as pale as frost and eyes like ice', 'cold-hearted', 'she froze the whole kingdom without a second thought'],
+  ];
+
+  const Y4 = [
+    {
+      id: 'verbforms', codes: '4Wg.07', title: 'Varying verb forms', short: 'Verb forms', icon: '⏳',
+      teach: [
+        'Verbs change their <strong>form</strong> to show <strong>when</strong> something happens, and whether it was going on for a while.',
+        '<strong>Past:</strong> closed · was closing · had closed. <strong>Present:</strong> closes · is closing · has closed. <strong>Future:</strong> will close · is going to close.',
+        'Time words (<em>yesterday, right now, tomorrow</em>) help you choose the right verb form.',
+        'Varying the verb forms makes writing more precise and interesting. In <strong>direct speech</strong>, characters often use the present or future, even when the story is in the past.',
+      ],
+      patterns: [
+        {
+          id: 'time', name: 'Match the time', blurb: 'The time words tell you which verb form you need.',
+          slots: [
+            { part: 'time', opts: VF_TIMES.map(([t]) => o(t)) },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma follows the time words at the start.' })] },
+            { part: 'subject', opts: VF_SCENES.map((sc) => o(sc.subj)) },
+            { part: 'verb', label: 'verb form', opts: vfVerbs() },
+            { part: 'object', opts: VF_SCENES.map((sc) => o(sc.rest, { need: [sc.subj] })) },
+            stop('The time words and the verb form match.'),
+          ],
+        },
+        {
+          id: 'speech', name: 'Verb forms in speech', blurb: 'The story is in the past, but the character speaks in the present or future.',
+          slots: [
+            { part: 'mainclause', label: 'narration (past)', opts: [o('Sam stared at the dark clouds')] },
+            { part: 'punct', opts: [o('.')] },
+            { part: 'punct', label: 'open', opts: [o('“')] },
+            { part: 'speech', opts: [
+              o('A storm is coming', { note: '‘is coming’ is the present progressive – it is happening now.' }),
+              o('I will close the windows', { note: '‘will close’ is the future – it hasn’t happened yet.' }),
+              o('I have never seen clouds like these', { note: '‘have seen’ is the present perfect – it links the past to now.' }),
+            ] },
+            { part: 'punct', label: 'end of speech', opts: [o(','), o('.', bad('The sentence carries on after the speech, so use a comma inside the inverted commas.'))] },
+            { part: 'punct', label: 'close', opts: [o('”')] },
+            { part: 'reporting', opts: each(['said Sam', 'Sam muttered']) },
+            stop('The narration is in the past, but the speech uses a different verb form.'),
+          ],
+        },
+      ],
+      changes: [
+        change('Tomorrow morning, Grandma baked a chocolate cake.', 'Correct the verb form to match the time words.', [
+          ['time', 'Tomorrow morning'], ['punct', ','], ['subject', 'Grandma'],
+          ['verb', 'will bake', [['baked', '‘Tomorrow’ hasn’t happened yet – use a future form.'], ['is baking', 'That means it is happening right now. ‘Tomorrow’ needs a future form.']]],
+          ['object', 'a chocolate cake'], ['punct', '.'],
+        ]),
+        change('Before the storm arrived, Sam closes the windows.', 'Use the past perfect to show he did it first.', [
+          ['time', 'Before the storm arrived'], ['punct', ','], ['subject', 'Sam'],
+          ['verb', 'had closed', [['closes', 'That is the present tense. The story is in the past – use ‘had closed’.'], ['will close', 'That is the future. Use ‘had closed’ for something that happened before another past event.']]],
+          ['object', 'the windows'], ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'tobe', codes: '4Wg.08', title: 'The verb ‘to be’ and agreement', short: 'The verb ‘to be’', icon: '🧩',
+      teach: [
+        'The verb <strong>to be</strong> changes to agree with its subject.',
+        '<strong>Present:</strong> I <em>am</em> · he / she / it <em>is</em> · you / we / they <em>are</em>.',
+        '<strong>Past:</strong> I / he / she / it <em>was</em> · you / we / they <em>were</em>.',
+        '‘We was’ and ‘they was’ are not standard English – write ‘we were’ and ‘they were’.',
+        'With ‘there’, look at what comes next: <em>there is a spider</em> but <em>there are three spiders</em>.',
+      ],
+      patterns: [
+        {
+          id: 'present', name: 'Present: am, is, are', blurb: 'Make the verb agree with the subject.',
+          slots: [
+            { part: 'subject', opts: BE_SUBJ.map(([w]) => o(w)) },
+            { part: 'verb', opts: [beRule('am', ['I']), beRule('is', ['sg']), beRule('are', ['pl'])] },
+            { part: 'adjective', label: 'rest of the sentence', opts: [o('ready for the trip', { part: 'mainclause' }), o('very excited', { part: 'mainclause' }), o('in the playground', { part: 'prepphrase' })] },
+            stop('The subject and verb agree.'),
+          ],
+        },
+        {
+          id: 'past', name: 'Past: was, were', blurb: 'Was or were?',
+          slots: [
+            { part: 'subject', opts: BE_SUBJ.map(([w]) => o(w)) },
+            { part: 'verb', opts: [beRule('was', ['I', 'sg']), beRule('were', ['pl'])] },
+            { part: 'mainclause', label: 'rest of the sentence', opts: each(['late for school', 'tired after the long walk', 'amazed by the fireworks']) },
+            stop('The subject and verb agree.'),
+          ],
+        },
+        {
+          id: 'there', name: 'There is / there are', blurb: 'Look at what comes next: one thing or more than one?',
+          slots: [
+            { part: 'pronoun', opts: [o('There')] },
+            { part: 'verb', opts: each(['is', 'are', 'was', 'were']) },
+            { part: 'nounphrase', opts: [
+              o('a spider', { wrong: [wrongIf(['are', 'were'], '‘a spider’ is just one, so use ‘is’ or ‘was’.')] }),
+              o('three spiders', { wrong: [wrongIf(['is', 'was'], '‘three spiders’ is more than one, so use ‘are’ or ‘were’.')] }),
+              o('some milk', { note: '‘milk’ can’t be counted, so it takes ‘is’ or ‘was’.', wrong: [wrongIf(['are', 'were'], 'You can’t count milk, so use ‘is’ or ‘was’.')] }),
+              o('lots of people', { wrong: [wrongIf(['is', 'was'], '‘lots of people’ is more than one, so use ‘are’ or ‘were’.')] })] },
+            { part: 'prepphrase', opts: [o('in the bath', { need: ['a spider', 'three spiders'] }), o('in the fridge', { need: ['some milk'] }), o('at the beach', { need: ['lots of people'] })] },
+            stop('The verb agrees with what comes after it.'),
+          ],
+        },
+      ],
+      changes: [
+        change('We was late for school.', 'Correct it into standard English.', [
+          ['subject', 'We'], ['verb', 'were', [['was', '‘we was’ isn’t standard English. We → were.'], ['is', '‘is’ is the present tense, and doesn’t agree with ‘we’.']]],
+          ['mainclause', 'late for school'], ['punct', '.'],
+        ]),
+        change('There is three spiders in the bath.', 'Make the verb agree.', [
+          ['pronoun', 'There'], ['verb', 'are', [['is', '‘three spiders’ is more than one, so use ‘are’.']]],
+          ['nounphrase', 'three spiders'], ['prepphrase', 'in the bath'], ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'quantifiers', codes: '4Wg.09', title: 'Quantifiers: both, either, neither', short: 'Quantifiers', icon: '⚖️',
+      teach: [
+        '<strong>both … and</strong> – the two of them: <em>Both Sam and Ali are in the team.</em> (Use a plural verb.)',
+        '<strong>either … or</strong> – one or the other: <em>Either Mia or Leo is reading the poem.</em>',
+        '<strong>neither … nor</strong> – not one and not the other: <em>Neither the cat nor the dog was hungry.</em>',
+        'With either/or and neither/nor, the verb agrees with the noun closest to it – one person or thing takes <em>is / was</em>.',
+        '<strong>each</strong> and <strong>every</strong> go with a singular noun (<em>each child has</em>); <strong>all</strong> goes with a plural (<em>all the children have</em>).',
+      ],
+      patterns: [
+        {
+          id: 'pairs', name: 'Both, either, neither', blurb: 'Each quantifier has its own partner word.',
+          slots: [
+            { part: 'determiner', label: 'quantifier', opts: [o('Both', { note: 'Both … and – the two of them together.' }), o('Either', { note: 'Either … or – one or the other.' }), o('Neither', { note: 'Neither … nor – not one and not the other.' })] },
+            { part: 'nounphrase', opts: PAIRS.map(([a]) => o(a)) },
+            { part: 'conjc', label: 'partner word', opts: [
+              o('and', { wrong: [wrongIf(['Either'], '‘Either’ goes with ‘or’.'), wrongIf(['Neither'], '‘Neither’ goes with ‘nor’.')] }),
+              o('or', { wrong: [wrongIf(['Both'], '‘Both’ goes with ‘and’.'), wrongIf(['Neither'], '‘Neither’ goes with ‘nor’.')] }),
+              o('nor', { wrong: [wrongIf(['Both'], '‘Both’ goes with ‘and’.'), wrongIf(['Either'], '‘Either’ goes with ‘or’.')] }),
+            ] },
+            { part: 'nounphrase', opts: PAIRS.map(([a, b]) => o(b, { need: [a] })) },
+            { part: 'verb', opts: [
+              o('are', { wrong: [wrongIf(['Either', 'Neither'], 'With either/or and neither/nor, the verb agrees with the nearest noun – one person or thing, so use ‘is’.')] }),
+              o('is', { wrong: [wrongIf(['Both'], '‘Both’ means two, so use ‘are’.')] }),
+            ] },
+            { part: 'mainclause', label: 'rest of the sentence', opts: PAIRS.map(([a, , r]) => o(r, { need: [a] })) },
+            stop('The quantifier, its partner word and the verb all agree.'),
+          ],
+        },
+        {
+          id: 'each', name: 'Each, every, all', blurb: 'Singular or plural?',
+          slots: [
+            { part: 'determiner', label: 'quantifier', opts: each(['Each', 'Every', 'All the']) },
+            { part: 'noun', opts: [
+              o('child', { wrong: [wrongIf(['All the'], '‘All’ goes with a plural: all the children.')] }),
+              o('children', { wrong: [wrongIf(['Each', 'Every'], '‘Each’ and ‘every’ go with a singular noun: each child.')] }),
+            ] },
+            { part: 'verb', opts: [o('has', { wrong: [wrongIf(['children'], '‘children’ is plural, so use ‘have’.')] }), o('have', { wrong: [wrongIf(['child'], '‘child’ is just one, so use ‘has’.')] })] },
+            { part: 'nounphrase', opts: each(['a reading book', 'a part in the play', 'a turn on the computer']) },
+            stop('The quantifier, noun and verb all agree.'),
+          ],
+        },
+      ],
+      changes: [
+        change('Both Sam and Ali is in the team.', 'Make the verb agree.', [
+          ['determiner', 'Both'], ['nounphrase', 'Sam'], ['conjc', 'and'], ['nounphrase', 'Ali'],
+          ['verb', 'are', [['is', '‘Both’ means two people, so use ‘are’.']]],
+          ['mainclause', 'in the team'], ['punct', '.'],
+        ]),
+        change('Neither the cat or the dog was hungry.', 'Correct the partner word.', [
+          ['determiner', 'Neither'], ['nounphrase', 'the cat'],
+          ['conjc', 'nor', [['or', '‘Neither’ goes with ‘nor’. ‘Either’ goes with ‘or’.']]],
+          ['nounphrase', 'the dog'], ['verb', 'was'], ['adjective', 'hungry'], ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'lists4', codes: '4Ws.04', title: 'Bulleted and numbered lists', short: 'Lists', icon: '🔢',
+      teach: [
+        'Use a <strong>numbered list</strong> when the order matters, e.g. instructions. Each step starts with a <strong>command verb</strong>.',
+        'Use a <strong>bulleted list</strong> when the order doesn’t matter, e.g. things to pack. Introduce it with a colon.',
+        'Keep bullet points consistent – all in lower case with no full stops, or all as full sentences.',
+      ],
+      patterns: Y5.find((u) => u.id === 'lists5').patterns,
+      changes: Y5.find((u) => u.id === 'lists5').changes,
+    },
+    {
+      id: 'openings', codes: '4Wc.05', title: 'Story beginnings and endings', short: 'Beginnings and endings', icon: '📖',
+      teach: [
+        'There are lots of ways to <strong>begin</strong> a story: describe the <strong>setting</strong>, jump straight into <strong>action</strong>, start with <strong>dialogue</strong>, or ask the reader a <strong>question</strong>.',
+        'Try writing <strong>alternative beginnings</strong> for the same story, then choose the one that hooks the reader best.',
+        'Endings can be <strong>happy</strong> (the problem is solved), a <strong>cliffhanger</strong> (the reader wants to know more…) or a <strong>twist</strong> (a surprise!).',
+      ],
+      patterns: [
+        {
+          id: 'setting', name: 'Setting opener', blurb: 'Paint a picture of where the story happens.',
+          slots: [
+            { part: 'time', label: 'where', opts: STORY_OPENERS.setting.map(([p]) => o(p, { part: 'prepphrase' })) },
+            { part: 'punct', label: 'comma', opts: [o(',')] },
+            { part: 'nounphrase', opts: STORY_OPENERS.setting.map(([p, n]) => o(n, { need: [p] })) },
+            { part: 'verb', opts: STORY_OPENERS.setting.map(([p, , v]) => o(v, { need: [p] })) },
+            { part: 'prepphrase', opts: STORY_OPENERS.setting.map(([p, , , r]) => o(r, { need: [p] })) },
+            stop('The reader can picture the setting straight away.'),
+          ],
+        },
+        {
+          id: 'action', name: 'Action opener', blurb: 'Jump straight into the action!',
+          slots: [
+            { part: 'subject', opts: STORY_OPENERS.action.map(([s]) => o(s)) },
+            { part: 'verb', opts: STORY_OPENERS.action.map(([s, v]) => o(v, { need: [s], note: `‘${v}’ is a powerful action verb.` })) },
+            { part: 'prepphrase', opts: STORY_OPENERS.action.map(([s, , r]) => o(r, { need: [s] })) },
+            { part: 'punct', opts: [o('.'), o('!', { note: 'An exclamation mark adds drama.' })] },
+          ],
+        },
+        {
+          id: 'dialogue', name: 'Dialogue opener', blurb: 'Start with a character speaking.',
+          slots: [
+            { part: 'punct', label: 'open', opts: [o('“')] },
+            { part: 'speech', opts: [o('Run'), o('Where is everybody'), o('Don’t open that door')] },
+            { part: 'punct', label: 'end of speech', opts: [
+              o('!', { wrong: [wrongIf(['Where is everybody'], 'That’s a question – it needs a question mark.')] }),
+              o('?', { wrong: [wrongIf(['Run', 'Don’t open that door'], 'That isn’t a question – try an exclamation mark.')] }),
+            ] },
+            { part: 'punct', label: 'close', opts: [o('”')] },
+            { part: 'reporting', opts: [o('shouted Kai', { need: ['Run', 'Don’t open that door'] }), o('whispered Ella', { need: ['Where is everybody', 'Don’t open that door'] })] },
+            stop('The reader is dropped straight into the story.'),
+          ],
+        },
+        {
+          id: 'question', name: 'Question opener', blurb: 'Ask the reader a question to make them curious.',
+          slots: [
+            { part: 'mainclause', label: 'question to the reader', opts: each(['Have you ever heard a whisper in an empty room', 'Have you ever found a door that wasn’t there yesterday', 'What would you do if you met a real dragon']) },
+            { part: 'punct', opts: [o('?'), o('.', bad('You are asking the reader a question, so use a question mark.'))] },
+          ],
+        },
+        {
+          id: 'cliffhanger', name: 'Cliffhanger ending', blurb: 'Leave the reader desperate to know what happens next…',
+          slots: [
+            { part: 'mainclause', opts: each(['Slowly, the door began to open', 'Something cold touched Ella’s hand', 'The footsteps stopped right outside the tent']) },
+            { part: 'punct', opts: [o('…', { note: 'The ellipsis leaves the reader hanging.' }), o('.', { note: 'A full stop works too – but an ellipsis builds even more suspense.' })] },
+          ],
+        },
+        {
+          id: 'happy', name: 'Happy ending', blurb: 'Solve the problem and tie up the story.',
+          slots: [
+            { part: 'linker', opts: each(['At last', 'In the end', 'Finally']) },
+            { part: 'punct', label: 'comma', opts: [o(',')] },
+            { part: 'mainclause', opts: each(['Ella was safe at home with her family', 'the dragon and the villagers became friends', 'Kai found the treasure buried under the old oak tree']) },
+            stop('The problem is solved – a satisfying ending.'),
+          ],
+        },
+      ],
+      changes: [
+        change('Once upon a time, there was a girl called Zara.', 'Rewrite the beginning as an action opener.', [
+          ['subject', 'Zara'],
+          ['verb', 'sprinted', [['was', '‘was’ describes – it isn’t an action. Use a powerful action verb.'], ['lived', '‘lived’ is calm. An action opener needs a dramatic verb.']]],
+          ['prepphrase', 'across the slippery rooftops'],
+          ['punct', '!'],
+        ]),
+      ],
+    },
+    {
+      id: 'opinions', codes: '4Wc.06', title: 'Viewpoint: characters’ opinions', short: 'Characters’ opinions', icon: '💭',
+      teach: [
+        'A character’s <strong>opinion</strong> shows their <strong>viewpoint</strong> – how they see a setting or another character.',
+        'Use opinion verbs: <strong>thought, believed, felt, decided</strong>, often followed by <strong>that</strong>.',
+        'Give a <strong>reason</strong> with <strong>because</strong>, so the reader understands why they feel that way.',
+        'Different characters can have very different opinions about the same thing!',
+      ],
+      patterns: [
+        {
+          id: 'opinion', name: 'Opinion + reason', blurb: 'What does the character think, and why?',
+          slots: [
+            { part: 'propernoun', label: 'character', opts: OPINIONS.map(([c]) => o(c, c.startsWith('The') ? { part: 'nounphrase' } : {})) },
+            { part: 'verb', label: 'opinion verb', opts: each(['thought', 'believed', 'felt']) },
+            { part: 'conjs', opts: [o('that')] },
+            { part: 'subclause', label: 'opinion', opts: OPINIONS.map(([c, op]) => o(op, { need: [c] })) },
+            { part: 'conjs', opts: [o('because', { note: '‘because’ introduces the reason for the opinion.' }), o('but', { part: 'conjc', ...bad('‘but’ shows a contrast. To explain why they think this, use ‘because’.') })] },
+            { part: 'subclause', label: 'reason', opts: OPINIONS.map(([c, , r]) => o(r, { need: [c] })) },
+            stop('The reader knows what the character thinks – and why.'),
+          ],
+        },
+        {
+          id: 'two', name: 'Two viewpoints', blurb: 'Two characters, two very different opinions.',
+          slots: [
+            { part: 'nounphrase', opts: [o('The first little pig')] },
+            { part: 'verb', opts: [o('thought')] },
+            { part: 'conjs', opts: [o('that')] },
+            { part: 'subclause', opts: [o('the straw house was perfect')] },
+            { part: 'punct', label: 'comma', opts: [o(',')] },
+            { part: 'conjc', opts: [o('but', { note: '‘but’ shows that the next opinion is different.' }), o('so', bad('‘so’ shows a result. The second pig disagrees – use ‘but’.'))] },
+            { part: 'nounphrase', opts: [o('the third little pig')] },
+            { part: 'verb', opts: each(['believed', 'thought']) },
+            { part: 'conjs', opts: [o('that')] },
+            { part: 'subclause', opts: each(['it was far too flimsy', 'only bricks would keep the wolf out']) },
+            stop('Two characters see the same thing in different ways.'),
+          ],
+        },
+      ],
+      changes: [
+        change('The cottage was cosy.', 'Rewrite it as Goldilocks’s opinion, with a reason.', [
+          ['propernoun', 'Goldilocks'], ['verb', 'thought'], ['conjs', 'that'],
+          ['subclause', 'the cottage was cosy'],
+          ['conjs', 'because', [['but', '‘but’ shows a contrast. Give a reason with ‘because’.', 'conjc']]],
+          ['subclause', 'it smelled of warm porridge'], ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'playscript', codes: '4Wc.07', title: 'Writing a playscript', short: 'Playscripts', icon: '🎭',
+      teach: [
+        'In a playscript, the <strong>character’s name</strong> comes first, followed by a <strong>colon</strong>.',
+        'There are <strong>no inverted commas</strong> – just the words the character says.',
+        '<strong>Stage directions</strong> tell the actor how to say or do something. They go in <strong>brackets</strong> and are written in the <strong>present tense</strong>: (whispering), (stamps his feet).',
+        'Start a new line each time a different character speaks.',
+      ],
+      patterns: [
+        {
+          id: 'line', name: 'A line of the script', blurb: 'Name, colon, stage direction, spoken words.',
+          slots: [
+            { part: 'propernoun', label: 'character', opts: Object.keys(SCRIPT).map((c) => o(c)) },
+            { part: 'punct', opts: [o(':', { note: 'A colon follows the character’s name.' })] },
+            { part: 'punct', label: 'open', opts: [o('(')] },
+            { part: 'stagedir', opts: DIRECTIONS.map(([d, need]) => o(d, need ? { need } : {})).concat([
+              o('stamped his feet', { need: ['The Giant', 'Jack'], ...bad('Stage directions are written in the present tense: stamping his feet, or stamps his feet.') })]) },
+            { part: 'punct', label: 'close', opts: [o(')')] },
+            { part: 'speech', opts: merge(Object.entries(SCRIPT).flatMap(([c, lines]) => lines.flatMap(([l]) => [o(l, { need: [c] }), o(`“${l}`, { need: [c], ...bad('In a playscript, there are no inverted commas – just write the words.') })]))) },
+            { part: 'punct', opts: [
+              o('?', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p !== '?').map(([l]) => l), 'That isn’t a question.')] }),
+              o('.', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p === '?').map(([l]) => l), 'That’s a question – it needs a question mark.')] }),
+              o('!', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p === '?').map(([l]) => l), 'That’s a question – it needs a question mark.')] }),
+            ] },
+          ],
+        },
+        {
+          id: 'direction', name: 'A stage direction line', blurb: 'Tell the actors what happens – in brackets and the present tense.',
+          slots: [
+            { part: 'punct', label: 'open', opts: [o('(')] },
+            { part: 'propernoun', opts: [o('Jack'), o('The Giant', { part: 'nounphrase' })] },
+            { part: 'verb', opts: [
+              o('creeps', { need: ['Jack'] }), o('crept', { need: ['Jack'], ...bad('Stage directions are in the present tense: creeps.') }),
+              o('stomps', { need: ['The Giant'] }), o('stomped', { need: ['The Giant'], ...bad('Stage directions are in the present tense: stomps.') }),
+            ] },
+            { part: 'prepphrase', opts: [o('into the giant’s kitchen', { need: ['Jack'] }), o('across the room, sniffing the air', { need: ['The Giant'] })] },
+            { part: 'punct', opts: [o('.')] },
+            { part: 'punct', label: 'close', opts: [o(')')] },
+          ],
+        },
+      ],
+      changes: [
+        change('“Where am I?” whispered Jack.', 'Turn it into a line of a playscript.', [
+          ['propernoun', 'Jack'], ['punct', ':'], ['punct', '('],
+          ['stagedir', 'whispering', [['whispered', 'Stage directions are in the present tense: whispering.']]],
+          ['punct', ')'],
+          ['speech', 'Where am I', [['“Where am I', 'A playscript has no inverted commas.']]],
+          ['punct', '?'],
+        ]),
+      ],
+    },
+    {
+      id: 'profiles', codes: '4Wc.03', title: 'Character profiles', short: 'Character profiles', icon: '🧙',
+      teach: [
+        'A <strong>character profile</strong> helps you plan a character before you write the story.',
+        'Describe their <strong>appearance</strong> with expanded noun phrases: <em>a bushy grey beard and a patched eye</em>.',
+        'Describe their <strong>personality</strong> with adjectives – and give <strong>evidence</strong> with <em>because</em>: <em>Granny Flo is kind because she always shares her biscuits.</em>',
+      ],
+      patterns: [
+        {
+          id: 'looks', name: 'Appearance', blurb: 'What does the character look like?',
+          slots: [
+            { part: 'propernoun', label: 'character', opts: PROFILES.map(([c]) => o(c)) },
+            { part: 'verb', opts: [o('has')] },
+            { part: 'nounphrase', label: 'appearance', opts: PROFILES.map(([c, a]) => o(a, { need: [c] })) },
+            stop('The reader can picture the character.'),
+          ],
+        },
+        {
+          id: 'personality', name: 'Personality + evidence', blurb: 'What are they like – and how do we know?',
+          slots: [
+            { part: 'propernoun', label: 'character', opts: PROFILES.map(([c]) => o(c)) },
+            { part: 'verb', opts: [o('is')] },
+            { part: 'adjective', label: 'personality', opts: PROFILES.map(([c, , p]) => o(p, { need: [c] })) },
+            { part: 'conjs', opts: [o('because', { note: '‘because’ gives the evidence.' })] },
+            { part: 'subclause', label: 'evidence', opts: PROFILES.map(([c, , , e]) => o(e, { need: [c] })) },
+            stop('A personality trait with evidence – a great character profile.'),
+          ],
+        },
+      ],
+      changes: [
+        change('Granny Flo is kind.', 'Add evidence using ‘because’.', [
+          ['propernoun', 'Granny Flo'], ['verb', 'is'], ['adjective', 'kind'],
+          ['conjs', 'because', [['but', '‘but’ shows a contrast. You need a reason – use ‘because’.', 'conjc']]],
+          ['subclause', 'she always shares her biscuits with everyone'], ['punct', '.'],
+        ]),
+      ],
+    },
+  ];
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
     { id: 'y1', name: 'Year 1', icon: '🐣', units: null },
     { id: 'y2', name: 'Year 2', icon: '🚀', units: Y2 },
     { id: 'y3', name: 'Year 3', icon: '⭐', units: null },
-    { id: 'y4', name: 'Year 4', icon: '🌍', units: null },
+    { id: 'y4', name: 'Year 4', icon: '🌍', units: Y4 },
     { id: 'y5', name: 'Year 5', icon: '🔭', units: Y5 },
     { id: 'y6', name: 'Year 6', icon: '🎓', units: Y6 },
   ];
