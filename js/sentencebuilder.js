@@ -718,6 +718,96 @@
   ];
   const capFull = (s) => s.charAt(0).toUpperCase() + s.slice(1) + '.';
 
+  // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
+  // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
+  const FANBOYS_EX = [
+    ['We wrapped up warmly,', 'for', 'the wind was bitter'],
+    ['The wind howled', 'and', 'the rain lashed against the windows'],
+    ['Tom did not like the dark,', 'nor', 'did he like the strange noises'],
+    ['The path was steep', 'but', 'we kept climbing'],
+    ['We could wait for help', 'or', 'we could find our own way out'],
+    ['The house looked empty,', 'yet', 'a light glowed in the attic window'],
+    ['It was getting dark', 'so', 'we headed home'],
+    ['The path was steep', 'so', 'we took our time'],
+    ['It was getting dark', 'and', 'the wind grew stronger'],
+    ['It was getting dark', 'but', 'we still had miles to go'],
+  ];
+  const FANBOYS_DOES = {
+    for: 'gives a reason (it sounds quite formal, and has a comma before it)', and: 'adds another idea', nor: 'adds another ‘not’ idea – the words after it swap round (nor did he…)',
+    but: 'shows a contrast', or: 'gives a choice', yet: 'shows a surprising contrast', so: 'shows a result',
+  };
+  const FANBOYS_COLOURS = { for: ['#E8590C', '#FFE8CC'], and: ['#F08C00', '#FFF3BF'], nor: ['#E0B400', '#FFF9DB'], but: ['#2F9E44', '#EBFBEE'], or: ['#1C7ED6', '#E7F5FF'], yet: ['#7048E8', '#F3F0FF'], so: ['#D6336C', '#FFF0F6'] };
+  // subordinating conjunctions (complex sentences): [conjunction, 'first' or 'end', subordinate clause, main clause]
+  const AWHITEBUS_EX = [
+    ['although', 'first', 'the rain was heavy', 'the match continued'],
+    ['after', 'first', 'the bell rang', 'everyone rushed outside'],
+    ['as', 'first', 'the wind howled through the trees', 'Ella crept towards the cabin'],
+    ['when', 'first', 'the volcano erupted', 'the villagers fled to the hills'],
+    ['whenever', 'first', 'it snows', 'we build an enormous snowman'],
+    ['whatever', 'first', 'happens', 'stay close to the path'],
+    ['whether', 'first', 'it rains or shines', 'the race will go ahead'],
+    ['whereas', 'end', 'tortoises are built for protection', 'Cheetahs are built for speed,'],
+    ['if', 'first', 'you listen carefully', 'you can hear the sea'],
+    ['in order that', 'end', 'the princess could sleep safely', 'The knight stood guard all night'],
+    ['in case', 'end', 'it rains', 'Take an umbrella'],
+    ['though', 'first', 'he was exhausted', 'Sam finished the race'],
+    ['till', 'end', 'the sun went down', 'We waited by the gate'],
+    ['that', 'end', 'something was wrong', 'Mia knew'],
+    ['even though', 'first', 'the sea was rough', 'the lifeboat crew set off'],
+    ['even if', 'first', 'it snows', 'the school will stay open'],
+    ['because', 'end', 'the storm was too dangerous', 'The children stayed inside'],
+    ['before', 'first', 'the sun rose', 'the explorers packed up their camp'],
+    ['until', 'end', 'the hens were asleep', 'The fox waited silently'],
+    ['unless', 'first', 'we hurry', 'we will miss the boat'],
+    ['since', 'first', 'the bridge had collapsed', 'the villagers had to take the long way round'],
+  ];
+  const AWHITEBUS_DOES = {
+    although: 'shows a contrast', after: 'tells us when (afterwards)', as: 'tells us when (at the same time), or gives a reason',
+    when: 'tells us when', whenever: 'means ‘every time that’', whatever: 'means ‘no matter what’', whether: 'shows two possibilities', whereas: 'compares two different things',
+    if: 'shows a condition – what needs to happen first', 'in order that': 'gives a purpose', 'in case': 'prepares for something that might happen',
+    though: 'shows a contrast', till: 'means ‘until’ (it is a little less formal)', that: 'introduces what someone knows, thinks or says',
+    'even though': 'shows a strong contrast', 'even if': 'means ‘whether or not’', because: 'gives a reason', before: 'tells us when (earlier)',
+    until: 'tells us up to what time', unless: 'means ‘if not’', since: 'gives a reason, or tells us from what time',
+  };
+  const AWHITEBUS_GROUPS = [['A', ['although', 'after', 'as']], ['WH', ['when', 'whenever', 'whatever', 'whether', 'whereas']], ['I', ['if', 'in order that', 'in case']], ['T', ['though', 'till', 'that']], ['E', ['even though', 'even if']], ['B', ['because', 'before']], ['U', ['until', 'unless']], ['S', ['since']]];
+  const capFirst = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  function awhitebusSentence([c, order, sub, main]) {
+    return order === 'first' ? `${capFirst(c)} ${sub}, ${main}.` : `${main} ${c} ${sub}.`;
+  }
+  function fanboysSentence([a, c, b]) { return `${a} ${c} ${b}.`; }
+  const CONJ_TYPES = {
+    fanboys: Object.fromEntries(Object.keys(FANBOYS_DOES).map((w) => [w, { label: w.charAt(0).toUpperCase(), does: FANBOYS_DOES[w], colour: FANBOYS_COLOURS[w][0], soft: FANBOYS_COLOURS[w][1], words: [w] }])),
+    awhitebus: Object.fromEntries(AWHITEBUS_GROUPS.map(([l, ws], i) => [l, { label: l, does: '', colour: ['#AE3EC9', '#9C36B5', '#862E9C', '#7048E8', '#5F3DC4', '#6741D9', '#7950F2', '#845EF7'][i], soft: '#F8F0FC', words: ws }])),
+  };
+  const FANBOYS_PATTERN = {
+    id: 'compound', name: 'Compound (FANBOYS)', blurb: 'Two main clauses joined by a co-ordinating conjunction: for, and, nor, but, or, yet, so.',
+    slots: [
+      { part: 'mainclause', opts: merge(FANBOYS_EX.map(([a]) => o(a))) },
+      { part: 'conjc', opts: merge(FANBOYS_EX.map(([a, c]) => o(c, { need: [a], note: `‘${c}’ ${FANBOYS_DOES[c]}.` }))) },
+      { part: 'mainclause', opts: merge(FANBOYS_EX.map(([a, c, b]) => o(b, { need: [`${a}&${c}`] }))) },
+      stop('Two main clauses of equal importance, joined together – a compound sentence.'),
+    ],
+  };
+  const AWHITEBUS_FIRST = {
+    id: 'complex', name: 'Complex: subordinate clause first', blurb: 'Start with a subordinating conjunction from A WHITE BUS, then put a comma before the main clause.',
+    slots: [
+      { part: 'conjs', opts: AWHITEBUS_EX.filter((e) => e[1] === 'first').map(([c]) => o(capFirst(c), { note: `‘${c}’ ${AWHITEBUS_DOES[c]}.` })) },
+      { part: 'subclause', opts: merge(AWHITEBUS_EX.filter((e) => e[1] === 'first').map(([c, , sub]) => o(sub, { need: [capFirst(c)] }))) },
+      { part: 'punct', label: 'comma', opts: [o(',', { note: 'When the subordinate clause comes first, a comma separates it from the main clause.' }), o('.', bad('The subordinate clause can’t stand on its own – use a comma and carry on with the main clause.'))] },
+      { part: 'mainclause', opts: merge(AWHITEBUS_EX.filter((e) => e[1] === 'first').map(([c, , sub, main]) => o(main, { need: [`${capFirst(c)}&${sub}`] }))) },
+      stop('Subordinate clause + main clause = a complex sentence.'),
+    ],
+  };
+  const AWHITEBUS_END = {
+    id: 'complex-end', name: 'Complex: main clause first', blurb: 'Start with the main clause, then add a subordinate clause with an A WHITE BUS conjunction.',
+    slots: [
+      { part: 'mainclause', opts: AWHITEBUS_EX.filter((e) => e[1] === 'end').map(([, , , main]) => o(main)) },
+      { part: 'conjs', opts: merge(AWHITEBUS_EX.filter((e) => e[1] === 'end').map(([c, , , main]) => o(c, { need: [main], note: `‘${c}’ ${AWHITEBUS_DOES[c]}.` }))) },
+      { part: 'subclause', opts: merge(AWHITEBUS_EX.filter((e) => e[1] === 'end').map(([c, , sub, main]) => o(sub, { need: [`${main}&${c}`] }))) },
+      stop('Main clause + subordinate clause = a complex sentence. No comma is usually needed when the main clause comes first.'),
+    ],
+  };
+
   const Y6 = [
     {
       id: 'parenthesis', codes: '6Wg.01', title: 'Parenthesis: commas, dashes and brackets', short: 'Parenthesis', icon: '🫧',
@@ -1013,11 +1103,12 @@
       ],
     },
     {
-      id: 'effect', codes: '6Wg.04', title: 'Simple, compound and complex sentences for effect', short: 'Sentences for effect', icon: '🎭',
+      id: 'effect', codes: '6Wg.04', title: 'Simple, compound and complex sentences for effect', short: 'Sentences for effect', icon: '🎭', mats: ['fanboys', 'awhitebus'],
       teach: [
         'A <strong>simple</strong> sentence has one main clause. Short simple sentences create <strong>tension, surprise or impact</strong>: <em>Nobody moved.</em>',
-        'A <strong>compound</strong> sentence joins two main clauses with a co-ordinating conjunction (and, but, or, so, yet). It links ideas of equal importance.',
-        'A <strong>complex</strong> sentence has a main clause and a subordinate clause (although, as, because, while…). It adds detail and shows how ideas connect.',
+        'A <strong>compound</strong> sentence joins two main clauses with a co-ordinating conjunction. Remember them with <strong>FANBOYS</strong>: for, and, nor, but, or, yet, so. It links ideas of equal importance.',
+        'A <strong>complex</strong> sentence has a main clause and a subordinate clause. Remember the subordinating conjunctions with <strong>A WHITE BUS</strong>: although, after, as · when, whenever, whatever, whether, whereas · if, in order that, in case · though, till, that · even though, even if · because, before · until, unless · since.',
+        'If the subordinate clause comes <strong>first</strong>, put a comma after it: <em>Although the rain was heavy, the match continued.</em>',
         'Good writers <strong>vary</strong> their sentences. A long complex sentence followed by a short simple one is very powerful.',
       ],
       patterns: [
@@ -1029,31 +1120,9 @@
             stop('Short and sharp – the reader feels the tension.'),
           ],
         },
-        {
-          id: 'compound', name: 'Compound', blurb: 'Two main clauses joined by and, but, or, so or yet.',
-          slots: [
-            { part: 'mainclause', opts: each(['The path was steep', 'It was getting dark', 'We could wait for help']) },
-            { part: 'conjc', opts: [
-              o('but', { need: ['The path was steep'], note: '‘but’ shows a contrast.' }), o('yet', { need: ['The path was steep'], note: '‘yet’ shows a surprising contrast.' }),
-              o('so', { need: ['The path was steep', 'It was getting dark'], note: '‘so’ shows a result.' }), o('and', { need: ['It was getting dark'], note: '‘and’ adds another idea.' }),
-              o('or', { need: ['We could wait for help'], note: '‘or’ gives a choice.' })] },
-            { part: 'mainclause', opts: [
-              o('we kept climbing', { need: ['The path was steep&but'] }), o('nobody complained', { need: ['The path was steep&yet'] }), o('we took our time', { need: ['The path was steep&so'] }),
-              o('the wind grew stronger', { need: ['It was getting dark&and'] }), o('we headed home', { need: ['It was getting dark&so'] }),
-              o('we could find our own way out', { need: ['We could wait for help&or'] })] },
-            stop('Two equally important ideas, joined together.'),
-          ],
-        },
-        {
-          id: 'complex', name: 'Complex', blurb: 'A subordinate clause adds detail to the main clause.',
-          slots: [
-            { part: 'conjs', opts: [o('Although', { note: '‘Although’ shows a contrast.' }), o('As', { note: '‘As’ shows two things happening at the same time.' }), o('Because', { note: '‘Because’ gives a reason.' }), o('While', { note: '‘While’ shows two things happening at once.' })] },
-            { part: 'subclause', opts: [o('the rain was heavy', { need: ['Although'] }), o('the wind howled through the trees', { need: ['As'] }), o('the bridge had collapsed', { need: ['Because'] }), o('the others slept', { need: ['While'] })] },
-            { part: 'punct', label: 'comma', opts: [o(',', { note: 'The subordinate clause comes first, so a comma separates it from the main clause.' }), o('.', bad('The subordinate clause can’t stand on its own – use a comma and carry on.'))] },
-            { part: 'mainclause', opts: [o('the match continued', { need: ['the rain was heavy'] }), o('Ella crept towards the cabin', { need: ['the wind howled through the trees'] }), o('we had to find another way', { need: ['the bridge had collapsed'] }), o('Sam kept watch', { need: ['the others slept'] })] },
-            stop('One main clause plus one subordinate clause = a complex sentence.'),
-          ],
-        },
+        FANBOYS_PATTERN,
+        AWHITEBUS_FIRST,
+        AWHITEBUS_END,
         {
           id: 'mix', name: 'Long, then short', blurb: 'A long complex sentence followed by a short simple sentence for impact.',
           slots: [
@@ -2589,7 +2658,19 @@
   ];
 
   // the word mats shown at the top of some units
+  const FANBOYS_SENT = Object.fromEntries(Object.keys(FANBOYS_DOES).map((w) => [w, fanboysSentence(FANBOYS_EX.find((e) => e[1] === w))]));
+  const AWHITEBUS_SENT = Object.fromEntries(AWHITEBUS_EX.map((e) => [e[0], awhitebusSentence(e)]));
   const MATS = {
+    fanboys: {
+      title: '🔗 FANBOYS – co-ordinating conjunctions', intro: 'These join two main clauses to make a compound sentence. Tap a word to see it in a sentence.',
+      types: CONJ_TYPES.fanboys, order: Object.keys(FANBOYS_DOES), example: (w) => FANBOYS_SENT[w] || '', letters: true,
+      patternId: () => 'compound', what: () => 'a co-ordinating conjunction', wordDoes: (w) => FANBOYS_DOES[w],
+    },
+    awhitebus: {
+      title: '🚌 A WHITE BUS – subordinating conjunctions', intro: 'These start a subordinate clause to make a complex sentence. Tap a word to see it in a sentence.',
+      types: CONJ_TYPES.awhitebus, order: AWHITEBUS_GROUPS.map(([l]) => l), example: (w) => AWHITEBUS_SENT[w] || '', letters: true,
+      patternId: (k, w) => ((AWHITEBUS_EX.find((e) => e[0] === w) || [])[1] === 'end' ? 'complex-end' : 'complex'), what: () => 'a subordinating conjunction', wordDoes: (w) => AWHITEBUS_DOES[w],
+    },
     cohesion: {
       title: '📚 Adverbials for cohesion', intro: 'Adverbials link ideas within and across paragraphs. Tap any adverbial to see it in a sentence.',
       types: COHESION, order: COHESION_ORDER, example: cohesionExample, patternId: (k) => k, what: (l) => `${/^[aeiou]/.test(l) ? 'an' : 'a'} ${l} adverbial`,
@@ -2599,6 +2680,11 @@
       types: FRONTED, order: FRONTED_ORDER, example: (w) => matExample(FRONTED, FRONTED_ORDER, FRONTED_EXTRA, w), patternId: (k) => 'fa-' + k, what: (l) => `a fronted adverbial of ${l}`,
     },
   };
+
+  // simple, compound and complex sentences are taught in Years 4 and 5 too
+  const EFFECT6 = Y6.find((u) => u.id === 'effect');
+  Y5.push(Object.assign({}, EFFECT6, { codes: '5Wg.04', title: 'Simple, compound and complex sentences' }));
+  Y4.push(Object.assign({}, EFFECT6, { codes: '4Wg.05', title: 'Simple, compound and complex sentences' }));
 
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },

@@ -1113,3 +1113,12 @@ button.sb-tile:active { transform: translateY(1px); }
 .mat-grid.five { grid-template-columns: repeat(5, 1fr); }
 @media (max-width: 1000px) { .mat-grid.five { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .mat-grid.five { grid-template-columns: 1fr; } }
+
+/* FANBOYS / A WHITE BUS posters: one column per letter */
+.mat-grid.letters { grid-template-columns: repeat(var(--n), 1fr); gap: 6px; }
+.mat-grid.letters .mat-box { border-left: 0; border-top: 6px solid var(--mc); padding: 6px 6px 10px; text-align: center; }
+.mat-grid.letters .mat-box h3 { font-size: 30px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+.mat-grid.letters .mat-words { justify-content: center; }
+.mat-grid.letters .mat-word { font-size: 15px; }
+@media (max-width: 1000px) { .mat-grid.letters { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 520px) { .mat-grid.letters { grid-template-columns: repeat(2, 1fr); } }
