@@ -430,7 +430,7 @@
             { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma after the time words at the start helps the reader.' })] },
             { part: 'propernoun', opts: each(['Ben', 'Aisha', 'Grandma', 'Mr Lee']) },
             { part: 'verb', opts: [].concat(tensePair('walks', 'walked'), tensePair('plays', 'played'), tensePair('eats', 'ate'), tensePair('goes', 'went'), tensePair('swims', 'swam')) },
-            { part: 'prepphrase', label: 'what or where', opts: [
+            { part: 'prepphrase', label: 'rest of the sentence', opts: [
               o('to school', { need: ['walks', 'walked'] }), o('to the park', { need: ['walks', 'walked', 'goes', 'went'] }),
               o('football', { part: 'noun', need: ['plays', 'played'] }), o('in the garden', { need: ['plays', 'played', 'eats', 'ate'] }),
               o('an apple', { part: 'nounphrase', need: ['eats', 'ate'] }), o('to the shops', { need: ['goes', 'went'] }),
@@ -1382,7 +1382,8 @@
     const slot = pattern.slots[i];
     const before = chosen.slice(0, i);
     const used = slot.unique ? new Set(before.filter(Boolean).map((c) => c.w)) : new Set();
-    const shown = slot.opts.filter((op) => fits(op, before) && !used.has(op.w));
+    const own = before.some((c) => c && c.own);
+    const shown = slot.opts.filter((op) => (own || fits(op, before)) && !used.has(op.w));
     return { shown, hidden: slot.opts.length - shown.length };
   }
 
@@ -1463,5 +1464,135 @@
     return y && y.units ? y.units.find((u) => u.id === unitId) || null : null;
   }
 
-  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit };
+  // ------------------------------------------------------------------ checking a student's own words
+  const LIST = (s) => new Set(s.split('|'));
+  const CONJC = LIST('and|but|or|so|yet|nor|for');
+  const CONJS = LIST('when|if|that|because|although|though|while|whilst|as|since|until|unless|before|after|whereas|whenever|once|whether|as soon as|even though|so that|by the time');
+  const RELPRON = LIST('who|which|whose|where|when|that|whom');
+  const QWORD = LIST('who|what|where|when|why|how|which|whose');
+  const AUX = LIST('am|is|are|was|were|be|been|being|have|has|had|do|does|did|will|would|can|could|shall|should|may|might|must');
+  const SPEECH_VERBS = LIST('said|says|asked|asks|whispered|shouted|replied|explained|called|cried|yelled|muttered|answered|added|exclaimed|screamed|sighed|laughed|giggled|demanded|wondered|suggested|announced|begged|ordered|insisted|mumbled|murmured|groaned|complained|snapped|stammered|stuttered|grumbled|hissed|roared|bellowed|gasped|sobbed|pleaded|boasted|joked|agreed|argued|admitted|warned|promised|declared|whimpered|chuckled|enquired|inquired|responded|remarked|commented|told');
+  const LINK_WORDS = LIST('however|on the other hand|nevertheless|nonetheless|furthermore|in addition|moreover|additionally|as a result|consequently|therefore|thus|meanwhile|finally|firstly|secondly|thirdly|lastly|in conclusion|despite this|similarly|likewise|for example|for instance|instead|otherwise|besides|later|afterwards|eventually|then|next|in contrast|on the contrary|as well as this|in fact|of course|overall|to sum up|after that|soon');
+  const PREPS = LIST('in|on|under|over|near|beside|behind|between|through|across|along|around|at|by|from|into|onto|towards|to|with|without|inside|outside|above|below|beneath|after|before|during|since|until|than|up|down|off|past|against|among|amongst|beyond|within|throughout|upon|like|about|for|of');
+  const TIME_RE = /^(yesterday|today|tomorrow|tonight|now|then|later|soon|recently|suddenly|meanwhile|finally|eventually|earlier|every|each|last|next|on|in|at|during|after|before|once|long|many|several|a few|one|two|three|four|five|that|this|the next|the following)\b|\b(ago|earlier|later|before|after|afterwards|day|days|week|weeks|month|months|year|years|morning|night|evening|afternoon|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?$/i;
+  const NOT_CAP = (w) => /^(I|I['’]m|I['’]ve|I['’]ll|I['’]d)$/.test(w);
+
+  /**
+   * Check words a student typed for a slot. G is the grammar module (to tag the words in context).
+   * Returns { ok, msg, part } – when ok is false, msg says why (and the student can still choose to use it).
+   */
+  function checkOwn(pattern, i, typed, chosen, G) {
+    const slot = pattern.slots[i];
+    const part = slot.part;
+    let w = String(typed || '').replace(/\s+/g, ' ').trim();
+    if (!w) return { ok: false, msg: 'Type something first!' };
+    const P = PARTS[part] || {};
+    const name = P.name || part;
+    const an = (x) => (/^[aeiou]/i.test(x) ? 'an' : 'a');
+    const aName = (x) => (/[^s]s$/.test(x) ? x : `${an(x)} ${x}`);   // 'spoken words', not 'a spoken words'
+    if (/[.!?;:,]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave off the punctuation at the end – it has its own circle in the sentence.' };
+    if (/^[“"‘'(]|[”"’')]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave out the inverted commas or brackets – they have their own circles.' };
+    const lower = w.toLowerCase();
+    const before = chosen.slice(0, i).filter(Boolean);
+    // tag the words in the context of the sentence so far
+    let toks = [];
+    try {
+      const sofar = text(before, null);
+      const ctx = (sofar && !/[.!?:;]$/.test(sofar) ? sofar + ' ' : '') + w;
+      const all = G.analyse(ctx).tokens;
+      const n = G.analyse(w).tokens.length;
+      toks = all.slice(all.length - n);
+    } catch (e) { toks = []; }
+    const cls = (c) => toks.some((t) => t.cls === c);
+    const words = lower.split(' ');
+    const one = words.length === 1;
+
+    // capital letters
+    if (pattern.layout !== 'bullets' && /[a-z]/i.test(w[0])) {
+      const prev = before[before.length - 1];
+      const prev2 = before[before.length - 2];
+      const starts = !prev || /^[.!?]$/.test(prev.w) || (prev.w === '“' && !(prev2 && prev2.w === ','));
+      // is the first word really a name? (check how it is tagged in lower case)
+      let name1 = false;
+      try {
+        const lw = w.split(' ')[0].toLowerCase();
+        const lt = G.analyse('the ' + lw).tokens[1];
+        name1 = toks[0] && toks[0].cls === 'propernoun' && !(lt && ['verb', 'adjective', 'adverb', 'determiner', 'pronoun', 'preposition', 'conjunction'].includes(lt.cls)) && !SPEECH_VERBS.has(lw) && !CONJS.has(lw) && !CONJC.has(lw);
+      } catch (e) { name1 = false; }
+      if (starts && /[a-z]/.test(w[0])) return { ok: false, msg: prev && prev.w === '“' ? 'Speech starts with a capital letter.' : 'This starts the sentence, so it needs a capital letter.' };
+      if (!starts && /[A-Z]/.test(w[0]) && !name1 && !NOT_CAP(w.split(' ')[0]) && !['propernoun'].includes(part)) {
+        return { ok: false, msg: prev && prev.w === '“' ? 'The speech is carrying on in the same sentence, so it doesn’t need a capital letter.' : 'This isn’t the start of the sentence, so it doesn’t need a capital letter (unless it’s a name).' };
+      }
+    }
+
+    const verbs = toks.filter((t) => t.cls === 'verb');
+    const hasSubject = cls('noun') || cls('propernoun') || cls('pronoun');
+    let bad = null;
+    switch (part) {
+      case 'noun': if (!one) bad = 'Just one word here – a noun.'; else if (!cls('noun') && !cls('propernoun')) bad = `‘${w}’ doesn’t look like a noun here. A noun names a person, animal, place or thing.`; break;
+      case 'propernoun': if (!/^[A-Z]/.test(w)) bad = 'A proper noun starts with a capital letter.'; break;
+      case 'adjective': case 'adverb': case 'pronoun': case 'determiner': {
+        // an adjective is easier to recognise in front of a noun
+        let isAdj = false;
+        if (part === 'adjective' && one) {
+          try { isAdj = G.analyse(`the ${lower} thing`).tokens[1].cls === 'adjective'; } catch (e) { isAdj = false; }
+          isAdj = isAdj || (/(ous|ful|ic|al|ive|less|able|ible|ish|ant|ent|y|ed|ing)$/.test(lower) && !/ly$/.test(lower) && !cls('verb'));
+        }
+        if (!one && !(part === 'adverb' && words.length <= 3)) bad = `Just one word here – ${an(name)} ${name}.`;
+        else if (!isAdj && !cls(part) && !(part === 'determiner' && /^(the|a|an|my|your|his|her|its|our|their|this|that|these|those|some|every|each|no|few|fewer|less|many|much|several|all|both|one|two|three)$/.test(lower))) bad = `‘${w}’ doesn’t look like ${an(name)} ${name} here. ${P.explain || ''}`;
+        break;
+      }
+      case 'verb':
+        if (words.length > 3) bad = 'Just the verb here, please.';
+        else if (!cls('verb') && !cls('noun')) bad = `‘${w}’ doesn’t look like a verb. ${P.explain}`;
+        else if (/-ing/.test(slot.label || '') && !/ing$/.test(lower)) bad = 'This needs a verb ending in -ing.';
+        break;
+      case 'aux': if (!AUX.has(lower)) bad = 'A helping verb is a word like is, are, was, were, has, had, did or will.'; break;
+      case 'conjc': if (!CONJC.has(lower)) bad = 'A co-ordinating conjunction is one of: and, but, or, so, yet (or nor, for).'; break;
+      case 'conjs': if (!CONJS.has(lower)) bad = 'A subordinating conjunction is a word like when, if, because, although, while, until or after.'; break;
+      case 'relpron': if (!RELPRON.has(lower)) bad = 'A relative pronoun is one of: who, which, whose, where, when, that.'; break;
+      case 'qword': if (!QWORD.has(lower)) bad = 'A question word is one of: who, what, where, when, why, how.'; break;
+      case 'starter': if (!/^(what|how)$/.test(lower)) bad = 'In Year 2, an exclamation sentence starts with ‘What’ or ‘How’.'; break;
+      case 'linker': if (!LINK_WORDS.has(lower)) bad = 'Try a linking word or phrase such as However, Furthermore, As a result or On the other hand.'; break;
+      case 'time': if (!TIME_RE.test(lower) && !cls('adverb')) bad = 'Time words tell us when, e.g. yesterday, every day, last week, three years earlier.'; break;
+      case 'nounphrase': case 'subject': case 'object':
+        if (!hasSubject) bad = `A ${name} needs a noun at its heart, e.g. the shiny robot.`;
+        else if (verbs.length && !toks.every((t) => t.cls !== 'verb' || /ing$|ed$/.test(t.text.toLowerCase())) && words.length > 1) bad = `That looks like a whole clause (it has a verb). Here we just need ${aName(name)} – a group of words about a noun.`;
+        break;
+      case 'prepphrase': if (!PREPS.has(words[0]) && !/^(than|to)$/.test(words[0])) bad = 'A preposition phrase starts with a preposition, e.g. in the park, under the bridge, to school.'; break;
+      case 'parenthesis': if (words.length > 12) bad = 'Keep the parenthesis short – it is a little bit of extra information.'; break;
+      case 'speech': break;
+      case 'reporting':
+        if (!words.some((x) => SPEECH_VERBS.has(x))) bad = 'A reporting clause needs a verb that tells us how it was said, e.g. said, asked, whispered, shouted.';
+        else if (!hasSubject && words.length < 2) bad = 'Say who spoke, e.g. whispered Maya or the captain asked.';
+        break;
+      case 'mainclause': case 'subclause': case 'relclause': {
+        const conjFirst = CONJS.has(words[0]) || CONJS.has(words.slice(0, 2).join(' '));
+        const needSubject = part !== 'relclause' && !/end of|rest/.test(slot.label || '');
+        if (!verbs.length) bad = `A clause needs a verb. I can’t find one in ‘${w}’.`;
+        else if (needSubject && !hasSubject) bad = 'A clause needs a subject (who or what) as well as a verb.';
+        else if (part === 'mainclause' && conjFirst && !RELPRON.has(words[0])) bad = `That starts with ‘${words[0]}’, so it is a subordinate clause and can’t stand on its own. Write a main clause here.`;
+        break;
+      }
+      default: break;
+    }
+    if (bad) return { ok: false, msg: bad };
+    // a/an, is/are, tense and bullet-point rules, as for the suggestions
+    const own = { w, part: undefined, own: true };
+    if (/^(is|was)$/i.test(w)) own.num = 1;
+    if (/^(are|were)$/i.test(w)) own.num = 2;
+    const tensed = before.find((c) => c.tense);
+    if (tensed && part === 'verb' && verbs.length) {
+      const past = verbs.some((t) => t.tags && (t.tags.has ? t.tags.has('PastTense') : false));
+      const present = verbs.some((t) => t.tags && (t.tags.has ? t.tags.has('PresentTense') : false));
+      if (tensed.tense === 'past' && present && !past) return { ok: false, msg: `‘${tensed.w}’ tells us this already happened, so the verb needs to be in the past tense.` };
+      if (tensed.tense === 'present' && past && !present) return { ok: false, msg: `‘${tensed.w}’ tells us this happens again and again, so the verb needs to be in the present tense.` };
+    }
+    if (pattern.layout === 'bullets') own.style = /^[A-Z].*\.$/.test(typed.trim()) ? 'sentence' : 'lower';
+    const why = problem(pattern, i, own, chosen);
+    if (why) return { ok: false, msg: why };
+    return { ok: true, msg: `Great – ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
+  }
+
+  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn };
 });
