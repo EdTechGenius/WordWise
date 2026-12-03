@@ -1400,6 +1400,18 @@
     { subj: 'Your idea', more: 'better', most: 'best', wrongs: [['gooder', '‘good’ is irregular: good → better → best.'], ['more good', '‘good’ is irregular: good → better → best.']], than: 'mine' },
   ];
 
+  const MODAL_SCALE = [
+    ['might', 'It is possible, but not very likely.', 'It might snow tomorrow.'],
+    ['may', 'It is possible. (May can also ask for permission: May I go out?)', 'We may go to the park later.'],
+    ['could', 'It is possible – it could happen.', 'The bus could be late today.'],
+    ['can', 'It is possible, or someone is able to do it.', 'Anyone can join the chess club.'],
+    ['should', 'It is likely, or it is good advice.', 'You should wear a coat – it’s freezing!'],
+    ['would', 'It would happen, if something else happened too.', 'I would help you if I had more time.'],
+    ['will', 'It is certain to happen.', 'The sun will rise tomorrow morning.'],
+    ['must', 'It is certain, or it is necessary.', 'You must wear a seatbelt in the car.'],
+    ['have to', 'It is necessary – there is no choice.', 'We have to leave at three o’clock.'],
+  ];
+
   const Y5 = [
     {
       id: 'apostrophes', codes: '5Wg.02', title: 'Apostrophes for contraction and possession', short: 'Apostrophes', icon: '❜',
@@ -1498,10 +1510,11 @@
       ]),
     },
     {
-      id: 'modals', codes: '5Wg.05', title: 'Modal verbs: how likely is it?', short: 'Modal verbs', icon: '🎚️',
+      id: 'modals', codes: '5Wg.05', title: 'Modal verbs: how likely is it?', short: 'Modal verbs', icon: '🎚️', gauge: 'modal',
       teach: [
         '<strong>Modal verbs</strong> help the main verb. They show how likely something is, or give advice.',
-        '<strong>Certain:</strong> will, must · <strong>Likely:</strong> should · <strong>Possible:</strong> might, could, may · <strong>Impossible:</strong> won’t, can’t.',
+        'From weakest to strongest: <strong>might, may, could, can, should, would, will, must, have to</strong>. Use the gauge to compare them.',
+        '<strong>won’t</strong> and <strong>can’t</strong> say something is not going to happen, or is impossible.',
         'After a modal verb, use the verb without -s or -ed: it might <em>rain</em> (not it might rains).',
         'Standard English: <strong>should have, could have, would have</strong> – never ‘should of’.',
       ],
@@ -1513,7 +1526,7 @@
             { part: 'modal', opts: [
               o('will', { note: '‘will’ – it is certain to happen.' }), o('must', { note: '‘must’ – it has to happen, or we are sure it is true.' }),
               o('should', { note: '‘should’ – it is likely, or it is good advice.' }), o('might', { note: '‘might’ – it is possible, but not certain.' }),
-              o('could', { note: '‘could’ – it is possible.' }), o('won’t', { note: '‘won’t’ (will not) – it is not going to happen.' }),
+              o('could', { note: '‘could’ – it is possible.' }), o('may', { note: '‘may’ – it is possible.' }), o('won’t', { note: '‘won’t’ (will not) – it is not going to happen.' }),
             ] },
             { part: 'verb', label: 'main verb (and the rest)', opts: [
               o('rain later', { need: ['It'] }), o('win the match', { need: ['Our team'] }), o('arrive late', { need: ['The bus'] }), o('wear a coat', { need: ['You'] }),
@@ -2058,5 +2071,5 @@
     return { ok: true, msg: `Great – ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
   }
 
-  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing };
+  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE };
 });

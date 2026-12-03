@@ -2720,6 +2720,11 @@
         <summary>📘 Teach me: what do I need to know?</summary>
         <ul>${unit.teach.map((t) => `<li>${t}</li>`).join('')}</ul>
       </details>
+      ${unit.gauge === 'modal' ? `<section class="card sb-gauge" aria-labelledby="gauge-h">
+        <h2 id="gauge-h">🎚️ How strong is the modal verb?</h2>
+        <p class="muted" style="margin:0 0 6px">From weakest (might) to strongest (have to). Tap a modal verb to find out more.</p>
+        <div id="sb-gauge"></div>
+      </section>` : ''}
       <div class="lu-modes sb-modes ${unit.changes ? 'three' : ''}" role="tablist" aria-label="Build, spot or change">
         <button role="tab" aria-selected="${mode === 'build'}" data-sbmode="build">🧱 Build it<span class="lu-count">Make a sentence</span></button>
         <button role="tab" aria-selected="${mode === 'spot'}" data-sbmode="spot">🔍 Spot it<span class="lu-count">Match the parts</span></button>
@@ -2730,6 +2735,7 @@
     $$('[data-sbmode]').forEach((b) => {
       b.onclick = () => { location.hash = `#/builder/${year.id}/${unit.id}${b.dataset.sbmode === 'build' ? '' : '/' + b.dataset.sbmode}`; };
     });
+    if (unit.gauge === 'modal') drawGauge(sb.gauge || null);
     if (mode === 'spot') renderSpot(year, unit);
     else if (mode === 'change') renderChange(year, unit);
     else renderBuild(year, unit);
@@ -2824,6 +2830,11 @@
       </div>`;
 
     const rerender = ctx ? ctx.rerender : () => renderBuild(year, unit);
+    if (unit.gauge === 'modal') {
+      const m = chosen.find((c) => c && SB.partOf(p.slots[chosen.indexOf(c)], c) === 'modal');
+      const word = m ? m.w.toLowerCase().replace(/ have$/, '') : null;
+      if (word && word !== sb.gaugeShown) drawGauge(word, true);
+    }
     const on0 = (id, fn) => { const el = $('#' + id, body); if (el) el.onclick = fn; };
     $$('[data-pat]', body).forEach((b) => { b.onclick = () => { sb.pattern = +b.dataset.pat; sb.chosen = []; sb.feedback = null; rerender(); }; });
     const pickOpt = (op, fromOwn) => {
@@ -2938,6 +2949,58 @@
       return Object.assign({}, c, { w: `@@${bits.length - 1}@@` });
     });
     return esc(SB.text(swapped, p)).replace(/@@(\d+)@@/g, (m, n) => bits[+n]);
+  }
+
+  // ---------------------------------------------------------- the modal verb gauge (weakest → strongest)
+  const GAUGE_COLOURS = ['#00924A', '#2BA84A', '#5CB947', '#8DC63F', '#F9C93C', '#F7A93B', '#F37A2E', '#F05A28', '#E8222A'];
+  function drawGauge(word, fromBuild) {
+    const el = $('#sb-gauge');
+    if (!el) return;
+    const scale = SB.MODAL_SCALE;
+    const n = scale.length;
+    const idx = scale.findIndex(([w]) => w === word);
+    sb.gauge = word; sb.gaugeShown = word;
+    const cx = 380, cy = 300, R = 190, r = 110;
+    const pt = (rad, a) => [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];
+    const seg = (i) => {
+      const a0 = Math.PI - (i * Math.PI) / n, a1 = Math.PI - ((i + 1) * Math.PI) / n;
+      const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1), [x2, y2] = pt(r, a1), [x3, y3] = pt(r, a0);
+      return `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 0 0 ${x3} ${y3} Z" fill="${GAUGE_COLOURS[i]}" stroke="#fff" stroke-width="3"/>`;
+    };
+    const labels = scale.map(([w], i) => {
+      const a = Math.PI - ((i + 0.5) * Math.PI) / n;
+      const x = cx + (R + 118) * Math.cos(a), y = cy - (R + 48) * Math.sin(a);   // an oval, so the labels don't overlap
+      const wid = 22 + w.length * 12;
+      const on = i === idx;
+      return `<g class="gauge-word ${on ? 'on' : ''}" role="button" tabindex="0" data-modal="${esc(w)}" aria-label="${esc(w)}: ${esc(scale[i][1])}" aria-pressed="${on}">
+        <rect x="${x - wid / 2}" y="${y - 19}" width="${wid}" height="38" rx="10" fill="${on ? GAUGE_COLOURS[i] : '#fff'}" stroke="${GAUGE_COLOURS[i]}" stroke-width="4"/>
+        <text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="${on && i !== 3 && i !== 4 && i !== 5 ? '#fff' : '#14213D'}">${esc(w)}</text></g>`;
+    }).join('');
+    const ang = idx >= 0 ? 180 - ((idx + 0.5) * 180) / n : 90;
+    el.innerHTML = `
+      <svg class="gauge-svg" viewBox="0 0 760 330" role="group" aria-label="Modal verb strength gauge, from might (weakest) to have to (strongest)">
+        <path d="M${cx - R - 8} ${cy} A${R + 8} ${R + 8} 0 0 1 ${cx + R + 8} ${cy}" fill="none" stroke="#555" stroke-width="4"/>
+        ${scale.map((_, i) => seg(i)).join('')}
+        <path d="M${cx - r + 8} ${cy} A${r - 8} ${r - 8} 0 0 1 ${cx + r - 8} ${cy}" fill="none" stroke="#555" stroke-width="4"/>
+        <g class="gauge-needle ${idx >= 0 ? '' : 'idle'}" style="transform: rotate(${-ang + 90}deg)">
+          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R + 14}" stroke="#14213D" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <circle cx="${cx}" cy="${cy}" r="16" fill="#14213D"/>
+        <text x="${cx - R}" y="${cy + 26}" text-anchor="middle" font-size="15" font-weight="700" fill="#4A5672">weakest</text>
+        <text x="${cx + R}" y="${cy + 26}" text-anchor="middle" font-size="15" font-weight="700" fill="#4A5672">strongest</text>
+        ${labels}
+      </svg>
+      <div class="gauge-chips" role="group" aria-label="Modal verbs from weakest to strongest">${scale.map(([w], i) => `<button class="gauge-chip ${i === idx ? 'on' : ''}" data-modal="${esc(w)}" aria-pressed="${i === idx}" style="--gc:${GAUGE_COLOURS[i]}">${esc(w)}</button>`).join('<span class="gauge-arrow" aria-hidden="true">→</span>')}</div>
+      <div class="gauge-info" aria-live="polite">${idx >= 0
+        ? `<strong style="--gc:${GAUGE_COLOURS[idx]}" class="gauge-chosen">${esc(scale[idx][0])}</strong> ${esc(scale[idx][1])} <span class="gauge-ex">e.g. ${esc(scale[idx][2])}</span> <button class="icon-btn" id="gauge-say" aria-label="Hear the example">🔊</button>`
+        : (word ? `<strong>${esc(word)}</strong> ${word === 'won’t' ? 'says it is not going to happen – it’s off the bottom of the scale!' : ''}` : 'Tap a modal verb on the gauge.')}</div>`;
+    $$('[data-modal]', el).forEach((g) => {
+      const go = () => { drawGauge(g.dataset.modal); };
+      g.onclick = go;
+      g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    });
+    const say = $('#gauge-say', el); if (say) say.onclick = () => speak(scale[idx][2]);
+    if (fromBuild && idx >= 0) el.classList.add('pulse');
   }
 
   function chooseLine(lab) {

@@ -1063,3 +1063,26 @@ button.sb-tile:active { transform: translateY(1px); }
 .sb-done .sb-infull { margin: 0 0 10px; }
 .sb-infull-lab { font-size: 15px; font-weight: 700; color: #087F5B; margin-right: 4px; }
 .sb-infull mark { background: #C3FAE8; color: #054D38; font-weight: 800; border-radius: 3px; padding: 0 1px; box-shadow: inset 0 -3px 0 #087F5B; }
+
+/* ---------- Modal verb gauge ---------- */
+.sb-gauge { margin-bottom: 14px; }
+.sb-gauge h2 { font-size: 20px; font-weight: 800; }
+.gauge-svg { display: block; width: 100%; max-width: 620px; margin: 0 auto; height: auto; overflow: visible; }
+.gauge-word { cursor: pointer; }
+.gauge-word:focus { outline: none; }
+.gauge-word:focus rect, .gauge-word:hover rect { stroke-width: 6; }
+.gauge-needle { transform-origin: 380px 300px; transform-box: view-box; transition: transform .6s cubic-bezier(.3, 1.4, .6, 1); }
+.gauge-needle.idle { opacity: .35; }
+.gauge-info { text-align: center; font-size: 18px; margin-top: 4px; min-height: 2.4em; }
+.gauge-chosen { display: inline-block; padding: 2px 12px; border-radius: 10px; border: 3px solid var(--gc); margin-right: 6px; }
+.gauge-ex { display: block; font-style: italic; color: var(--ink-soft); margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .gauge-needle { transition: none; } }
+
+.gauge-chips { display: none; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; margin: 6px 0; }
+.gauge-chip { font: inherit; font-weight: 800; font-size: 16px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 3px solid var(--gc); background: #fff; color: var(--ink); cursor: pointer; }
+.gauge-chip.on { box-shadow: inset 0 -8px 0 var(--gc); }
+.gauge-arrow { color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) {
+  .gauge-word { display: none; }
+  .gauge-chips { display: flex; }
+}
