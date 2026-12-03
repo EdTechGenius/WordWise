@@ -1400,6 +1400,192 @@
     { subj: 'Your idea', more: 'better', most: 'best', wrongs: [['gooder', '‘good’ is irregular: good → better → best.'], ['more good', '‘good’ is irregular: good → better → best.']], than: 'mine' },
   ];
 
+  // ------------------------------------------------------------------ Year 5: adverbials for cohesion
+  // the eight types of adverbial (word mat order), and Year 5 scenes that use them
+  const COHESION = {
+    time: {
+      label: 'Time', does: 'tells the reader when something happens', colour: '#1971C2', soft: '#E7F5FF',
+      words: ['in the beginning', 'only yesterday', 'until then', 'to begin with', 'at first', 'meanwhile', 'simultaneously', 'after that', 'straight away', 'presently'],
+      scenes: [
+        ['The explorers pitched their tents at the foot of the mountain', [
+          [['At first', 'To begin with', 'In the beginning'], 'the weather seemed calm and settled'],
+          [['Meanwhile', 'Simultaneously'], 'a ferocious storm was gathering beyond the ridge'],
+          [['Straight away', 'After that'], 'they began to unpack their climbing equipment']]],
+        ['Nobody had dared to enter the abandoned mill for years', [
+          [['Only yesterday'], 'a curious fox crept through its broken door'],
+          [['Presently'], 'a faint light flickered in an upstairs window']]],
+        ['The Romans invaded Britain in AD 43', [
+          [['At first', 'In the beginning'], 'many tribes fought fiercely against them'],
+          [['Until then'], 'there were no straight, stone-paved roads in Britain'],
+          [['After that'], 'they built forts, towns and bathhouses across the land']]],
+      ],
+    },
+    place: {
+      label: 'Place', does: 'tells the reader where something happens', colour: '#0B7285', soft: '#E3FAFC',
+      words: ['near this location', 'around here', 'in the city', 'behind the clouds', 'beyond the wall', 'inside the cave', 'out in the countryside', 'along the lane', 'here in this room', 'over the street'],
+      scenes: [
+        ['The Roman fort was guarded day and night', [
+          [['Beyond the wall'], 'wild, windswept moorland stretched for miles'],
+          [['Near this location'], 'archaeologists have discovered coins, pottery and a soldier’s helmet']]],
+        ['At last, the storm began to ease', [
+          [['Behind the clouds'], 'a pale sun was struggling to break through'],
+          [['Out in the countryside'], 'farmers counted the trees that had fallen'],
+          [['In the city'], 'people swept broken glass from the pavements'],
+          [['Along the lane'], 'puddles glittered like scattered coins'],
+          [['Over the street'], 'a tangle of power lines hung dangerously low']]],
+        ['Welcome to our Victorian schoolroom', [
+          [['Here in this room'], 'children sat in silent rows, copying letters onto slates'],
+          [['Around here'], 'you will find the original wooden desks and inkwells']]],
+        ['Mia switched on her torch and squeezed through the narrow gap', [
+          [['Inside the cave'], 'ancient paintings of deer and horses covered the damp walls']]],
+      ],
+    },
+    number: {
+      label: 'Number and frequency', does: 'puts points in order, or tells the reader how often', colour: '#6741D9', soft: '#F3F0FF',
+      words: ['firstly', 'secondly', 'lastly', 'once', 'twice', 'occasionally', 'rarely', 'every so often', 'often', 'sometimes'],
+      scenes: [
+        ['There are three reasons why our school needs a wildlife garden', [
+          [['Firstly'], 'it would give birds, bees and hedgehogs a safe place to live']]],
+        ['Firstly, a garden would give wildlife a safe place to live', [
+          [['Secondly'], 'students could learn how to grow their own vegetables']]],
+        ['Secondly, students could learn how to grow their own vegetables', [
+          [['Lastly'], 'it would be a calm, peaceful place to read and relax']]],
+        ['Hedgehogs are shy, nocturnal creatures', [
+          [['Occasionally', 'Sometimes', 'Every so often'], 'you might spot one snuffling through a hedge at dusk'],
+          [['Often'], 'they travel more than a kilometre in a single night']]],
+        ['Mount Vesuvius towers over the Bay of Naples', [
+          [['Once'], 'the busy Roman town of Pompeii stood at its foot'],
+          [['Twice in the last two hundred years'], 'it has erupted violently']]],
+      ],
+    },
+    exception: {
+      label: 'Exception', does: 'tells the reader what is left out, or what is true in spite of something', colour: '#A61E4D', soft: '#FFF0F6',
+      words: ['despite this', 'aside from', 'despite', 'excluding', 'even though', 'other than', 'with the exception of', 'apart from', 'however', 'besides'],
+      scenes: [
+        ['The rescue team finally reached the stranded climbers', [
+          [['Aside from a few scratches', 'Apart from a few scratches', 'Other than a few scratches', 'With the exception of a few scratches'], 'they were completely unharmed']]],
+        ['The weather forecast for the school trip was dreadful', [
+          [['Despite this'], 'the coach set off on time'],
+          [['However'], 'the sun shone brightly all afternoon']]],
+        ['Storm clouds gathered menacingly over the bay', [
+          [['Despite the howling wind', 'Even though the sea was rough'], 'the lifeboat crew launched their boat']]],
+        ['We decided not to explore the tunnel', [
+          [['Besides'], 'it was far too late to turn back now']]],
+        ['The coach was packed for the trip to the coast', [
+          [['Excluding the teachers'], 'there were thirty-two passengers on board']]],
+      ],
+    },
+    cause: {
+      label: 'Cause and effect', does: 'shows that one thing happens because of another', colour: '#D9480F', soft: '#FFF4E6',
+      words: ['as a result', 'for this reason', 'subsequently', 'hence', 'as a consequence', 'due to', 'therefore', 'so as to', 'because of this', 'consequently'],
+      scenes: [
+        ['Plastic waste is polluting our oceans', [
+          [['As a result', 'As a consequence', 'Consequently'], 'thousands of sea creatures are harmed every year'],
+          [['For this reason', 'Therefore', 'Because of this', 'Hence'], 'we must all reduce the amount of plastic we use']]],
+        ['Snow fell heavily throughout the night', [
+          [['Due to the deep snow'], 'every school in the area was closed'],
+          [['Subsequently'], 'several roads were blocked for days']]],
+        ['The explorers had to cross the frozen river', [
+          [['So as to stay safe'], 'they tested the ice with long poles before each step']]],
+      ],
+    },
+    contrast: {
+      label: 'Contrast and comparison', does: 'shows a difference, or compares one thing with another', colour: '#C92A2A', soft: '#FFF5F5',
+      words: ['on the other hand', 'alternatively', 'similarly', 'nevertheless', 'in contrast', 'rather than', 'compared with', 'on the contrary', 'in comparison', 'however'],
+      scenes: [
+        ['Some people believe that zoos protect endangered animals', [
+          [['On the other hand', 'However'], 'others argue that wild animals belong in their natural habitats']]],
+        ['Cheetahs rely on short bursts of incredible speed', [
+          [['In contrast', 'In comparison'], 'giant tortoises plod slowly but can live for over 150 years'],
+          [['Similarly'], 'peregrine falcons use speed to catch their prey']]],
+        ['The path through the forest was dark and treacherous', [
+          [['Nevertheless'], 'the children pressed on bravely'],
+          [['Alternatively'], 'they could follow the river back to the village'],
+          [['Rather than turning back'], 'they decided to light a lantern and carry on']]],
+        ['The old house was not frightening at all', [
+          [['On the contrary'], 'it felt warm, cosy and welcoming']]],
+        ['Mars is a small, rocky planet', [
+          [['Compared with Earth'], 'it is only about half as wide']]],
+      ],
+    },
+    clarify: {
+      label: 'Clarification', does: 'explains, gives an example or sums up', colour: '#2B8A3E', soft: '#EBFBEE',
+      words: ['in fact', 'in other words', 'to clarify', 'above all', 'the main reason for this', 'for instance', 'in essence', 'to summarise', 'to illustrate this', 'in conclusion'],
+      scenes: [
+        ['Rainforests are home to an astonishing variety of life', [
+          [['In fact'], 'more than half of the world’s plant and animal species live there'],
+          [['For instance', 'To illustrate this'], 'a single tree can be home to thousands of different insects']]],
+        ['The Vikings could build a longship that sailed across oceans and up shallow rivers', [
+          [['In other words', 'In essence'], 'they were expert shipbuilders']]],
+        ['We have looked at the arguments for and against homework', [
+          [['In conclusion', 'To summarise'], 'a small amount of homework can help students to learn'],
+          [['Above all'], 'homework should be useful and not take up the whole evening'],
+          [['To clarify'], 'we are not against homework – only against too much of it']]],
+      ],
+    },
+    emphasis: {
+      label: 'Emphasis and addition', does: 'adds another point, or shows which point matters most', colour: '#E67700', soft: '#FFF9DB',
+      words: ['to clarify', 'most importantly', 'especially', 'primarily', 'furthermore', 'above all else', 'as well as', 'in addition to this', 'also', 'moreover'],
+      scenes: [
+        ['Recycling reduces the amount of rubbish sent to landfill', [
+          [['Furthermore', 'Moreover', 'In addition to this', 'Also'], 'it saves energy and precious natural resources'],
+          [['Most importantly', 'Above all else'], 'it helps to protect our planet for future generations']]],
+        ['We should all eat more fruit', [
+          [['As well as being delicious'], 'it is packed with vitamins that keep us healthy']]],
+      ],
+    },
+  };
+  const COHESION_ORDER = ['time', 'place', 'number', 'exception', 'cause', 'contrast', 'clarify', 'emphasis'];
+  // examples for words that are better shown inside a sentence than used to start one
+  const COHESION_EXTRA = {
+    rarely: 'Snow leopards are almost impossible to find. Rarely do they come close to villages or roads.',
+    especially: 'Rainforests are vital for our planet. They are especially important because they produce so much oxygen.',
+    primarily: 'Owls hunt at night. They feed primarily on mice, voles and small birds.',
+    'the main reason for this': 'Many castles were built on hills. The main reason for this is that defenders could see enemies approaching.',
+    sometimes: 'Hedgehogs are shy, nocturnal creatures. Sometimes, you might spot one snuffling through a hedge at dusk.',
+    'to clarify': 'We have looked at the arguments for and against homework. To clarify, we are not against homework – only against too much of it.',
+  };
+  function cohesionExample(word) {
+    const w = word.toLowerCase();
+    if (COHESION_EXTRA[w] && !['sometimes', 'to clarify'].includes(w)) return COHESION_EXTRA[w];
+    // prefer an exact match, then a longer adverbial that isn't its own entry on the mat (despite → "Despite the howling wind")
+    const all = new Set(COHESION_ORDER.flatMap((k) => COHESION[k].words));
+    let longer = '';
+    for (const k of COHESION_ORDER) {
+      for (const [first, links] of COHESION[k].scenes) {
+        for (const [advs, second] of links) {
+          for (const x of advs) {
+            const lx = x.toLowerCase();
+            if (lx === w) return `${first}. ${x}, ${second}.`;
+            if (!longer && lx.startsWith(w + ' ') && !all.has(lx)) longer = `${first}. ${x}, ${second}.`;
+          }
+        }
+      }
+    }
+    return longer || COHESION_EXTRA[w] || '';
+  }
+  // a few tempting adverbials of a different type, for each type
+  const COHESION_DECOYS = { time: ['As a result', 'In contrast'], place: ['Meanwhile', 'For instance'], number: ['Nevertheless', 'Behind the clouds'], exception: ['Similarly', 'Secondly'], cause: ['Meanwhile', 'Similarly'], contrast: ['As a result', 'Furthermore'], clarify: ['Meanwhile', 'Despite this'], emphasis: ['On the other hand', 'At first'] };
+  function decoyType(w) {
+    return COHESION_ORDER.find((k) => COHESION[k].scenes.some(([, links]) => links.some(([advs]) => advs.includes(w))));
+  }
+  function cohesionPattern(k) {
+    const C = COHESION[k];
+    const lab = C.label.toLowerCase();
+    return {
+      id: k, name: C.label, blurb: `A ${lab} adverbial ${C.does}.`,
+      slots: [
+        { part: 'mainclause', label: 'first sentence', opts: C.scenes.map(([first]) => o(first)) },
+        { part: 'punct', opts: [o('.'), o(',', bad('These are two separate sentences. Joining them with a comma makes a comma splice – use a full stop.'))] },
+        { part: 'linker', label: `${lab} adverbial`, opts: merge(C.scenes.flatMap(([first, links]) => links.flatMap(([advs]) => advs.map((a) => o(a, { need: [first], note: `‘${a}’ is a ${lab} adverbial: it ${C.does}.` })))))
+          .concat(COHESION_DECOYS[k].map((d) => { const t = COHESION[decoyType(d)]; return o(d, bad(`‘${d}’ is a ${t.label.toLowerCase()} adverbial – it ${t.does}. Here you need a ${lab} adverbial, which ${C.does}.`)); })) },
+        { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma comes after an adverbial at the start of a sentence.' })] },
+        { part: 'mainclause', label: 'linked sentence', opts: merge(C.scenes.flatMap(([first, links]) => links.map(([advs, second]) => o(second, { need: advs.map((a) => `${first}&${a}`) })))) },
+        stop('Two sentences, linked by an adverbial – that’s cohesion!'),
+      ],
+    };
+  }
+
   const MODAL_SCALE = [
     ['might', 'It is possible, but not very likely.', 'It might snow tomorrow.'],
     ['may', 'It is possible. (May can also ask for permission: May I go out?)', 'We may go to the park later.'],
@@ -1760,15 +1946,16 @@
       ],
     },
     {
-      id: 'cohesion', codes: '5Ws.01 · 5Ws.02', title: 'Cohesion: linking sentences', short: 'Cohesion', icon: '🧵',
+      id: 'cohesion', codes: '5Ws.01 · 5Ws.02', title: 'Adverbials for cohesion', short: 'Cohesion', icon: '🧵', mat: 'cohesion',
       teach: [
-        '<strong>Cohesion</strong> means the sentences link together, so the writing flows.',
-        '<strong>Time and sequence connectives</strong> show the order: First, To begin with → Next, Then, After that → Finally, In the end.',
-        '<strong>Pronouns</strong> link back to things already mentioned: we rolled the dough into balls… we baked <em>them</em>.',
-        'Put a comma after a connective at the start of a sentence.',
+        '<strong>Cohesion</strong> means the sentences and paragraphs link together, so the writing flows and the reader can follow it.',
+        '<strong>Adverbials</strong> are words or phrases that tell us more about a verb or a clause. They can be adverbs (<em>meanwhile</em>), preposition phrases (<em>beyond the wall</em>) or subordinate clauses (<em>even though the sea was rough</em>).',
+        'There are eight types to choose from: <strong>time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition</strong>. Pick the one that matches how the ideas are linked.',
+        'When an adverbial starts a sentence (a <strong>fronted adverbial</strong>), put a <strong>comma</strong> after it.',
+        '<strong>Pronouns</strong> also link back to things already mentioned: we rolled the dough into balls… we baked <em>them</em>.',
       ],
-      patterns: [{
-        id: 'recount', name: 'A linked recount', blurb: 'Three sentences, linked with connectives and pronouns.',
+      patterns: COHESION_ORDER.map(cohesionPattern).concat([{
+        id: 'recount', name: 'Linked recount', blurb: 'Three sentences, linked with connectives and pronouns.',
         slots: [
           { part: 'linker', label: 'start', opts: [o('First'), o('To begin with'), o('Finally', bad('‘Finally’ is for the last thing. How do we start?'))] },
           { part: 'punct', label: 'comma', opts: [o(',')] },
@@ -1783,8 +1970,36 @@
           { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[2], { need: [r[1]], note: r[2].includes('them') ? '‘them’ links back to the balls of dough – cohesion!' : '' })) },
           stop('Three sentences linked together.'),
         ],
-      }],
+      }]),
       changes: [
+        change('Plastic waste is polluting our oceans. Thousands of sea creatures are harmed every year.', 'Link the second sentence with a cause and effect adverbial.', [
+          ['mainclause', 'Plastic waste is polluting our oceans'], ['punct', '.'],
+          ['linker', 'As a result', [['Similarly', '‘Similarly’ compares two things. This sentence is a result of the first – use a cause and effect adverbial.'], ['Meanwhile', '‘Meanwhile’ is a time adverbial. This sentence is a result of the first.']]],
+          ['punct', ','],
+          ['mainclause', 'thousands of sea creatures are harmed every year', [['Thousands of sea creatures are harmed every year', 'After the adverbial and comma, the sentence carries on in lower case.']]],
+          ['punct', '.'],
+        ]),
+        change('Some people believe that zoos protect endangered animals. Others argue that wild animals belong in their natural habitats.', 'Link the second sentence with a contrast adverbial.', [
+          ['mainclause', 'Some people believe that zoos protect endangered animals'], ['punct', '.'],
+          ['linker', 'On the other hand', [['Furthermore', '‘Furthermore’ adds a similar point. This is the other side of the argument – use a contrast adverbial.'], ['As a result', 'This isn’t a result – it’s the other side of the argument.']]],
+          ['punct', ','],
+          ['mainclause', 'others argue that wild animals belong in their natural habitats'],
+          ['punct', '.'],
+        ]),
+        change('The rescue team finally reached the stranded climbers. They had a few scratches. They were completely unharmed.', 'Combine the last two sentences using an exception adverbial.', [
+          ['mainclause', 'The rescue team finally reached the stranded climbers'], ['punct', '.'],
+          ['linker', 'Apart from a few scratches', [['Because of a few scratches', 'That suggests the scratches caused something. Use an exception adverbial: Apart from…'], ['Furthermore', '‘Furthermore’ adds a point. Here you need an exception adverbial: Apart from…']]],
+          ['punct', ','],
+          ['mainclause', 'they were completely unharmed'],
+          ['punct', '.'],
+        ]),
+        change('The explorers pitched their tents. A ferocious storm was gathering beyond the ridge at the same time.', 'Link the sentences with a time adverbial instead of ‘at the same time’.', [
+          ['mainclause', 'The explorers pitched their tents'], ['punct', '.'],
+          ['linker', 'Meanwhile', [['As a result', 'The storm wasn’t caused by the tents! Use a time adverbial.'], ['In conclusion', '‘In conclusion’ sums up an argument. Use a time adverbial.']]],
+          ['punct', ','],
+          ['mainclause', 'a ferocious storm was gathering beyond the ridge'],
+          ['punct', '.'],
+        ]),
         change('We went to the beach. We had lunch in the beach café.', 'Link the second sentence with a connective, and use a pronoun instead of repeating ‘the beach’.', [
           ['mainclause', 'We went to the beach'], ['punct', '.'],
           ['linker', 'After that', [['First', 'This happened next, so use a connective like After that.']]],
@@ -2020,7 +2235,7 @@
       case 'relpron': if (!RELPRON.has(lower)) bad = 'A relative pronoun is one of: who, which, whose, where, when, that.'; break;
       case 'qword': if (!QWORD.has(lower)) bad = 'A question word is one of: who, what, where, when, why, how.'; break;
       case 'starter': if (!/^(what|how)$/.test(lower)) bad = 'In Year 2, an exclamation sentence starts with ‘What’ or ‘How’.'; break;
-      case 'linker': if (!LINK_WORDS.has(lower)) bad = 'Try a linking word or phrase such as However, Furthermore, As a result or On the other hand.'; break;
+      case 'linker': if (!LINK_WORDS.has(lower) && !COHESION_ORDER.some((k) => COHESION[k].words.some((x) => lower === x || lower.startsWith(x + ' '))) && !PREPS.has(words[0])) bad = 'Try a linking word or phrase such as However, Furthermore, As a result or On the other hand.'; break;
       case 'time': if (!TIME_RE.test(lower) && !cls('adverb')) bad = 'Time words tell us when, e.g. yesterday, every day, last week, three years earlier.'; break;
       case 'nounphrase': case 'subject': case 'object':
         if (!hasSubject) bad = `A ${name} needs a noun at its heart, e.g. the shiny robot.`;
@@ -2071,5 +2286,5 @@
     return { ok: true, msg: `Great – ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
   }
 
-  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE };
+  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample };
 });

@@ -204,7 +204,11 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * comparatives and superlatives, including irregular forms and adverbs (5Wg.07)
   * keeping a consistent first- or third-person viewpoint (5Wc.03 · 5Wc.08)
   * numbered instructions in order, and bulleted lists (5Ws.03)
-  * cohesion with sequence connectives and pronouns (5Ws.01 · 5Ws.02)
+  * adverbials for cohesion (5Ws.01 · 5Ws.02):
+    * An **interactive word mat** of 80 adverbials in eight types: time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition.
+    * Tap any adverbial to see a Year 5 example sentence with it highlighted, hear it, or jump to Build it with that type.
+    * **Build it** has a pattern for each type, using Year 5 topics such as the Romans, Vikings, rainforests, volcanoes and persuasive writing. Adverbials of the wrong type are mixed in, with an explanation of why they don't fit.
+    * There is also a linked recount (First… After that… Finally…) and five Change it tasks.
 * Year 5 adds **contraction** and **modal verb** to the key. Year 5 also has Change it.
 * **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
   * parenthesis with commas, dashes and brackets (6Wg.01)

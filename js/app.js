@@ -2720,6 +2720,11 @@
         <summary>📘 Teach me: what do I need to know?</summary>
         <ul>${unit.teach.map((t) => `<li>${t}</li>`).join('')}</ul>
       </details>
+      ${unit.mat === 'cohesion' ? `<section class="card sb-mat" aria-labelledby="mat-h">
+        <h2 id="mat-h">📚 Adverbials for cohesion</h2>
+        <p class="muted" style="margin:0 0 10px">Adverbials link ideas within and across paragraphs. Tap any adverbial to see it in a sentence.</p>
+        <div id="sb-mat"></div>
+      </section>` : ''}
       ${unit.gauge === 'modal' ? `<section class="card sb-gauge" aria-labelledby="gauge-h">
         <h2 id="gauge-h">🎚️ How strong is the modal verb?</h2>
         <p class="muted" style="margin:0 0 6px">From weakest (might) to strongest (have to). Tap a modal verb to find out more.</p>
@@ -2736,6 +2741,7 @@
       b.onclick = () => { location.hash = `#/builder/${year.id}/${unit.id}${b.dataset.sbmode === 'build' ? '' : '/' + b.dataset.sbmode}`; };
     });
     if (unit.gauge === 'modal') drawGauge(sb.gauge || null);
+    if (unit.mat === 'cohesion') drawMat(year, unit, sb.matWord || null);
     if (mode === 'spot') renderSpot(year, unit);
     else if (mode === 'change') renderChange(year, unit);
     else renderBuild(year, unit);
@@ -2949,6 +2955,52 @@
       return Object.assign({}, c, { w: `@@${bits.length - 1}@@` });
     });
     return esc(SB.text(swapped, p)).replace(/@@(\d+)@@/g, (m, n) => bits[+n]);
+  }
+
+  // ---------------------------------------------------------- the adverbials for cohesion word mat
+  function drawMat(year, unit, word) {
+    const el = $('#sb-mat');
+    if (!el) return;
+    sb.matWord = word;
+    const C = SB.COHESION;
+    let info = '<p class="mat-info-empty">Tap an adverbial to see an example.</p>';
+    if (word) {
+      const k = SB.COHESION_ORDER.find((x) => C[x].words.includes(word));
+      const ex = SB.cohesionExample(word);
+      // highlight the adverbial: up to the comma if it starts a sentence, otherwise just the word
+      const re = new RegExp(`(^|[.!?]\\s+)(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^,.!?]*)(,)|\\b(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i');
+      const m = re.exec(ex);
+      let html = esc(ex);
+      if (m) {
+        const hit = m[2] || m[4];
+        const at = m.index + (m[1] ? m[1].length : 0);
+        html = esc(ex.slice(0, at)) + `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">${esc(hit)}</mark>` + esc(ex.slice(at + hit.length));
+      }
+      const pi = SB.COHESION_ORDER.indexOf(k);
+      info = `
+        <p class="mat-info-type" style="--mc:${C[k].colour}"><strong>${esc(word)}</strong> – a ${esc(C[k].label.toLowerCase())} adverbial: it ${esc(C[k].does)}.</p>
+        <p class="mat-info-ex">${html}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" id="mat-say">🔊 Hear it</button>
+          <button class="btn small" id="mat-build" data-pi="${pi}">🧱 Build with a ${esc(C[k].label.toLowerCase())} adverbial</button>
+        </div>`;
+    }
+    el.innerHTML = `
+      <div class="mat-grid">${SB.COHESION_ORDER.map((k) => `
+        <div class="mat-box" style="--mc:${C[k].colour};--ms:${C[k].soft}">
+          <h3>${esc(C[k].label)}</h3>
+          <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${esc(w)}</button>`).join('')}</div>
+        </div>`).join('')}
+      </div>
+      <div class="mat-info" aria-live="polite">${info}</div>`;
+    $$('[data-mat]', el).forEach((b) => { b.onclick = () => { drawMat(year, unit, b.dataset.mat); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
+    const say = $('#mat-say', el); if (say) say.onclick = () => speak(SB.cohesionExample(word));
+    const go = $('#mat-build', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.pi; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const b = $('.sb-build'); if (b) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
   }
 
   // ---------------------------------------------------------- the modal verb gauge (weakest → strongest)
