@@ -2988,7 +2988,7 @@
       const pid = M.patternId(k, word);
       const pi = pid ? unit.patterns.findIndex((q) => q.id === pid) : -1;
       const does = M.wordDoes ? M.wordDoes(word) : C[k].does;
-      const what = M.what(C[k].label.toLowerCase());
+      const what = M.what(C[k].label.toLowerCase(), word);
       info = `
         <p class="mat-info-type" style="--mc:${C[k].colour}"><strong>${esc(word)}</strong> – ${esc(what)}: it ${esc(does)}.</p>
         <p class="mat-info-ex">${html}</p>
@@ -3000,11 +3000,17 @@
     el.innerHTML = `
       ${M.cards ? `<div class="mat-cards">${M.order.map((k) => `<button class="mat-card ${C[k].words[0] === word ? 'on' : ''}" data-mat="${esc(C[k].words[0])}" aria-pressed="${C[k].words[0] === word}" style="--mc:${C[k].colour};--ms:${C[k].soft}"><span class="mc-word">${esc(C[k].label)}</span><span class="mc-does">${esc(C[k].does)}</span></button>`).join('')}</div>` : `<div class="mat-grid ${M.letters ? 'letters' : ''} ${M.order.length === 5 ? 'five' : ''}" style="--n:${M.order.length}">${M.order.map((k) => `
         <div class="mat-box" style="--mc:${C[k].colour};--ms:${C[k].soft}">
-          <h3>${esc(C[k].label)}</h3>
+          <h3>${esc(C[k].label)}${C[k].name ? `<span class="mat-name">${esc(C[k].name)}</span>` : ''}</h3>
           <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${esc(w)}</button>`).join('')}</div>
         </div>`).join('')}
       </div>`}
-      <div class="mat-info" aria-live="polite">${info}</div>`;
+      <div class="mat-info" aria-live="polite">${info}</div>
+      ${M.steps ? `<details class="seat-steps"${word ? '' : ' open'}><summary>🪜 SEAT step by step</summary><ol>${M.steps.map(([l, name, t]) => `<li><span class="seat-step" style="--mc:${C[l].colour}">${esc(l)}</span><span class="seat-step-name">${esc(name)}</span><span class="seat-line">${t.split('|').map((bit, n, arr) => {
+        // |E|text| marks a coloured part
+        if (n % 3 === 1 && C[bit]) return '';
+        if (n % 3 === 2 && C[arr[n - 1]]) return `<span style="color:${C[arr[n - 1]].colour};font-weight:700">${esc(bit)}</span>`;
+        return `<span style="color:${C.S.colour}">${esc(bit)}</span>`;
+      }).join('')}</span></li>`).join('')}</ol></details>` : ''}`;
     $$('[data-mat]', el).forEach((b) => { b.onclick = () => { drawMat(year, unit, key, b.dataset.mat); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
     const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(M.example(word));
     const go = $('[data-mat-build]', el);

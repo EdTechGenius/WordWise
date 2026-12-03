@@ -718,6 +718,111 @@
   ];
   const capFull = (s) => s.charAt(0).toUpperCase() + s.slice(1) + '.';
 
+  // ------------------------------------------------------------------ SEAT: characterising speech (Speech, Emotion, Action, Thoughts)
+  const SEAT_CHARS = {
+    witch: {
+      name: 'The witch', speaker: 'the elderly woman',
+      speech: [['Are you lost', '?', ['questioned']], ['Come closer, my dears', '.', ['whispered', 'beckoned']], ['What delicious little children you are', '!', ['cackled', 'hissed']]],
+      verbs: ['questioned', 'whispered', 'beckoned', 'cackled', 'hissed'],
+      emotion: ['with an evil glint in her eye', 'with a sinister tone', 'with a wicked giggle', 'with a mischievous smirk', 'with an unpleasant smile', 'with a devilish look in her eyes'],
+      action: ['As she stepped forward to the children', 'Pointing a long, bony finger', 'Leaning heavily on her broom', 'With a slow shake of her head'],
+      thoughts: ['The twins trembled with fear', 'Shivers rolled down the young girl’s spine', 'No one knew what she would do next', 'The terrified children gasped'],
+    },
+    child: {
+      name: 'The frightened child', speaker: 'the youngest twin',
+      speech: [['Please let us go home', '.', ['whimpered', 'pleaded']], ['Who are you', '?', ['stammered']], ['Run', '!', ['yelled']]],
+      verbs: ['whimpered', 'pleaded', 'stammered', 'yelled'],
+      emotion: ['with a trembling voice', 'with tears in his eyes', 'with a nervous smile', 'with a gulp'],
+      action: ['Clutching his sister’s hand', 'Taking a step backwards', 'As his knees began to shake'],
+      thoughts: ['His heart pounded like a drum', 'He wished he had never left the path', 'His sister squeezed his hand tightly'],
+    },
+  };
+  const SEAT_PUNCT = (char, after) => {
+    const kinds = Object.fromEntries(SEAT_CHARS[char].speech.map(([s, p]) => [s, p]));
+    const stmt = Object.keys(kinds).filter((s) => kinds[s] === '.');
+    const qs = Object.keys(kinds).filter((s) => kinds[s] === '?');
+    const ex = Object.keys(kinds).filter((s) => kinds[s] === '!');
+    if (after) {
+      // the speech ends the sentence
+      return [
+        o('.', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.'), wrongIf(ex, 'This is said with strong feeling – try an exclamation mark.')] }),
+        o('?', { wrong: [wrongIf(stmt.concat(ex), 'This isn’t a question.')] }),
+        o('!', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.')] }),
+        o(',', bad('The speech ends the sentence here, so use a full stop, question mark or exclamation mark inside the inverted commas.')),
+      ];
+    }
+    // the sentence carries on after the speech
+    return [
+      o(',', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.'), wrongIf(ex, 'This is said with strong feeling – use an exclamation mark.')] }),
+      o('?', { wrong: [wrongIf(stmt.concat(ex), 'This isn’t a question.')] }),
+      o('!', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.')] }),
+      o('.', bad('The sentence carries on after the speech, so don’t use a full stop inside the inverted commas.')),
+    ];
+  };
+  const verbNeed = (char) => (v) => SEAT_CHARS[char].speech.filter(([, , vs]) => vs.includes(v)).map(([s]) => s);
+  function seatSE(char) {
+    const C = SEAT_CHARS[char];
+    return {
+      id: 'se-' + char, name: `S + E: ${C.name.toLowerCase()}`, blurb: 'Speech first, then a powerful speech verb and how it was said (emotion).',
+      slots: [
+        { part: 'punct', label: 'open', opts: [o('“')] },
+        { part: 'speech', opts: C.speech.map(([s]) => o(s)) },
+        { part: 'punct', label: 'end of speech', opts: SEAT_PUNCT(char, false) },
+        { part: 'punct', label: 'close', opts: [o('”')] },
+        { part: 'reporting', label: 'speech verb + speaker', opts: C.verbs.map((v) => o(`${v} ${C.speaker}`, { need: verbNeed(char)(v), note: `‘${v}’ tells us much more than ‘said’ – it shows what the character is like.` })) },
+        { part: 'prepphrase', label: 'emotion (how it was said)', opts: C.emotion.map((e) => o(e, { note: 'Emotion: this shows HOW it was said, so the reader can picture the character.' })) },
+        stop('Speech + emotion: the reader knows what the character is like without being told.'),
+      ],
+    };
+  }
+  function seatFull(char) {
+    const C = SEAT_CHARS[char];
+    return {
+      id: 'seat-' + char, name: `SEAT: ${C.name.toLowerCase()}`, blurb: 'Action → speaker and speech verb → emotion → speech → thoughts (the reaction).',
+      slots: [
+        { part: 'fronted', label: 'action', opts: C.action.map((a) => o(a, { note: 'Action: a fronted adverbial showing the movement that goes with the speech.' })) },
+        { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma follows the fronted adverbial.' })] },
+        { part: 'reporting', label: 'speaker + speech verb', opts: C.verbs.map((v) => o(`${C.speaker} ${v}`)) },
+        { part: 'prepphrase', label: 'emotion (how it was said)', opts: C.emotion.map((e) => o(e)) },
+        { part: 'punct', label: 'before the speech', opts: [o(',', { note: 'A comma before the speech is the most common choice.' }), o(':', { note: 'A colon before the speech works too.' })] },
+        { part: 'punct', label: 'open', opts: [o('“')] },
+        { part: 'speech', opts: merge(C.verbs.flatMap((v) => verbNeed(char)(v).map((s) => o(s, { need: [`${C.speaker} ${v}`] })))) },
+        { part: 'punct', label: 'end of speech', opts: SEAT_PUNCT(char, true) },
+        { part: 'punct', label: 'close', opts: [o('”')] },
+        { part: 'mainclause', label: 'thoughts (the reaction)', opts: C.thoughts.map((t) => o(t, { note: 'Thoughts: how the others react tells the reader even more about the character.' })) },
+        stop('Speech, emotion, action and thoughts – the character comes alive! Remember: use SEAT sparingly – not for every line of dialogue.'),
+      ],
+    };
+  }
+  const SEAT_PATTERNS = [seatSE('witch'), seatFull('witch'), seatFull('child')];
+  const SEAT_CHANGE = change('“Are you lost?” said the woman.', 'Characterise the speech: choose a better speech verb and add emotion (how it was said).', [
+    ['punct', '“'], ['speech', 'Are you lost'], ['punct', '?'], ['punct', '”'],
+    ['reporting', 'questioned the elderly woman', [['said the woman', '‘said’ doesn’t tell the reader anything about her. Choose a speech verb that shows what she is like.']], 'speech verb + speaker'],
+    ['prepphrase', 'with an evil glint in her eye', [['happily', 'That makes her sound friendly! We want the reader to feel she is sinister.', 'adverb']], 'emotion'],
+    ['punct', '.'],
+  ]);
+  // the SEAT poster
+  const SEAT_LETTERS = [
+    ['S', 'Speech', 'Get the speech accurate first: inverted commas, punctuation inside them, then a speech verb and the speaker.', '#C92A2A', '#FFF5F5', SEAT_CHARS.witch.verbs.concat(SEAT_CHARS.child.verbs)],
+    ['E', 'Emotion', 'Show how it was said: the tone of voice, the look in their eyes, or their smile.', '#237032', '#EBFBEE', SEAT_CHARS.witch.emotion.concat(SEAT_CHARS.child.emotion)],
+    ['A', 'Action', 'Add the movement that went with the speech, often as a fronted adverbial.', '#1971C2', '#E7F5FF', SEAT_CHARS.witch.action.concat(SEAT_CHARS.child.action)],
+    ['T', 'Thoughts', 'Show how the listeners reacted – their thoughts and feelings.', '#862E9C', '#F8F0FC', SEAT_CHARS.witch.thoughts.concat(SEAT_CHARS.child.thoughts)],
+  ];
+  function seatExample(w) {
+    for (const char of ['witch', 'child']) {
+      const C = SEAT_CHARS[char];
+      const i = (arr) => Math.max(0, arr.indexOf(w));
+      if (C.verbs.includes(w)) {
+        const s = C.speech.find(([, , vs]) => vs.includes(w));
+        return `“${s[0]}${s[1] === '.' ? ',' : s[1]}” ${w} ${C.speaker}.`;
+      }
+      if (C.emotion.includes(w)) { const s = C.speech[i(C.emotion) % C.speech.length]; return `“${s[0]}${s[1] === '.' ? ',' : s[1]}” ${s[2][0]} ${C.speaker} ${w}.`; }
+      if (C.action.includes(w)) { const s = C.speech[i(C.action) % C.speech.length]; return `${w}, ${C.speaker} ${s[2][0]}, “${s[0]}${s[1]}”`; }
+      if (C.thoughts.includes(w)) { const s = C.speech[i(C.thoughts) % C.speech.length]; return `“${s[0]}${s[1] === '.' ? ',' : s[1]}” ${s[2][0]} ${C.speaker}. ${w}.`; }
+    }
+    return '';
+  }
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -917,7 +1022,7 @@
       ],
     },
     {
-      id: 'direct', codes: '6Wg.02', title: 'Direct speech', short: 'Direct speech', icon: '💬',
+      id: 'direct', codes: '6Wg.02', title: 'Direct speech', short: 'Direct speech', icon: '💬', mats: ['seat'],
       teach: [
         'Direct speech shows the <strong>exact words</strong> someone says, inside <strong>inverted commas</strong>.',
         'The punctuation at the end of the speech goes <strong>inside</strong> the inverted commas.',
@@ -925,6 +1030,7 @@
         'If the reporting clause comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
         'Speech starts with a capital letter – unless it is the second half of a split sentence: <em>“I think,” said Leo, “that we are lost.”</em>',
         'Start a new line each time a new person speaks.',
+        '<strong>Characterise</strong> your speech with <strong>SEAT</strong> – Speech, Emotion, Action, Thoughts – to show the reader what a character is like without telling them. Use it sparingly: not every line needs all four!',
       ],
       patterns: [
         {
@@ -976,8 +1082,9 @@
             { part: 'punct', label: 'close', opts: [o('”')] },
           ],
         },
-      ],
+      ].concat(SEAT_PATTERNS),
       changes: [
+        SEAT_CHANGE,
         change('Where is the map asked the captain.', 'Punctuate the direct speech.', [
           ['punct', '“'],
           ['speech', 'Where is the map'],
@@ -1727,15 +1834,16 @@
       ],
     },
     {
-      id: 'speech', codes: '5Wg.03 · 5Rg.01', title: 'Direct and reported speech', short: 'Direct speech', icon: '💬',
+      id: 'speech', codes: '5Wg.03 · 5Rg.01', title: 'Direct and reported speech', short: 'Direct speech', icon: '💬', mats: ['seat'],
       teach: [
         '<strong>Direct speech</strong> shows the exact words someone says, inside <strong>inverted commas</strong>.',
         'The punctuation at the end of the speech goes <strong>inside</strong> the inverted commas: <em>“Watch out!” shouted Leo.</em>',
         'If the speech comes first and the sentence carries on, end the speech with a comma (or ? or !): <em>“We need to leave now,” whispered Maya.</em>',
         'If the reporting clause comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
         '<strong>Reported speech</strong> tells us what someone said without their exact words – no inverted commas: <em>Maya said that she was hungry.</em>',
+        '<strong>Characterise</strong> your speech with <strong>SEAT</strong> – Speech, Emotion, Action, Thoughts – to show the reader what a character is like without telling them.',
       ],
-      patterns: DIRECT6.patterns.slice(0, 2).concat([{
+      patterns: DIRECT6.patterns.slice(0, 2).concat(SEAT_PATTERNS, [{
         id: 'reported', name: 'Reported speech', blurb: 'No inverted commas – tell the reader what was said.',
         slots: [
           { part: 'propernoun', label: 'who spoke', opts: each(['Maya', 'Leo']) },
@@ -1755,7 +1863,7 @@
           { part: 'punct', opts: [o('.'), o('?', bad('Reported speech isn’t a direct question, so it ends with a full stop.'))] },
         ],
       }]),
-      changes: DIRECT6.changes.slice(0, 2).concat([
+      changes: [SEAT_CHANGE].concat(DIRECT6.changes.filter((c) => c !== SEAT_CHANGE).slice(0, 2), [
         change('“I am hungry,” said Leo.', 'Change it into reported speech.', [
           ['propernoun', 'Leo'],
           ['verb', 'said'],
@@ -2672,6 +2780,24 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    seat: {
+      title: '💺 SEAT – characterising speech', intro: 'Show the reader what a character is like without telling them. Tap any example to see it in a sentence.',
+      types: Object.fromEntries(SEAT_LETTERS.map(([l, name, does, c, soft, words]) => [l, { label: l, name, does, colour: c, soft, words }])),
+      order: SEAT_LETTERS.map(([l]) => l), letters: true, seat: true,
+      example: seatExample, highlight: (w) => w,
+      patternId: (k) => (k === 'S' || k === 'E' ? 'se-witch' : 'seat-witch'),
+      what: (l) => ({ s: 'a speech verb (S)', e: 'an emotion phrase (E)', a: 'an action (A)', t: 'a thought or reaction (T)' })[l],
+      wordDoes: (w) => {
+        const l = (SEAT_LETTERS.find((x) => x[5].includes(w)) || [])[0];
+        return ({ S: 'shows how the character speaks, which tells the reader what they are like', E: 'shows how it was said', A: 'shows the movement that went with the speech', T: 'shows how the listeners reacted' })[l] || '';
+      },
+      steps: [
+        ['S', 'Speech', '“Are you lost?” questioned the elderly woman.'],
+        ['E', 'Emotion', '“Are you lost?” questioned the elderly woman |E|with an evil glint in her eye|.'],
+        ['A', 'Action', '|A|As she stepped forward to the children,| the elderly woman questioned, “Are you lost?” |E|with an evil glint in her eye|.'],
+        ['T', 'Thoughts', '|A|As she stepped forward to the children,| the elderly woman questioned, “Are you lost?” |E|with an evil glint in her eye|. |T|The twins trembled with fear. No one knew what she would do next.|'],
+      ],
+    },
     relpron: {
       title: '🔁 Relative pronouns', intro: 'A relative pronoun refers back to a noun that has just been mentioned. It starts a relative clause, which joins two parts of a complex sentence and describes people, things, places or ideas. Tap a card to see it in a sentence.',
       types: Object.fromEntries(RELPRON_CARDS.map(([w, does, , , , [c, soft]]) => [w, { label: w, does, colour: c, soft, words: [w] }])),

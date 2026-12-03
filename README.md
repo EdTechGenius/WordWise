@@ -227,7 +227,10 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
   * parenthesis with commas, dashes and brackets (6Wg.01)
   * relative clauses (6Wg.07), with an interactive **relative pronouns** poster: who, whose, whom, that, which, when and where. Tap a card for a model sentence with the relative clause highlighted.
-  * direct speech, including split speech, and reported speech (6Wg.02)
+  * direct speech, including split speech, and reported speech (6Wg.02). This unit, and Year 5's speech unit, also include **SEAT – characterising speech**:
+    * An interactive poster of Speech, Emotion, Action and Thoughts, with example phrases and a colour-coded step-by-step model.
+    * Build it patterns for "S + E" and the full SEAT sentence, for a sinister witch and a frightened child.
+    * A Change it task that replaces ‘said’ and adds emotion.
   * colons and semi-colons (6Wg.03)
   * simple, compound and complex sentences for effect (6Wg.04), with interactive **FANBOYS** (co-ordinating conjunctions) and **A WHITE BUS** (subordinating conjunctions) posters. Tap a word for a model sentence, or build with it. This unit is also in Year 4 (4Wg.05) and Year 5 (5Wg.04).
   * active and passive voice (6Wg.05)

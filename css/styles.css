@@ -1132,3 +1132,14 @@ button.sb-tile:active { transform: translateY(1px); }
 .mat-card:hover { transform: translateY(-2px); }
 .mat-card.on { box-shadow: 0 0 0 4px var(--mc); }
 .mat-card.on .mc-word { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* SEAT poster */
+.mat-grid.letters .mat-box h3 .mat-name { display: block; font-size: 15px; font-weight: 700; color: var(--mc); margin-top: 2px; }
+.seat-steps { margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--line); }
+.seat-steps summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+.seat-steps ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.seat-steps li { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; align-items: baseline; }
+.seat-step { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--mc); color: #fff; font-weight: 800; }
+.seat-step-name { font-weight: 700; min-width: 74px; }
+.seat-line { font-size: 17px; }
+@media (max-width: 600px) { .seat-steps li { grid-template-columns: auto 1fr; } .seat-line { grid-column: 1 / -1; } }
