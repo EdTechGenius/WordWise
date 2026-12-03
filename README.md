@@ -188,6 +188,13 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * *and* between the first items of a list
   * Tap a finished slot to change it. There are also **Back one**, **Surprise me** (finishes the sentence at random) and **Start again**.
   * A finished sentence gets confetti (not when the device asks for reduced motion) and is read aloud. It can be saved to My Notebook, or used straight away in Spot it.
+* **✍️ Write your own:** under the suggestions in Build it (every year group), teachers or students can type their own word, phrase or clause for a slot. The tool checks:
+  * that it is the right kind of part, e.g. a reporting clause needs a speech verb, a main clause needs a subject and a verb, and a noun phrase shouldn't be a whole clause
+  * capital letters (start of sentence or speech, but not in the middle or in the second half of split speech)
+  * that punctuation is left off (it has its own circle)
+  * the same rules as the suggestions: *a/an*, *is/are*, matching tenses, *less/fewer* and consistent bullet points
+
+  Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
 * **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
   * parenthesis with commas, dashes and brackets (6Wg.01)

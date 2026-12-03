@@ -2748,7 +2748,7 @@
     // the frame: one cell per slot, with brackets under phrases
     const cells = p.slots.map((slot, i) => {
       const c = chosen[i];
-      if (c) return sbCell(SB.partOf(slot, c), c.w, { tag: 'button', emoji: c.emoji, attrs: `data-slot="${i}" aria-label="${esc(c.w)} (${esc(SB.label(SB.partOf(slot, c), c.w))}). Tap to change."` });
+      if (c) return sbCell(SB.partOf(slot, c), c.w, { tag: 'button', emoji: c.own ? '✍️' : c.emoji, attrs: `data-slot="${i}" aria-label="${esc(c.w)} (${esc(SB.label(SB.partOf(slot, c), c.w))}). Tap to change."` });
       const lab = slot.label || SB.label(slot.part);
       const marks = Array.from(new Set(slot.opts.filter((op) => SB.partOf(slot, op) === 'punct').map((op) => op.w))).slice(0, 3);
       const inside = slot.part === 'punct' ? (marks.length ? marks.join(' ') : '. ? !') : lab;
@@ -2767,12 +2767,26 @@
     if (!done) {
       const slot = p.slots[cur];
       const { shown: shown0, hidden } = SB.options(p, cur, chosen);
+      // students can type their own words for any slot except punctuation (not in Change it, where the answer is set)
+      var canOwn = !ctx && slot.part !== 'punct' && slot.opts.length > 1;
       const shown = ctx && ctx.order ? ctx.order(shown0, cur) : shown0;
       const lab = slot.label || SB.label(slot.part);
       choose = `
         <div class="sb-choose">
-          <h3>Choose ${/^[aeiou]/i.test(lab) ? 'an' : 'a'} ${esc(lab === 'punctuation' ? 'punctuation mark' : lab)} ${hidden && !ctx ? `<span class="sb-hidden">${hidden} hidden because they don’t fit with what you have chosen</span>` : ''}</h3>
+          <h3>${esc(chooseLine(lab === 'punctuation' ? 'punctuation mark' : lab))} ${hidden && !ctx ? `<span class="sb-hidden">${hidden} hidden because they don’t fit with what you have chosen</span>` : ''}</h3>
           <div class="sb-opts">${shown.map((op) => sbTile(SB.partOf(slot, op), op.w, { tag: 'button', emoji: op.emoji, attrs: `data-opt="${esc(op.w)}"` })).join('')}</div>
+          ${canOwn ? `
+          <div class="sb-own">
+            ${st.ownOpen ? `
+              <label for="sb-own-in" class="sb-own-label">✍️ Write your own ${esc(lab === 'punctuation' ? 'punctuation mark' : lab)}:</label>
+              <div class="sb-own-row">
+                <input type="text" id="sb-own-in" value="${esc(st.ownText || '')}" autocomplete="off" spellcheck="true" placeholder="Type it here…">
+                <button class="btn small primary" id="sb-own-check">✅ Check it</button>
+                <button class="btn small ghost" id="sb-own-close">✕</button>
+              </div>
+              ${st.ownPending ? `<button class="btn small" id="sb-own-anyway">Use ‘${esc(st.ownPending)}’ anyway</button>` : ''}`
+            : '<button class="btn small" id="sb-own-open">✍️ Write your own</button>'}
+          </div>` : ''}
         </div>`;
     }
     const fb = st.feedback ? `<div class="sb-feedback ${st.feedback.good ? 'good' : 'bad'}" role="status">${st.feedback.good ? '💡' : '🤔'} ${esc(st.feedback.msg)}</div>` : '<div class="sb-feedback-space"></div>';
@@ -2807,31 +2821,59 @@
       </div>`;
 
     const rerender = ctx ? ctx.rerender : () => renderBuild(year, unit);
+    const on0 = (id, fn) => { const el = $('#' + id, body); if (el) el.onclick = fn; };
     $$('[data-pat]', body).forEach((b) => { b.onclick = () => { sb.pattern = +b.dataset.pat; sb.chosen = []; sb.feedback = null; rerender(); }; });
-    $$('[data-opt]', body).forEach((b) => {
-      b.onclick = () => {
-        const slot = p.slots[cur];
-        const op = slot.opts.find((x) => x.w === b.dataset.opt);
+    const pickOpt = (op, fromOwn) => {
         const why = SB.problem(p, cur, op, chosen);
         if (why) {
           st.feedback = { good: false, msg: why };
           rerender();
           const again = $(`[data-opt="${CSS.escape(op.w)}"]`, body);
-          if (again) { again.classList.add('sb-shake'); again.focus(); }
+          if (again && !fromOwn) { again.classList.add('sb-shake'); again.focus(); }
           return;
         }
         st.chosen = chosen.concat([op]);
-        st.feedback = op.note ? { good: true, msg: op.note } : null;
+        st.feedback = op.note ? { good: true, msg: op.note } : fromOwn || null;
+        st.ownOpen = false; st.ownText = ''; st.ownPending = '';
         rerender();
         if (st.chosen.length >= p.slots.length) { celebrate(); speak(SB.text(st.chosen, p)); }
         const next = $('[data-opt]', body) || $('#sb-tospot', body);
         if (next) next.focus({ preventScroll: true });
-      };
+    };
+    $$('[data-opt]', body).forEach((b) => {
+      b.onclick = () => pickOpt(p.slots[cur].opts.find((x) => x.w === b.dataset.opt));
     });
+    // write your own
+    const ownIn = $('#sb-own-in', body);
+    const checkOwn = () => {
+      const typed = ownIn.value.trim();
+      st.ownText = ownIn.value;
+      if (!typed) { ownIn.focus(); return; }
+      // if it's one of the suggestions, use that (with all its rules)
+      const same = p.slots[cur].opts.find((x) => x.w.toLowerCase() === typed.toLowerCase() && x.w === typed);
+      if (same) { pickOpt(same, { good: true, msg: `That’s one of the suggestions – great choice!` }); return; }
+      const r = SB.checkOwn(p, cur, typed, chosen, window.Grammar);
+      if (r.ok) { pickOpt(r.option, { good: true, msg: r.msg }); return; }
+      st.feedback = { good: false, msg: r.msg };
+      st.ownPending = typed;
+      rerender();
+      const again = $('#sb-own-in', body); if (again) { again.focus(); again.select(); }
+    };
+    on0('sb-own-open', () => { st.ownOpen = true; st.ownPending = ''; rerender(); const x = $('#sb-own-in', body); if (x) x.focus(); });
+    on0('sb-own-close', () => { st.ownOpen = false; st.ownText = ''; st.ownPending = ''; rerender(); });
+    on0('sb-own-check', checkOwn);
+    on0('sb-own-anyway', () => {
+      const w = st.ownPending;
+      pickOpt({ w, own: true }, { good: true, msg: `‘${w}’ has been added. The checker wasn’t sure about it – talk it through with your teacher.` });
+    });
+    if (ownIn) {
+      ownIn.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); checkOwn(); } };
+      ownIn.oninput = () => { st.ownText = ownIn.value; if (st.ownPending) { st.ownPending = ''; const a = $('#sb-own-anyway', body); if (a) a.remove(); } };
+    }
     $$('[data-slot]', body).forEach((b) => { b.onclick = () => { st.chosen = chosen.slice(0, +b.dataset.slot); st.feedback = null; rerender(); }; });
     const on = (id, fn) => { const el = $('#' + id, body); if (el) el.onclick = fn; };
     on('sb-hear', () => speak(SB.text(st.chosen, p)));
-    on('sb-back', () => { st.chosen = chosen.slice(0, -1); st.feedback = null; rerender(); });
+    on('sb-back', () => { st.chosen = chosen.slice(0, -1); st.feedback = null; st.ownPending = ''; rerender(); });
     on('sb-reset', () => { st.chosen = []; st.feedback = null; rerender(); });
     on('sb-again', () => { sb.chosen = []; sb.feedback = null; rerender(); window.scrollTo(0, 0); });
     on('sb-surprise', () => {
@@ -2882,6 +2924,12 @@
     if (next) next.onclick = () => { c.i++; c.chosen = []; c.feedback = null; if (c.i >= list.length) c.order = null; renderChange(year, unit); window.scrollTo(0, 0); };
     const hear = $('#sb-hear-change', body);
     if (hear) hear.onclick = () => speak(SB.text(c.chosen, item));
+  }
+
+  function chooseLine(lab) {
+    if (/^(item|bullet) /.test(lab)) return `Choose ${lab}`;
+    if (/\s/.test(lab) || /[^s]s$/.test(lab)) return `Choose the ${lab}`;
+    return `Choose ${/^[aeiou]/i.test(lab) ? 'an' : 'a'} ${lab}`;
   }
 
   // finish a sentence at random from what has been chosen so far

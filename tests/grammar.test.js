@@ -264,6 +264,22 @@ console.log('Alan Peat sentence checks passed.');
   assert.match(SB.problem(lf, 2, lf.slots[2].opts.find((o) => o.w === 'eggs'), pk(lf, ['Our new recipe uses', 'less'])), /fewer/);
   const bl = y6('lists', 'bullets');
   assert.match(SB.problem(bl, 3, bl.slots[3].opts.find((o) => o.w === 'A waterproof coat.'), pk(bl, ['Before the trip, remember to pack the following', ':', 'a packed lunch'])), /consistent/);
+  // Write your own: the checker
+  const own = (p, i, typed, words) => SB.checkOwn(p, i, typed, pk(p, words), G);
+  assert.ok(own(ds, 1, 'Is anyone there', ['“']).ok);
+  assert.match(own(ds, 1, 'is anyone there', ['“']).msg, /capital letter/);
+  assert.match(own(ds, 1, 'Is anyone there?', ['“']).msg, /punctuation/);
+  assert.ok(own(ds, 4, 'muttered the old pirate', ['“', 'Where is the map', '?', '”']).ok);
+  assert.match(own(ds, 4, 'the old pirate', ['“', 'Where is the map', '?', '”']).msg, /verb/);
+  assert.match(own(ds, 4, 'Muttered the pirate', ['“', 'Where is the map', '?', '”']).msg, /capital/);
+  const e2 = SB.unit('y2', 'enp').patterns[0];
+  assert.ok(own(e2, 1, 'gigantic', ['The']).ok);
+  assert.ok(!own(e2, 1, 'quickly', ['The']).ok);
+  assert.match(own(e2, 1, 'enormous', ['A']).msg, /an enormous/);
+  const sc = y6('colons', 'semi');
+  assert.match(own(sc, 2, 'because it was late', ['The sun was setting', ';']).msg, /subordinate clause/);
+  const tn = SB.unit('y2', 'tense').patterns[0];
+  assert.match(own(tn, 3, 'runs', ['Yesterday', ',', 'Ben']).msg, /past tense/);
   console.log(`Sentence Builder checks passed (${total} possible sentences, ${tasks} Change it tasks).`);
 }
 
