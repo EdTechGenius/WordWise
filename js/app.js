@@ -2705,7 +2705,7 @@
 
   function renderBuilderUnit(year, unit, mode) {
     const key = year.id + '/' + unit.id;
-    if (sb.key !== key) { sb.key = key; sb.pattern = 0; sb.chosen = []; sb.feedback = null; sb.spot = null; sb.change = { i: 0, chosen: [], feedback: null, order: null }; }
+    if (sb.key !== key) { sb.key = key; sb.pattern = 0; sb.chosen = []; sb.feedback = null; sb.spot = null; sb.change = { i: 0, chosen: [], feedback: null, order: null }; sb.matWord = null; sb.gauge = null; sb.gaugeShown = null; }
     document.title = `${unit.short} · ${year.name} · Sentence Builder`;
     app.innerHTML = `
       <div class="page-head">
@@ -2720,9 +2720,9 @@
         <summary>📘 Teach me: what do I need to know?</summary>
         <ul>${unit.teach.map((t) => `<li>${t}</li>`).join('')}</ul>
       </details>
-      ${unit.mat === 'cohesion' ? `<section class="card sb-mat" aria-labelledby="mat-h">
-        <h2 id="mat-h">📚 Adverbials for cohesion</h2>
-        <p class="muted" style="margin:0 0 10px">Adverbials link ideas within and across paragraphs. Tap any adverbial to see it in a sentence.</p>
+      ${unit.mat ? `<section class="card sb-mat" aria-labelledby="mat-h">
+        <h2 id="mat-h">${esc(SB.MATS[unit.mat].title)}</h2>
+        <p class="muted" style="margin:0 0 10px">${esc(SB.MATS[unit.mat].intro)}</p>
         <div id="sb-mat"></div>
       </section>` : ''}
       ${unit.gauge === 'modal' ? `<section class="card sb-gauge" aria-labelledby="gauge-h">
@@ -2741,7 +2741,7 @@
       b.onclick = () => { location.hash = `#/builder/${year.id}/${unit.id}${b.dataset.sbmode === 'build' ? '' : '/' + b.dataset.sbmode}`; };
     });
     if (unit.gauge === 'modal') drawGauge(sb.gauge || null);
-    if (unit.mat === 'cohesion') drawMat(year, unit, sb.matWord || null);
+    if (unit.mat) drawMat(year, unit, sb.matWord || null);
     if (mode === 'spot') renderSpot(year, unit);
     else if (mode === 'change') renderChange(year, unit);
     else renderBuild(year, unit);
@@ -2962,11 +2962,13 @@
     const el = $('#sb-mat');
     if (!el) return;
     sb.matWord = word;
-    const C = SB.COHESION;
+    const M = SB.MATS[unit.mat];
+    const C = M.types;
+    if (word && !M.order.some((x) => C[x].words.includes(word))) { word = null; sb.matWord = null; }
     let info = '<p class="mat-info-empty">Tap an adverbial to see an example.</p>';
     if (word) {
-      const k = SB.COHESION_ORDER.find((x) => C[x].words.includes(word));
-      const ex = SB.cohesionExample(word);
+      const k = M.order.find((x) => C[x].words.includes(word));
+      const ex = M.example(word);
       // highlight the adverbial: up to the comma if it starts a sentence, otherwise just the word
       const re = new RegExp(`(^|[.!?]\\s+)(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^,.!?]*)(,)|\\b(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i');
       const m = re.exec(ex);
@@ -2976,17 +2978,17 @@
         const at = m.index + (m[1] ? m[1].length : 0);
         html = esc(ex.slice(0, at)) + `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">${esc(hit)}</mark>` + esc(ex.slice(at + hit.length));
       }
-      const pi = SB.COHESION_ORDER.indexOf(k);
+      const pi = unit.patterns.findIndex((q) => q.id === M.patternId(k));
       info = `
-        <p class="mat-info-type" style="--mc:${C[k].colour}"><strong>${esc(word)}</strong> – a ${esc(C[k].label.toLowerCase())} adverbial: it ${esc(C[k].does)}.</p>
+        <p class="mat-info-type" style="--mc:${C[k].colour}"><strong>${esc(word)}</strong> – ${esc(M.what(C[k].label.toLowerCase()))}: it ${esc(C[k].does)}.</p>
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" id="mat-say">🔊 Hear it</button>
-          <button class="btn small" id="mat-build" data-pi="${pi}">🧱 Build with a ${esc(C[k].label.toLowerCase())} adverbial</button>
+          ${pi >= 0 ? `<button class="btn small" id="mat-build" data-pi="${pi}">🧱 Build with ${esc(M.what(C[k].label.toLowerCase()))}</button>` : ''}
         </div>`;
     }
     el.innerHTML = `
-      <div class="mat-grid">${SB.COHESION_ORDER.map((k) => `
+      <div class="mat-grid ${M.order.length === 5 ? 'five' : ''}">${M.order.map((k) => `
         <div class="mat-box" style="--mc:${C[k].colour};--ms:${C[k].soft}">
           <h3>${esc(C[k].label)}</h3>
           <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${esc(w)}</button>`).join('')}</div>
@@ -2994,7 +2996,7 @@
       </div>
       <div class="mat-info" aria-live="polite">${info}</div>`;
     $$('[data-mat]', el).forEach((b) => { b.onclick = () => { drawMat(year, unit, b.dataset.mat); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
-    const say = $('#mat-say', el); if (say) say.onclick = () => speak(SB.cohesionExample(word));
+    const say = $('#mat-say', el); if (say) say.onclick = () => speak(M.example(word));
     const go = $('#mat-build', el);
     if (go) go.onclick = () => {
       sb.pattern = +go.dataset.pi; sb.chosen = []; sb.feedback = null;

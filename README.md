@@ -201,7 +201,10 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * the verb *to be* and subject–verb agreement, including *there is / there are* and *we were* (not *we was*) (4Wg.08)
   * quantifiers: *both…and, either…or, neither…nor, each, every, all* (4Wg.09)
   * bulleted and numbered lists (4Ws.04)
-  * story beginnings and endings: setting, action, dialogue and question openers; cliffhanger and happy endings (4Wc.05)
+  * story beginnings and endings: setting, action, dialogue and question openers; cliffhanger and happy endings (4Wc.05). The unit also covers **fronted adverbials** (4Wg.10):
+    * An interactive word mat of 92 fronted adverbials in five types: time, frequency, place, manner and degrees of possibility. Each has a story example sentence.
+    * A Build it opener for each type, with the comma checked.
+    * Change it tasks that move an adverbial to the front of a sentence.
   * characters' opinions using traditional tales (4Wc.06)
   * playscripts: name and colon, stage directions in brackets in the present tense, no inverted commas (4Wc.07)
   * character profiles: appearance, and personality with evidence (4Wc.03)

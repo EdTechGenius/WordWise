@@ -151,6 +151,13 @@
       example: [['When the bell rang', 'subclause'], [',', 'punct'], ['we lined up', 'mainclause'], ['.', 'punct']],
       test: 'Does it start with when, if, that or because? Does it need the rest of the sentence to make sense?',
     },
+    fronted: {
+      name: 'fronted adverbial', kid: 'when, where, how, how often or how likely', group: 'groups', shape: 'flag', colour: 'paren',
+      shapeName: 'flag', shapeWhy: 'Like a flag at the front, it starts the sentence and is followed by a comma.',
+      explain: 'A fronted adverbial is a word, phrase or clause at the start of a sentence. It tells us when, where, how, how often or how likely the action is. A comma comes after it.',
+      example: [['In the distance', 'fronted'], [',', 'punct'], ['a lonely wolf howled', 'mainclause'], ['.', 'punct']],
+      test: 'Is it at the start, before the main clause? Could you move it to the end of the sentence?',
+    },
     stagedir: {
       name: 'stage direction', kid: 'how to say or do it', group: 'groups', shape: 'paren', colour: 'stage',
       shapeName: 'box with curved sides, like brackets', shapeWhy: 'Stage directions always go inside brackets.',
@@ -1555,21 +1562,7 @@
   function cohesionExample(word) {
     const w = word.toLowerCase();
     if (COHESION_EXTRA[w] && !['sometimes', 'to clarify'].includes(w)) return COHESION_EXTRA[w];
-    // prefer an exact match, then a longer adverbial that isn't its own entry on the mat (despite → "Despite the howling wind")
-    const all = new Set(COHESION_ORDER.flatMap((k) => COHESION[k].words));
-    let longer = '';
-    for (const k of COHESION_ORDER) {
-      for (const [first, links] of COHESION[k].scenes) {
-        for (const [advs, second] of links) {
-          for (const x of advs) {
-            const lx = x.toLowerCase();
-            if (lx === w) return `${first}. ${x}, ${second}.`;
-            if (!longer && lx.startsWith(w + ' ') && !all.has(lx)) longer = `${first}. ${x}, ${second}.`;
-          }
-        }
-      }
-    }
-    return longer || COHESION_EXTRA[w] || '';
+    return matExample(COHESION, COHESION_ORDER, COHESION_EXTRA, word);
   }
   // a few tempting adverbials of a different type, for each type
   const COHESION_DECOYS = { time: ['As a result', 'In contrast'], place: ['Meanwhile', 'For instance'], number: ['Nevertheless', 'Behind the clouds'], exception: ['Similarly', 'Secondly'], cause: ['Meanwhile', 'Similarly'], contrast: ['As a result', 'Furthermore'], clarify: ['Meanwhile', 'Despite this'], emphasis: ['On the other hand', 'At first'] };
@@ -1580,12 +1573,12 @@
     const C = COHESION[k];
     const lab = C.label.toLowerCase();
     return {
-      id: k, name: C.label, blurb: `A ${lab} adverbial ${C.does}.`,
+      id: k, name: C.label, blurb: `${/^[aeiou]/.test(lab) ? 'An' : 'A'} ${lab} adverbial ${C.does}.`,
       slots: [
         { part: 'mainclause', label: 'first sentence', opts: C.scenes.map(([first]) => o(first)) },
         { part: 'punct', opts: [o('.'), o(',', bad('These are two separate sentences. Joining them with a comma makes a comma splice – use a full stop.'))] },
-        { part: 'linker', label: `${lab} adverbial`, opts: merge(C.scenes.flatMap(([first, links]) => links.flatMap(([advs]) => advs.map((a) => o(a, { need: [first], note: `‘${a}’ is a ${lab} adverbial: it ${C.does}.` })))))
-          .concat(COHESION_DECOYS[k].map((d) => { const t = COHESION[decoyType(d)]; return o(d, bad(`‘${d}’ is a ${t.label.toLowerCase()} adverbial – it ${t.does}. Here you need a ${lab} adverbial, which ${C.does}.`)); })) },
+        { part: 'linker', label: `${lab} adverbial`, opts: merge(C.scenes.flatMap(([first, links]) => links.flatMap(([advs]) => advs.map((a) => o(a, { need: [first], note: `‘${a}’ is ${/^[aeiou]/.test(lab) ? 'an' : 'a'} ${lab} adverbial: it ${C.does}.` })))))
+          .concat(COHESION_DECOYS[k].map((d) => { const t = COHESION[decoyType(d)]; const tl = t.label.toLowerCase(); return o(d, bad(`‘${d}’ is ${/^[aeiou]/.test(tl) ? 'an' : 'a'} ${tl} adverbial – it ${t.does}. Here you need ${/^[aeiou]/.test(lab) ? 'an' : 'a'} ${lab} adverbial, which ${C.does}.`)); })) },
         { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma comes after an adverbial at the start of a sentence.' })] },
         { part: 'mainclause', label: 'linked sentence', opts: merge(C.scenes.flatMap(([first, links]) => links.map(([advs, second]) => o(second, { need: advs.map((a) => `${first}&${a}`) })))) },
         stop('Two sentences, linked by an adverbial – that’s cohesion!'),
@@ -2018,6 +2011,134 @@
     },
   ];
 
+  // ------------------------------------------------------------------ Year 4: fronted adverbials (word mat)
+  // each type: the words on the mat, and story sentences that use them ([adverbials], main clause)
+  const FRONTED = {
+    time: {
+      label: 'Time', does: 'tells the reader when', colour: '#1971C2', soft: '#E7F5FF',
+      words: ['After it had finished', 'Immediately before lunch', 'Last month', 'Now', 'Soon', 'Yesterday', 'Today', 'Tomorrow', 'Next year', 'In January', 'On Tuesday', 'In the morning', 'After a while', 'As soon as she could', 'Before long', 'All of a sudden', 'Just then', 'Eventually', 'Later that day', 'Through the night', 'Always early for the meeting', 'When the rain had stopped'],
+      scenes: [['', [
+        [['All of a sudden', 'Just then'], 'a deafening crash echoed through the castle'],
+        [['Before long', 'After a while', 'Eventually', 'Soon'], 'the travellers reached the edge of the dark forest'],
+        [['Through the night'], 'the storm raged around the tiny cottage'],
+        [['When the rain had stopped'], 'the children raced outside to splash in the puddles'],
+        [['After it had finished'], 'the audience leapt to their feet and cheered'],
+        [['Immediately before lunch'], 'Mrs Patel announced a surprise visitor'],
+        [['Yesterday', 'Last month', 'On Tuesday', 'In January'], 'a mysterious parcel arrived at our school'],
+        [['Today', 'Now'], 'the explorers are ready to begin their journey'],
+        [['Tomorrow', 'Next year'], 'we will sail to the land beyond the mountains'],
+        [['In the morning'], 'the heavy castle gates creaked open'],
+        [['As soon as she could'], 'Ella ran to tell her grandmother the news'],
+        [['Later that day'], 'a strange footprint appeared in the snow'],
+        [['Always early for the meeting'], 'Mr Grimshaw was already waiting by the door'],
+      ]]],
+    },
+    frequency: {
+      label: 'Frequency', does: 'tells the reader how often', colour: '#6741D9', soft: '#F3F0FF',
+      words: ['Often', 'Again', 'Every day', 'Each week', 'Once a fortnight', 'Twice a year', 'Sometimes when it is hot', 'Rarely', 'Every second', 'Several times a minute', 'Once or twice', 'Three times a week', 'Regularly', 'Frequently', 'Infrequently', 'Occasionally', 'Never in my life', 'Never before', 'Constantly talking to each other'],
+      scenes: [['', [
+        [['Every day', 'Each week', 'Regularly', 'Frequently', 'Often'], 'the old fisherman rowed out to the lighthouse'],
+        [['Once a fortnight', 'Three times a week'], 'Grandad takes us swimming at the leisure centre'],
+        [['Twice a year', 'Occasionally', 'Infrequently'], 'the travelling circus came to town'],
+        [['Again'], 'the mysterious knocking began'],
+        [['Every second', 'Several times a minute'], 'the lighthouse beam swept across the dark water'],
+        [['Once or twice'], 'I thought I saw a shadow move behind the curtain'],
+        [['Sometimes when it is hot'], 'the lions rest in the shade of the acacia trees'],
+        [['Constantly talking to each other'], 'the twins wandered through the busy market'],
+      ]]],
+    },
+    place: {
+      label: 'Place', does: 'tells the reader where', colour: '#0B7285', soft: '#E3FAFC',
+      words: ['Above the clouds', 'Below the sea', 'Outside', 'Over there', 'Under the ground', 'Upstairs', 'In the distance', 'Everywhere she looked', 'Around the corner', 'Back at the house', 'Behind the sofa', 'Down the street', 'On the path', 'Inside the box', 'Along the riverbank', 'Over my bed', 'Far away', 'Wherever they went', 'North of here', 'Through the forest', 'Between the sea and the sky'],
+      scenes: [['', [
+        [['Above the clouds'], 'a golden eagle soared silently'],
+        [['Below the sea'], 'a forgotten city glittered in the gloom'],
+        [['Outside', 'Down the street'], 'the wind howled and the rain lashed down'],
+        [['Over there'], 'a tiny light was flickering between the trees'],
+        [['In the distance', 'Far away'], 'a lonely wolf howled at the moon'],
+        [['North of here'], 'there is a land of endless ice and snow'],
+        [['Under the ground'], 'the moles dug a maze of winding tunnels'],
+        [['Upstairs', 'Back at the house'], 'the floorboards creaked mysteriously'],
+        [['Everywhere she looked'], 'there were piles of glittering gold'],
+        [['Around the corner'], 'a strange shop had appeared overnight'],
+        [['Behind the sofa'], 'the puppy was chewing Dad’s favourite slipper'],
+        [['On the path', 'Along the riverbank', 'Through the forest'], 'the children followed a trail of muddy footprints'],
+        [['Inside the box'], 'there was a tiny silver key'],
+        [['Over my bed'], 'a spider was spinning a delicate web'],
+        [['Wherever they went'], 'the little dog trotted happily behind them'],
+        [['Between the sea and the sky'], 'a flock of seagulls circled and swooped'],
+      ]]],
+    },
+    manner: {
+      label: 'Manner', does: 'tells the reader how', colour: '#C92A2A', soft: '#FFF5F5',
+      words: ['Fortunately', 'Sadly', 'Slowly', 'Awkwardly', 'Bravely', 'As fast as he could', 'Without a sound', 'Suddenly', 'Creeping cautiously', 'Unfortunately', 'Noisily eating his burger', 'Anxiously', 'Nervously', 'Mysteriously', 'Quickly and unexpectedly', 'Desperately looking for a way out', 'Carefully avoiding the cracks', 'Frantically searching for clues'],
+      scenes: [['', [
+        [['Fortunately'], 'the lifeguard spotted the swimmer just in time'],
+        [['Unfortunately', 'Sadly'], 'the bridge had been washed away by the flood'],
+        [['Slowly', 'Nervously', 'Anxiously', 'Creeping cautiously'], 'Tom pushed open the creaky cellar door'],
+        [['Awkwardly'], 'the giraffe bent down to drink from the waterhole'],
+        [['Bravely'], 'the young knight stepped towards the dragon'],
+        [['As fast as he could'], 'Leo raced towards the finishing line'],
+        [['Without a sound', 'Mysteriously'], 'the black cat vanished into the shadows'],
+        [['Suddenly', 'Quickly and unexpectedly'], 'the trapdoor snapped shut behind them'],
+        [['Noisily eating his burger'], 'Uncle Bob told us all about his holiday'],
+        [['Desperately looking for a way out'], 'the trapped mouse scurried along the skirting board'],
+        [['Carefully avoiding the cracks'], 'Maya hopped along the pavement'],
+        [['Frantically searching for clues'], 'the detective turned the room upside down'],
+      ]]],
+    },
+    possibility: {
+      label: 'Degrees of possibility', does: 'tells the reader how likely or certain something is', colour: '#E67700', soft: '#FFF9DB',
+      words: ['Almost unbelievably', 'Perhaps', 'Surely', 'Undoubtedly', 'Obviously', 'Certainly', 'Definitely', 'Maybe', 'Possibly', 'Clearly', 'Impossibly', 'With undoubtable certainty'],
+      scenes: [['', [
+        [['Perhaps', 'Maybe', 'Possibly'], 'the treasure is hidden somewhere on this island'],
+        [['Surely'], 'someone must have heard the scream'],
+        [['Undoubtedly', 'Certainly', 'Definitely', 'With undoubtable certainty'], 'this is the most dangerous mountain in the world'],
+        [['Obviously', 'Clearly'], 'the giant had not eaten for days'],
+        [['Almost unbelievably', 'Impossibly'], 'the tiny boat survived the enormous wave'],
+      ]]],
+    },
+  };
+  const FRONTED_ORDER = ['time', 'frequency', 'place', 'manner', 'possibility'];
+  const FRONTED_EXTRA = {
+    rarely: 'Rarely do the wolves come this close to the village.',
+    'never in my life': 'Never in my life have I seen such an enormous footprint!',
+    'never before': 'Never before had the villagers seen a dragon so close.',
+  };
+  // an example sentence for a word-mat entry
+  function matExample(types, order, extra, word) {
+    const w = word.toLowerCase();
+    const all = new Set(order.flatMap((k) => types[k].words.map((x) => x.toLowerCase())));
+    let longer = '';
+    for (const k of order) {
+      for (const [first, links] of types[k].scenes) {
+        for (const [advs, second] of links) {
+          for (const x of advs) {
+            const lx = x.toLowerCase();
+            const sent = `${first ? first + '. ' : ''}${x}, ${second}.`;
+            if (lx === w) return sent;
+            if (!longer && lx.startsWith(w + ' ') && !all.has(lx)) longer = sent;
+          }
+        }
+      }
+    }
+    return longer || extra[w] || '';
+  }
+  function frontedPattern(k) {
+    const F = FRONTED[k];
+    const lab = F.label.toLowerCase();
+    const links = F.scenes[0][1];
+    return {
+      id: 'fa-' + k, name: `Fronted adverbial: ${F.label}`, blurb: `Open the story with a fronted adverbial that ${F.does}.`,
+      slots: [
+        { part: 'fronted', label: `${lab} adverbial`, opts: links.flatMap(([advs]) => advs.map((a) => o(a, { note: `‘${a}’ is a fronted adverbial of ${lab}: it ${F.does}.` }))) },
+        { part: 'punct', label: 'comma', opts: [o(',', { note: 'Always put a comma after a fronted adverbial.' }), o('.', bad('The adverbial isn’t a sentence on its own. Put a comma after it and carry on.'))] },
+        { part: 'mainclause', opts: merge(links.map(([advs, main]) => o(main, { need: advs }))) },
+        stop('A fronted adverbial makes a great story opener!'),
+      ],
+    };
+  }
+
   // ------------------------------------------------------------------ Year 4
   const VF_TIMES = [
     ['Yesterday afternoon', 'past', 'has already happened, so use a past form'],
@@ -2237,11 +2358,12 @@
       changes: Y5.find((u) => u.id === 'lists5').changes,
     },
     {
-      id: 'openings', codes: '4Wc.05', title: 'Story beginnings and endings', short: 'Beginnings and endings', icon: '📖',
+      id: 'openings', codes: '4Wc.05 · 4Wg.10', title: 'Story beginnings and endings', short: 'Beginnings and endings', icon: '📖', mat: 'fronted',
       teach: [
         'There are lots of ways to <strong>begin</strong> a story: describe the <strong>setting</strong>, jump straight into <strong>action</strong>, start with <strong>dialogue</strong>, or ask the reader a <strong>question</strong>.',
         'Try writing <strong>alternative beginnings</strong> for the same story, then choose the one that hooks the reader best.',
         'Endings can be <strong>happy</strong> (the problem is solved), a <strong>cliffhanger</strong> (the reader wants to know more…) or a <strong>twist</strong> (a surprise!).',
+        'A <strong>fronted adverbial</strong> is a word, phrase or clause at the start of a sentence that tells us more about the action: <strong>when</strong> (time), <strong>how often</strong> (frequency), <strong>where</strong> (place), <strong>how</strong> (manner) or <strong>how likely</strong> (possibility). Always put a <strong>comma</strong> after it.',
       ],
       patterns: [
         {
@@ -2301,8 +2423,26 @@
             stop('The problem is solved – a satisfying ending.'),
           ],
         },
-      ],
+      ].concat(FRONTED_ORDER.map(frontedPattern)),
       changes: [
+        change('A lonely wolf howled in the distance.', 'Move the adverbial to the front of the sentence.', [
+          ['fronted', 'In the distance', [['A lonely wolf', 'Which words tell us where? Move those to the front.', 'nounphrase']]],
+          ['punct', ',', [['.', 'Put a comma after a fronted adverbial, then carry on.']]],
+          ['mainclause', 'a lonely wolf howled', [['A lonely wolf howled', 'The sentence carries on after the comma, so ‘a’ doesn’t need a capital letter.']]],
+          ['punct', '.'],
+        ]),
+        change('Tom pushed open the creaky cellar door nervously.', 'Move the adverbial of manner to the front.', [
+          ['fronted', 'Nervously', [['Creaky', '‘creaky’ describes the door – it’s an adjective. Which word tells us how Tom did it?', 'adjective']]],
+          ['punct', ','],
+          ['mainclause', 'Tom pushed open the creaky cellar door'],
+          ['punct', '.'],
+        ]),
+        change('The children raced outside when the rain had stopped.', 'Start the sentence with the time adverbial.', [
+          ['fronted', 'When the rain had stopped'],
+          ['punct', ',', [['.', 'A fronted adverbial needs a comma after it – it can’t stand on its own.']]],
+          ['mainclause', 'the children raced outside', [['The children raced outside', 'It’s the middle of the sentence now, so ‘the’ doesn’t need a capital letter.']]],
+          ['punct', '.'],
+        ]),
         change('Once upon a time, there was a girl called Zara.', 'Rewrite the beginning as an action opener.', [
           ['subject', 'Zara'],
           ['verb', 'sprinted', [['was', '‘was’ describes – it isn’t an action. Use a powerful action verb.'], ['lived', '‘lived’ is calm. An action opener needs a dramatic verb.']]],
@@ -2447,6 +2587,18 @@
       ],
     },
   ];
+
+  // the word mats shown at the top of some units
+  const MATS = {
+    cohesion: {
+      title: '📚 Adverbials for cohesion', intro: 'Adverbials link ideas within and across paragraphs. Tap any adverbial to see it in a sentence.',
+      types: COHESION, order: COHESION_ORDER, example: cohesionExample, patternId: (k) => k, what: (l) => `${/^[aeiou]/.test(l) ? 'an' : 'a'} ${l} adverbial`,
+    },
+    fronted: {
+      title: '🚩 Fronted adverbials', intro: 'Words, phrases or clauses at the start of a sentence that tell us more about the action. Tap any one to see it in a story sentence.',
+      types: FRONTED, order: FRONTED_ORDER, example: (w) => matExample(FRONTED, FRONTED_ORDER, FRONTED_EXTRA, w), patternId: (k) => 'fa-' + k, what: (l) => `a fronted adverbial of ${l}`,
+    },
+  };
 
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
@@ -2672,6 +2824,7 @@
       case 'relpron': if (!RELPRON.has(lower)) bad = 'A relative pronoun is one of: who, which, whose, where, when, that.'; break;
       case 'qword': if (!QWORD.has(lower)) bad = 'A question word is one of: who, what, where, when, why, how.'; break;
       case 'starter': if (!/^(what|how)$/.test(lower)) bad = 'In Year 2, an exclamation sentence starts with ‘What’ or ‘How’.'; break;
+      case 'fronted': if (!FRONTED_ORDER.some((k) => FRONTED[k].words.some((x) => lower === x.toLowerCase())) && !LINK_WORDS.has(lower) && !PREPS.has(words[0]) && !CONJS.has(words[0]) && !/ly$/.test(words[0]) && !/ing$/.test(words[0]) && !TIME_RE.test(lower)) bad = 'A fronted adverbial tells us when, where, how, how often or how likely – e.g. In the distance, Nervously, Every day, Perhaps.'; break;
       case 'linker': if (!LINK_WORDS.has(lower) && !COHESION_ORDER.some((k) => COHESION[k].words.some((x) => lower === x || lower.startsWith(x + ' '))) && !PREPS.has(words[0])) bad = 'Try a linking word or phrase such as However, Furthermore, As a result or On the other hand.'; break;
       case 'time': if (!TIME_RE.test(lower) && !cls('adverb')) bad = 'Time words tell us when, e.g. yesterday, every day, last week, three years earlier.'; break;
       case 'nounphrase': case 'subject': case 'object':
@@ -2723,5 +2876,5 @@
     return { ok: true, msg: `Great – ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
   }
 
-  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample };
+  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample, MATS };
 });

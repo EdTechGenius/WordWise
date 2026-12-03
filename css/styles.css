@@ -1108,3 +1108,8 @@ button.sb-tile:active { transform: translateY(1px); }
 
 /* Year 4: stage directions */
 .p-stage { --c: #F8F0FC; --cl: #9C36B5; }
+
+/* fronted adverbials mat: five columns */
+.mat-grid.five { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1000px) { .mat-grid.five { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .mat-grid.five { grid-template-columns: 1fr; } }
