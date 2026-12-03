@@ -241,7 +241,30 @@ console.log('Alan Peat sentence checks passed.');
   const tense = P('tense', 'pp');
   assert.match(SB.problem(tense, 3, tense.slots[3].opts.find((o) => o.w === 'walks'), pick(tense, ['Yesterday', ',', 'Ben'])), /past tense: ‘walked’/);
   assert.strictEqual(SB.text(pick(P('types', 'question'), ['Where', 'did', 'the', 'cat', 'hide', '?'])), 'Where did the cat hide?');
-  console.log(`Sentence Builder checks passed (${total} possible sentences).`);
+  // Change it: every task has exactly one correct answer
+  let tasks = 0;
+  for (const y of SB.YEARS.filter((x) => x.units)) for (const u of y.units) for (const c of u.changes || []) {
+    let paths = 0;
+    (function walk(i, chosen) {
+      if (i === c.slots.length) { paths++; return; }
+      SB.options(c, i, chosen).shown.filter((op) => !SB.problem(c, i, op, chosen)).forEach((op) => walk(i + 1, chosen.concat([op])));
+    })(0, []);
+    assert.strictEqual(paths, 1, `${u.id}: “${c.given}” should have exactly one answer`);
+    tasks++;
+  }
+  // Year 6 rules
+  const y6 = (u, pid) => SB.unit('y6', u).patterns.find((x) => x.id === pid);
+  const pk = (p, words) => words.map((w, i) => p.slots[i].opts.find((o) => o.w === w));
+  const par = y6('parenthesis', 'paren');
+  assert.match(SB.problem(par, 3, par.slots[3].opts.find((o) => o.w === ','), pk(par, ['Mr Hughes', '(', 'our head teacher'])), /matching pair/);
+  assert.strictEqual(SB.text(pk(par, ['Mr Hughes', '(', 'our head teacher', ')', 'announced the winners', '.'])), 'Mr Hughes (our head teacher) announced the winners.');
+  const ds = y6('direct', 'speechfirst');
+  assert.strictEqual(SB.text(pk(ds, ['“', 'Where is the map', '?', '”', 'asked the captain', '.'])), '“Where is the map?” asked the captain.');
+  const lf = y6('lessfewer', 'lf');
+  assert.match(SB.problem(lf, 2, lf.slots[2].opts.find((o) => o.w === 'eggs'), pk(lf, ['Our new recipe uses', 'less'])), /fewer/);
+  const bl = y6('lists', 'bullets');
+  assert.match(SB.problem(bl, 3, bl.slots[3].opts.find((o) => o.w === 'A waterproof coat.'), pk(bl, ['Before the trip, remember to pack the following', ':', 'a packed lunch'])), /consistent/);
+  console.log(`Sentence Builder checks passed (${total} possible sentences, ${tasks} Change it tasks).`);
 }
 
 // Spelling and word history

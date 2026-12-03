@@ -139,7 +139,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * All the content is in `js/peat.js`.
 
 ### 🧩 Sentence Builder
-* Choose a year group: Early Years or Years 1 to 6. **Year 2 is ready**; the other year groups say "coming soon".
+* Choose a year group: Early Years or Years 1 to 6. **Years 2 and 6 are ready**; the other year groups say "coming soon".
 * **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
   * what it is
   * why it has that shape
@@ -189,6 +189,28 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * Tap a finished slot to change it. There are also **Back one**, **Surprise me** (finishes the sentence at random) and **Start again**.
   * A finished sentence gets confetti (not when the device asks for reduced motion) and is read aloud. It can be saved to My Notebook, or used straight away in Spot it.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
+* **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
+  * parenthesis with commas, dashes and brackets (6Wg.01)
+  * relative clauses (6Wg.07)
+  * direct speech, including split speech, and reported speech (6Wg.02)
+  * colons and semi-colons (6Wg.03)
+  * simple, compound and complex sentences for effect (6Wg.04)
+  * active and passive voice (6Wg.05)
+  * *less* and *fewer* (6Wg.06)
+  * linking connectives (6Ws.03)
+  * past perfect for flashbacks (6Wc.04)
+  * ellipsis and dashes for effect (6Rg.01)
+  * lists with colons and bullet points (6Ws.04)
+* Year 6 adds new parts to the key: subject, object, relative pronoun, relative clause, parenthesis, spoken words, reporting clause and linking adverbial. Spot it uses harder choices (main clause, subordinate clause, relative clause…).
+* **🔄 Change it (Year 6):** students rewrite a given sentence, piece by piece. Examples:
+  * active → passive
+  * direct → reported speech
+  * add parenthesis
+  * join two sentences with a relative clause or a semi-colon
+  * correct *less/fewer*
+  * use the past perfect
+
+  Each tempting wrong choice gets its own explanation (*After ‘were’, use the past participle: ‘stolen’*).
 
 ### 📓 My Notebook
 Each student's notebook has two pages:

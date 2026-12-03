@@ -151,6 +151,62 @@
       example: [['When the bell rang', 'subclause'], [',', 'punct'], ['we lined up', 'mainclause'], ['.', 'punct']],
       test: 'Does it start with when, if, that or because? Does it need the rest of the sentence to make sense?',
     },
+    subject: {
+      name: 'subject', kid: 'who or what the sentence is about', group: 'groups', shape: 'subj', colour: 'noun',
+      shapeName: 'box with a thick line on the left', shapeWhy: 'The subject usually comes first, so its thick line is at the start.',
+      explain: 'The subject is who or what does the verb in an active sentence (The fox chased…), or has the action done to it in a passive one (The hens were chased…).',
+      example: [['The fox', 'subject'], ['chased', 'verb'], ['the hens', 'object'], ['.', 'punct']],
+      test: 'Ask “who or what?” before the verb.',
+    },
+    object: {
+      name: 'object', kid: 'who or what the action is done to', group: 'groups', shape: 'obj', colour: 'noun',
+      shapeName: 'box with a thick line on the right', shapeWhy: 'The object usually comes after the verb, so its thick line is at the end.',
+      explain: 'The object is who or what the action is done to in an active sentence. In the passive voice, the object becomes the subject.',
+      example: [['The fox', 'subject'], ['chased', 'verb'], ['the hens', 'object'], ['.', 'punct']],
+      test: 'Ask “who or what?” after the verb: chased what? – the hens.',
+    },
+    relpron: {
+      name: 'relative pronoun', kid: 'who, which, whose, where, when, that', group: 'words', shape: 'tagl', colour: 'pronoun',
+      shapeName: 'box pointing back', shapeWhy: 'A relative pronoun points back to the noun it tells us more about.',
+      explain: 'A relative pronoun starts a relative clause and links it to a noun: who (people), which (things and animals), whose (belonging), where (places), when (times), that (people or things, without commas).',
+      example: [['My grandad', 'mainclause'], [',', 'punct'], ['who', 'relpron'], ['was born in Jamaica', 'relclause'], [',', 'punct'], ['tells amazing stories', 'mainclause'], ['.', 'punct']],
+      test: 'Does it come straight after a noun and start extra information about that noun?',
+    },
+    relclause: {
+      name: 'relative clause', kid: 'extra detail about a noun', group: 'groups', shape: 'subclause', colour: 'rel',
+      shapeName: 'dotted box', shapeWhy: 'A relative clause is a kind of subordinate clause – the dotted line shows it can’t stand on its own.',
+      explain: 'A relative clause gives more information about a noun. It starts with a relative pronoun. If the information is extra (not needed to know which one), it goes between commas.',
+      example: [['I found the key', 'mainclause'], ['that', 'relpron'], ['opens the shed', 'relclause'], ['.', 'punct']],
+      test: 'Does it start with who, which, whose, where, when or that, and describe the noun just before it?',
+    },
+    parenthesis: {
+      name: 'parenthesis', kid: 'extra information', group: 'groups', shape: 'paren', colour: 'paren',
+      shapeName: 'box with curved sides, like brackets', shapeWhy: 'The curved sides are like a pair of brackets holding the extra information.',
+      explain: 'Parenthesis is a word or phrase added to a sentence that already makes sense. It is marked with a pair of commas, dashes or brackets. Take it out, and the sentence still works.',
+      example: [['Mr Hughes', 'mainclause'], ['(', 'punct'], ['our head teacher', 'parenthesis'], [')', 'punct'], ['announced the winners', 'mainclause'], ['.', 'punct']],
+      test: 'Cover it up. Does the sentence still make sense without it?',
+    },
+    speech: {
+      name: 'spoken words', kid: 'exactly what is said', group: 'groups', shape: 'bubble', colour: 'speech',
+      shapeName: 'speech bubble', shapeWhy: 'Spoken words go in a speech bubble – and in writing, inside inverted commas.',
+      explain: 'Direct speech is the exact words someone says. They go inside inverted commas, and the punctuation at the end of the speech goes inside the inverted commas too.',
+      example: [['“', 'punct'], ['Where is the map', 'speech'], ['?', 'punct'], ['”', 'punct'], ['asked the captain', 'reporting'], ['.', 'punct']],
+      test: 'Are these the exact words someone said out loud?',
+    },
+    reporting: {
+      name: 'reporting clause', kid: 'who spoke and how', group: 'groups', shape: 'clause', colour: 'report',
+      shapeName: 'wide box with a thick line under it', shapeWhy: 'It is a clause that sits beside the speech and tells us who is talking.',
+      explain: 'The reporting clause tells us who is speaking and how, e.g. asked the captain, Maya whispered. It can come before, after or in the middle of the speech.',
+      example: [['Maya whispered', 'reporting'], [',', 'punct'], ['“', 'punct'], ['We need to leave now', 'speech'], ['.', 'punct'], ['”', 'punct']],
+      test: 'Does it tell you who said it, using a verb like said, asked or whispered?',
+    },
+    linker: {
+      name: 'linking adverbial', kid: 'joins ideas across sentences', group: 'groups', shape: 'roundr', colour: 'adverb',
+      shapeName: 'box with a rounded end', shapeWhy: 'Its rounded end leads the reader on to the next idea, like a bridge.',
+      explain: 'A linking adverbial (a connective) links a sentence or paragraph to the one before: However, On the other hand (contrast); Furthermore, In addition (adding); As a result, Therefore (cause and effect). It is followed by a comma.',
+      example: [['Zoos protect rare animals', 'mainclause'], ['.', 'punct'], ['However', 'linker'], [',', 'punct'], ['some animals have little space', 'mainclause'], ['.', 'punct']],
+      test: 'Does it link this idea to the one before, and could it start a new paragraph?',
+    },
     punct: {
       name: 'punctuation', kid: 'helps us read', group: 'punct', shape: 'circle', colour: 'punct',
       shapeName: 'circle', shapeWhy: 'Punctuation marks are small, so they sit in a circle.',
@@ -159,7 +215,7 @@
       test: 'Is it a mark rather than a word?',
     },
   };
-  const PUNCT_NAMES = { '.': 'full stop', '?': 'question mark', '!': 'exclamation mark', ',': 'comma' };
+  const PUNCT_NAMES = { '.': 'full stop', '?': 'question mark', '!': 'exclamation mark', ',': 'comma', ':': 'colon', ';': 'semi-colon', '–': 'dash', '…': 'ellipsis', '(': 'bracket', ')': 'bracket', '“': 'inverted commas', '”': 'inverted commas' };
   const KEY_GROUPS = [
     ['words', 'Word classes', 'Each type of word has its own colour and shape. The label is always written underneath.'],
     ['groups', 'Groups of words', 'Phrases and clauses are groups of words. A dashed outline means a phrase.'],
@@ -449,6 +505,858 @@
     },
   ];
 
+  // ------------------------------------------------------------------ Year 6 helpers
+  const bad = (msg) => ({ wrong: [{ if: ['*'], msg }] });
+  const wrongIf = (words, msg) => ({ if: words, msg });
+  // merge options that have the same words (so one tile can fit several earlier choices)
+  function merge(opts) {
+    const map = new Map();
+    opts.forEach((op) => {
+      const k = op.w;
+      if (!map.has(k)) { map.set(k, Object.assign({}, op, { need: op.need ? op.need.slice() : undefined })); return; }
+      const m = map.get(k);
+      if (m.need && op.need) op.need.forEach((n) => { if (!m.need.includes(n)) m.need.push(n); });
+      else m.need = undefined;
+    });
+    return Array.from(map.values());
+  }
+  // a single full stop
+  const stop = (why) => ({ part: 'punct', opts: [o('.', { note: why })] });
+  // a "Change it" task: the starting sentence, what to do, and one correct choice per slot (with tempting wrong ones)
+  // slot: [part, correct (string or option), [[wrong, why], ...], label]
+  function change(given, task, slots) {
+    return {
+      given, task,
+      slots: slots.map(([part, right, wrongs, lab]) => ({
+        part, label: lab,
+        opts: [typeof right === 'string' ? o(right) : right].concat((wrongs || []).map(([w, msg, p]) => o(w, Object.assign({ part: p }, bad(msg))))),
+      })),
+    };
+  }
+
+  // parenthesis
+  const PAREN = [
+    ['Mr Hughes', ['our head teacher', 'a keen gardener'], ['announced the winners', 'gave a speech in assembly']],
+    ['The old lighthouse', ['built in 1870', 'now covered in ivy'], ['stood on the cliff edge', 'guided ships safely home']],
+    ['My sister', ['aged eleven', 'a talented swimmer'], ['won the race', 'practises every morning']],
+    ['The treasure', ['if it ever existed', 'a chest of gold coins'], ['was never found', 'lay buried for centuries']],
+    ['Mount Everest', ['the highest mountain on Earth', 'over 8,800 metres tall'], ['attracts climbers every year', 'sits on the border of Nepal and China']],
+  ];
+  const OPENERS = { ',': 'a comma', '–': 'a dash', '(': 'a bracket' };
+  const CLOSE = { ',': ',', '–': '–', '(': ')' };
+  function closeParen(mark) {
+    const others = Object.keys(CLOSE).filter((k) => CLOSE[k] !== mark);
+    return o(mark, { wrong: others.map((k) => wrongIf([k], `Parenthesis comes in a matching pair. You opened it with ${OPENERS[k]}, so close it with ${k === '(' ? 'a closing bracket ‘)’' : OPENERS[k]} too.`)) });
+  }
+
+  // relative clauses
+  const REL_A = [
+    ['My grandad', 'person', { who: ['was born in Jamaica', 'loves telling jokes'], whose: ['garden is full of roses'] }, ['tells amazing stories', 'visits us every Sunday']],
+    ['The castle', 'place', { which: ['was built over 900 years ago'], where: ['the king once lived'], whose: ['walls are ten metres thick'] }, ['attracts thousands of visitors', 'stands on a steep hill']],
+    ['Dr Okafor', 'person', { who: ['discovered a new species of frog'], whose: ['research changed the world'] }, ['gave a fascinating talk', 'visited our school']],
+    ['Our dog', 'animal', { which: ['is called Biscuit', 'loves the beach'], whose: ['bark is very loud'] }, ['chased the postman', 'fell asleep in the sun']],
+  ];
+  const PEOPLE_A = ['My grandad', 'Dr Okafor'];
+  const REL_B = [
+    ['I found the key', { that: ['opens the shed'], which: ['opens the shed'] }],
+    ['This is the park', { where: ['we learnt to ride our bikes'], that: ['has the giant slide'], which: ['has the giant slide'] }],
+    ['That is the girl', { who: ['won the spelling bee'], that: ['won the spelling bee'], whose: ['cat went missing'] }],
+    ['We met the author', { who: ['wrote our class book'], that: ['wrote our class book'], whose: ['books we love'] }],
+    ['I remember the day', { when: ['we moved house'], that: ['we moved house'] }],
+  ];
+
+  // direct speech
+  const SAY = [
+    ['We need to leave now', 'statement'], ['I can see the shore', 'statement'],
+    ['Where is the map', 'question'], ['Has anyone seen my bag', 'question'],
+    ['Watch out', 'exclaim'], ['Run for the boat', 'exclaim'],
+  ];
+  const kinds = (k) => SAY.filter((s) => s[1] === k).map((s) => s[0]);
+  const REPORT_AFTER = { statement: ['whispered Maya', 'Leo explained', 'said Grandma'], question: ['asked the captain', 'Maya asked'], exclaim: ['shouted Leo', 'yelled the lifeguard'] };
+  const REPORT_BEFORE = { statement: 'Maya whispered', question: 'The captain asked', exclaim: 'Leo shouted' };
+  const SPLIT = [['I think', 'that we are lost'], ['If we hurry', 'we might catch the bus'], ['The trouble is', 'nobody saw it happen']];
+
+  // reported speech
+  const SPEAKERS = [['Maya', 'she', 'her', 'was'], ['Leo', 'he', 'his', 'was'], ['Mr Patel', 'he', 'his', 'was'], ['The twins', 'they', 'their', 'were']];
+  const STATEMENTS = [
+    { verbs: ['said', 'explained'], ok: '{p} {was} tired', direct: 'I am tired',
+      bad: [['{p} {is} tired', 'Move the tense back one step in reported speech: ‘am/is/are’ becomes ‘was/were’.']] },
+    { verbs: ['said', 'explained'], ok: '{p} had finished {q} project', direct: 'I have finished my project',
+      bad: [['{p} {has} finished {q} project', 'Move the tense back: ‘has/have finished’ becomes ‘had finished’.']] },
+    { verbs: ['said', 'promised'], ok: '{p} would win the match', direct: 'We will win the match',
+      bad: [['{p} will win the match', 'Move the tense back: ‘will’ becomes ‘would’.']] },
+    { verbs: ['promised'], ok: '{p} would tidy {q} room', direct: 'I will tidy my room',
+      bad: [['{p} will tidy {q} room', 'Move the tense back: ‘will’ becomes ‘would’.']] },
+  ];
+  const QUESTIONS = [
+    { ok: '{p} could borrow a pencil', direct: 'Can I borrow a pencil', bad: [['{p} can borrow a pencil', 'Move the tense back: ‘can’ becomes ‘could’.']] },
+    { ok: 'the trip was cancelled', direct: 'Is the trip cancelled', bad: [['is the trip cancelled', 'A reported question is written like a statement: ‘the trip was cancelled’, not ‘is the trip…’.']] },
+  ];
+  function fill(t, sp) {
+    const [, p, q, was] = sp;
+    return t.replace('{p}', p).replace('{q}', q).replace('{was}', was).replace('{is}', was === 'were' ? 'are' : 'is').replace('{has}', was === 'were' ? 'have' : 'has');
+  }
+  function reportedOpts() {
+    const opts = [];
+    SPEAKERS.forEach((sp) => {
+      STATEMENTS.forEach((st) => st.verbs.forEach((v) => {
+        const need = [`${sp[0]}&${v}&that`];
+        opts.push(o(fill(st.ok, sp), { part: 'subclause', need, note: `The speaker’s exact words were “${st.direct}.” In reported speech the pronoun changes and the tense moves back one step.` }));
+        st.bad.forEach(([b, msg]) => opts.push(o(fill(b, sp), { part: 'subclause', need, wrong: [{ if: ['*'], msg }] })));
+        opts.push(o(st.direct, { part: 'speech', need, wrong: [{ if: ['*'], msg: `These are the speaker’s exact words. In reported speech, change the pronoun (‘I’ → ‘${sp[1]}’) and move the tense back.` }] }));
+      }));
+      QUESTIONS.forEach((qu) => ['if', 'whether'].forEach((c) => {
+        const need = [`${sp[0]}&asked&${c}`];
+        opts.push(o(fill(qu.ok, sp), { part: 'subclause', need, note: `The question was “${qu.direct}?” In reported speech it becomes a statement, and the tense moves back.` }));
+        qu.bad.forEach(([b, msg]) => opts.push(o(fill(b, sp), { part: 'subclause', need, wrong: [{ if: ['*'], msg }] })));
+      }));
+    });
+    return merge(opts);
+  }
+
+  // colons and semi-colons
+  const SEMI = [['The sun was setting', 'the birds fell silent'], ['Some people love winter', 'others prefer summer'], ['Amir finished first', 'Zara came a close second'], ['The classroom was silent', 'everyone was concentrating']];
+  const COLON = [['There was only one problem', 'the bridge had collapsed'], ['The forecast was clear', 'storms were coming'], ['I have one rule', 'always be kind'], ['She knew exactly what to do', 'run']];
+
+  // active and passive
+  const VOICE = [
+    { agent: 'The fox', by: 'the fox', obj: 'the hens', subj: 'The hens', num: 2, past: 'chased', pp: 'chased' },
+    { agent: 'A daring thief', by: 'a daring thief', obj: 'the crown jewels', subj: 'The crown jewels', num: 2, past: 'stole', pp: 'stolen' },
+    { agent: 'The hungry dog', by: 'the hungry dog', obj: 'the birthday cake', subj: 'The birthday cake', num: 1, past: 'ate', pp: 'eaten' },
+    { agent: 'The Romans', by: 'the Romans', obj: 'the bridge', subj: 'The bridge', num: 1, past: 'built', pp: 'built' },
+    { agent: 'A gust of wind', by: 'a gust of wind', obj: 'the window', subj: 'The window', num: 1, past: 'broke', pp: 'broken' },
+    { agent: 'Charles Dickens', by: 'Charles Dickens', obj: 'Oliver Twist', subj: 'Oliver Twist', num: 1, past: 'wrote', pp: 'written' },
+  ];
+  function passiveVerbs() {
+    return merge(VOICE.flatMap((v) => {
+      const out = [o(v.pp, { need: [v.subj] })];
+      if (v.past !== v.pp) out.push(o(v.past, { need: [v.subj], wrong: [{ if: ['*'], msg: `After ‘was’ or ‘were’, use the past participle: ‘${v.pp}’, not ‘${v.past}’.` }] }));
+      return out;
+    }));
+  }
+
+  // less and fewer
+  const LESSFEWER = [
+    ['This year we had', [['sunny days', 1], ['rain', 0], ['storms', 1], ['snow', 0]], 'than last year'],
+    ['Our new recipe uses', [['sugar', 0], ['eggs', 1], ['butter', 0]], 'than the old one'],
+    ['The library now has', [['books', 1], ['space', 0], ['computers', 1]], 'than before'],
+    ['Sam drank', [['water', 0], ['cups of tea', 1], ['juice', 0]], 'than yesterday'],
+  ];
+
+  // linking connectives
+  const POINTS = [
+    ['School uniform makes everyone look smart', { contrast: 'some students find it uncomfortable', add: 'it saves time choosing clothes each morning', cause: 'visitors can easily recognise our school' }],
+    ['Mobile phones help us keep in touch', { contrast: 'they can distract us from learning', add: 'they can be useful in an emergency', cause: 'families can stay connected when they are apart' }],
+    ['Zoos protect endangered animals', { contrast: 'some animals have very little space', add: 'they teach visitors about conservation', cause: 'some species have been saved from extinction' }],
+  ];
+  const LINKERS = {
+    contrast: [['However', 'shows a different or opposite idea'], ['On the other hand', 'introduces the other side of the argument'], ['Nevertheless', 'means ‘even so’ – the point still stands']],
+    add: [['Furthermore', 'adds another point that supports the first'], ['In addition', 'adds another point'], ['Moreover', 'adds an even stronger point']],
+    cause: [['As a result', 'shows what happens because of the first point'], ['Consequently', 'shows a result'], ['Therefore', 'shows a result or conclusion']],
+  };
+
+  // past perfect
+  const FLASH = [
+    { sub: 'By the time we reached the station', subj: 'the train', pp: 'left', rest: 'without us', bad: [['leaved', '‘leaved’ isn’t standard English – the past participle of ‘leave’ is ‘left’.']] },
+    { sub: 'When Mum got home', subj: 'the dog', pp: 'eaten', rest: 'her sandwich', bad: [['ate', 'After ‘had’, use the past participle: ‘eaten’, not ‘ate’.']] },
+    { sub: 'Before the storm arrived', subj: 'the farmer', pp: 'brought', rest: 'the sheep inside', bad: [['brung', '‘brung’ isn’t standard English – the past participle of ‘bring’ is ‘brought’.']] },
+    { sub: 'When we opened the classroom door', subj: 'someone', pp: 'written', rest: 'a message on the board', bad: [['wrote', 'After ‘had’, use the past participle: ‘written’, not ‘wrote’.']] },
+  ];
+  const FLASH_B = [
+    { subj: 'Grandad', pp: 'hidden', rest: 'the map under the floorboards', bad: [['hid', 'After ‘had’, use the past participle: ‘hidden’, not ‘hid’.']] },
+    { subj: 'the explorer', pp: 'sailed', rest: 'across the Atlantic alone' },
+    { subj: 'a terrible storm', pp: 'flooded', rest: 'the whole village' },
+    { subj: 'the two friends', pp: 'made', rest: 'a secret promise', bad: [['maked', '‘maked’ isn’t a word – the past participle of ‘make’ is ‘made’.']] },
+  ];
+  const HAD_SLOT = () => ({ part: 'aux', opts: [
+    o('had', { note: '‘had’ + past participle = the past perfect. It shows this happened even earlier, before the other past event.' }),
+    o('has', bad('‘has’ makes the present perfect (it links to now). For something that happened before another past event, use ‘had’.')),
+    o('was', bad('Use ‘had’ to show that this happened even earlier, before the other past event.')),
+  ] });
+
+  // ellipsis and dashes
+  const ELLIPSIS = [['The footsteps came closer', 'they stopped outside my door'], ['Slowly, the door creaked open', 'nobody was there'], ['She lifted the lid', 'the box was empty'], ['I counted to three', 'nothing happened']];
+  const DASH = [['There was only one way out', 'the window'], ['I knew who had taken it', 'my little brother'], ['At the bottom of the box lay one thing', 'a tiny golden key'], ['We had forgotten the most important thing', 'the tickets']];
+
+  // lists
+  const LISTS = [
+    ['For the trip, you will need three things', ['a packed lunch', 'a waterproof coat', 'a pencil case', 'a water bottle']],
+    ['The potion had three secret ingredients', ['a dragon’s tooth', 'a pinch of stardust', 'some frogspawn', 'a silver feather']],
+    ['Our school has three values', ['respect', 'courage', 'kindness', 'honesty']],
+  ];
+  const BULLETS = [
+    ['Before the trip, remember to pack the following', ['a packed lunch', 'a waterproof coat', 'a water bottle', 'sun cream']],
+    ['To make a model volcano, you will need the following', ['an empty bottle', 'some modelling clay', 'bicarbonate of soda', 'vinegar']],
+  ];
+  const capFull = (s) => s.charAt(0).toUpperCase() + s.slice(1) + '.';
+
+  const Y6 = [
+    {
+      id: 'parenthesis', codes: '6Wg.01', title: 'Parenthesis: commas, dashes and brackets', short: 'Parenthesis', icon: '🫧',
+      teach: [
+        '<strong>Parenthesis</strong> is extra information added to a sentence that already makes sense. Cover it up and the sentence still works.',
+        'It is marked by a <strong>matching pair</strong>: two commas, two dashes or two brackets.',
+        '<strong>Commas</strong> are the most common and feel smooth. <strong>Dashes</strong> make the information stand out – good for drama or a strong comment. <strong>Brackets</strong> make it feel like a quiet aside, often a fact.',
+        'The parenthesis often splits the main clause in two: <em>Mr Hughes, our head teacher, announced the winners.</em>',
+      ],
+      patterns: [{
+        id: 'paren', name: 'Add parenthesis', blurb: 'Choose commas, dashes or brackets – but they must match!',
+        brackets: [{ from: 1, to: 3, part: 'parenthesis', label: 'parenthesis' }],
+        slots: [
+          { part: 'mainclause', label: 'start of main clause', opts: PAREN.map(([s]) => o(s)) },
+          { part: 'punct', label: 'open', opts: [
+            o(',', { note: 'Commas are the most common way to mark parenthesis – the extra information flows smoothly.' }),
+            o('–', { note: 'Dashes make the extra information stand out – good for drama or a strong comment.' }),
+            o('(', { note: 'Brackets make the extra information feel like a quiet aside, often a fact or explanation.' })] },
+          { part: 'parenthesis', opts: merge(PAREN.flatMap(([s, ps]) => ps.map((x) => o(x, { need: [s] })))) },
+          { part: 'punct', label: 'close', opts: [closeParen(','), closeParen('–'), closeParen(')')] },
+          { part: 'mainclause', label: 'end of main clause', opts: merge(PAREN.flatMap(([s, , ends]) => ends.map((x) => o(x, { need: [s] })))) },
+          stop('The sentence ends with a full stop – and it still makes sense without the parenthesis.'),
+        ],
+      }],
+      changes: [
+        change('Mr Hughes announced the winners. (Extra information: he is our head teacher.)', 'Add the extra information as parenthesis, using brackets.', [
+          ['mainclause', 'Mr Hughes'],
+          ['punct', '(', [[',', 'This time, use brackets.'], ['–', 'This time, use brackets.']]],
+          ['parenthesis', 'our head teacher', [['he is our head teacher', 'Parenthesis is just the extra words, not a whole sentence: ‘our head teacher’.']]],
+          ['punct', ')', [[',', 'You opened with a bracket, so close with a bracket.']]],
+          ['mainclause', 'announced the winners'],
+          ['punct', '.'],
+        ]),
+        change('The treasure was never found. (Extra information: if it ever existed.)', 'Add the extra information as parenthesis, using dashes for drama.', [
+          ['mainclause', 'The treasure'],
+          ['punct', '–', [['(', 'This time, use dashes.'], [',', 'This time, use dashes.']]],
+          ['parenthesis', 'if it ever existed', [['If it ever existed', 'The parenthesis is in the middle of the sentence, so it doesn’t need a capital letter.']]],
+          ['punct', '–', [[')', 'You opened with a dash, so close with a dash.']]],
+          ['mainclause', 'was never found'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'relative', codes: '6Wg.07', title: 'Relative clauses (who, which, whose, where, when, that)', short: 'Relative clauses', icon: '🔗',
+      teach: [
+        'A <strong>relative clause</strong> adds detail about a noun. It starts with a <strong>relative pronoun</strong>.',
+        '<strong>who</strong> – people · <strong>which</strong> – things and animals · <strong>whose</strong> – belonging · <strong>where</strong> – places · <strong>when</strong> – times · <strong>that</strong> – people or things.',
+        'If the information is <strong>extra</strong>, put the relative clause between commas: <em>My grandad, who was born in Jamaica, tells amazing stories.</em> Don’t use ‘that’ between commas.',
+        'If the information tells us <strong>which one</strong>, there are no commas: <em>I found the key that opens the shed.</em>',
+      ],
+      patterns: [
+        {
+          id: 'embedded', name: 'Extra information (with commas)', blurb: 'The relative clause adds extra information, so it goes between commas inside the main clause.',
+          brackets: [{ from: 2, to: 3, part: 'relclause', label: 'relative clause' }],
+          slots: [
+            { part: 'mainclause', label: 'start of main clause', opts: REL_A.map(([s]) => o(s)) },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'Extra information goes between commas.' }), o('.', bad('The sentence isn’t finished yet – use a comma to start the extra information.'))] },
+            { part: 'relpron', opts: [
+              o('who', { wrong: [wrongIf(['The castle'], 'We use ‘who’ for people. For a place, use ‘which’ or ‘where’.'), wrongIf(['Our dog'], 'For an animal, we normally use ‘which’ in writing.')] }),
+              o('which', { wrong: [wrongIf(PEOPLE_A, 'We use ‘who’ for people, not ‘which’.')] }),
+              o('whose', { note: '‘whose’ shows that something belongs to the noun.' }),
+              o('where', { wrong: [wrongIf(['My grandad', 'Dr Okafor', 'Our dog'], '‘where’ is for places.')] }),
+              o('that', bad('Don’t use ‘that’ for extra information between commas. Use who, which, whose or where.')),
+            ] },
+            { part: 'relclause', label: 'rest of the relative clause', opts: merge(REL_A.flatMap(([s, , map]) => Object.entries(map).flatMap(([rp, list]) => list.map((x) => o(x, { need: [`${s}&${rp}`] }))))) },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A second comma closes the extra information.' }), o('.', bad('The main clause isn’t finished – close the relative clause with a comma.'))] },
+            { part: 'mainclause', label: 'end of main clause', opts: merge(REL_A.flatMap(([s, , , ends]) => ends.map((x) => o(x, { need: [s] })))) },
+            stop('Take out the relative clause and the sentence still makes sense.'),
+          ],
+        },
+        {
+          id: 'end', name: 'Which one? (no commas)', blurb: 'The relative clause tells us which one, so there are no commas.',
+          brackets: [{ from: 1, to: 2, part: 'relclause', label: 'relative clause' }],
+          slots: [
+            { part: 'mainclause', opts: REL_B.map(([s]) => o(s)) },
+            { part: 'relpron', opts: [
+              o('that', { note: '‘that’ works for people and things when the clause tells us which one.' }),
+              o('which', { wrong: [wrongIf(['That is the girl', 'We met the author'], 'We use ‘who’ (or ‘that’) for people.'), wrongIf(['I remember the day'], 'For a time, use ‘when’ (or ‘that’).')] }),
+              o('who', { wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], 'We use ‘who’ for people only.')] }),
+              o('whose', { wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], 'Here, ‘whose’ works best for people – try another relative pronoun.')] }),
+              o('where', { wrong: [wrongIf(['I found the key', 'That is the girl', 'We met the author', 'I remember the day'], '‘where’ is for places.')] }),
+              o('when', { wrong: [wrongIf(['I found the key', 'This is the park', 'That is the girl', 'We met the author'], '‘when’ is for times.')] }),
+            ] },
+            { part: 'relclause', label: 'rest of the relative clause', opts: merge(REL_B.flatMap(([s, map]) => Object.entries(map).flatMap(([rp, list]) => list.map((x) => o(x, { need: [`${s}&${rp}`] }))))) },
+            stop('No commas are needed: the relative clause tells us which one.'),
+          ],
+        },
+      ],
+      changes: [
+        change('My grandad was born in Jamaica. My grandad tells amazing stories.', 'Join the two sentences using a relative clause between commas.', [
+          ['mainclause', 'My grandad'],
+          ['punct', ','],
+          ['relpron', 'who', [['which', 'We use ‘who’ for people.'], ['he', '‘he’ would make two sentences again. A relative pronoun joins them.', 'pronoun']]],
+          ['relclause', 'was born in Jamaica'],
+          ['punct', ',', [['.', 'The sentence isn’t finished – close the relative clause with a comma.']]],
+          ['mainclause', 'tells amazing stories', [['he tells amazing stories', 'The relative clause has already told us who – we don’t need ‘he’ again.']]],
+          ['punct', '.'],
+        ]),
+        change('This is the park. We learnt to ride our bikes in the park.', 'Join them with a relative clause that tells us which park.', [
+          ['mainclause', 'This is the park'],
+          ['relpron', 'where', [['who', '‘who’ is for people. For a place, use ‘where’.'], ['when', '‘when’ is for times. For a place, use ‘where’.']]],
+          ['relclause', 'we learnt to ride our bikes', [['we learnt to ride our bikes in the park', '‘where’ already means ‘in the park’, so you don’t need to say it again.']]],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'direct', codes: '6Wg.02', title: 'Direct speech', short: 'Direct speech', icon: '💬',
+      teach: [
+        'Direct speech shows the <strong>exact words</strong> someone says, inside <strong>inverted commas</strong>.',
+        'The punctuation at the end of the speech goes <strong>inside</strong> the inverted commas.',
+        'If the speech comes first and the sentence carries on, end the speech with a comma (or ? or !), not a full stop: <em>“We need to leave now,” whispered Maya.</em>',
+        'If the reporting clause comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
+        'Speech starts with a capital letter – unless it is the second half of a split sentence: <em>“I think,” said Leo, “that we are lost.”</em>',
+        'Start a new line each time a new person speaks.',
+      ],
+      patterns: [
+        {
+          id: 'speechfirst', name: 'Speech first', blurb: 'The speech comes first, then who said it.',
+          slots: [
+            { part: 'punct', label: 'open', opts: [o('“')] },
+            { part: 'speech', opts: SAY.map(([w]) => o(w)) },
+            { part: 'punct', label: 'end of speech', opts: [
+              o(',', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark inside the inverted commas.')], note: 'The sentence carries on, so the speech ends with a comma, not a full stop.' }),
+              o('?', { wrong: [wrongIf(kinds('statement').concat(kinds('exclaim')), 'This isn’t a question. Use a comma (or an exclamation mark for strong feeling).')] }),
+              o('!', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark.')], note: 'An exclamation mark inside the inverted commas shows it was said with strong feeling.' }),
+              o('.', bad('The sentence isn’t finished yet – the reporting clause comes next. End the speech with a comma (or ? or !).')),
+            ] },
+            { part: 'punct', label: 'close', opts: [o('”', { note: 'The punctuation stays inside the inverted commas.' })] },
+            { part: 'reporting', opts: merge(Object.entries(REPORT_AFTER).flatMap(([k, list]) => list.map((r) => o(r, { need: kinds(k) })))) },
+            stop('The whole sentence ends with a full stop.'),
+          ],
+        },
+        {
+          id: 'reportfirst', name: 'Reporting clause first', blurb: 'Who is speaking comes first, then a comma, then the speech.',
+          slots: [
+            { part: 'reporting', opts: Object.values(REPORT_BEFORE).map((r) => o(r)) },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma comes before the speech.' }), o('.', bad('Use a comma before the speech, not a full stop – the sentence isn’t finished.'))] },
+            { part: 'punct', label: 'open', opts: [o('“')] },
+            { part: 'speech', opts: merge(Object.entries(REPORT_BEFORE).flatMap(([k, r]) => kinds(k).map((s) => o(s, { need: [r] })))) },
+            { part: 'punct', label: 'end of speech', opts: [
+              o('.', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark.'), wrongIf(['Leo shouted'], 'Leo shouted it – an exclamation mark shows how it was said.')] }),
+              o('?', { wrong: [wrongIf(['Maya whispered', 'Leo shouted'], 'This isn’t a question.')] }),
+              o('!', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark.')] }),
+            ] },
+            { part: 'punct', label: 'close', opts: [o('”', { note: 'The speech ends the sentence, so its punctuation (inside the inverted commas) ends the sentence too.' })] },
+          ],
+        },
+        {
+          id: 'split', name: 'Split speech', blurb: 'The reporting clause interrupts the speech in the middle of a sentence.',
+          slots: [
+            { part: 'punct', label: 'open', opts: [o('“')] },
+            { part: 'speech', opts: SPLIT.map(([a]) => o(a)) },
+            { part: 'punct', label: 'comma', opts: [o(','), o('.', bad('The speech carries on after the reporting clause, so use a comma, not a full stop.'))] },
+            { part: 'punct', label: 'close', opts: [o('”')] },
+            { part: 'reporting', opts: each(['said Leo', 'Mum explained', 'whispered Ava']) },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma after the reporting clause shows the speech carries on.' }), o('.', bad('A full stop here would end the sentence – but the speech carries on, so use a comma.'))] },
+            { part: 'punct', label: 'open', opts: [o('“')] },
+            { part: 'speech', opts: merge(SPLIT.flatMap(([a, b]) => [
+              o(b, { need: [a], note: 'No capital letter here – the speech is carrying on in the same sentence.' }),
+              o(b.charAt(0).toUpperCase() + b.slice(1), { need: [a], wrong: [{ if: ['*'], msg: 'The speech is carrying on in the same sentence, so it doesn’t start with a capital letter.' }] }),
+            ])) },
+            { part: 'punct', label: 'end', opts: [o('.')] },
+            { part: 'punct', label: 'close', opts: [o('”')] },
+          ],
+        },
+      ],
+      changes: [
+        change('Where is the map asked the captain.', 'Punctuate the direct speech.', [
+          ['punct', '“'],
+          ['speech', 'Where is the map'],
+          ['punct', '?', [[',', 'It’s a question, so it needs a question mark.'], ['.', 'It’s a question, so it needs a question mark.']]],
+          ['punct', '”'],
+          ['reporting', 'asked the captain', [['Asked the captain', 'The sentence carries on after the speech, so ‘asked’ doesn’t need a capital letter.']]],
+          ['punct', '.'],
+        ]),
+        change('Maya whispered we need to leave now.', 'Punctuate the direct speech.', [
+          ['reporting', 'Maya whispered'],
+          ['punct', ',', [['.', 'Use a comma before the speech.']]],
+          ['punct', '“'],
+          ['speech', 'We need to leave now', [['we need to leave now', 'Speech starts with a capital letter.']]],
+          ['punct', '.', [[',', 'The speech ends the sentence, so it ends with a full stop.']]],
+          ['punct', '”'],
+        ]),
+        change('The captain asked where the map was.', 'Change this reported speech into direct speech.', [
+          ['punct', '“'],
+          ['speech', 'Where is the map', [['Where the map was', 'Direct speech uses the exact words: the captain said “Where is the map?”']]],
+          ['punct', '?', [[',', 'It’s a question, so it needs a question mark.']]],
+          ['punct', '”'],
+          ['reporting', 'asked the captain'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'reported', codes: '6Wg.02', title: 'Reported speech', short: 'Reported speech', icon: '🗞️',
+      teach: [
+        'Reported (indirect) speech tells us <strong>what someone said</strong> without using their exact words – so there are <strong>no inverted commas</strong>.',
+        'We often use <strong>that</strong> (for statements) or <strong>if / whether</strong> (for questions).',
+        '<strong>Pronouns change</strong>: “I am tired,” said Maya → Maya said that <em>she</em> was tired.',
+        'The <strong>tense moves back</strong> one step: am → was, has finished → had finished, will → would, can → could.',
+        'A reported question becomes a statement and ends with a full stop: Leo asked if he could borrow a pencil.',
+      ],
+      patterns: [{
+        id: 'report', name: 'Report what was said', blurb: 'No inverted commas – change the pronouns and move the tense back.',
+        brackets: [{ from: 2, to: 3, part: 'subclause', label: 'what was said' }],
+        slots: [
+          { part: 'propernoun', label: 'who spoke', opts: SPEAKERS.map(([s]) => o(s, s === 'The twins' ? { part: 'nounphrase' } : {})) },
+          { part: 'verb', label: 'reporting verb', opts: each(['said', 'explained', 'promised', 'asked']) },
+          { part: 'conjs', opts: [
+            o('that', { wrong: [wrongIf(['asked'], 'For a reported question, use ‘if’ or ‘whether’.')], note: '‘that’ introduces a reported statement.' }),
+            o('if', { wrong: [wrongIf(['said', 'explained', 'promised'], 'For a reported statement, use ‘that’.')], note: '‘if’ introduces a reported question.' }),
+            o('whether', { wrong: [wrongIf(['said', 'explained', 'promised'], 'For a reported statement, use ‘that’.')], note: '‘whether’ introduces a reported question.' }),
+          ] },
+          { part: 'subclause', label: 'what was said', opts: reportedOpts() },
+          { part: 'punct', opts: [o('.'), o('?', bad('Reported speech is never a direct question, so it ends with a full stop.'))] },
+        ],
+      }],
+      changes: [
+        change('“I am tired,” said Maya.', 'Change it into reported speech.', [
+          ['propernoun', 'Maya'],
+          ['verb', 'said'],
+          ['conjs', 'that', [['if', 'For a reported statement, use ‘that’.']]],
+          ['subclause', 'she was tired', [['she is tired', 'Move the tense back: ‘am’ becomes ‘was’.'], ['I am tired', 'In reported speech, ‘I’ becomes ‘she’ and the tense moves back.', 'speech']]],
+          ['punct', '.'],
+        ]),
+        change('“Can I borrow a pencil?” asked Leo.', 'Change it into reported speech.', [
+          ['propernoun', 'Leo'],
+          ['verb', 'asked'],
+          ['conjs', 'if', [['that', 'For a reported question, use ‘if’ or ‘whether’.']]],
+          ['subclause', 'he could borrow a pencil', [['he can borrow a pencil', 'Move the tense back: ‘can’ becomes ‘could’.'], ['can I borrow a pencil', 'A reported question is written like a statement: ‘he could borrow…’.', 'speech']]],
+          ['punct', '.', [['?', 'Reported questions end with a full stop.']]],
+        ]),
+        change('“We will win the match,” promised the twins.', 'Change it into reported speech.', [
+          ['nounphrase', 'The twins'],
+          ['verb', 'promised'],
+          ['conjs', 'that'],
+          ['subclause', 'they would win the match', [['they will win the match', 'Move the tense back: ‘will’ becomes ‘would’.'], ['we would win the match', '‘we’ becomes ‘they’ when you report what the twins said.']]],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'colons', codes: '6Wg.03', title: 'Colons and semi-colons', short: 'Colons and semi-colons', icon: '⏸️',
+      teach: [
+        'A <strong>semi-colon ( ; )</strong> joins two main clauses that are closely related and equally important: <em>The sun was setting; the birds fell silent.</em>',
+        'A <strong>colon ( : )</strong> comes after a main clause and introduces an <strong>explanation</strong> (or a list): <em>There was only one problem: the bridge had collapsed.</em>',
+        'A comma on its own can’t join two main clauses – that is called a <strong>comma splice</strong>.',
+        'After a colon or semi-colon in the middle of a sentence, carry on in lower case (unless it’s a name or ‘I’).',
+      ],
+      patterns: [
+        {
+          id: 'semi', name: 'Semi-colon', blurb: 'Two related main clauses, balanced like a see-saw.',
+          slots: [
+            { part: 'mainclause', opts: SEMI.map(([a]) => o(a)) },
+            { part: 'punct', opts: [
+              o(';', { note: 'A semi-colon joins two closely related main clauses.' }),
+              o(',', bad('A comma can’t join two main clauses on its own – that’s a comma splice. Use a semi-colon.')),
+              o(':', bad('A colon introduces an explanation. These two ideas are balanced side by side, so a semi-colon fits best.')),
+            ] },
+            { part: 'mainclause', opts: merge(SEMI.map(([a, b]) => o(b, { need: [a] }))) },
+            stop('One sentence, two main clauses, one full stop.'),
+          ],
+        },
+        {
+          id: 'colon', name: 'Colon for explanation', blurb: 'The second part explains or reveals more about the first.',
+          slots: [
+            { part: 'mainclause', opts: COLON.map(([a]) => o(a)) },
+            { part: 'punct', opts: [
+              o(':', { note: 'A colon is like saying ‘and here’s what I mean’.' }),
+              o(';', bad('Here the second part explains the first, so a colon works better than a semi-colon.')),
+              o(',', bad('A comma can’t join two main clauses on its own. Use a colon to introduce the explanation.')),
+            ] },
+            { part: 'mainclause', opts: merge(COLON.map(([a, b]) => o(b, { need: [a] }))) },
+            stop('The explanation ends with a full stop.'),
+          ],
+        },
+      ],
+      changes: [
+        change('The sun was setting. The birds fell silent.', 'Join the two sentences with a semi-colon.', [
+          ['mainclause', 'The sun was setting'],
+          ['punct', ';', [[',', 'A comma can’t join two main clauses – that’s a comma splice.'], [':', 'Use a semi-colon this time.']]],
+          ['mainclause', 'the birds fell silent', [['The birds fell silent', 'After a semi-colon, carry on in lower case.']]],
+          ['punct', '.'],
+        ]),
+        change('There was only one problem. The bridge had collapsed.', 'Join them with a colon, so the second part explains the first.', [
+          ['mainclause', 'There was only one problem'],
+          ['punct', ':', [[';', 'A colon introduces an explanation – use a colon here.'], [',', 'A comma can’t join two main clauses.']]],
+          ['mainclause', 'the bridge had collapsed', [['The bridge had collapsed', 'After a colon in the middle of a sentence, carry on in lower case.']]],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'effect', codes: '6Wg.04', title: 'Simple, compound and complex sentences for effect', short: 'Sentences for effect', icon: '🎭',
+      teach: [
+        'A <strong>simple</strong> sentence has one main clause. Short simple sentences create <strong>tension, surprise or impact</strong>: <em>Nobody moved.</em>',
+        'A <strong>compound</strong> sentence joins two main clauses with a co-ordinating conjunction (and, but, or, so, yet). It links ideas of equal importance.',
+        'A <strong>complex</strong> sentence has a main clause and a subordinate clause (although, as, because, while…). It adds detail and shows how ideas connect.',
+        'Good writers <strong>vary</strong> their sentences. A long complex sentence followed by a short simple one is very powerful.',
+      ],
+      patterns: [
+        {
+          id: 'simple', name: 'Simple (short and punchy)', blurb: 'One main clause. Short sentences build tension.',
+          slots: [
+            { part: 'subject', opts: each(['The door', 'Nobody', 'Something', 'The lights']) },
+            { part: 'verb', opts: [o('slammed', { need: ['The door'] }), o('moved', { need: ['Nobody'] }), o('growled', { need: ['Something'] }), o('flickered', { need: ['The lights'] })] },
+            stop('Short and sharp – the reader feels the tension.'),
+          ],
+        },
+        {
+          id: 'compound', name: 'Compound', blurb: 'Two main clauses joined by and, but, or, so or yet.',
+          slots: [
+            { part: 'mainclause', opts: each(['The path was steep', 'It was getting dark', 'We could wait for help']) },
+            { part: 'conjc', opts: [
+              o('but', { need: ['The path was steep'], note: '‘but’ shows a contrast.' }), o('yet', { need: ['The path was steep'], note: '‘yet’ shows a surprising contrast.' }),
+              o('so', { need: ['The path was steep', 'It was getting dark'], note: '‘so’ shows a result.' }), o('and', { need: ['It was getting dark'], note: '‘and’ adds another idea.' }),
+              o('or', { need: ['We could wait for help'], note: '‘or’ gives a choice.' })] },
+            { part: 'mainclause', opts: [
+              o('we kept climbing', { need: ['The path was steep&but'] }), o('nobody complained', { need: ['The path was steep&yet'] }), o('we took our time', { need: ['The path was steep&so'] }),
+              o('the wind grew stronger', { need: ['It was getting dark&and'] }), o('we headed home', { need: ['It was getting dark&so'] }),
+              o('we could find our own way out', { need: ['We could wait for help&or'] })] },
+            stop('Two equally important ideas, joined together.'),
+          ],
+        },
+        {
+          id: 'complex', name: 'Complex', blurb: 'A subordinate clause adds detail to the main clause.',
+          slots: [
+            { part: 'conjs', opts: [o('Although', { note: '‘Although’ shows a contrast.' }), o('As', { note: '‘As’ shows two things happening at the same time.' }), o('Because', { note: '‘Because’ gives a reason.' }), o('While', { note: '‘While’ shows two things happening at once.' })] },
+            { part: 'subclause', opts: [o('the rain was heavy', { need: ['Although'] }), o('the wind howled through the trees', { need: ['As'] }), o('the bridge had collapsed', { need: ['Because'] }), o('the others slept', { need: ['While'] })] },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'The subordinate clause comes first, so a comma separates it from the main clause.' }), o('.', bad('The subordinate clause can’t stand on its own – use a comma and carry on.'))] },
+            { part: 'mainclause', opts: [o('the match continued', { need: ['the rain was heavy'] }), o('Ella crept towards the cabin', { need: ['the wind howled through the trees'] }), o('we had to find another way', { need: ['the bridge had collapsed'] }), o('Sam kept watch', { need: ['the others slept'] })] },
+            stop('One main clause plus one subordinate clause = a complex sentence.'),
+          ],
+        },
+        {
+          id: 'mix', name: 'Long, then short', blurb: 'A long complex sentence followed by a short simple sentence for impact.',
+          slots: [
+            { part: 'conjs', opts: [o('As'), o('While'), o('Although')] },
+            { part: 'subclause', opts: [o('the wind howled through the trees', { need: ['As'] }), o('the others slept peacefully', { need: ['While'] }), o('the house looked empty', { need: ['Although'] })] },
+            { part: 'punct', label: 'comma', opts: [o(',')] },
+            { part: 'mainclause', opts: [o('Ella crept towards the cabin', { need: ['the wind howled through the trees'] }), o('Sam heard a strange scratching sound', { need: ['the others slept peacefully'] }), o('a light glowed in the attic window', { need: ['the house looked empty'] })] },
+            { part: 'punct', opts: [o('.')] },
+            { part: 'mainclause', label: 'short sentence', opts: [o('Nothing moved', { need: ['Ella crept towards the cabin'] }), o('Something was coming', { need: ['Sam heard a strange scratching sound'] }), o('Someone was home', { need: ['a light glowed in the attic window'] })] },
+            stop('The short sentence after a long one hits the reader like a drum beat.'),
+          ],
+        },
+      ],
+      changes: [
+        change('The wind howled. Ella crept towards the cabin.', 'Combine them into one complex sentence starting with ‘As’.', [
+          ['conjs', 'As'],
+          ['subclause', 'the wind howled', [['The wind howled', 'It’s in the middle of the sentence now, so ‘the’ doesn’t need a capital letter.']]],
+          ['punct', ',', [['.', 'The subordinate clause can’t stand on its own – use a comma.']]],
+          ['mainclause', 'Ella crept towards the cabin'],
+          ['punct', '.'],
+        ]),
+        change('We were exhausted. We kept walking.', 'Join them into a compound sentence that shows a contrast.', [
+          ['mainclause', 'We were exhausted'],
+          ['conjc', 'but', [['so', '‘so’ shows a result, but keeping walking is surprising – use a contrast word.'], ['or', '‘or’ gives a choice. This needs a contrast.']]],
+          ['mainclause', 'we kept walking', [['We kept walking', 'It’s the same sentence now, so ‘we’ doesn’t need a capital letter.']]],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'voice', codes: '6Wg.05', title: 'Active and passive voice', short: 'Active and passive', icon: '🔄',
+      teach: [
+        'In the <strong>active voice</strong>, the subject does the action: <em>The fox chased the hens.</em>',
+        'In the <strong>passive voice</strong>, the subject has the action done to it: <em>The hens were chased by the fox.</em>',
+        'The passive uses <strong>was / were + past participle</strong> (chased, stolen, eaten, written).',
+        'We can say who did it with <strong>by…</strong>, or leave it out when we don’t know or it doesn’t matter: <em>The window was broken.</em>',
+        'The passive is common in reports, science and news, and it can build mystery in stories.',
+      ],
+      patterns: [
+        {
+          id: 'active', name: 'Active', blurb: 'The subject does the action.',
+          slots: [
+            { part: 'subject', opts: VOICE.map((v) => o(v.agent)) },
+            { part: 'verb', opts: merge(VOICE.flatMap((v) => [o(v.past, { need: [v.agent] })].concat(v.past !== v.pp ? [o(v.pp, { need: [v.agent], wrong: [{ if: ['*'], msg: `‘${v.pp}’ needs a helping verb (has ${v.pp}, was ${v.pp}). In a simple active sentence, use ‘${v.past}’.` }] })] : []))) },
+            { part: 'object', opts: VOICE.map((v) => o(v.obj, { need: [v.agent] })) },
+            stop('Subject → verb → object: the active voice.'),
+          ],
+        },
+        {
+          id: 'passive', name: 'Passive with ‘by’', blurb: 'The subject has the action done to it. ‘by…’ tells us who did it.',
+          brackets: [{ from: 3, to: 4, part: 'prepphrase', label: 'who did it' }],
+          slots: [
+            { part: 'subject', opts: VOICE.map((v) => o(v.subj, { num: v.num })) },
+            { part: 'aux', opts: [o('was', { num: 1 }), o('were', { num: 2 })] },
+            { part: 'verb', label: 'past participle', opts: passiveVerbs() },
+            { part: 'preposition', opts: [o('by')] },
+            { part: 'nounphrase', label: 'who did it', opts: VOICE.map((v) => o(v.by, { need: [v.subj] })) },
+            stop('was/were + past participle + by… : the passive voice.'),
+          ],
+        },
+        {
+          id: 'hidden', name: 'Passive (hiding who did it)', blurb: 'Leave out ‘by…’ when we don’t know, or don’t want to say, who did it.',
+          slots: [
+            { part: 'subject', opts: VOICE.filter((v) => v.agent !== 'Charles Dickens').map((v) => o(v.subj, { num: v.num })) },
+            { part: 'aux', opts: [o('was', { num: 1 }), o('were', { num: 2 })] },
+            { part: 'verb', label: 'past participle', opts: passiveVerbs().filter((x) => x.need.some((n) => n !== 'Oliver Twist')) },
+            stop('Who did it? The passive keeps it a mystery!'),
+          ],
+        },
+      ],
+      changes: [
+        change('The fox chased the hens.', 'Change it into the passive voice.', [
+          ['subject', 'The hens', [['The fox', 'In the passive voice, the thing the action is done to becomes the subject. What was chased?']]],
+          ['aux', 'were', [['was', '‘hens’ is plural, so use ‘were’.']]],
+          ['verb', 'chased'],
+          ['preposition', 'by', [['from', 'We use ‘by’ to say who did the action.']]],
+          ['nounphrase', 'the fox'],
+          ['punct', '.'],
+        ]),
+        change('A daring thief stole the crown jewels.', 'Change it into the passive voice.', [
+          ['subject', 'The crown jewels'],
+          ['aux', 'were', [['was', '‘jewels’ is plural, so use ‘were’.']]],
+          ['verb', 'stolen', [['stole', 'After ‘were’, use the past participle: ‘stolen’.']]],
+          ['preposition', 'by'],
+          ['nounphrase', 'a daring thief'],
+          ['punct', '.'],
+        ]),
+        change('Charles Dickens wrote Oliver Twist.', 'Change it into the passive voice.', [
+          ['subject', 'Oliver Twist', [['Charles Dickens', 'What was written? That becomes the subject in the passive voice.']]],
+          ['aux', 'was', [['were', '‘Oliver Twist’ is one book, so use ‘was’.']]],
+          ['verb', 'written', [['wrote', 'After ‘was’, use the past participle: ‘written’.']]],
+          ['preposition', 'by'],
+          ['nounphrase', 'Charles Dickens'],
+          ['punct', '.'],
+        ]),
+        change('The window was broken by a gust of wind.', 'Change it into the active voice.', [
+          ['subject', 'A gust of wind', [['The window', 'In the active voice, the subject is the one doing the action. Who (or what) broke the window?']]],
+          ['verb', 'broke', [['broken', '‘broken’ needs a helping verb. In the active voice, use ‘broke’.'], ['was broken', '‘was broken’ is passive. In the active voice, use ‘broke’.']]],
+          ['object', 'the window'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'lessfewer', codes: '6Wg.06', title: 'Less and fewer', short: 'Less and fewer', icon: '⚖️',
+      teach: [
+        'Use <strong>fewer</strong> with things you can <strong>count</strong> (countable nouns): fewer days, fewer eggs, fewer books.',
+        'Use <strong>less</strong> with things you <strong>can’t count</strong> one by one (uncountable nouns): less rain, less sugar, less space.',
+        'Test it: can you put a number in front of it? <em>Three eggs</em> ✔ → fewer. <em>Three sugars</em> ✘ → less.',
+        'Using the right one is part of <strong>standard English</strong>, especially in formal writing.',
+      ],
+      patterns: [{
+        id: 'lf', name: 'Less or fewer?', blurb: 'Can you count it? Then use fewer.',
+        slots: [
+          { part: 'mainclause', label: 'start', opts: LESSFEWER.map(([s]) => o(s)) },
+          { part: 'determiner', label: 'less or fewer?', opts: [o('fewer', { note: '‘fewer’ is for things you can count.' }), o('less', { note: '‘less’ is for things you can’t count one by one.' })] },
+          { part: 'noun', opts: merge(LESSFEWER.flatMap(([s, nouns]) => nouns.map(([n, c]) => o(n, {
+            need: [s],
+            wrong: [c ? wrongIf(['less'], `You can count ${n} (one, two, three…), so use ‘fewer’, not ‘less’.`) : wrongIf(['fewer'], `You can’t count ${n} in ones and twos, so use ‘less’, not ‘fewer’.`)],
+          })))) },
+          { part: 'prepphrase', label: 'comparison', opts: merge(LESSFEWER.map(([s, , c]) => o(c, { need: [s] }))) },
+          stop('A comparison using less or fewer.'),
+        ],
+      }],
+      changes: [
+        change('There were less cars on the road today.', 'Correct the mistake.', [
+          ['mainclause', 'There were'],
+          ['determiner', 'fewer', [['less', 'You can count cars, so use ‘fewer’.']]],
+          ['noun', 'cars'],
+          ['prepphrase', 'on the road today'],
+          ['punct', '.'],
+        ]),
+        change('I wish I had fewer homework.', 'Correct the mistake.', [
+          ['mainclause', 'I wish I had'],
+          ['determiner', 'less', [['fewer', 'You can’t count ‘homework’ (we don’t say ‘three homeworks’), so use ‘less’.']]],
+          ['noun', 'homework'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'connectives', codes: '6Ws.03', title: 'Linking ideas with connectives', short: 'Linking connectives', icon: '🌉',
+      teach: [
+        'Linking adverbials (connectives) join ideas <strong>across sentences and paragraphs</strong>, making writing <strong>cohesive</strong>.',
+        '<strong>Contrast</strong> (the other side): However, On the other hand, Nevertheless – great for introducing a counter-argument in a balanced argument.',
+        '<strong>Adding</strong> a point: Furthermore, In addition, Moreover.',
+        '<strong>Cause and effect</strong>: As a result, Consequently, Therefore.',
+        'At the start of a sentence, a linking adverbial is followed by a <strong>comma</strong>.',
+      ],
+      patterns: [{
+        id: 'link', name: 'Point + linked point', blurb: 'Make a point, then link the next sentence to it.',
+        slots: [
+          { part: 'mainclause', label: 'first point', opts: POINTS.map(([p]) => o(p)) },
+          { part: 'punct', opts: [o('.', { note: 'The first sentence ends here.' }), o(',', bad('These are two separate sentences. Joining them with a comma makes a comma splice – use a full stop.'))] },
+          { part: 'linker', opts: Object.entries(LINKERS).flatMap(([fn, list]) => list.map(([w, why]) => o(w, { fn, note: `‘${w}’ ${why}.` }))) },
+          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma follows the linking adverbial.' })] },
+          { part: 'mainclause', label: 'linked point', opts: merge(POINTS.flatMap(([p, map]) => Object.entries(map).map(([fn, s]) => o(s, { need: LINKERS[fn].map(([w]) => `${p}&${w}`) })))) },
+          stop('Two sentences, linked together.'),
+        ],
+      }],
+      changes: [
+        change('Mobile phones help us keep in touch. They can distract us from learning.', 'Link the second sentence with a word that shows a contrast.', [
+          ['mainclause', 'Mobile phones help us keep in touch'],
+          ['punct', '.'],
+          ['linker', 'However', [['Furthermore', '‘Furthermore’ adds a similar point. This sentence shows the other side, so use a contrast word.'], ['As a result', '‘As a result’ shows an effect. This sentence shows the other side, so use a contrast word.']]],
+          ['punct', ','],
+          ['mainclause', 'they can distract us from learning'],
+          ['punct', '.'],
+        ]),
+        change('Zoos protect endangered animals. Some species have been saved from extinction.', 'Link the second sentence to show it is a result of the first.', [
+          ['mainclause', 'Zoos protect endangered animals'],
+          ['punct', '.'],
+          ['linker', 'As a result', [['However', '‘However’ shows a contrast, but this is a result.'], ['Moreover', '‘Moreover’ adds a point, but this is a result of the first sentence.']]],
+          ['punct', ','],
+          ['mainclause', 'some species have been saved from extinction'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'flashback', codes: '6Wc.04', title: 'Past perfect for flashbacks', short: 'Past perfect flashbacks', icon: '⏪',
+      teach: [
+        'The <strong>past perfect</strong> (<strong>had + past participle</strong>) shows that something happened <strong>before</strong> another event in the past.',
+        '<em>By the time we reached the station, the train had left.</em> – the train left first.',
+        'It is perfect for <strong>flashbacks</strong> in stories: <em>Three years earlier, Grandad had hidden the map.</em>',
+        'Use the <strong>past participle</strong> after ‘had’: had eaten (not had ate), had written (not had wrote). Some verbs are tricky: brought, not brung – that’s standard English.',
+      ],
+      patterns: [
+        {
+          id: 'before', name: 'Which happened first?', blurb: 'The past perfect shows what had already happened.',
+          slots: [
+            { part: 'subclause', opts: FLASH.map((f) => o(f.sub)) },
+            { part: 'punct', label: 'comma', opts: [o(',')] },
+            { part: 'subject', opts: FLASH.map((f) => o(f.subj, { need: [f.sub] })) },
+            HAD_SLOT(),
+            { part: 'verb', label: 'past participle', opts: merge(FLASH.flatMap((f) => [o(f.pp, { need: [f.subj] })].concat((f.bad || []).map(([b, msg]) => o(b, { need: [f.subj], wrong: [{ if: ['*'], msg }] }))))) },
+            { part: 'object', label: 'rest', opts: FLASH.map((f) => o(f.rest, { need: [f.subj], part: /^(without|across)/.test(f.rest) ? 'prepphrase' : 'object' })) },
+            stop('had + past participle = something that happened even earlier.'),
+          ],
+        },
+        {
+          id: 'flashback', name: 'Flashback opener', blurb: 'Jump back in time with a time phrase and the past perfect.',
+          slots: [
+            { part: 'time', opts: each(['Three years earlier', 'Long before that', 'Many years ago']) },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma follows the fronted time phrase.' })] },
+            { part: 'subject', opts: FLASH_B.map((f) => o(f.subj)) },
+            HAD_SLOT(),
+            { part: 'verb', label: 'past participle', opts: merge(FLASH_B.flatMap((f) => [o(f.pp, { need: [f.subj] })].concat((f.bad || []).map(([b, msg]) => o(b, { need: [f.subj], wrong: [{ if: ['*'], msg }] }))))) },
+            { part: 'object', label: 'rest', opts: FLASH_B.map((f) => o(f.rest, { need: [f.subj], part: /^across/.test(f.rest) ? 'prepphrase' : 'object' })) },
+            stop('The reader knows we have jumped back in time.'),
+          ],
+        },
+      ],
+      changes: [
+        change('By the time we arrived, the film started.', 'Change the verb so it shows the film started even earlier.', [
+          ['subclause', 'By the time we arrived'],
+          ['punct', ','],
+          ['subject', 'the film'],
+          ['aux', 'had', [['has', '‘has’ links to now. Use ‘had’ for something before another past event.'], ['was', 'Use ‘had’ to make the past perfect.']]],
+          ['verb', 'started'],
+          ['punct', '.'],
+        ]),
+        change('When Mum got home, the dog ate her sandwich.', 'Use the past perfect to show the dog ate it first.', [
+          ['subclause', 'When Mum got home'],
+          ['punct', ','],
+          ['subject', 'the dog'],
+          ['aux', 'had'],
+          ['verb', 'eaten', [['ate', 'After ‘had’, use the past participle: ‘eaten’.']]],
+          ['object', 'her sandwich'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'ellipsis', codes: '6Rg.01', title: 'Ellipsis and dashes for effect', short: 'Ellipsis and dashes', icon: '…',
+      teach: [
+        'An <strong>ellipsis ( … )</strong> creates a pause that builds <strong>suspense</strong> – the reader has to wait to find out what happens: <em>The footsteps came closer… they stopped outside my door.</em>',
+        'A <strong>single dash ( – )</strong> creates a dramatic pause before a <strong>surprise or reveal</strong>: <em>There was only one way out – the window.</em>',
+        'Don’t overuse them! One or two in a piece of writing has much more effect than lots.',
+      ],
+      patterns: [
+        {
+          id: 'ellipsis', name: 'Ellipsis for suspense', blurb: 'Make the reader wait…',
+          slots: [
+            { part: 'mainclause', opts: ELLIPSIS.map(([a]) => o(a)) },
+            { part: 'punct', opts: [
+              o('…', { note: 'The ellipsis makes the reader pause and wonder what comes next.' }),
+              o(',', bad('A comma is too short a pause to build suspense – try an ellipsis.')),
+              o('.', bad('A full stop ends the sentence. An ellipsis keeps the reader waiting…')),
+            ] },
+            { part: 'mainclause', label: 'what happens', opts: merge(ELLIPSIS.map(([a, b]) => o(b, { need: [a] }))) },
+            stop('Suspense!'),
+          ],
+        },
+        {
+          id: 'dash', name: 'Dash for a dramatic reveal', blurb: 'A single dash pauses before a surprise.',
+          slots: [
+            { part: 'mainclause', opts: DASH.map(([a]) => o(a)) },
+            { part: 'punct', opts: [
+              o('–', { note: 'A single dash creates a dramatic pause before the reveal.' }),
+              o(':', { note: 'A colon works too – but a dash feels more dramatic.' }),
+              o(',', bad('A comma is too gentle here. A dash creates a dramatic pause before the surprise.')),
+            ] },
+            { part: 'nounphrase', label: 'the reveal', opts: merge(DASH.map(([a, b]) => o(b, { need: [a] }))) },
+            stop('Ta-da!'),
+          ],
+        },
+      ],
+      changes: [
+        change('The door creaked open. Nobody was there.', 'Use an ellipsis to build suspense.', [
+          ['mainclause', 'The door creaked open'],
+          ['punct', '…', [['.', 'Use an ellipsis to make the reader wait.'], [',', 'Use an ellipsis to make the reader wait.']]],
+          ['mainclause', 'nobody was there', [['Nobody was there', 'The sentence carries on after the ellipsis, so ‘nobody’ doesn’t need a capital letter.']]],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+    {
+      id: 'lists', codes: '6Ws.04', title: 'Lists with colons and bullet points', short: 'Colons and bullet points', icon: '📋',
+      teach: [
+        'A <strong>colon</strong> can introduce a list – but only after a complete main clause: <em>You will need three things: a torch, a map and a compass.</em>',
+        'Commas separate the items; <strong>and</strong> comes before the last one.',
+        '<strong>Bullet points</strong> make a list easy to read in instructions and information texts. Introduce them with a colon.',
+        'Keep bullet points <strong>consistent</strong>: either all start in lower case with no full stops, or all start with a capital letter and end with a full stop.',
+      ],
+      patterns: [
+        {
+          id: 'colonlist', name: 'Colon and a list', blurb: 'A complete main clause, a colon, then the list.',
+          brackets: [{ from: 2, to: 6, part: 'nounphrase', label: 'list' }],
+          slots: [
+            { part: 'mainclause', opts: LISTS.map(([a]) => o(a)) },
+            { part: 'punct', opts: [
+              o(':', { note: 'A colon after a complete main clause introduces the list.' }),
+              o(';', bad('A semi-colon joins two main clauses. To introduce a list, use a colon.')),
+              o(',', bad('Use a colon to introduce a list after a complete main clause.')),
+            ] },
+            { part: 'nounphrase', label: 'item 1', unique: true, opts: merge(LISTS.flatMap(([a, items]) => items.map((x) => o(x, { need: [a] })))) },
+            { part: 'punct', label: 'comma', opts: [o(','), o('and', { part: 'conjc', ...bad('Use a comma between the first items; ‘and’ comes before the last one.') })] },
+            { part: 'nounphrase', label: 'item 2', unique: true, opts: merge(LISTS.flatMap(([a, items]) => items.map((x) => o(x, { need: [a] })))) },
+            { part: 'conjc', label: 'and', opts: [o('and'), o(',', { part: 'punct', ...bad('Before the last item, use ‘and’.') })] },
+            { part: 'nounphrase', label: 'item 3', unique: true, opts: merge(LISTS.flatMap(([a, items]) => items.map((x) => o(x, { need: [a] })))) },
+            stop('The list ends with a full stop.'),
+          ],
+        },
+        {
+          id: 'bullets', name: 'Bullet points', blurb: 'Introduce the list with a colon and keep the bullet points consistent.', layout: 'bullets',
+          slots: [
+            { part: 'mainclause', opts: BULLETS.map(([a]) => o(a)) },
+            { part: 'punct', opts: [o(':', { note: 'A colon introduces the bullet points.' }), o('.', bad('Use a colon to show the list is coming.'))] },
+            ...[1, 2, 3].map((n) => ({
+              part: 'nounphrase', label: `bullet ${n}`, unique: true,
+              opts: merge(BULLETS.flatMap(([a, items]) => items.flatMap((x) => [o(x, { need: [a], style: 'lower' }), o(capFull(x), { need: [a], style: 'sentence' })]))),
+            })),
+          ],
+        },
+      ],
+      changes: [
+        change('You will need three things a torch, a map and a compass.', 'Add the missing colon.', [
+          ['mainclause', 'You will need three things'],
+          ['punct', ':', [[';', 'To introduce a list, use a colon.'], [',', 'To introduce a list after a complete main clause, use a colon.']]],
+          ['nounphrase', 'a torch'],
+          ['punct', ','],
+          ['nounphrase', 'a map'],
+          ['conjc', 'and'],
+          ['nounphrase', 'a compass'],
+          ['punct', '.'],
+        ]),
+      ],
+    },
+  ];
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
     { id: 'y1', name: 'Year 1', icon: '🐣', units: null },
@@ -456,7 +1364,7 @@
     { id: 'y3', name: 'Year 3', icon: '⭐', units: null },
     { id: 'y4', name: 'Year 4', icon: '🌍', units: null },
     { id: 'y5', name: 'Year 5', icon: '🔭', units: null },
-    { id: 'y6', name: 'Year 6', icon: '🎓', units: null },
+    { id: 'y6', name: 'Year 6', icon: '🎓', units: Y6 },
   ];
 
   // ------------------------------------------------------------------ rules
@@ -485,6 +1393,13 @@
     for (const r of opt.wrong || []) {
       if (r.if.includes('*') || r.if.some((x) => have.has(x))) return r.msg;
     }
+    // bullet points must all be written the same way
+    if (opt.style) {
+      const other = before.find((c) => c.style && c.style !== opt.style);
+      if (other) return other.style === 'lower'
+        ? 'Keep your bullet points consistent. The first one starts in lower case with no full stop, so this one should too.'
+        : 'Keep your bullet points consistent. The first one starts with a capital letter and ends with a full stop, so this one should too.';
+    }
     // singular / plural with helping verbs
     if (opt.num) {
       const n = before.find((c) => c.num && c !== opt);
@@ -505,16 +1420,23 @@
   }
 
   // join the chosen pieces into a sentence (no space before punctuation)
-  function text(chosen) {
+  // join the chosen pieces into a sentence: no space before closing punctuation or after an opening one
+  function text(chosen, pattern) {
+    const items = chosen.filter(Boolean).map((c) => c.w);
+    if (pattern && pattern.layout === 'bullets') {
+      const k = items.indexOf(':');
+      if (k >= 0) return items.slice(0, k + 1).join(' ').replace(/ :$/, ':') + items.slice(k + 1).map((x) => '\n• ' + x).join('');
+    }
     let s = '';
-    chosen.filter(Boolean).forEach((c) => {
-      if (/^[.,!?]$/.test(c.w)) s += c.w;
-      else s += (s ? ' ' : '') + c.w;
+    items.forEach((w, i) => {
+      const prev = items[i - 1];
+      if (/^[.,!?;:…”)]$/.test(w)) s += w;
+      else if (prev === '“' || prev === '(') s += w;
+      else s += (s ? ' ' : '') + w;
     });
     return s;
   }
 
-  // the name of a part, using the punctuation mark's own name where it helps
   function label(part, w) {
     if (part === 'punct' && PUNCT_NAMES[w]) return PUNCT_NAMES[w];
     return (PARTS[part] || {}).name || part;

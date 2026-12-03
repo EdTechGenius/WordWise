@@ -1019,3 +1019,33 @@ button.sb-tile:active { transform: translateY(1px); }
 .brand:hover .brand-owl { transform: rotate(4deg) scale(1.05); }
 .hero-title { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
 .hero-owl { width: clamp(64px, 12vw, 104px); height: auto; flex: none; }
+
+/* ---------- Sentence Builder: Year 6 parts and Change it ---------- */
+.p-rel { --c: #FFDEEB; --cl: #A61E4D; }
+.p-paren { --c: #DBE4FF; --cl: #3B5BDB; }
+.p-speech { --c: #FFF3BF; --cl: #E67700; }
+.p-report { --c: #F3D9FA; --cl: #862E9C; }
+.sh-subj { border-radius: 14px; border-left-width: 10px; }
+.sh-obj { border-radius: 14px; border-right-width: 10px; }
+.sh-paren { border-radius: 40px / 50%; padding-left: 28px; padding-right: 28px; }
+.sh-roundr { border-radius: 4px 32px 32px 4px; padding-right: 28px; }
+.sh-bubble { border-radius: 20px; margin-bottom: 10px; }
+.sh-bubble::after { content: ''; position: absolute; left: 18px; bottom: -13px; width: 16px; height: 12px; background: var(--cl); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.sb-tile.sb-mini.sh-bubble { margin-bottom: 0; }
+.sb-tile.sb-mini.sh-bubble::after { left: 3px; bottom: -6px; width: 7px; height: 5px; }
+.sb-tile.sb-mini.sh-subj { border-left-width: 6px; }
+.sb-tile.sb-mini.sh-obj { border-right-width: 6px; }
+.sh-tagl { border: 0; background: var(--cl); clip-path: var(--shape); --shape: polygon(var(--k) 0, 100% 0, 100% 100%, var(--k) 100%, 0 50%); padding-left: 28px; }
+.sh-tagl::before { content: ''; position: absolute; inset: 3px; z-index: -1; background: var(--fill); clip-path: var(--shape); }
+.sb-tile.sb-small.sh-tagl { padding-left: 20px; }
+.sb-tile.sb-mini.sh-tagl::before { inset: 2px; }
+.sb-modes.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 700px) { .sb-modes.three { grid-template-columns: repeat(3, 1fr); } .sb-modes.three .lu-count { display: none; } }
+.sb-code { align-self: flex-start; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #EDF2FF; color: #364FC7; }
+.sb-unit .sb-unit-ico + .sb-code { margin-top: -6px; }
+.sb-codes { margin: 6px 0 0; color: var(--ink-soft); }
+.sb-given { margin-bottom: 14px; border: 3px dashed #4C6EF5; background: #F8F9FF; }
+.sb-task { margin: 0 0 8px; font-weight: 700; font-size: 19px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sb-step { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #364FC7; color: #fff; }
+.sb-given-text { margin: 0; font-size: 24px; font-weight: 600; }
+.sb-sofar, .sb-done-sent { white-space: pre-line; }
