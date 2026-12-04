@@ -206,6 +206,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * A Build it opener for each type, with the comma checked.
     * Change it tasks that move an adverbial to the front of a sentence.
   * characters' opinions using traditional tales (4Wc.06)
+  * direct speech and **SEAT** characterising speech: speech first, reporting clause first, S + E, and the full SEAT sentence, with the SEAT poster (4Wg.04)
   * playscripts: name and colon, stage directions in brackets in the present tense, no inverted commas (4Wc.07)
   * character profiles: appearance, and personality with evidence (4Wc.03)
 

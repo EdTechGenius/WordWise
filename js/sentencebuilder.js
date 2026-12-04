@@ -2830,6 +2830,20 @@
   const EFFECT6 = Y6.find((u) => u.id === 'effect');
   Y5.push(Object.assign({}, EFFECT6, { codes: '5Wg.04', title: 'Simple, compound and complex sentences' }));
   Y4.push(Object.assign({}, EFFECT6, { codes: '4Wg.05', title: 'Simple, compound and complex sentences' }));
+  // direct speech with SEAT for Year 4, just before playscripts
+  Y4.splice(Y4.findIndex((u) => u.id === 'playscript'), 0, {
+    id: 'speech', codes: '4Wg.04', title: 'Direct speech and SEAT', short: 'Direct speech', icon: '💬', mats: ['seat'],
+    teach: [
+      '<strong>Direct speech</strong> shows the exact words someone says, inside <strong>inverted commas</strong> (speech marks).',
+      'The punctuation at the end of the speech – a comma, question mark or exclamation mark – goes <strong>inside</strong> the inverted commas: <em>“Are you lost?” questioned the elderly woman.</em>',
+      'If the speech comes first and the sentence carries on, use a comma instead of a full stop: <em>“Come closer, my dears,” whispered the old woman.</em>',
+      'If who is speaking comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
+      'Swap ‘said’ for a speech verb that shows what the character is like: <em>whispered, cackled, stammered, pleaded</em>.',
+      '<strong>Characterise</strong> your speech with <strong>SEAT</strong> – Speech, Emotion, Action, Thoughts. Start with S and E, then try adding A and T. Use it sparingly!',
+    ],
+    patterns: DIRECT6.patterns.slice(0, 2).concat(SEAT_PATTERNS),
+    changes: [SEAT_CHANGE].concat(DIRECT6.changes.filter((c) => c !== SEAT_CHANGE).slice(0, 2)),
+  });
 
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
