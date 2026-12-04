@@ -246,7 +246,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * There is an "Exception: less than" Build it pattern and a matching Change it task.
   * linking connectives (6Ws.03), with the same **adverbials for cohesion** word mat as Year 5, and its eight Build it patterns (time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition)
   * past perfect for flashbacks (6Wc.04)
-  * ellipsis and dashes for effect (6Rg.01)
+  * ellipsis and dashes for effect (6Rg.01), with an interactive **Ellipsis** poster. It shows that someone is hesitating (*I’m not sure… should we?*) or that a thought is trailing off (*If only she had listened…*). There are four sets of examples, plus new “Ellipsis for hesitation” and “Ellipsis to trail off” Build it patterns and a Change it task
   * lists with colons and bullet points (6Ws.04)
 * Year 6 adds new parts to the key: subject, object, relative pronoun, relative clause, parenthesis, spoken words, reporting clause and linking adverbial. Spot it uses harder choices (main clause, subordinate clause, relative clause…).
 * **🔄 Change it (Years 4, 5 and 6):** students rewrite a given sentence, piece by piece. Examples:

@@ -2720,7 +2720,7 @@
         <summary>📘 Teach me: what do I need to know?</summary>
         <ul>${unit.teach.map((t) => `<li>${t}</li>`).join('')}</ul>
       </details>
-      ${unitMats(unit).length && unitMats(unit).every((key) => SB.MATS[key].poster) ? '<div class="sb-posters">' : '<div>'}${unitMats(unit).map((key) => `<section class="card sb-mat ${SB.MATS[key].poster ? 'sb-poster' : ''}" aria-labelledby="mat-h-${key}" ${SB.MATS[key].poster ? `style="--mc:${SB.MATS[key].colour};--ms:${SB.MATS[key].soft}"` : ''}>
+      ${unitMats(unit).length > 1 && unitMats(unit).every((key) => SB.MATS[key].poster) ? '<div class="sb-posters">' : '<div>'}${unitMats(unit).map((key) => `<section class="card sb-mat ${SB.MATS[key].poster ? 'sb-poster' : ''}" aria-labelledby="mat-h-${key}" ${SB.MATS[key].poster ? `style="--mc:${SB.MATS[key].colour};--ms:${SB.MATS[key].soft}"` : ''}>
         <h2 id="mat-h-${key}">${esc(SB.MATS[key].title)}</h2>
         <p class="muted" style="margin:0 0 10px">${esc(SB.MATS[key].intro)}</p>
         <div class="sb-mat-body" id="sb-mat-${key}"></div>

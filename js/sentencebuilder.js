@@ -961,6 +961,44 @@
     ['punct', '.'],
   ]);
 
+  // ------------------------------------------------------------------ Year 6: ellipsis poster (hesitating / trailing off)
+  const ELLIPSIS_SETS = [
+    [[['I’m not sure'], ['… ', 'mark'], ['should we?']], [['If only she had listened'], ['…', 'mark']]],
+    [[['I'], ['… ', 'mark'], ['I didn’t mean to break it.']], [['Perhaps one day, the dragon would return'], ['…', 'mark']]],
+    [[['Um'], ['… ', 'mark'], ['is anyone there?']], [['She opened the letter and read the first line'], ['…', 'mark']]],
+    [[['Well'], ['… ', 'mark'], ['I suppose we could try.']], [['As the lights went out, Amira realised she was not alone'], ['…', 'mark']]],
+  ];
+  const HESITATE = [['I’m not sure', 'should we', '?'], ['I think it was', 'no, I can’t remember', '.'], ['I didn’t mean to', 'it was an accident', '.'], ['We could try the', 'actually, never mind', '.']];
+  const HESITATE_PATTERN = {
+    id: 'hesitate', name: 'Ellipsis for hesitation', blurb: 'Show that someone is unsure or nervous…',
+    slots: [
+      { part: 'mainclause', label: 'hesitant start', opts: HESITATE.map(([a]) => o(a)) },
+      { part: 'punct', label: 'ellipsis', opts: [
+        o('…', { note: 'The ellipsis shows the speaker stopping to think – they are hesitating.' }),
+        o(',', bad('A comma doesn’t show hesitation. Use an ellipsis to show the speaker pausing.')),
+      ] },
+      { part: 'mainclause', label: 'carry on', opts: merge(HESITATE.map(([a, b]) => o(b, { need: [a] }))) },
+      { part: 'punct', label: 'end', opts: [o('?', { need: HESITATE.filter((h) => h[2] === '?').map((h) => h[1]) }), o('.', { need: HESITATE.filter((h) => h[2] === '.').map((h) => h[1]) })] },
+    ],
+  };
+  const TRAIL = ['If only she had listened', 'Perhaps one day, the dragon would return', 'She opened the letter and read the first line', 'As the lights went out, Amira realised she was not alone'];
+  const TRAIL_PATTERN = {
+    id: 'trail', name: 'Ellipsis to trail off', blurb: 'End with an ellipsis and leave the reader thinking…',
+    slots: [
+      { part: 'mainclause', label: 'the thought', opts: TRAIL.map((a) => o(a)) },
+      { part: 'punct', label: 'ending', opts: [
+        o('…', { note: 'The thought trails off – the reader is left wondering.' }),
+        o('.', bad('A full stop finishes the thought firmly. Use an ellipsis to make it trail off.')),
+      ] },
+    ],
+  };
+  const HESITATE_CHANGE = change('I’m not sure. Should we?', 'Use an ellipsis to show the speaker is hesitating.', [
+    ['mainclause', 'I’m not sure'],
+    ['punct', '…', [['.', 'A full stop doesn’t show hesitation – use an ellipsis.'], [',', 'A comma doesn’t show hesitation – use an ellipsis.']]],
+    ['mainclause', 'should we', [['Should we', 'The sentence carries on after the ellipsis, so ‘should’ doesn’t need a capital letter.']]],
+    ['punct', '?'],
+  ]);
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -1624,9 +1662,10 @@
       ],
     },
     {
-      id: 'ellipsis', codes: '6Rg.01', title: 'Ellipsis and dashes for effect', short: 'Ellipsis and dashes', icon: '…',
+      id: 'ellipsis', codes: '6Rg.01', title: 'Ellipsis and dashes for effect', short: 'Ellipsis and dashes', icon: '…', mats: ['ellipsis'],
       teach: [
         'An <strong>ellipsis ( … )</strong> creates a pause that builds <strong>suspense</strong> – the reader has to wait to find out what happens: <em>The footsteps came closer… they stopped outside my door.</em>',
+        'An ellipsis also shows that someone is <strong>hesitating</strong> (<em>I’m not sure… should we?</em>) or that a thought is <strong>trailing off</strong> (<em>If only she had listened…</em>).',
         'A <strong>single dash ( – )</strong> creates a dramatic pause before a <strong>surprise or reveal</strong>: <em>There was only one way out – the window.</em>',
         'Don’t overuse them! One or two in a piece of writing has much more effect than lots.',
       ],
@@ -1644,6 +1683,8 @@
             stop('Suspense!'),
           ],
         },
+        HESITATE_PATTERN,
+        TRAIL_PATTERN,
         {
           id: 'dash', name: 'Dash for a dramatic reveal', blurb: 'A single dash pauses before a surprise.',
           slots: [
@@ -1665,6 +1706,7 @@
           ['mainclause', 'nobody was there', [['Nobody was there', 'The sentence carries on after the ellipsis, so ‘nobody’ doesn’t need a capital letter.']]],
           ['punct', '.'],
         ]),
+        HESITATE_CHANGE,
       ],
     },
     {
@@ -2939,6 +2981,13 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    ellipsis: {
+      title: '💬 Ellipsis', intro: 'Tap ‘Another example’ to see more.', poster: true,
+      colour: '#3B5070', soft: '#EEF2F7', roles: { hes: '#237032', trail: '#1971C2', mark: '#3B5070' },
+      rule: [['An ellipsis shows that someone is '], ['hesitating', 'hes'], [' or a '], ['trail off of thought', 'trail'], ['.']],
+      sets: ELLIPSIS_SETS, tags: ['hesitating', 'trailing off'],
+      builds: [['🧱 Ellipsis for hesitation', 'hesitate'], ['🧱 Ellipsis to trail off', 'trail'], ['🧱 Ellipsis for suspense', 'ellipsis']],
+    },
     lessfewer: {
       title: '⚖️ Less vs fewer', intro: 'Can you count it? Tap a word to see it in a sentence.', gridClass: 'lf',
       types: {
