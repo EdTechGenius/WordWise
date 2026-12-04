@@ -197,7 +197,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
 * **Year 4 skills** (from the Stage 4 writing objectives, leaving out the ones the school highlighted):
-  * varying verb forms, including in direct speech (4Wg.07)
+  * varying verb forms, including in direct speech (4Wg.07), with an interactive **Verb tenses** grid. It shows past, present and future against simple, continuous and perfect, with perfect continuous behind a ⭐ challenge button. Tap a box for when it's used and two examples
   * the verb *to be* and subject–verb agreement, including *there is / there are* and *we were* (not *we was*) (4Wg.08)
   * quantifiers: *both…and, either…or, neither…nor, each, every, all* (4Wg.09)
   * bulleted and numbered lists (4Ws.04)

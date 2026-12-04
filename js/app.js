@@ -3059,10 +3059,68 @@
     };
   }
 
+  // the verb tenses grid (rows: simple, continuous, perfect; challenge row hidden until asked for)
+  function drawTenseGrid(year, unit, key, state) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    let [cell, ch] = String(state || '|0').split('|');
+    let [r, c] = (cell || '').split(',').map(Number);
+    const challenge = ch === '1';
+    const rows = M.tenseGrid.filter((row) => challenge || !row[4]);
+    if (!(rows[r] && rows[r][5][c])) { r = -1; c = -1; }
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = `${r >= 0 ? `${r},${c}` : ''}|${challenge ? 1 : 0}`;
+    const markIn = (text, v, row) => {
+      const at = text.indexOf(v);
+      return at < 0 ? esc(text) : esc(text.slice(0, at)) + `<mark style="--mc:${row[2]};--ms:${row[3]}">${esc(v)}</mark>` + esc(text.slice(at + v.length));
+    };
+    let info = '<p class="mat-info-empty">Tap a box to see when we use it.</p>';
+    const pi = M.build ? unit.patterns.findIndex((q) => q.id === M.build) : -1;
+    if (r >= 0) {
+      const row = rows[r];
+      const [does, v, more, mv] = row[5][c];
+      info = `
+        <p class="mat-info-type" style="--mc:${row[2]}"><strong>${esc(M.cols[c])} ${esc(row[1].toLowerCase())}</strong> – ${esc(does.replace(/^Describes/, 'describes'))}</p>
+        <p class="mat-info-ex">${markIn(`I ${v} tennis.`, v, row)}</p>
+        <p class="mat-info-ex">${markIn(more, mv, row)}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-mat-say>🔊 Hear it</button>
+          ${pi >= 0 && !row[4] ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with verb forms</button>` : ''}
+        </div>`;
+    }
+    el.innerHTML = `
+      <div class="tg" role="group" aria-label="Verb tenses">
+        <div class="tg-corner"></div>${M.cols.map((col) => `<div class="tg-colhead">${esc(col)}</div>`).join('')}
+        ${rows.map((row, ri) => `
+          <div class="tg-rowhead" style="--mc:${row[2]}">${esc(row[1])}${row[4] ? '<span class="tg-star">⭐ challenge</span>' : ''}</div>
+          ${row[5].map(([does, v], ci) => `<button class="tg-cell ${ri === r && ci === c ? 'on' : ''}" data-tg="${ri},${ci}" aria-pressed="${ri === r && ci === c}" style="--mc:${row[2]};--ms:${row[3]}">
+            <span class="tg-col">${esc(M.cols[ci])}</span>
+            <span class="tg-does">${esc(does)}</span>
+            <span class="tg-eg">I ${esc(v)} tennis.</span>
+          </button>`).join('')}`).join('')}
+      </div>
+      <div class="sb-actions" style="justify-content:center;margin-top:10px">
+        <button class="btn small" data-tg-challenge aria-pressed="${challenge}">${challenge ? '🙈 Hide the challenge row' : '⭐ Challenge: show perfect continuous'}</button>
+      </div>
+      ${M.note ? `<p class="pt-note">💡 ${esc(M.note)}</p>` : ''}
+      <div class="mat-info" aria-live="polite">${info}</div>`;
+    $$('[data-tg]', el).forEach((b) => { b.onclick = () => { drawTenseGrid(year, unit, key, `${b.dataset.tg}|${challenge ? 1 : 0}`); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
+    $('[data-tg-challenge]', el).onclick = () => drawTenseGrid(year, unit, key, `${r >= 0 ? `${r},${c}` : ''}|${challenge ? 0 : 1}`);
+    const say = $('[data-mat-say]', el);
+    if (say) say.onclick = () => { const row = rows[r]; speak(`I ${row[5][c][1]} tennis. ${row[5][c][2]}`); };
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
+    if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);
     if (M.poster) return drawPoster(year, unit, key, word);
     if (M.tabs) return drawTabs(year, unit, key, word);
     const C = M.types;

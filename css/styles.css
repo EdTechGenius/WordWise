@@ -1215,3 +1215,24 @@ button.sb-tile:active { transform: translateY(1px); }
 .mat-box-eg strong { text-decoration: underline; text-decoration-color: var(--mc); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .mat-box-use { margin: auto 0 0; padding: 6px 10px; border-radius: 10px; background: var(--ms); font-size: 14px; font-weight: 600; }
 @media (max-width: 800px) { .mat-grid.persons { grid-template-columns: 1fr; } }
+
+/* verb tenses grid */
+.tg { display: grid; grid-template-columns: 140px repeat(3, 1fr); gap: 8px; }
+.tg-colhead { text-align: center; font-weight: 800; font-size: 20px; padding: 6px; border: 3px solid #4C6EF5; border-radius: 12px; background: #fff; color: #364FC7; }
+.tg-rowhead { display: grid; place-content: center; text-align: center; border-radius: 12px; background: var(--mc); color: #fff; font-weight: 800; font-size: 18px; padding: 8px; }
+.tg-star { display: block; font-size: 12px; font-weight: 700; margin-top: 2px; }
+.tg-cell { font: inherit; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 12px; border: 3px solid var(--mc); background: var(--ms); color: var(--ink); cursor: pointer; min-height: 44px; }
+.tg-cell:hover { filter: brightness(.97); }
+.tg-cell.on { box-shadow: 0 0 0 3px var(--ink); }
+.tg-col { display: none; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--mc); }
+.tg-does { font-size: 14px; line-height: 1.35; }
+.tg-eg { background: #fff; border-radius: 8px; padding: 4px 10px; font-weight: 800; font-size: 16px; width: 100%; }
+@media (max-width: 760px) {
+  .tg { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tg-corner, .tg-colhead, .tg-does { display: none; }
+  .tg-rowhead { grid-column: 1 / -1; margin-top: 6px; padding: 4px; font-size: 16px; }
+  .tg-star { display: inline; margin-left: 6px; }
+  .tg-col { display: block; font-size: 12px; }
+  .tg-cell { padding: 6px 4px; justify-content: flex-start; }
+  .tg-eg { font-size: 13px; padding: 3px 4px; }
+}

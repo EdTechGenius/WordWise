@@ -1085,6 +1085,31 @@
     their: 'The explorers packed their bags for the journey.',
   };
 
+  // ------------------------------------------------------------------ Year 4: verb tenses poster
+  // row → [label, colour, soft, challenge?, cells: past/present/future → [what it describes, verb for 'I … tennis', another example, its verb]]
+  const TENSE_GRID = [
+    ['simple', 'Simple', '#C2255C', '#FFF0F6', false, [
+      ['Describes an action which is now complete.', 'played', 'The shop closed at five o’clock yesterday.', 'closed'],
+      ['Describes a repeated action.', 'play', 'The shop closes at five o’clock every day.', 'closes'],
+      ['Describes an action which is planned to take place in the future.', 'will play', 'The shop will close early tomorrow.', 'will close'],
+    ]],
+    ['continuous', 'Continuous', '#0B7285', '#E3FAFC', false, [
+      ['Describes an action which happened in the past over a length of time.', 'was playing', 'The shop was closing when we arrived.', 'was closing'],
+      ['Describes an action that is happening now.', 'am playing', 'Hurry – the shop is closing!', 'is closing'],
+      ['Describes an action that will be happening for a length of time.', 'will be playing', 'The builders will be working on the shop all week.', 'will be working'],
+    ]],
+    ['perfect', 'Perfect', '#B3470B', '#FFF4E6', false, [
+      ['Describes an action that had happened before another action took place.', 'had played', 'The shop had closed before we got there.', 'had closed'],
+      ['Describes an action that has happened.', 'have played', 'Oh no – the shop has closed!', 'has closed'],
+      ['Describes an action which will be finished before another action takes place.', 'will have played', 'The shop will have closed by the time we arrive.', 'will have closed'],
+    ]],
+    ['perfectcont', 'Perfect continuous', '#237032', '#EBFBEE', true, [
+      ['Describes an action that had been happening before another action.', 'had been playing', 'We had been waiting for an hour when the shop finally opened.', 'had been waiting'],
+      ['Describes an action that started in the past and is still continuing.', 'have been playing', 'The shop has been selling sweets for fifty years.', 'has been selling'],
+      ['Describes an action which happens over time before another future action takes place.', 'will have been playing', 'By Friday, the builders will have been working for a whole month.', 'will have been working'],
+    ]],
+  ];
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -2654,7 +2679,7 @@
 
   const Y4 = [
     {
-      id: 'verbforms', codes: '4Wg.07', title: 'Varying verb forms', short: 'Verb forms', icon: '⏳',
+      id: 'verbforms', codes: '4Wg.07', title: 'Varying verb forms', short: 'Verb forms', icon: '⏳', mats: ['tenses'],
       teach: [
         'Verbs change their <strong>form</strong> to show <strong>when</strong> something happens, and whether it was going on for a while.',
         '<strong>Past:</strong> closed · was closing · had closed. <strong>Present:</strong> closes · is closing · has closed. <strong>Future:</strong> will close · is going to close.',
@@ -3069,6 +3094,11 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    tenses: {
+      title: '⏳ Verb tenses', intro: 'Tap a box to find out when we use that verb form.',
+      tenseGrid: TENSE_GRID, cols: ['past', 'present', 'future'], build: 'time',
+      note: 'You can also talk about the future with ‘going to’: I am going to play tennis.',
+    },
     persons: {
       title: '👁️ First, second and third person', intro: 'Who is telling the story? Tap a word to see it in a sentence.', gridClass: 'persons',
       types: {
