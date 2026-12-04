@@ -3104,6 +3104,8 @@
         <div class="mat-box" style="--mc:${C[k].colour};--ms:${C[k].soft}">
           <h3>${esc(C[k].label)}${C[k].name ? `<span class="mat-name">${esc(C[k].name)}</span>` : ''}</h3>
           <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${M.emoji && M.emoji[w] ? `<span aria-hidden="true">${M.emoji[w]}</span> ` : ''}${esc(w)}</button>`).join('')}</div>
+          ${C[k].eg ? `<p class="mat-box-eg">${esc(C[k].eg).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>` : ''}
+          ${C[k].use ? `<p class="mat-box-use">${esc(C[k].use)}</p>` : ''}
         </div>`).join('')}
       </div>`}
       <div class="mat-info" aria-live="polite">${info}</div>

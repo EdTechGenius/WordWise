@@ -217,7 +217,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * modal verbs and how likely something is, including *should have*, not *should of* (5Wg.05). A **modal verb gauge** shows their strength from weakest to strongest (*might, may, could, can, should, would, will, must, have to*). Tap a word for its meaning and an example; the needle also moves to the modal verb chosen in Build it or Change it.
   * pronouns and possessive pronouns (5Wg.06 · 5Rg.04), with a tabbed **Types of pronouns** poster. Only one type is shown at a time, so it isn't overwhelming. Personal and possessive are marked as the Year 5 focus. Reflexive, relative, demonstrative (a close/far and singular/plural grid), interrogative (people and things) and indefinite are under “Explore more”. Tap any pronoun to see it in a sentence
   * comparatives and superlatives, including irregular forms and adverbs (5Wg.07)
-  * keeping a consistent first- or third-person viewpoint (5Wc.03 · 5Wc.08)
+  * keeping a consistent first- or third-person viewpoint (5Wc.03 · 5Wc.08), with **First, second and third person** posters side by side. Each shows its words, the poster's example sentence and when that viewpoint is used. Tap a word to see it in a sentence
   * numbered instructions in order, and bulleted lists (5Ws.03)
   * adverbials for cohesion (5Ws.01 · 5Ws.02):
     * An **interactive word mat** of 80 adverbials in eight types: time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition.

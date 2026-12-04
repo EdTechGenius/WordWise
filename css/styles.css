@@ -1203,3 +1203,15 @@ button.sb-tile:active { transform: translateY(1px); }
 .sb-mat .pt-panel .mat-info { margin-top: 12px; }
 @media (max-width: 600px) { .pt-egs { grid-template-columns: 1fr; } .pt-grid { border-spacing: 4px; } .pt-grid th[scope="row"] { font-size: 13px; } .pt-grid td { font-size: 14px; padding: 6px; } }
 @media (max-width: 600px) { .pt-tabgroup-label { flex-basis: 100%; } .pt-tab { font-size: 15px; padding: 4px 12px; } .pt-title { font-size: 22px; } .pt-rule { font-size: 16px; } }
+
+/* first, second and third person posters */
+.mat-grid.persons { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+.mat-grid.persons .mat-box { border-left: 0; border: 4px solid var(--mc); background: #fff; text-align: center; display: flex; flex-direction: column; }
+.mat-grid.persons .mat-box h3 { font-size: 24px; font-weight: 800; color: var(--mc); }
+.mat-grid.persons .mat-words { justify-content: center; }
+.mat-grid.persons .mat-word { font-size: 18px; min-height: 44px; padding: 4px 14px; background: var(--ms); }
+.mat-grid.persons .mat-word.on { background: var(--ink); }
+.mat-box-eg { margin: 12px 0 8px; padding-top: 10px; border-top: 2px solid var(--ms); font-size: 17px; line-height: 1.45; }
+.mat-box-eg strong { text-decoration: underline; text-decoration-color: var(--mc); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.mat-box-use { margin: auto 0 0; padding: 6px 10px; border-radius: 10px; background: var(--ms); font-size: 14px; font-weight: 600; }
+@media (max-width: 800px) { .mat-grid.persons { grid-template-columns: 1fr; } }

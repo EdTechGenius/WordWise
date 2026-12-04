@@ -1075,6 +1075,16 @@
     },
   ];
 
+  // ------------------------------------------------------------------ Year 5: first, second and third person posters
+  const PERSON_WORDS = {
+    I: 'I made a new potion today.', me: 'The cat followed me up the tower stairs.', we: 'We stirred the potion in the bubbling cauldron.', us: 'The spell turned us into frogs!',
+    you: 'You open the creaky door and step inside.', your: 'Hold your breath as you dive under the waves.',
+    he: 'He took a deep breath and stepped into the forest.', him: 'The dragon roared at him from the cave.', his: 'The knight polished his shield until it shone.',
+    she: 'She climbed to the top of the lighthouse.', her: 'The waves crashed around her.', hers: 'The map was hers, so she led the way.',
+    it: 'The dragon spread its wings, and then it flew away.', they: 'They searched the forest until sunset.', them: 'The villagers were scared, so the knight protected them.',
+    their: 'The explorers packed their bags for the journey.',
+  };
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -2333,10 +2343,11 @@
       ],
     },
     {
-      id: 'viewpoint', codes: '5Wc.03 · 5Wc.08', title: 'Viewpoint: first and third person', short: 'Viewpoint', icon: '👁️',
+      id: 'viewpoint', codes: '5Wc.03 · 5Wc.08', title: 'Viewpoint: first and third person', short: 'Viewpoint', icon: '👁️', mats: ['persons'],
       teach: [
         '<strong>First person</strong> (I, we, my, our): the narrator is in the story, telling it from their own viewpoint.',
         '<strong>Third person</strong> (he, she, they, his, her, their): the narrator tells the story from the outside.',
+        '<strong>Second person</strong> (you, your) speaks directly to the reader. It is used in instructions, adverts and persuasive writing, and sometimes in ‘choose your own adventure’ stories.',
         '<strong>Keep the viewpoint consistent</strong> – don’t switch from ‘I’ to ‘she’ halfway through.',
         'Rewriting events from another character’s viewpoint can change how the reader feels.',
       ],
@@ -3058,6 +3069,23 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    persons: {
+      title: '👁️ First, second and third person', intro: 'Who is telling the story? Tap a word to see it in a sentence.', gridClass: 'persons',
+      types: {
+        first: { label: '1st person', does: 'shows that the narrator is part of the story', colour: '#5F3DC4', soft: '#F3F0FF', words: ['I', 'me', 'we', 'us'],
+          eg: '**I** made a new potion today and when **we** drank it, it turned **us** into animals.', use: 'The narrator is in the story: diaries, recounts, autobiographies.' },
+        second: { label: '2nd person', does: 'speaks directly to the reader', colour: '#1971C2', soft: '#E7F5FF', words: ['you', 'your'],
+          eg: '**You** wanted to build a snowman together, but **your** sister did not want to play with **you**.', use: 'Speaks to the reader: instructions, adverts, persuasive writing.' },
+        third: { label: '3rd person', does: 'shows that the narrator is outside the story', colour: '#237032', soft: '#EBFBEE', words: ['he', 'him', 'his', 'she', 'her', 'hers', 'it', 'they', 'them', 'their'],
+          eg: '**He** saw the dragon crash to the ground somewhere in the forest, so **he** took **his** dagger and went to look for **it**.', use: 'The narrator is outside the story: most stories, reports, biographies.' },
+      },
+      order: ['first', 'second', 'third'],
+      example: (w) => PERSON_WORDS[w] || '',
+      highlight: (w) => (w === 'I' ? 'I' : ''),
+      patternId: (k) => (k === 'second' ? null : 'consistent'),
+      what: (l) => `a ${l} word`,
+      buildWith: () => 'a consistent viewpoint',
+    },
     pronountypes: {
       title: '👉 Types of pronouns', intro: 'Start with the Year 5 focus, then explore the other types when you’re ready. Tap a pronoun to see it in a sentence.',
       tabs: PRONOUN_TYPES,
