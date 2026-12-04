@@ -3028,6 +3028,14 @@
     },
   };
 
+  // Year 6 linking connectives also use the adverbials for cohesion word mat (and its eight patterns)
+  const LINK6 = Y6.find((u) => u.id === 'connectives');
+  LINK6.mats = ['cohesion'];
+  LINK6.patterns = LINK6.patterns.concat(COHESION_ORDER.map(cohesionPattern));
+  LINK6.teach = LINK6.teach.concat([
+    'Use the <strong>adverbials for cohesion</strong> word mat to choose from eight types: <strong>time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition</strong>. Pick the one that matches how the ideas are linked.',
+  ]);
+
   // simple, compound and complex sentences are taught in Years 4 and 5 too
   const EFFECT6 = Y6.find((u) => u.id === 'effect');
   Y5.push(Object.assign({}, EFFECT6, { codes: '5Wg.04', title: 'Simple, compound and complex sentences' }));

@@ -244,7 +244,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * *less* + uncountable noun, *fewer* + countable noun, and the exceptions: *less than* + money, time, weight or distance units.
     * Tap a word for a model sentence.
     * There is an "Exception: less than" Build it pattern and a matching Change it task.
-  * linking connectives (6Ws.03)
+  * linking connectives (6Ws.03), with the same **adverbials for cohesion** word mat as Year 5, and its eight Build it patterns (time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition)
   * past perfect for flashbacks (6Wc.04)
   * ellipsis and dashes for effect (6Rg.01)
   * lists with colons and bullet points (6Ws.04)
