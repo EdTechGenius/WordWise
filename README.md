@@ -240,7 +240,10 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * Two new Change it tasks: replace ‘and’ with a semi-colon, and swap a dash for a colon.
   * simple, compound and complex sentences for effect (6Wg.04), with interactive **FANBOYS** (co-ordinating conjunctions) and **A WHITE BUS** (subordinating conjunctions) posters. Tap a word for a model sentence, or build with it. This unit is also in Year 4 (4Wg.05) and Year 5 (5Wg.04).
   * active and passive voice (6Wg.05)
-  * *less* and *fewer* (6Wg.06)
+  * *less* and *fewer* (6Wg.06), with an interactive **Less vs fewer** poster:
+    * *less* + uncountable noun, *fewer* + countable noun, and the exceptions: *less than* + money, time, weight or distance units.
+    * Tap a word for a model sentence.
+    * There is an "Exception: less than" Build it pattern and a matching Change it task.
   * linking connectives (6Ws.03)
   * past perfect for flashbacks (6Wc.04)
   * ellipsis and dashes for effect (6Rg.01)

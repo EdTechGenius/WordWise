@@ -914,6 +914,53 @@
     ['punct', '.'],
   ]);
 
+  // ------------------------------------------------------------------ Year 6: less vs fewer poster
+  // word → [emoji, example, the part to highlight]
+  const LF_WORDS = {
+    less: {
+      water: ['💧', 'We should use less water when we brush our teeth.', 'less water'],
+      time: ['⏰', 'We had less time to finish the test than we expected.', 'less time'],
+      money: ['💷', 'I have less money now.', 'less money'],
+      patience: ['🧘', 'Sam has less patience than you.', 'less patience'],
+      homework: ['📝', 'We had less homework this week.', 'less homework'],
+      rain: ['🌧️', 'There was less rain this summer than last summer.', 'less rain'],
+    },
+    fewer: {
+      apples: ['🍎', 'There are fewer apples on the tree this year.', 'fewer apples'],
+      books: ['📚', 'Our classroom has fewer books than the library.', 'fewer books'],
+      friends: ['👫', 'Ravi invited fewer friends to his party than last year.', 'fewer friends'],
+      guests: ['🎉', 'We had fewer than ten guests.', 'fewer than ten guests'],
+      sweets: ['🍬', 'Dentists say we should eat fewer sweets.', 'fewer sweets'],
+      mistakes: ['✏️', 'Zara made fewer mistakes in her spelling test this week.', 'fewer mistakes'],
+    },
+    lessthan: {
+      '£5': ['💷', 'I spent less than £5 at the school fair.', 'less than £5'],
+      '10 minutes': ['⏱️', 'The journey took less than 10 minutes on the train.', 'less than 10 minutes'],
+      '100 kilograms': ['⚖️', 'The baby elephant weighed less than 100 kilograms at birth.', 'less than 100 kilograms'],
+      '2 miles': ['📍', 'Our school is less than 2 miles from the beach.', 'less than 2 miles'],
+    },
+  };
+  const LF_ALL = Object.assign({}, LF_WORDS.less, LF_WORDS.fewer, LF_WORDS.lessthan);
+  const LESS_THAN = [['I spent', '£5', 'at the school fair'], ['The journey took', '10 minutes', 'on the train'], ['The baby elephant weighed', '100 kilograms', 'at birth'], ['Our school is', '2 miles', 'from the beach']];
+  const LESS_THAN_WHY = 'When we talk about an amount of money, time, weight or distance, we use ‘less than’ – even though the unit is plural.';
+  const LESS_THAN_PATTERN = {
+    id: 'lessthan', name: 'Exception: less than', blurb: 'Money, time, weight and distance: use ‘less than’, even with a plural.',
+    slots: [
+      { part: 'mainclause', label: 'start', opts: LESS_THAN.map(([s]) => o(s)) },
+      { part: 'determiner', label: 'less than or fewer than?', opts: [o('less than', { note: LESS_THAN_WHY }), o('fewer than', bad(LESS_THAN_WHY))] },
+      { part: 'noun', label: 'amount', opts: LESS_THAN.map(([s, n]) => o(n, { need: [s] })) },
+      { part: 'prepphrase', label: 'the rest', opts: LESS_THAN.map(([s, , e]) => o(e, { need: [s] })) },
+      stop('An amount of money, time, weight or distance takes ‘less than’.'),
+    ],
+  };
+  const LESS_THAN_CHANGE = change('The journey took fewer than 10 minutes on the train.', 'Correct the mistake.', [
+    ['mainclause', 'The journey took'],
+    ['determiner', 'less than', [['fewer than', LESS_THAN_WHY]]],
+    ['noun', '10 minutes'],
+    ['prepphrase', 'on the train'],
+    ['punct', '.'],
+  ]);
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -1445,11 +1492,12 @@
       ],
     },
     {
-      id: 'lessfewer', codes: '6Wg.06', title: 'Less and fewer', short: 'Less and fewer', icon: '⚖️',
+      id: 'lessfewer', codes: '6Wg.06', title: 'Less and fewer', short: 'Less and fewer', icon: '⚖️', mats: ['lessfewer'],
       teach: [
         'Use <strong>fewer</strong> with things you can <strong>count</strong> (countable nouns): fewer days, fewer eggs, fewer books.',
         'Use <strong>less</strong> with things you <strong>can’t count</strong> one by one (uncountable nouns): less rain, less sugar, less space.',
         'Test it: can you put a number in front of it? <em>Three eggs</em> ✔ → fewer. <em>Three sugars</em> ✘ → less.',
+        '<strong>Exception:</strong> use <strong>less than</strong> with amounts of <strong>money, time, weight and distance</strong>, even though they are plural: <em>less than £5, less than 10 minutes, less than 2 miles</em>.',
         'Using the right one is part of <strong>standard English</strong>, especially in formal writing.',
       ],
       patterns: [{
@@ -1464,7 +1512,7 @@
           { part: 'prepphrase', label: 'comparison', opts: merge(LESSFEWER.map(([s, , c]) => o(c, { need: [s] }))) },
           stop('A comparison using less or fewer.'),
         ],
-      }],
+      }, LESS_THAN_PATTERN],
       changes: [
         change('There were less cars on the road today.', 'Correct the mistake.', [
           ['mainclause', 'There were'],
@@ -1479,6 +1527,7 @@
           ['noun', 'homework'],
           ['punct', '.'],
         ]),
+        LESS_THAN_CHANGE,
       ],
     },
     {
@@ -2890,6 +2939,21 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    lessfewer: {
+      title: '⚖️ Less vs fewer', intro: 'Can you count it? Tap a word to see it in a sentence.', gridClass: 'lf',
+      types: {
+        less: { label: 'less', name: '+ uncountable noun (singular)', does: 'can’t be counted one by one, so we use ‘less’', colour: '#A65B00', soft: '#FFF9DB', words: Object.keys(LF_WORDS.less) },
+        fewer: { label: 'fewer', name: '+ countable noun (plural)', does: 'can be counted (one, two, three…), so we use ‘fewer’', colour: '#1971C2', soft: '#E7F5FF', words: Object.keys(LF_WORDS.fewer) },
+        lessthan: { label: 'Exceptions: less than', name: '+ money, time, weight or distance units (plural)', does: 'is an amount of money, time, weight or distance, so we use ‘less than’ even though it is plural', colour: '#C92A2A', soft: '#FFF5F5', words: Object.keys(LF_WORDS.lessthan) },
+      },
+      order: ['less', 'fewer', 'lessthan'],
+      emoji: Object.fromEntries(Object.entries(LF_ALL).map(([w, [e]]) => [w, e])),
+      example: (w) => (LF_ALL[w] || [])[1] || '',
+      highlight: (w) => (LF_ALL[w] || [])[2] || w,
+      patternId: (k) => (k === 'lessthan' ? 'lessthan' : 'lf'),
+      what: (l) => ({ less: 'an uncountable noun', fewer: 'a countable noun', 'exceptions: less than': 'a unit of measurement' })[l],
+      buildWith: (k) => (k === 'lessthan' ? '‘less than’' : `‘${k}’`),
+    },
     semicolon: {
       title: '🟠 Semi-colons', intro: 'Tap ‘Another example’ to see more.', poster: true,
       colour: '#D9480F', soft: '#FFF4E6', roles: { clause: '#1971C2', conj: '#237032', mark: '#D9480F' },

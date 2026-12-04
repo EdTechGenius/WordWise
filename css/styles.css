@@ -1165,3 +1165,12 @@ button.sb-tile:active { transform: translateY(1px); }
 .poster-text { font-size: 20px; font-weight: 600; }
 .poster-mark { font-size: 30px; font-weight: 900; line-height: 0; vertical-align: -2px; }
 .poster-watch { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--ms); font-size: 15px; }
+
+/* less vs fewer poster */
+.mat-grid.lf { grid-template-columns: 1fr 1fr; }
+.mat-grid.lf .mat-box { border-left: 0; border-top: 6px solid var(--mc); }
+.mat-grid.lf .mat-box:nth-child(3) { grid-column: 1 / -1; }
+.mat-grid.lf .mat-box h3 { font-size: 24px; font-weight: 800; }
+.mat-grid.lf .mat-box h3 .mat-name { display: inline-block; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--mc); margin-left: 8px; padding: 2px 8px; border: 2px solid var(--mc); border-radius: 8px; background: #fff; vertical-align: middle; }
+.mat-grid.lf .mat-word { font-size: 17px; min-height: 44px; padding: 4px 14px; }
+@media (max-width: 600px) { .mat-grid.lf { grid-template-columns: 1fr; } .mat-grid.lf .mat-box h3 .mat-name { display: block; margin: 4px 0 0; width: fit-content; } }
