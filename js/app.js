@@ -3002,11 +3002,69 @@
     }; });
   }
 
+  // a tabbed poster: one type at a time, so it isn't overwhelming
+  function drawTabs(year, unit, key, state) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    let [tk, word] = String(state || '').split('|');
+    const T = M.tabs.find((t) => t.key === tk) || M.tabs[0];
+    if (!(word in T.words)) word = '';
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = `${T.key}|${word}`;
+    const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const bold = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const chip = (w) => `<button class="mat-word pt-word ${w === word ? 'on' : ''}" data-pt-word="${esc(w)}" aria-pressed="${w === word}">${esc(w)}</button>`;
+    const tab = (t) => `<button class="pt-tab ${t === T ? 'on' : ''}" data-pt-tab="${t.key}" aria-pressed="${t === T}" style="--mc:${t.colour};--ms:${t.soft}">${esc(t.name)}</button>`;
+    let words = `<div class="mat-words pt-words">${Object.keys(T.words).map(chip).join('')}</div>`;
+    if (T.groups) words = `<div class="pt-groups">${T.groups.map(([label, ws]) => `<div class="pt-group-box"><p class="pt-group-label">${esc(label)}</p><div class="mat-words pt-words">${ws.map(chip).join('')}</div></div>`).join('')}</div>`;
+    let examples = T.examples ? `<div class="pt-egs">${T.examples.map((lines) => `<div class="pt-eg">${lines.map((l, i) => `<p>${i && lines.length > 1 ? '<span class="pt-arrow" aria-hidden="true">→ </span>' : ''}${bold(l)}</p>`).join('')}</div>`).join('')}</div>` : '';
+    if (T.grid) {
+      examples = `<table class="pt-grid"><thead><tr><th></th><th scope="col">Single noun</th><th scope="col">Plural noun</th></tr></thead><tbody>${T.grid.map((row, r) => `<tr><th scope="row">${r ? 'Noun is far away' : 'Noun is close'}</th>${row.map((w) => `<td class="${w === word ? 'on' : ''}"><span class="pt-emoji ${r ? 'far' : ''}" aria-hidden="true">${T.emoji[w]}</span> ${bold(T.words[w].replace(new RegExp(`\\b${w}\\b`), `**${w}**`))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    let info = '<p class="mat-info-empty">Tap a pronoun to see it in a sentence.</p>';
+    const pi = T.build ? unit.patterns.findIndex((q) => q.id === T.build) : -1;
+    if (word) {
+      const ex = T.words[word];
+      const m = new RegExp(`\\b${reEsc(word)}\\b`, word === 'I' ? '' : 'i').exec(ex);
+      const html = m ? esc(ex.slice(0, m.index)) + `<mark style="--mc:${T.colour};--ms:${T.soft}">${esc(m[0])}</mark>` + esc(ex.slice(m.index + m[0].length)) : esc(ex);
+      info = `
+        <p class="mat-info-type" style="--mc:${T.colour}"><strong>${esc(word)}</strong> – ${/^[aeiou]/i.test(T.name) ? 'an' : 'a'} ${esc(T.name.toLowerCase())} pronoun</p>
+        <p class="mat-info-ex">${html}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-mat-say>🔊 Hear it</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with ${esc(T.name.toLowerCase())} pronouns</button>` : ''}
+        </div>`;
+    }
+    el.innerHTML = `
+      <div class="pt-tabs">
+        <div class="pt-tabgroup"><span class="pt-tabgroup-label">⭐ Year 5 focus</span>${M.tabs.filter((t) => t.focus).map(tab).join('')}</div>
+        <div class="pt-tabgroup"><span class="pt-tabgroup-label">🔎 Explore more</span>${M.tabs.filter((t) => !t.focus).map(tab).join('')}</div>
+      </div>
+      <div class="pt-panel" style="--mc:${T.colour};--ms:${T.soft}">
+        <h3 class="pt-title">${esc(T.name)} pronouns</h3>
+        <p class="pt-rule">${esc(T.rule)}</p>
+        ${words}
+        ${examples}
+        ${T.note ? `<p class="pt-note">💡 ${esc(T.note)}</p>` : ''}
+        <div class="mat-info" aria-live="polite">${info}</div>
+      </div>`;
+    $$('[data-pt-tab]', el).forEach((b) => { b.onclick = () => drawTabs(year, unit, key, `${b.dataset.ptTab}|`); });
+    $$('[data-pt-word]', el).forEach((b) => { b.onclick = () => { drawTabs(year, unit, key, `${T.key}|${b.dataset.ptWord}`); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
+    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(T.words[word]);
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
     if (M.poster) return drawPoster(year, unit, key, word);
+    if (M.tabs) return drawTabs(year, unit, key, word);
     const C = M.types;
     if (word && !M.order.some((x) => C[x].words.includes(word))) word = null;
     sb.matWords = sb.matWords || {};

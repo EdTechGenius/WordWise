@@ -999,6 +999,82 @@
     ['punct', '?'],
   ]);
 
+  // ------------------------------------------------------------------ Year 5: types of pronouns (tabbed poster)
+  // **word** marks bold words in the examples
+  const PRONOUN_TYPES = [
+    {
+      key: 'personal', name: 'Personal', focus: true, colour: '#237032', soft: '#EBFBEE', build: 'repeat',
+      rule: 'Personal pronouns refer to people or objects. They can directly replace the noun in a sentence.',
+      examples: [['**Emily** is going to play with the **children**.', '**She** is going to play with **them**.'], ['**Jim** eats ice cream.', '**He** eats ice cream.']],
+      words: {
+        I: 'I packed my bag for the school trip.', you: 'Are you coming to the football match?', he: 'Tom missed the bus, so he walked to school.',
+        she: 'Aisha loves painting, and she wants to be an artist.', it: 'The kite soared high until it got stuck in a tree.', we: 'We planted sunflowers in the school garden.',
+        they: 'The twins giggled because they had a secret.', me: 'Grandma gave me a book about volcanoes.', him: 'Leo was lost, so we helped him find the way.',
+        her: 'Maya was upset, so we sat with her.', us: 'Our teacher read us a spooky story.', them: 'The puppies were hungry, so we fed them.',
+      },
+    },
+    {
+      key: 'possessive', name: 'Possessive', focus: true, colour: '#A61E4D', soft: '#FFF0F6', build: 'possessive',
+      rule: 'Possessive pronouns are used to show who owns, or can be linked to, an item.',
+      examples: [['Those pens belong to **me**.', 'Those pens are **mine**.'], ['Can you grab **Abdul’s** coat please?', 'Can you grab **his** coat please?']],
+      note: '‘his’ can go before a noun (his coat) or stand on its own (the coat is his). Possessive pronouns never have an apostrophe: hers, yours, theirs.',
+      words: {
+        mine: 'That red scooter is mine.', yours: 'Is this water bottle yours?', his: 'Ben said the blue coat was his.',
+        hers: 'The trophy on the shelf is hers.', ours: 'The tallest sandcastle on the beach was ours.', theirs: 'The twins said the muddy football was theirs.',
+      },
+    },
+    {
+      key: 'reflexive', name: 'Reflexive', colour: '#B3470B', soft: '#FFF4E6',
+      rule: 'Reflexive pronouns are words ending in -self or -selves and are used when the subject and object of a sentence are the same.',
+      examples: [['I hurt **myself** when I tripped on the ball.'], ['Jayne thought to **herself**, “I wonder where the glue is…”']],
+      words: {
+        myself: 'I made myself a cheese sandwich.', yourself: 'Be careful not to cut yourself.', himself: 'Arjun taught himself to juggle.',
+        herself: 'Grace looked at herself in the mirror.', itself: 'The cat washed itself in the sunshine.', oneself: 'It is important to look after oneself.',
+        ourselves: 'We enjoyed ourselves at the theme park.', yourselves: 'Help yourselves to some fruit, everyone!', themselves: 'The players gave themselves a cheer.',
+      },
+    },
+    {
+      key: 'relative', name: 'Relative', colour: '#0B7285', soft: '#E3FAFC',
+      rule: 'Relative pronouns are words that begin a relative clause and add extra information to a sentence.',
+      examples: [['The boy, **who** has brown hair, is called Daniel.'], ['The girl helped her friend when he fell, **which** was very kind.']],
+      words: {
+        that: 'This is the book that I borrowed from the library.', which: 'The museum, which opened last year, is free to visit.', who: 'My aunt, who lives in Scotland, is visiting next week.',
+        whose: 'The girl whose bike was stolen reported it to the police.', whom: 'The author, whom we met last week, signed our books.', where: 'This is the park where we had our picnic.',
+        when: 'I remember the day when it snowed in April.',
+      },
+    },
+    {
+      key: 'demonstrative', name: 'Demonstrative', colour: '#6741D9', soft: '#F3F0FF',
+      rule: 'Demonstrative pronouns are words that show distance (in time or space) between a noun and the speaker. They can also show whether the noun is singular or plural.',
+      grid: [['this', 'these'], ['that', 'those']],
+      words: {
+        this: 'Would you like to share some of this with me?', these: 'Would you like to share some of these with me?',
+        that: 'Would you like to share some of that with me?', those: 'Would you like to share some of those with me?',
+      },
+      emoji: { this: '🎂', these: '🧁', that: '🎂', those: '🧁' },
+    },
+    {
+      key: 'interrogative', name: 'Interrogative', colour: '#A65B00', soft: '#FFF9DB',
+      rule: 'Interrogative pronouns allow a question to be asked about a noun.',
+      groups: [['Refer to people', ['who', 'whom', 'whose']], ['Refer to things', ['which', 'what']]],
+      examples: [['**Who** is talking to Amina?', '**What** kind of sweets are those?'], ['**What** have you got in your sandwich?', '**Which** topping do you prefer, pepperoni or chicken?']],
+      words: {
+        who: 'Who left the gate open?', whom: 'To whom should I give this letter?', whose: 'Whose is this lunchbox?',
+        which: 'Which would you like, the red one or the blue one?', what: 'What is the capital of France?',
+      },
+    },
+    {
+      key: 'indefinite', name: 'Indefinite', colour: '#1971C2', soft: '#E7F5FF',
+      rule: 'Indefinite pronouns are used when the noun is not specific.',
+      examples: [['Has **anybody** finished their work?'], ['**Something** has gone wrong.']],
+      words: {
+        anything: 'Is there anything I can do to help?', anybody: 'Has anybody seen my glasses?', anyone: 'Anyone can join the choir.',
+        something: 'Something is moving in the bushes.', somebody: 'Somebody left the lights on.', someone: 'Someone knocked on the door.',
+        nothing: 'There was nothing in the box.', nobody: 'Nobody knew the answer.', none: 'I wanted a biscuit, but there were none left.', 'no one': 'No one was in the playground.',
+      },
+    },
+  ];
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -2134,12 +2210,13 @@
       ],
     },
     {
-      id: 'pronouns', codes: '5Wg.06 · 5Rg.04', title: 'Pronouns and possessive pronouns', short: 'Pronouns', icon: '👉',
+      id: 'pronouns', codes: '5Wg.06 · 5Rg.04', title: 'Pronouns and possessive pronouns', short: 'Pronouns', icon: '👉', mats: ['pronountypes'],
       teach: [
         '<strong>Pronouns</strong> (I, you, he, she, it, we, they, me, him, her, us, them) replace nouns so we don’t keep repeating them.',
         'Make it <strong>clear</strong> who or what the pronoun refers to – and make it agree: one thing → it, more than one → they/them.',
         '<strong>Possessive pronouns</strong> show who something belongs to: mine, yours, his, hers, its, ours, theirs.',
         'Possessive pronouns <strong>never</strong> have an apostrophe: hers, yours, theirs (not her’s).',
+        'Ready for more? There are other types too – reflexive, relative, demonstrative, interrogative and indefinite. Explore them on the <strong>Types of pronouns</strong> poster.',
       ],
       patterns: [
         {
@@ -2981,6 +3058,10 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    pronountypes: {
+      title: '👉 Types of pronouns', intro: 'Start with the Year 5 focus, then explore the other types when you’re ready. Tap a pronoun to see it in a sentence.',
+      tabs: PRONOUN_TYPES,
+    },
     ellipsis: {
       title: '💬 Ellipsis', intro: 'Tap ‘Another example’ to see more.', poster: true,
       colour: '#3B5070', soft: '#EEF2F7', roles: { hes: '#237032', trail: '#1971C2', mark: '#3B5070' },

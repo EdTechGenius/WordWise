@@ -215,7 +215,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * apostrophes for contraction and possession, including *its/it's* (5Wg.02). Contractions always show the full form: under the tile (*= I have*) and as an **In full** line under the sentence, with the missing letters highlighted (*I **ha**ve finished my homework*). This also works for contractions typed in Write your own, such as *can't = can**no**t*.
   * direct speech with a simpler reported speech section (5Wg.03 · 5Rg.01)
   * modal verbs and how likely something is, including *should have*, not *should of* (5Wg.05). A **modal verb gauge** shows their strength from weakest to strongest (*might, may, could, can, should, would, will, must, have to*). Tap a word for its meaning and an example; the needle also moves to the modal verb chosen in Build it or Change it.
-  * pronouns and possessive pronouns (5Wg.06 · 5Rg.04)
+  * pronouns and possessive pronouns (5Wg.06 · 5Rg.04), with a tabbed **Types of pronouns** poster. Only one type is shown at a time, so it isn't overwhelming. Personal and possessive are marked as the Year 5 focus. Reflexive, relative, demonstrative (a close/far and singular/plural grid), interrogative (people and things) and indefinite are under “Explore more”. Tap any pronoun to see it in a sentence
   * comparatives and superlatives, including irregular forms and adverbs (5Wg.07)
   * keeping a consistent first- or third-person viewpoint (5Wc.03 · 5Wc.08)
   * numbered instructions in order, and bulleted lists (5Ws.03)
