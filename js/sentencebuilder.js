@@ -196,7 +196,7 @@
     relpron: {
       name: 'relative pronoun', kid: 'who, which, whose, where, when, that', group: 'words', shape: 'tagl', colour: 'pronoun',
       shapeName: 'box pointing back', shapeWhy: 'A relative pronoun points back to the noun it tells us more about.',
-      explain: 'A relative pronoun starts a relative clause and links it to a noun: who (people), which (things and animals), whose (belonging), where (places), when (times), that (people or things, without commas).',
+      explain: 'A relative pronoun starts a relative clause and links it to a noun: who (people), whom (a person who has something done to them – formal), which (things and animals), whose (belonging), where (places), when (times), that (people or things, without commas).',
       example: [['My grandad', 'mainclause'], [',', 'punct'], ['who', 'relpron'], ['was born in Jamaica', 'relclause'], [',', 'punct'], ['tells amazing stories', 'mainclause'], ['.', 'punct']],
       test: 'Does it come straight after a noun and start extra information about that noun?',
     },
@@ -579,17 +579,17 @@
 
   // relative clauses
   const REL_A = [
-    ['My grandad', 'person', { who: ['was born in Jamaica', 'loves telling jokes'], whose: ['garden is full of roses'] }, ['tells amazing stories', 'visits us every Sunday']],
+    ['My grandad', 'person', { who: ['was born in Jamaica', 'loves telling jokes'], whose: ['garden is full of roses'], whom: ['everyone in the village adores'] }, ['tells amazing stories', 'visits us every Sunday']],
     ['The castle', 'place', { which: ['was built over 900 years ago'], where: ['the king once lived'], whose: ['walls are ten metres thick'] }, ['attracts thousands of visitors', 'stands on a steep hill']],
-    ['Dr Okafor', 'person', { who: ['discovered a new species of frog'], whose: ['research changed the world'] }, ['gave a fascinating talk', 'visited our school']],
+    ['Dr Okafor', 'person', { who: ['discovered a new species of frog'], whose: ['research changed the world'], whom: ['we met at the science fair'] }, ['gave a fascinating talk', 'visited our school']],
     ['Our dog', 'animal', { which: ['is called Biscuit', 'loves the beach'], whose: ['bark is very loud'] }, ['chased the postman', 'fell asleep in the sun']],
   ];
   const PEOPLE_A = ['My grandad', 'Dr Okafor'];
   const REL_B = [
     ['I found the key', { that: ['opens the shed'], which: ['opens the shed'] }],
     ['This is the park', { where: ['we learnt to ride our bikes'], that: ['has the giant slide'], which: ['has the giant slide'] }],
-    ['That is the girl', { who: ['won the spelling bee'], that: ['won the spelling bee'], whose: ['cat went missing'] }],
-    ['We met the author', { who: ['wrote our class book'], that: ['wrote our class book'], whose: ['books we love'] }],
+    ['That is the girl', { who: ['won the spelling bee'], that: ['won the spelling bee'], whose: ['cat went missing'], whom: ['we met at the park'] }],
+    ['We met the author', { who: ['wrote our class book'], that: ['wrote our class book'], whose: ['books we love'], whom: ['our whole class admires'] }],
     ['I remember the day', { when: ['we moved house'], that: ['we moved house'] }],
   ];
 
@@ -957,10 +957,10 @@
       ],
     },
     {
-      id: 'relative', codes: '6Wg.07', title: 'Relative clauses (who, which, whose, where, when, that)', short: 'Relative clauses', icon: '🔗', mats: ['relpron'],
+      id: 'relative', codes: '6Wg.07', title: 'Relative clauses (who, whom, which, whose, where, when, that)', short: 'Relative clauses', icon: '🔗', mats: ['relpron'],
       teach: [
         'A <strong>relative clause</strong> adds detail about a noun. It starts with a <strong>relative pronoun</strong>.',
-        '<strong>who</strong> – people · <strong>which</strong> – things and animals · <strong>whose</strong> – belonging · <strong>where</strong> – places · <strong>when</strong> – times · <strong>that</strong> – people or things.',
+        '<strong>who</strong> – people · <strong>whom</strong> – people, when something is done to them · <strong>which</strong> – things and animals · <strong>whose</strong> – belonging · <strong>where</strong> – places · <strong>when</strong> – times · <strong>that</strong> – people or things.',
         '<strong>whom</strong> is a more formal word for a person who has something done to them (the object): <em>The author, whom we met at the festival, signed our books.</em> (We met <em>him</em> → whom.)',
         'If the information is <strong>extra</strong>, put the relative clause between commas: <em>My grandad, who was born in Jamaica, tells amazing stories.</em> Don’t use ‘that’ between commas.',
         'If the information tells us <strong>which one</strong>, there are no commas: <em>I found the key that opens the shed.</em>',
@@ -976,6 +976,7 @@
               o('who', { wrong: [wrongIf(['The castle'], 'We use ‘who’ for people. For a place, use ‘which’ or ‘where’.'), wrongIf(['Our dog'], 'For an animal, we normally use ‘which’ in writing.')] }),
               o('which', { wrong: [wrongIf(PEOPLE_A, 'We use ‘who’ for people, not ‘which’.')] }),
               o('whose', { note: '‘whose’ shows that something belongs to the noun.' }),
+              o('whom', { note: '‘whom’ is a formal word for a person who has something done to them: everyone adores him → whom.', wrong: [wrongIf(['The castle', 'Our dog'], '‘whom’ is only for people.')] }),
               o('where', { wrong: [wrongIf(['My grandad', 'Dr Okafor', 'Our dog'], '‘where’ is for places.')] }),
               o('that', bad('Don’t use ‘that’ for extra information between commas. Use who, which, whose or where.')),
             ] },
@@ -995,6 +996,7 @@
               o('which', { wrong: [wrongIf(['That is the girl', 'We met the author'], 'We use ‘who’ (or ‘that’) for people.'), wrongIf(['I remember the day'], 'For a time, use ‘when’ (or ‘that’).')] }),
               o('who', { wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], 'We use ‘who’ for people only.')] }),
               o('whose', { wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], 'Here, ‘whose’ works best for people – try another relative pronoun.')] }),
+              o('whom', { note: '‘whom’ is a formal word for a person who has something done to them: we met her → whom.', wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], '‘whom’ is only for people.')] }),
               o('where', { wrong: [wrongIf(['I found the key', 'That is the girl', 'We met the author', 'I remember the day'], '‘where’ is for places.')] }),
               o('when', { wrong: [wrongIf(['I found the key', 'This is the park', 'That is the girl', 'We met the author'], '‘when’ is for times.')] }),
             ] },
@@ -1011,6 +1013,15 @@
           ['relclause', 'was born in Jamaica'],
           ['punct', ',', [['.', 'The sentence isn’t finished – close the relative clause with a comma.']]],
           ['mainclause', 'tells amazing stories', [['he tells amazing stories', 'The relative clause has already told us who – we don’t need ‘he’ again.']]],
+          ['punct', '.'],
+        ]),
+        change('The author signed every copy. We met her at the book festival.', 'Join them with a relative clause between commas, using ‘whom’.', [
+          ['mainclause', 'The author'],
+          ['punct', ','],
+          ['relpron', 'whom', [['which', '‘which’ is for things. The author is a person.'], ['her', '‘her’ would make two sentences again. A relative pronoun joins them.', 'pronoun']]],
+          ['relclause', 'we met at the book festival', [['we met her at the book festival', '‘whom’ already stands for ‘her’, so you don’t need ‘her’ as well.']]],
+          ['punct', ','],
+          ['mainclause', 'signed every copy'],
           ['punct', '.'],
         ]),
         change('This is the park. We learnt to ride our bikes in the park.', 'Join them with a relative clause that tells us which park.', [
@@ -2773,7 +2784,7 @@
   const RELPRON_CARDS = [
     ['who', 'refers to a person', 'My grandad, who was born in Jamaica, tells amazing stories.', 'who was born in Jamaica', 'embedded', ['#C92A2A', '#FFF5F5']],
     ['whose', 'is the possessive form of ‘who’ – it shows belonging', 'That is the girl whose cat went missing.', 'whose cat went missing', 'end', ['#E8590C', '#FFF4E6']],
-    ['whom', 'refers to a person when a verb is acting upon them', 'The author, whom we met at the book festival, signed every copy.', 'whom we met at the book festival', null, ['#2B8A3E', '#EBFBEE']],
+    ['whom', 'refers to a person when a verb is acting upon them', 'The author, whom we met at the book festival, signed every copy.', 'whom we met at the book festival', 'embedded', ['#2B8A3E', '#EBFBEE']],
     ['that', 'refers to a person or a thing', 'I found the key that opens the shed.', 'that opens the shed', 'end', ['#862E9C', '#F8F0FC']],
     ['which', 'refers to a thing (or an animal)', 'The castle, which was built over 900 years ago, stands on a steep hill.', 'which was built over 900 years ago', 'embedded', ['#1864AB', '#E7F5FF']],
     ['when', 'refers to a time or time period', 'I remember the day when we moved house.', 'when we moved house', 'end', ['#5C7C0E', '#F4FCE3']],
