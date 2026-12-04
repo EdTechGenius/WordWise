@@ -232,6 +232,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * An interactive poster of Speech, Emotion, Action and Thoughts, with example phrases and a colour-coded step-by-step model.
     * Build it patterns for "S + E" and the full SEAT sentence, for a sinister witch and a frightened child.
     * A Change it task that replaces ‘said’ and adds emotion.
+  * Year 6 reported speech also has a **reported speech vocabulary** word bank: 15 precise reporting verbs and phrases (according to, suggested, recommended, insisted, announced, explained, agreed, disagreed, commented, answered, denied, decided, accused, blamed, promised). Tap a card for its meaning and a model sentence. The "Powerful reporting verbs" and "According to…" Build it patterns nudge students away from plain ‘said’ and explain the structures that follow each verb (*accused* someone **of**, *blamed* someone **for**, *denied* do**ing**). There is also a Change it task.
   * colons and semi-colons (6Wg.03)
   * simple, compound and complex sentences for effect (6Wg.04), with interactive **FANBOYS** (co-ordinating conjunctions) and **A WHITE BUS** (subordinating conjunctions) posters. Tap a word for a model sentence, or build with it. This unit is also in Year 4 (4Wg.05) and Year 5 (5Wg.04).
   * active and passive voice (6Wg.05)

@@ -1143,3 +1143,8 @@ button.sb-tile:active { transform: translateY(1px); }
 .seat-step-name { font-weight: 700; min-width: 74px; }
 .seat-line { font-size: 17px; }
 @media (max-width: 600px) { .seat-steps li { grid-template-columns: auto 1fr; } .seat-line { grid-column: 1 / -1; } }
+
+.mat-cards.five { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1000px) { .mat-cards.five { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .mat-cards.five { grid-template-columns: repeat(2, 1fr); } }
+.mat-cards.five .mat-card .mc-word { font-size: 18px; white-space: nowrap; }

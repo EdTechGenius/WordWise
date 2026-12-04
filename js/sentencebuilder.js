@@ -823,6 +823,52 @@
     return '';
   }
 
+  // ------------------------------------------------------------------ Year 6: reported speech vocabulary
+  const REPORT_MEANING = {
+    'according to': 'tells the reader where the information comes from', suggested: 'put forward an idea', recommended: 'advised that something was a good idea',
+    insisted: 'said firmly, not taking no for an answer', announced: 'told everyone officially', explained: 'made something clear by giving details',
+    agreed: 'had the same opinion', disagreed: 'had a different opinion', commented: 'gave an opinion or a remark', answered: 'replied to a question',
+    denied: 'said that something was not true', decided: 'made a choice', accused: 'said that someone had done something wrong',
+    blamed: 'said that someone or something was responsible for a problem', promised: 'said that something would definitely happen',
+  };
+  const REPORT_ORDER = ['according to', 'suggested', 'recommended', 'insisted', 'announced', 'explained', 'agreed', 'disagreed', 'commented', 'answered', 'denied', 'decided', 'accused', 'blamed', 'promised'];
+  // speaker → [verb, what was reported, [tempting wrong structure, why]]
+  const REPORT_VOCAB = {
+    'The head teacher': [['announced', 'that the school would close early because of the snow'], ['insisted', 'that everyone walk sensibly in the corridors'], ['explained', 'that the new library would open in the spring']],
+    'The coach': [['suggested', 'that the team should practise every morning'], ['agreed', 'that the match had been a fantastic effort'], ['blamed', 'the muddy pitch for the slow start', ['the muddy pitch of the slow start', 'We blame someone or something FOR a problem: blamed the muddy pitch for…']]],
+    'The scientist': [['explained', 'that volcanoes form where tectonic plates meet'], ['recommended', 'that we wear safety goggles during the experiment'], ['answered', 'that nobody knows exactly how many stars there are']],
+    'The shopkeeper': [['accused', 'the boys of breaking the window', ['the boys for breaking the window', 'We accuse someone OF doing something: accused the boys of breaking…']], ['denied', 'selling the broken bike', ['to sell the broken bike', '‘deny’ is followed by an -ing verb: denied selling…']], ['promised', 'that the shop would reopen on Monday']],
+    'The judges': [['decided', 'that the chocolate cake was the winner'], ['commented', 'that every entry had been delicious'], ['disagreed', 'with each other about second place']],
+  };
+  const ACCORDING = [['the weather forecast', 'it will snow tomorrow'], ['the museum guide', 'the castle is over 900 years old'], ['our teacher', 'the trip will go ahead whatever the weather']];
+  const REPORT_VOCAB_PATTERN = {
+    id: 'vocab', name: 'Powerful reporting verbs', blurb: 'Choose a precise reporting verb instead of ‘said’ – and check what comes after it.',
+    slots: [
+      { part: 'subject', label: 'who spoke', opts: Object.keys(REPORT_VOCAB).map((sp) => o(sp)) },
+      { part: 'verb', label: 'reporting verb', opts: merge(Object.entries(REPORT_VOCAB).flatMap(([sp, list]) => list.map(([v]) => o(v, { need: [sp], note: `‘${v}’ means the speaker ${REPORT_MEANING[v]}.` }))))
+        .concat([o('said', bad('‘said’ is correct, but it’s a bit plain. Choose a more precise reporting verb from the word bank.'))]) },
+      { part: 'subclause', label: 'what was reported', opts: merge(Object.entries(REPORT_VOCAB).flatMap(([sp, list]) => list.flatMap(([v, rest, wrongOne]) => [o(rest, { need: [`${sp}&${v}`] })]
+        .concat(wrongOne ? [o(wrongOne[0], { need: [`${sp}&${v}`], ...bad(wrongOne[1]) })] : [])))) },
+      stop('Reported speech with a precise reporting verb – no inverted commas needed.'),
+    ],
+  };
+  const ACCORDING_PATTERN = {
+    id: 'according', name: 'According to…', blurb: '‘According to’ tells the reader where the information comes from. It is followed by the source and a comma.',
+    slots: [
+      { part: 'fronted', opts: [o('According to', { note: '‘According to’ tells the reader where the information comes from.' })] },
+      { part: 'nounphrase', label: 'the source', opts: ACCORDING.map(([src]) => o(src)) },
+      { part: 'punct', label: 'comma', opts: [o(','), o('.', bad('The sentence isn’t finished yet – put a comma after the source and carry on.'))] },
+      { part: 'mainclause', label: 'the information', opts: ACCORDING.map(([src, info]) => o(info, { need: [src] })) },
+      stop('The reader knows exactly where the information came from.'),
+    ],
+  };
+  const REPORT_VOCAB_CHANGE = change('“You broke the window!” the shopkeeper shouted at the boys.', 'Report it using a precise reporting verb.', [
+    ['subject', 'The shopkeeper'],
+    ['verb', 'accused', [['said', '‘said’ is a bit plain – choose a verb that shows what the shopkeeper meant.'], ['agreed', '‘agreed’ means having the same opinion. The shopkeeper was blaming the boys.']]],
+    ['subclause', 'the boys of breaking the window', [['the boys for breaking the window', 'We accuse someone OF doing something.'], ['that you broke the window', 'In reported speech, ‘you’ changes – and ‘accused’ is followed by someone + of + -ing.']]],
+    ['punct', '.'],
+  ]);
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -1123,13 +1169,15 @@
       ],
     },
     {
-      id: 'reported', codes: '6Wg.02', title: 'Reported speech', short: 'Reported speech', icon: '🗞️',
+      id: 'reported', codes: '6Wg.02', title: 'Reported speech', short: 'Reported speech', icon: '🗞️', mats: ['reportvocab'],
       teach: [
         'Reported (indirect) speech tells us <strong>what someone said</strong> without using their exact words – so there are <strong>no inverted commas</strong>.',
         'We often use <strong>that</strong> (for statements) or <strong>if / whether</strong> (for questions).',
         '<strong>Pronouns change</strong>: “I am tired,” said Maya → Maya said that <em>she</em> was tired.',
         'The <strong>tense moves back</strong> one step: am → was, has finished → had finished, will → would, can → could.',
         'A reported question becomes a statement and ends with a full stop: Leo asked if he could borrow a pencil.',
+        'Challenge yourself with <strong>precise reporting verbs</strong> instead of ‘said’: suggested, recommended, insisted, announced, explained, agreed, disagreed, commented, answered, denied, decided, accused, blamed, promised.',
+        'Check what follows the verb: <em>accused</em> someone <strong>of</strong> doing · <em>blamed</em> someone <strong>for</strong> something · <em>denied</em> do<strong>ing</strong> · <em>according to</em> + the source + comma.',
       ],
       patterns: [{
         id: 'report', name: 'Report what was said', blurb: 'No inverted commas – change the pronouns and move the tense back.',
@@ -1145,8 +1193,9 @@
           { part: 'subclause', label: 'what was said', opts: reportedOpts() },
           { part: 'punct', opts: [o('.'), o('?', bad('Reported speech is never a direct question, so it ends with a full stop.'))] },
         ],
-      }],
+      }, REPORT_VOCAB_PATTERN, ACCORDING_PATTERN],
       changes: [
+        REPORT_VOCAB_CHANGE,
         change('“I am tired,” said Maya.', 'Change it into reported speech.', [
           ['propernoun', 'Maya'],
           ['verb', 'said'],
@@ -2791,6 +2840,19 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    reportvocab: {
+      title: '🗞️ Reported speech vocabulary', intro: 'Challenge yourself to use these instead of ‘said’. Tap a word to see it in a reported speech sentence.',
+      types: Object.fromEntries(REPORT_ORDER.map((w) => [w, { label: w, does: REPORT_MEANING[w], colour: '#1971C2', soft: '#E7F5FF', words: [w] }])),
+      order: REPORT_ORDER, cards: true, cardCols: 5,
+      example: (w) => {
+        if (w === 'according to') return `According to ${ACCORDING[0][0]}, ${ACCORDING[0][1]}.`;
+        for (const [sp, list] of Object.entries(REPORT_VOCAB)) { const hit = list.find(([v]) => v === w); if (hit) return `${sp} ${w} ${hit[1]}.`; }
+        return '';
+      },
+      highlight: (w) => (w === 'according to' ? 'According to' : w),
+      patternId: (k) => (k === 'according to' ? 'according' : 'vocab'), what: (l, w) => (w === 'according to' ? 'a reporting phrase' : 'a reporting verb'),
+      wordDoes: (w) => (w === 'according to' ? REPORT_MEANING[w] : `means the speaker ${REPORT_MEANING[w]}`),
+    },
     seat: {
       title: '💺 SEAT – characterising speech', intro: 'Show the reader what a character is like without telling them. Tap any example to see it in a sentence.',
       types: Object.fromEntries(SEAT_LETTERS.map(([l, name, does, c, soft, words]) => [l, { label: l, name, does, colour: c, soft, words }])),
