@@ -1,10 +1,10 @@
 /*
- * levelup.js — finds "plain" words in a pupil's writing and suggests
+ * levelup.js — finds "plain" words in a student's writing and suggests
  * better words to swap in, at two levels:
  *   lower primary: one list of more interesting words
  *   upper primary: ✨ ambitious and 🚀 challenge words
  * Suggestions are stored in their base form (shout, huge) and changed to
- * match the pupil's word (said -> shouted, bigger -> huger/larger).
+ * match the student's word (said -> shouted, bigger -> huger/larger).
  * Works in the browser (window.LevelUp) and in Node for testing.
  */
 (function (root, factory) {
@@ -16,7 +16,7 @@
   const L = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
   const PARTICLES = ['up', 'down', 'in', 'out', 'off', 'on', 'away', 'back', 'over', 'round', 'around', 'through', 'along', 'by'];
 
-  // key: base form. why: shown to the pupil. avoid: when NOT to suggest a swap.
+  // key: base form. why: shown to the student. avoid: when NOT to suggest a swap.
   const ENTRIES = {
     // ---------------------------------------------------------- verbs
     say: {
@@ -426,7 +426,7 @@
   }
 
   /**
-   * Change a suggestion to match the pupil's word: tense, plural, -er/-est, capital letter.
+   * Change a suggestion to match the student's word: tense, plural, -er/-est, capital letter.
    * Returns null if the word can't be changed that way (e.g. "enormous" can't become "more enormous").
    */
   function shape(word, form, inflect, capital) {

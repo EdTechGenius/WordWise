@@ -1,11 +1,11 @@
-/* Service worker: lets What's That Word? open and colour text offline.
+/* Service worker: lets WordWise open and colour text offline.
  * App files: served from cache, refreshed in the background.
  * Dictionary/thesaurus answers: fetched live, with a cached copy as a fallback. */
-const VERSION = 'wtw-v14';
+const VERSION = 'wtw-v42';
 const SHELL = [
-  './', 'index.html', 'css/styles.css', 'js/app.js', 'js/wordforms.js', 'js/grammar.js', 'js/lookup.js', 'js/wordparts.js', 'js/levelup.js', 'js/figurative.js', 'js/peat.js', 'js/audioclips.js', 'audio/index.json',
+  './', 'index.html', 'css/styles.css', 'js/app.js', 'js/wordforms.js', 'js/grammar.js', 'js/lookup.js', 'js/wordparts.js', 'js/wordhistory.js', 'js/levelup.js', 'js/punctuation.js', 'js/tenses.js', 'js/structure.js', 'js/sentencebuilder.js', 'js/figurative.js', 'js/peat.js', 'js/audioclips.js', 'audio/index.json',
   'vendor/compromise.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  'icons/apple-touch-icon.png',
+  'icons/apple-touch-icon.png', 'icons/owl.svg',
   'fonts/opendyslexic-latin-400-normal.woff2', 'fonts/opendyslexic-latin-700-normal.woff2', 'fonts/opendyslexic-latin-400-italic.woff2',
 ];
 const API_HOSTS = ['api.dictionaryapi.dev', 'api.datamuse.com', 'en.wiktionary.org'];

@@ -1,7 +1,7 @@
 {
-  "name": "What's That Word?",
-  "short_name": "That Word",
-  "description": "Colour-code every word by its word class, tap any word to learn about it, and build your own word bank.",
+  "name": "WordWise",
+  "short_name": "WordWise",
+  "description": "A classroom English tool: explore grammar, punctuation and vocabulary, level up your writing, build sentences and keep your own notebook.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

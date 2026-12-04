@@ -38,7 +38,7 @@ a.tokens.forEach((t) => {
 });
 assert.strictEqual(G.inflect('awaken', 'past'), 'awakened');
 assert.strictEqual(G.inflect('warrior', 'plural'), 'warriors');
-// The sample texts pupils see first must be coloured correctly
+// The sample texts students see first must be coloured correctly
 {
   const check = (text, want) => {
     const toks = G.analyse(text).tokens;
@@ -160,6 +160,173 @@ console.log('Alan Peat sentence checks passed.');
     if (missing.length) console.log(`Note: ${missing.length} example(s) have no recording yet and will use the device voice. Run tools/make-audio.mjs to record them.`);
     else console.log(`Audio checks passed (${all.length} recordings).`);
   }
+}
+
+// Language: punctuation and capital letters
+{
+  const PU = require('../js/punctuation.js');
+  const types = (t) => PU.analyse(t, G).marks.map((m) => m.type + ':' + m.text);
+  const reason = (t, type, n = 0) => PU.analyse(t, G).marks.filter((m) => m.type === type)[n].reason;
+  const checks = (t) => PU.analyse(t, G).checks.map((c) => c.message);
+  assert.deepStrictEqual(types('Stop!'), ['capital:S', 'exclamation:!']);
+  assert.match(reason('When the bell rang, we ran outside.', 'comma'), /subordinate clause/);
+  assert.match(reason('After lunch, we played.', 'comma'), /fronted adverbial/);
+  assert.match(reason('I bought eggs, milk and bread.', 'comma'), /list/);
+  assert.match(reason('They’re late.', 'apostrophe'), /contraction/);
+  assert.match(reason('The dog’s bone was gone.', 'apostrophe'), /belongs|possession/);
+  assert.match(reason('Where are you going?', 'question'), /question/);
+  assert.match(reason('On Monday we went to London.', 'capital', 1), /day/);
+  // correct speech is not flagged
+  assert.deepStrictEqual(checks('"What happened?" asked Sam. "Help!" she cried.'), []);
+  assert.deepStrictEqual(checks('The sun was shining. We went to the park.'), []);
+  // common mistakes are flagged
+  assert.ok(checks('the cat sat on the mat.').some((m) => /lower-case/.test(m)));
+  assert.ok(checks('Then i ran home.').some((m) => /‘I’/.test(m)));
+  assert.ok(checks('We ran all the way home').some((m) => /end/.test(m)));
+  assert.ok(checks('It was amazing!!').length);
+  console.log('Punctuation checks passed.');
+}
+
+// Grammar: tenses
+{
+  const T = require('../js/tenses.js');
+  const keys = (t) => T.analyse(G.analyse(t)).phrases.map((p) => p.text + '=' + p.key);
+  assert.deepStrictEqual(keys('The storm had raged all night.'), ['had raged=past-perfect']);
+  assert.deepStrictEqual(keys('She was running home.'), ['was running=past-progressive']);
+  assert.deepStrictEqual(keys('I have finished my work.'), ['have finished=present-perfect']);
+  assert.deepStrictEqual(keys('We will help them.'), ['will help=future-will']);
+  assert.deepStrictEqual(keys('Don’t touch the glass.'), ['Don’t touch=command']);
+  assert.deepStrictEqual(keys('He walks to school.'), ['walks=simple-present']);
+  assert.match(T.analyse(G.analyse('The fox crept closer. The crow watched. It flew away.')).summary.message, /past tense/);
+  console.log('Tense checks passed.');
+}
+
+// Structure: paragraphs and cohesion
+{
+  const T = require('../js/tenses.js');
+  const S = require('../js/structure.js');
+  const an = G.analyse('Volcanoes are mountains. They can erupt.\n\nHowever, most volcanoes are asleep. Because of this, people live near them.');
+  const r = S.analyse(an, T.analyse(an));
+  assert.strictEqual(r.summary.paragraphs, 2);
+  assert.strictEqual(r.summary.sentences, 4);
+  assert.ok(r.devices.some((d) => d.type === 'link' && d.func === 'contrast' && d.text === 'However'));
+  assert.ok(r.devices.some((d) => d.type === 'pronoun' && d.text === 'They'));
+  assert.ok(r.paragraphs[1].links.some((l) => /However/.test(l)));
+  const an2 = G.analyse('I ran. I ran and she walked. When it rained, we hid.');
+  const shapes = S.analyse(an2, T.analyse(an2)).sentences.map((s) => s.shape);
+  assert.deepStrictEqual(shapes, ['simple', 'compound', 'complex']);
+  console.log('Structure checks passed.');
+}
+
+// Sentence Builder: every path through every pattern leads to a full sentence, and the checks catch mistakes
+{
+  const SB = require('../js/sentencebuilder.js');
+  let total = 0;
+  for (const y of SB.YEARS.filter((x) => x.units)) for (const u of y.units) for (const p of u.patterns) {
+    (function walk(i, chosen) {
+      if (i === p.slots.length) { total++; return; }
+      const ok = SB.options(p, i, chosen).shown.filter((op) => !SB.problem(p, i, op, chosen));
+      assert.ok(ok.length, `${u.id}/${p.id}: nothing fits after “${SB.text(chosen)}”`);
+      ok.forEach((op) => walk(i + 1, chosen.concat([op])));
+    })(0, []);
+    p.slots.forEach((s) => { assert.ok(SB.PARTS[s.part], 'unknown part ' + s.part); s.opts.forEach((op) => assert.ok(SB.PARTS[SB.partOf(s, op)], 'unknown part for ' + op.w)); });
+  }
+  const P = (u, pid) => SB.unit('y2', u).patterns.find((x) => x.id === pid);
+  const pick = (p, words) => words.map((w, i) => p.slots[i].opts.find((o) => o.w === w));
+  const enp = P('enp', 'adj');
+  assert.match(SB.problem(enp, 1, enp.slots[1].opts.find((o) => o.w === 'enormous'), pick(enp, ['A'])), /an enormous/);
+  assert.match(SB.problem(enp, 1, enp.slots[1].opts.find((o) => o.w === 'tiny'), pick(enp, ['An'])), /a tiny/);
+  const prog = P('progressive', 'prog');
+  assert.match(SB.problem(prog, 2, prog.slots[2].opts.find((o) => o.w === 'is'), pick(prog, ['The', 'children'])), /more than one/);
+  const tense = P('tense', 'pp');
+  assert.match(SB.problem(tense, 3, tense.slots[3].opts.find((o) => o.w === 'walks'), pick(tense, ['Yesterday', ',', 'Ben'])), /past tense: ‘walked’/);
+  assert.strictEqual(SB.text(pick(P('types', 'question'), ['Where', 'did', 'the', 'cat', 'hide', '?'])), 'Where did the cat hide?');
+  // Change it: every task has exactly one correct answer
+  let tasks = 0;
+  for (const y of SB.YEARS.filter((x) => x.units)) for (const u of y.units) for (const c of u.changes || []) {
+    let paths = 0;
+    (function walk(i, chosen) {
+      if (i === c.slots.length) { paths++; return; }
+      SB.options(c, i, chosen).shown.filter((op) => !SB.problem(c, i, op, chosen)).forEach((op) => walk(i + 1, chosen.concat([op])));
+    })(0, []);
+    assert.strictEqual(paths, 1, `${u.id}: “${c.given}” should have exactly one answer`);
+    tasks++;
+  }
+  // Year 6 rules
+  const y6 = (u, pid) => SB.unit('y6', u).patterns.find((x) => x.id === pid);
+  const pk = (p, words) => words.map((w, i) => p.slots[i].opts.find((o) => o.w === w));
+  const par = y6('parenthesis', 'paren');
+  assert.match(SB.problem(par, 3, par.slots[3].opts.find((o) => o.w === ','), pk(par, ['Mr Hughes', '(', 'our head teacher'])), /matching pair/);
+  assert.strictEqual(SB.text(pk(par, ['Mr Hughes', '(', 'our head teacher', ')', 'announced the winners', '.'])), 'Mr Hughes (our head teacher) announced the winners.');
+  const ds = y6('direct', 'speechfirst');
+  assert.strictEqual(SB.text(pk(ds, ['“', 'Where is the map', '?', '”', 'asked the captain', '.'])), '“Where is the map?” asked the captain.');
+  const lf = y6('lessfewer', 'lf');
+  assert.match(SB.problem(lf, 2, lf.slots[2].opts.find((o) => o.w === 'eggs'), pk(lf, ['Our new recipe uses', 'less'])), /fewer/);
+  const bl = y6('lists', 'bullets');
+  assert.match(SB.problem(bl, 3, bl.slots[3].opts.find((o) => o.w === 'A waterproof coat.'), pk(bl, ['Before the trip, remember to pack the following', ':', 'a packed lunch'])), /consistent/);
+  // Write your own: the checker
+  const own = (p, i, typed, words) => SB.checkOwn(p, i, typed, pk(p, words), G);
+  assert.ok(own(ds, 1, 'Is anyone there', ['“']).ok);
+  assert.match(own(ds, 1, 'is anyone there', ['“']).msg, /capital letter/);
+  assert.match(own(ds, 1, 'Is anyone there?', ['“']).msg, /punctuation/);
+  assert.ok(own(ds, 4, 'muttered the old pirate', ['“', 'Where is the map', '?', '”']).ok);
+  assert.match(own(ds, 4, 'the old pirate', ['“', 'Where is the map', '?', '”']).msg, /verb/);
+  assert.match(own(ds, 4, 'Muttered the pirate', ['“', 'Where is the map', '?', '”']).msg, /capital/);
+  const e2 = SB.unit('y2', 'enp').patterns[0];
+  assert.ok(own(e2, 1, 'gigantic', ['The']).ok);
+  assert.ok(!own(e2, 1, 'quickly', ['The']).ok);
+  assert.match(own(e2, 1, 'enormous', ['A']).msg, /an enormous/);
+  const sc = y6('colons', 'semi');
+  assert.match(own(sc, 2, 'because it was late', ['The sun was setting', ';']).msg, /subordinate clause/);
+  const tn = SB.unit('y2', 'tense').patterns[0];
+  assert.match(own(tn, 3, 'runs', ['Yesterday', ',', 'Ben']).msg, /past tense/);
+  // contractions in full, with the missing letters marked
+  const gone = (a, b) => SB.missing(a, b).map((x) => (x.gone ? '[' + x.t + ']' : x.t)).join('');
+  assert.strictEqual(gone('I’ve', 'I have'), 'I [h][a]ve');
+  assert.strictEqual(gone('Don’t', 'Do not'), 'Do n[o]t');
+  assert.strictEqual(gone('can’t', 'cannot'), 'can[n][o]t');
+  assert.strictEqual(SB.checkOwn(SB.unit('y5', 'apostrophes').patterns[0], 0, 'Shouldn’t', [], G).option.full, 'Should not');
+  console.log(`Sentence Builder checks passed (${total} possible sentences, ${tasks} Change it tasks).`);
+}
+
+// Spelling and word history
+{
+  const WH = require('../js/wordhistory.js');
+  const page = [
+    '==English==', '', '===Etymology===',
+    'From {{inh|en|enm|knight}}, {{m|enm|knyght}}, from {{inh|en|ang|cniht||boy; servant, knight}}, from {{inh|en|gmw-pro|*kneht}}.', '',
+    '===Pronunciation===', '* {{IPA|en|/ˈnaɪ̯t/|a=GA,RP}}', '* {{hyph|en|knight}}', '', '===Noun===', '{{en-noun}}', '', '==German==', 'ignore me',
+  ].join('\n');
+  const e = WH.parseEntry(page, 'knight');
+  assert.deepStrictEqual(e.chain.map((x) => x.lang), ['Middle English', 'Old English', 'Proto-West Germanic']);
+  const sum = WH.summary('knight', e, { proto: false });
+  assert.deepStrictEqual(sum.timeline.map((x) => x.lang), ['Old English', 'Middle English']);
+  assert.match(sum.fact, /more than 1,000 years ago/);
+  assert.match(e.text, /^From Middle English knight, knyght, from Old English cniht \(‘boy; servant, knight’\)/);
+  // a word built from two Greek words
+  const hippo = WH.parseEntry("==English==\n===Etymology===\nFrom {{bor|en|la|-}} {{m|la|hippopotamus}}, from {{der|en|grc|ἱπποπόταμος}}, from {{m|grc|ἵππος||horse}} + {{m|grc|ποταμός||river}}. {{etydate|1560s}}.\n===Pronunciation===\n* {{hyph|en|hip|po|pot|a|mus}}", 'hippopotamus');
+  const hs = WH.summary('hippopotamus', hippo);
+  assert.deepStrictEqual(hs.timeline[0].combo.map((c) => c.gloss), ['horse', 'river']);
+  assert.deepStrictEqual(WH.syllables('hippopotamus', hippo).parts, ['hip', 'po', 'pot', 'a', 'mus']);
+  assert.match(hs.fact, /Ancient Greek.*1560s/);
+  // words made from parts
+  const happy = WH.parseEntry('==English==\n===Etymology===\n{{ety|en|:af|happy|-ness|text=+|tree=1}}\n', 'happiness');
+  assert.deepStrictEqual(happy.parts, ['happy', '-ness']);
+  assert.ok(WH.tips('happiness', '', happy.parts).some((t) => /change the ‘y’ to ‘i’/.test(t.tip)));
+  // syllables: counting vowel sounds, and best guesses
+  assert.strictEqual(WH.ipaSyllables('/ˈbjuːtɪ.fəl/'), 3);
+  assert.strictEqual(WH.ipaSyllables('/ˌʌnbɪˈliːvəbl̩/'), 5);
+  assert.deepStrictEqual(WH.guessSyllables('table'), ['ta', 'ble']);
+  assert.deepStrictEqual(WH.guessSyllables('castle'), ['cas', 'tle']);
+  assert.deepStrictEqual(WH.guessSyllables('happy'), ['hap', 'py']);
+  assert.deepStrictEqual(WH.guessSyllables('monster'), ['mon', 'ster']);
+  assert.deepStrictEqual(WH.syllables('photograph', { ipa: '/ˈfəʊ.tə.ɡɹɑːf/' }, ['photo-', '-graph']).parts, ['pho', 'to', 'graph']);
+  // spelling tips
+  const tipFor = (w, ipa) => WH.tips(w, ipa).map((t) => w.slice(t.start, t.end));
+  assert.deepStrictEqual(tipFor('bridge', '/bɹɪd͡ʒ/'), ['dge']);
+  assert.deepStrictEqual(tipFor('knight', '/naɪt/'), ['kn', 'igh']);
+  assert.deepStrictEqual(tipFor('station', '/ˈsteɪʃən/'), ['tion']);
+  console.log('Word history checks passed.');
 }
 
 // word parts (with a tiny pretend dictionary)

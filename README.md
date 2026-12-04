@@ -1,43 +1,101 @@
-# What's That Word?
+# WordWise
 
-A classroom text tool for teachers and pupils that works in any web browser and on iPad.
+A classroom text tool for teachers and students that works in any web browser and on iPad.
 
 ## The areas
 
 The menu has three areas, each with an icon and a label:
 * **🔍 Explore words**: Glorious Grammar and Vivid Vocabulary
-* **✍️ Improve my writing**: Level Up!, Figurative Language and Alan Peat Sentences
-* **📓 My Notebook**
+* **✍️ Improve my writing**: Level Up!, Figurative Language, Alan Peat Sentences and Sentence Builder
+* **📓 My Notebook**: always in the top right corner (it is not a card on the home page)
 
 Tabs under the top bar switch between the pages in an area.
 
 ### ✏️ Glorious Grammar
-* Pupils type or paste any text, then press **Colour my words**.
-* Every word is highlighted in the colour of its word class: noun, proper noun, verb, adjective, adverb, pronoun, determiner, preposition, conjunction or interjection. A short label (N, V, Adj…) can be shown under each word.
+Students type or paste any text: a sentence, a paragraph or a whole piece of writing. Then they choose one of three options and can switch between them with the tabs at the top.
+
+**✏️ Language: punctuation and capital letters**
+* Every punctuation mark and capital letter is picked out in its own colour. The key shows how many of each there are, and tapping a type shows only those marks.
+* Tap any mark to see what it is, **why it is used in this sentence**, what it is for in general, and another example. The reasons depend on the sentence, for example:
+  * a comma after a fronted adverbial, after a subordinate clause, between items in a list, before direct speech ends, or around a relative clause
+  * an apostrophe for a contraction (*they're = they are*) or for possession (*the dog's bone*, *the dogs' bones*)
+  * an exclamation mark for an interjection, a *What…!* or *How…!* exclamation, a sound word or an urgent command
+  * capital letters for the start of a sentence, *I*, the start of speech, names, places, days, months and titles
+* Inverted commas, colons, semi-colons, dashes, hyphens, brackets, ellipses and bullet points are explained too.
+* **Things to check** points out common mistakes: a sentence starting with a lower-case letter, a missing full stop, a lower-case *i*, spaces in the wrong place, or *!!*.
+
+**🧩 Grammar: word classes and tenses**
+* **Word classes:** every word is highlighted in the colour of its word class: noun, proper noun, verb, adjective, adverb, pronoun, determiner, preposition, conjunction or interjection. A short label (N, V, Adj…) can be shown under each word.
 * Tap a word class in the key to show **only** those words, e.g. "find all the adjectives".
 * Tap any word to open its card. The card shows:
-  * the word class, including the type where it helps (e.g. *past tense verb*, *possessive determiner*, *coordinating conjunction*)
+  * the word class, including the type where it helps (e.g. *past tense verb*, *possessive determiner*)
   * a child-friendly explanation of that word class
-  * **why** the word belongs to that class in *this* sentence (e.g. "It comes after the determiner 'the'", "It describes the noun 'rows'", "It ends in -ly…"), plus a "Test it" tip
+  * **why** the word belongs to that class in *this* sentence, plus a "Test it" tip
   * the sentence it came from
-  * a dictionary definition for the word as it is used here, with an example sentence
-  * synonyms (for nouns, verbs, adjectives and adverbs), changed to match the original form: *raced* → *dashed, rushed, sprinted*
-  * **Hear it** (read aloud), **Word lab** (opens Vivid Vocabulary) and **Add to notebook**
-* There are also controls for text size, labels, colours, reading the whole text aloud, and printing.
+  * a dictionary definition with an example sentence
+  * synonyms, changed to match the original form: *raced* → *dashed, rushed, sprinted*
+  * **Hear it**, **Word lab** (opens Vivid Vocabulary) and **Add to notebook**
+* **Tenses:** every verb, with its helping verbs, is highlighted in the colour of its tense:
+  * simple present and past
+  * present and past progressive
+  * present and past perfect, including the progressive forms
+  * future with *will* and with *going to*
+  * modal verbs and commands
+* A summary says which tense the text is mostly written in and why, e.g. past tense for stories and recounts. It also notes speech, the past perfect and the passive voice.
+* Tap a verb to see how the tense is made (e.g. *had + past participle*), when we use it, why it is used here, and another example.
+
+**🏗️ Structure: paragraphs and cohesion**
+* The text is shown paragraph by paragraph. Each paragraph shows:
+  * its topic sentence
+  * how many sentences and words it has
+  * a label on every sentence: simple, compound or complex
+* Between paragraphs, a box explains **how each paragraph links to the one before**: a linking word or phrase, a fronted adverbial, a pronoun that refers back, a repeated key word, or a new line for a new speaker.
+* Linking words and phrases are coloured by job: time, addition, contrast, cause and effect, example, summing up. Pronouns that refer back and key words repeated across paragraphs are underlined. Tap any of them to find out how it helps the reader.
+* A summary counts:
+  * paragraphs and sentences
+  * average sentence length
+  * sentence types: simple, compound, complex
+  * statements, questions, exclamations and commands
+* **Ideas to improve the structure** may suggest:
+  * splitting a very long paragraph
+  * mixing sentence types
+  * varying sentence openers
+  * linking paragraphs together
+
+All three views have read aloud, text size, print and **Level up this text**.
 
 ### 📖 Vivid Vocabulary
-Pupils first choose **Lower primary** or **Upper primary**. The choice is remembered, and they can switch at any time.
+Students first choose **Lower primary** or **Upper primary**. The choice is remembered, and they can switch at any time.
 
 **Lower primary**
 * Type any word to get its pronunciation, every word class it can belong to, its main meaning with an example (tap **Show more meanings** for the rest), synonyms and opposites.
 * The thesaurus panel groups similar words by word class. For nouns it suggests **adjectives to describe** the noun, and for adjectives it lists the things they can describe.
+* **Spelling and word history** (for both lower and upper primary). It sits just under the word, in three boxes:
+  * ✏️ **How to spell it**:
+    * The word is shown large, with the tricky letters highlighted and numbered.
+    * Its syllables (*hip · po · pot · a · mus*), with **Spell it out** (reads the letters aloud).
+    * **Look, cover, write, check**: the word is blurred, the student writes it, and any wrong letters are highlighted.
+  * 🧩 **Prefixes and suffixes**: the word's parts and what they mean (*un- + believable*, *happy + -ness*).
+  * 📜 **Where does it come from?**:
+    * A child-friendly fact (*‘knight’ is a very old English word – people in England were using it more than 1,000 years ago!*).
+    * A timeline from the oldest form to today (*Old English cniht → Middle English knight → knight*), with a note on each language (*Old Norse – the language of the Vikings*).
+    * Words built from older words show what the parts meant (*hippopotamus*: Ancient Greek ‘horse’ + ‘river’).
+    * Upper primary also gets **The full story** and the very old reconstructed languages.
+  * 💡 **Spelling tips** from the primary spelling curriculum, matched to the highlighted letters:
+    * *-dge* after a short vowel
+    * silent *k* in *kn*
+    * *-tion*, *-ous*, *-ture*
+    * change *y* to *i* before a suffix
+    * *i before e except after c*
+    * and more
+  * Syllables and word history come from Wiktionary (CC BY-SA). When Wiktionary has no syllable breaks, the tool makes a best guess from spelling rules, checks it against the number of vowel sounds in the pronunciation, and says "clap it to check".
 
 **Upper primary** (everything above, plus):
 * A **word level** for the searched word: 👍 Everyday, ✨ Ambitious or 🚀 Challenge, based on how often it is used.
 * The two main meanings for each word class it can be (e.g. *petrified* as an adjective **and** as a verb), with more available on tap, **example sentences** in which the word is highlighted, and a grammar tip for using it (including the correct tenses, e.g. *petrifies / petrified / petrifying*).
 * A bigger thesaurus for **each** word class, sorted into 🚀 Challenge, ✨ Ambitious and 👍 Everyday words (up to 8 of each).
-* **Word detective**: word parts (e.g. *petr* (rock, Greek) + *-ify* (to make) + *-ed*), the word family, and phrases the word is often found in.
-* **Your turn**: pupils write their own sentence using the word, and the grammar checker tells them which word class they used it as. It also reminds them about capital letters and end punctuation, and they can save the sentence to their notebook.
+* **Word detective**: the word family, and phrases the word is often found in. (Word parts such as *petr* (rock, Greek) + *-ify* (to make) + *-ed* are now in the Spelling and word history card, for everyone.)
+* **Your turn**: students write their own sentence using the word, and the grammar checker tells them which word class they used it as. It also reminds them about capital letters and end punctuation, and they can save the sentence to their notebook.
 
 Spelling suggestions ("Did you mean…?") appear when a word isn't found. Words and definitions fetched online are changed to British spellings (*fossilized* → *fossilised*, *color* → *colour*).
 
@@ -45,7 +103,7 @@ Spelling suggestions ("Did you mean…?") appear when a word isn't found. Words 
 Switch on **Dyslexia-friendly font** on the home page, or tap **Aa** in the top bar on any page, to show the whole tool in [OpenDyslexic](https://opendyslexic.org) (SIL Open Font License, bundled in `fonts/`). The setting is remembered on that device.
 
 ### ⚡ Level Up!
-Pupils type or paste their writing and choose **Lower** or **Upper primary** (the same setting as Vivid Vocabulary).
+Students type or paste their writing and choose **Lower** or **Upper primary** (the same setting as Vivid Vocabulary).
 * Plain words such as *said, went, got, nice, big, good, scared, thing* are underlined.
 * Tap one to see why it could be improved, and pick a better word to swap in. The new word changes to fit the sentence: *said* → *bellowed*, *bigger* → *more colossal*, and *a big elephant* → *an immense elephant*.
   * **Lower primary:** one set of more exciting words.
@@ -55,7 +113,7 @@ Pupils type or paste their writing and choose **Lower** or **Upper primary** (th
 * Tap **any other** noun, verb, adjective or adverb to search for upgrades online.
 
 Level Up! has **four ways to level up**, as tabs:
-| Tab | What pupils do | Lower primary | Upper primary |
+| Tab | What students do | Lower primary | Upper primary |
 | --- | --- | --- | --- |
 | 🔁 Swap words | swap underlined plain words | more exciting words | ✨ ambitious and 🚀 challenge words |
 | ➕ Add adverbs | tap a ＋ next to a verb to add an adverb (one per sentence, placed before or after the verb) | *quietly, carefully, happily…* | *hesitantly, stealthily, ravenously…*, chosen to suit the verb (speaking, moving, eating, looking) |
@@ -63,27 +121,148 @@ Level Up! has **four ways to level up**, as tabs:
 | 🔗 Conjunctions | tap a ＋ at the end of a sentence to **join** it to the next one, or **add** a clause in their own words | *and, but, so, or* + *because, when, if, until* | coordinating (FANBOYS) + subordinating (*although, while, unless, whereas, even though…*) |
 
 Each tab shows how many upgrades have been made. Every upgrade can be tapped again to change or remove it.
-* Swapped words are highlighted, with stars to show progress and a **Before / After** comparison. Pupils can hear, copy, undo, or save their new words to the notebook.
+* Swapped words are highlighted, with stars to show progress and a **Before / After** comparison. Students can hear, copy, undo, or save their new words to the notebook.
 
 ### 🎨 Figurative Language
 Eleven techniques: **simile, metaphor, personification, alliteration, onomatopoeia, hyperbole, idioms, pathetic fallacy, oxymoron, assonance and imagery**, with 129 original examples.
 * Each technique has its own page with **What is it?**, **How to spot it**, **How to write your own** and **Why writers use it**.
 * Every example has the technique highlighted, **💭 what it means** and **✍️ when to use it**, plus 🔊 read aloud and ⭐ save to their notebook. Assonance examples name the vowel sound, and imagery examples name the sense.
 * **What are you writing about?** Pick a theme (weather, sea, spooky, battles, happy, sad, winter…) or search, and see suitable examples from every technique at once.
-* **Try it yourself:** a writing challenge for each technique. Similes, metaphors, alliteration and onomatopoeia are checked automatically. Pupils can save their own examples to the notebook.
+* **Try it yourself:** a writing challenge for each technique. Similes, metaphors, alliteration and onomatopoeia are checked automatically. Students can save their own examples to the notebook.
 * All the examples are in `js/figurative.js`, so teachers can add their own.
 
 ### 🧱 Alan Peat Sentences
 All 22 sentence types from the school's sentence-type cards, in the same colour sets (red, light blue, blue, green): 2A, …as a / …like a, BOYS, 3 ___ed, double ly, ___ing ___ed, verb person, emotion word, noun which/where/who, the more the more, ad same ad, last word first word, De: De, personification of weather, O. (I.), 3 bad – question, if if if then, 2 pairs, some; others, imagine 3 examples, P.C. and one word: definition.
 * Each type has its own page with the **formula** (parts in colour), **What is it?**, the **building blocks**, examples with the key parts highlighted (🔊 read aloud) and a top tip.
-* **Your turn:** as pupils type, a **success-criteria checklist** ticks off each part, e.g. “Starts with three words ending in -ed ✓”, “A dash after the third word ○”. Pupils then **add their sentence to their examples**.
-* **My sentence collection** shows every sentence a pupil has written, grouped by type, with a progress bar of the types they’ve tried. They can copy, print, or save sentences to their notebook.
+* **Your turn:** as students type, a **success-criteria checklist** ticks off each part, e.g. “Starts with three words ending in -ed ✓”, “A dash after the third word ○”. Students then **add their sentence to their examples**.
+* **My sentence collection** shows every sentence a student has written, grouped by type, with a progress bar of the types they’ve tried. They can copy, print, or save sentences to their notebook.
 * All the content is in `js/peat.js`.
 
+### 🧩 Sentence Builder
+* Choose a year group: Early Years or Years 1 to 6. **Years 2, 4, 5 and 6 are ready**; the other year groups say "coming soon".
+* **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
+  * what it is
+  * why it has that shape
+  * an example
+  * a "Test it" question
+
+  The key is on the Sentence Builder page and behind the **🔑 Key** button everywhere else.
+
+| Part | Shape |
+| --- | --- |
+| noun | square box |
+| proper noun | box with a double line |
+| pronoun | pill |
+| determiner | box with cut corners |
+| adjective | leaf |
+| verb | arrow |
+| helping verb | arrow with a notch |
+| adverb | pointed at both ends |
+| preposition | banner |
+| co-ordinating conjunction | slanted box |
+| subordinating conjunction | box with a wide base |
+| question word and exclamation starter | arch |
+| time words | flag |
+| noun phrase and preposition phrase | dashed box |
+| main clause | box with a thick line under it |
+| subordinate clause | dotted box |
+| punctuation | circle |
+
+* **Year 2 skills:**
+  * statements, questions, exclamations and commands
+  * expanded noun phrases
+  * co-ordinating conjunctions (and, or, but)
+  * subordinating conjunctions (when, if, that, because)
+  * past and present tense
+  * progressive verb forms
+  * commas in a list
+
+  Each skill has a **Teach me** panel with the key points.
+* **🧱 Build it:** the sentence frame shows a shaped, striped slot for each part, and an arrow marks the next one.
+  * Students choose a word for each slot, including the punctuation. Words that don't make sense with earlier choices are hidden, and the tool says how many.
+  * Some choices are shown but not accepted, with a gentle explanation. These are the teaching moments:
+    * *a enormous* (an before a vowel)
+    * *Yesterday, Ben walks* (tense)
+    * *The children is* (singular and plural)
+    * a question mark on a statement
+    * *and* between the first items of a list
+  * Tap a finished slot to change it. There are also **Back one**, **Surprise me** (finishes the sentence at random) and **Start again**.
+  * A finished sentence gets confetti (not when the device asks for reduced motion) and is read aloud. It can be saved to My Notebook, or used straight away in Spot it.
+* **✍️ Write your own:** under the suggestions in Build it (every year group), teachers or students can type their own word, phrase or clause for a slot. The tool checks:
+  * that it is the right kind of part, e.g. a reporting clause needs a speech verb, a main clause needs a subject and a verb, and a noun phrase shouldn't be a whole clause
+  * capital letters (start of sentence or speech, but not in the middle or in the second half of split speech)
+  * that punctuation is left off (it has its own circle)
+  * the same rules as the suggestions: *a/an*, *is/are*, matching tenses, *less/fewer* and consistent bullet points
+
+  Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
+* **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
+* **Year 4 skills** (from the Stage 4 writing objectives, leaving out the ones the school highlighted):
+  * varying verb forms, including in direct speech (4Wg.07)
+  * the verb *to be* and subject–verb agreement, including *there is / there are* and *we were* (not *we was*) (4Wg.08)
+  * quantifiers: *both…and, either…or, neither…nor, each, every, all* (4Wg.09)
+  * bulleted and numbered lists (4Ws.04)
+  * story beginnings and endings: setting, action, dialogue and question openers; cliffhanger and happy endings (4Wc.05). The unit also covers **fronted adverbials** (4Wg.10):
+    * An interactive word mat of 92 fronted adverbials in five types: time, frequency, place, manner and degrees of possibility. Each has a story example sentence.
+    * A Build it opener for each type, with the comma checked.
+    * Change it tasks that move an adverbial to the front of a sentence.
+  * characters' opinions using traditional tales (4Wc.06)
+  * direct speech and **SEAT** characterising speech: speech first, reporting clause first, S + E, and the full SEAT sentence, with the SEAT poster (4Wg.04)
+  * playscripts: name and colon, stage directions in brackets in the present tense, no inverted commas (4Wc.07)
+  * character profiles: appearance, and personality with evidence (4Wc.03)
+
+  Year 4 adds **stage direction** to the key, and has Change it.
+* **Year 5 skills** (from the Stage 5 writing objectives, leaving out the ones the school highlighted):
+  * apostrophes for contraction and possession, including *its/it's* (5Wg.02). Contractions always show the full form: under the tile (*= I have*) and as an **In full** line under the sentence, with the missing letters highlighted (*I **ha**ve finished my homework*). This also works for contractions typed in Write your own, such as *can't = can**no**t*.
+  * direct speech with a simpler reported speech section (5Wg.03 · 5Rg.01)
+  * modal verbs and how likely something is, including *should have*, not *should of* (5Wg.05). A **modal verb gauge** shows their strength from weakest to strongest (*might, may, could, can, should, would, will, must, have to*). Tap a word for its meaning and an example; the needle also moves to the modal verb chosen in Build it or Change it.
+  * pronouns and possessive pronouns (5Wg.06 · 5Rg.04), with a tabbed **Types of pronouns** poster. Only one type is shown at a time, so it isn't overwhelming. Personal and possessive are marked as the Year 5 focus. Reflexive, relative, demonstrative (a close/far and singular/plural grid), interrogative (people and things) and indefinite are under “Explore more”. Tap any pronoun to see it in a sentence
+  * comparatives and superlatives, including irregular forms and adverbs (5Wg.07)
+  * keeping a consistent first- or third-person viewpoint (5Wc.03 · 5Wc.08), with **First, second and third person** posters side by side. Each shows its words, the poster's example sentence and when that viewpoint is used. Tap a word to see it in a sentence
+  * numbered instructions in order, and bulleted lists (5Ws.03)
+  * adverbials for cohesion (5Ws.01 · 5Ws.02):
+    * An **interactive word mat** of 80 adverbials in eight types: time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition.
+    * Tap any adverbial to see a Year 5 example sentence with it highlighted, hear it, or jump to Build it with that type.
+    * **Build it** has a pattern for each type, using Year 5 topics such as the Romans, Vikings, rainforests, volcanoes and persuasive writing. Adverbials of the wrong type are mixed in, with an explanation of why they don't fit.
+    * There is also a linked recount (First… After that… Finally…) and five Change it tasks.
+* Year 5 adds **contraction** and **modal verb** to the key. Year 5 also has Change it.
+* **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
+  * parenthesis with commas, dashes and brackets (6Wg.01)
+  * relative clauses (6Wg.07), including *whom*, with an interactive **relative pronouns** poster: who, whose, whom, that, which, when and where. Tap a card for a model sentence with the relative clause highlighted.
+  * direct speech, including split speech, and reported speech (6Wg.02). This unit, and Year 5's speech unit, also include **SEAT – characterising speech**:
+    * An interactive poster of Speech, Emotion, Action and Thoughts, with example phrases and a colour-coded step-by-step model.
+    * Build it patterns for "S + E" and the full SEAT sentence, for a sinister witch and a frightened child.
+    * A Change it task that replaces ‘said’ and adds emotion.
+  * Year 6 reported speech also has a **reported speech vocabulary** word bank: 15 precise reporting verbs and phrases (according to, suggested, recommended, insisted, announced, explained, agreed, disagreed, commented, answered, denied, decided, accused, blamed, promised). Tap a card for its meaning and a model sentence. The "Powerful reporting verbs" and "According to…" Build it patterns nudge students away from plain ‘said’ and explain the structures that follow each verb (*accused* someone **of**, *blamed* someone **for**, *denied* do**ing**). There is also a Change it task.
+  * colons and semi-colons (6Wg.03), with interactive **Semi-colons** and **Colons** posters side by side:
+    * Semi-colons show a sentence with a co-ordinating conjunction next to the same sentence with a semi-colon, plus a "watch out" note.
+    * Colons show a phrase and a clause after the colon, with a "Swap for a dash" button.
+    * "Another example" cycles through four sets, and the Build buttons jump to the matching pattern, including the new "Colon to add detail" (colon + phrase).
+    * Two new Change it tasks: replace ‘and’ with a semi-colon, and swap a dash for a colon.
+  * simple, compound and complex sentences for effect (6Wg.04), with interactive **FANBOYS** (co-ordinating conjunctions) and **A WHITE BUS** (subordinating conjunctions) posters. Tap a word for a model sentence, or build with it. This unit is also in Year 4 (4Wg.05) and Year 5 (5Wg.04).
+  * active and passive voice (6Wg.05)
+  * *less* and *fewer* (6Wg.06), with an interactive **Less vs fewer** poster:
+    * *less* + uncountable noun, *fewer* + countable noun, and the exceptions: *less than* + money, time, weight or distance units.
+    * Tap a word for a model sentence.
+    * There is an "Exception: less than" Build it pattern and a matching Change it task.
+  * linking connectives (6Ws.03), with the same **adverbials for cohesion** word mat as Year 5, and its eight Build it patterns (time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition)
+  * past perfect for flashbacks (6Wc.04)
+  * ellipsis and dashes for effect (6Rg.01), with an interactive **Ellipsis** poster. It shows that someone is hesitating (*I’m not sure… should we?*) or that a thought is trailing off (*If only she had listened…*). There are four sets of examples, plus new “Ellipsis for hesitation” and “Ellipsis to trail off” Build it patterns and a Change it task
+  * lists with colons and bullet points (6Ws.04)
+* Year 6 adds new parts to the key: subject, object, relative pronoun, relative clause, parenthesis, spoken words, reporting clause and linking adverbial. Spot it uses harder choices (main clause, subordinate clause, relative clause…).
+* **🔄 Change it (Years 4, 5 and 6):** students rewrite a given sentence, piece by piece. Examples:
+  * active → passive
+  * direct → reported speech
+  * add parenthesis
+  * join two sentences with a relative clause or a semi-colon
+  * correct *less/fewer*
+  * use the past perfect
+
+  Each tempting wrong choice gets its own explanation (*After ‘were’, use the past participle: ‘stolen’*).
+
 ### 📓 My Notebook
-Each pupil's notebook has two pages:
-* **📖 Word bank:** interesting words saved from anywhere in the tool (word cards, Vivid Vocabulary, Level Up! swaps), or typed in by the pupil with an optional meaning. The word class is worked out automatically. Pupils can filter by word class, search, hear a word, look it up again, or remove it.
-* **✍️ Sentences:** sentences from Alan Peat Sentences, Figurative Language examples, levelled-up writing (with the original shown underneath), and sentences pupils write straight into the notebook. Pupils can filter by where each sentence came from.
+Each student's notebook has two pages:
+* **📖 Word bank:** interesting words saved from anywhere in the tool (word cards, Vivid Vocabulary, Level Up! swaps), or typed in by the student with an optional meaning. The word class is worked out automatically. Students can filter by word class, search, hear a word, look it up again, or remove it.
+* **✍️ Sentences:** sentences from Alan Peat Sentences, Figurative Language examples, levelled-up writing (with the original shown underneath), and sentences students write straight into the notebook. Students can filter by where each sentence came from.
 * Both pages can be searched, copied and printed.
 * The notebook is saved on the device, in the browser (it is not shared between devices).
 
@@ -109,6 +288,11 @@ and open http://localhost:8000.
 | --- | --- |
 | `js/grammar.js` | Tags each word with [compromise](https://github.com/spencermountain/compromise) (MIT licence, bundled in `vendor/`), then applies primary-school grammar conventions (e.g. *their helmets* → determiner, *eighty men* → determiner, *lining up* → adverb) and writes the "why" explanations. This runs on the device, so colouring works offline. |
 | `js/lookup.js` | Gets definitions from the [Free Dictionary API](https://dictionaryapi.dev) (Wiktionary data) and synonyms from [Datamuse](https://www.datamuse.com/api/). Example sentences also come from [Wiktionary](https://en.wiktionary.org). All are free and need no API key. **They need an internet connection.** |
+| `js/punctuation.js` | Finds every punctuation mark and capital letter, works out why each one is used in its sentence, and spots common mistakes (Glorious Grammar → Language). |
+| `js/tenses.js` | Groups verbs with their helping verbs and names the tense of each, with the reason it is used (Glorious Grammar → Grammar → Tenses). |
+| `js/structure.js` | Finds paragraphs, topic sentences, sentence types (simple, compound, complex) and the linking words, pronouns and repeated words that join ideas together (Glorious Grammar → Structure). |
+| `js/sentencebuilder.js` | The Sentence Builder key (colours, shapes and labels), the year groups and units, and the rules for which words fit together. |
+| `js/wordhistory.js` | Reads a word's etymology, syllables and British pronunciation from Wiktionary and turns them into a child-friendly timeline; guesses syllables when Wiktionary has none; matches spelling tips to the word. |
 | `js/levelup.js` | The plain-word lists and upgrade suggestions for Level Up!, and the rules for spotting them. |
 | `js/figurative.js` | All the Figurative Language content (definitions, examples, themes) and the "Try it yourself" checks. |
 | `js/peat.js` | The Alan Peat sentence types, examples and checklist rules. |
@@ -138,6 +322,6 @@ node tests/dictionary-check.mjs
 
 ## Read aloud
 
-* The 🔊 buttons on the Figurative Language and Alan Peat example sentences play **pre-recorded audio** made with the free [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice (Apache-2.0 licence, British voice *bf_emma*). The recordings are small MP3 files in `audio/`, so nothing extra is downloaded on pupils' devices.
-* Everything else (looked-up words, pupils' own writing) is read by the device's own voice, choosing a British voice when one is available.
+* The 🔊 buttons on the Figurative Language and Alan Peat example sentences play **pre-recorded audio** made with the free [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice (Apache-2.0 licence, British voice *bf_emma*). The recordings are small MP3 files in `audio/`, so nothing extra is downloaded on students' devices.
+* Everything else (looked-up words, students' own writing) is read by the device's own voice, choosing a British voice when one is available.
 * After adding or changing example sentences, record the new ones with `tools/make-audio.mjs` (instructions at the top of that file). Sentences without a recording simply use the device's voice.

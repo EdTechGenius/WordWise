@@ -297,7 +297,7 @@
 
   function words(text) { return (String(text).toLowerCase().match(/[a-z’'-]+/g) || []); }
 
-  /** Simple checks for pupils' own sentences. Returns { ok, message } or null if there is no check. */
+  /** Simple checks for students' own sentences. Returns { ok, message } or null if there is no check. */
   function check(deviceId, text) {
     const w = words(text);
     if (!w.length) return null;

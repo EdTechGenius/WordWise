@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>What's That Word?</title>
-  <meta name="description" content="A classroom word tool: colour-code every word by its word class, tap any word to learn what it is and what it means, and keep your own notebook of words and sentences.">
+  <title>WordWise</title>
+  <meta name="description" content="WordWise: a classroom English tool. Explore grammar, punctuation and vocabulary, level up your writing, build sentences and keep your own notebook of words and sentences.">
   <meta name="theme-color" content="#FFF8EF">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="That Word">
+  <meta name="apple-mobile-web-app-title" content="WordWise">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,9 +21,9 @@
 <body>
   <a class="skip" href="#app">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="#/" aria-label="What's That Word? – home">
-      <span class="brand-mark" aria-hidden="true">?</span>
-      <span class="brand-name">What's That Word?</span>
+    <a class="brand" href="#/" aria-label="WordWise – home">
+      <img class="brand-owl" src="icons/owl.svg" alt="" width="46" height="46">
+      <span class="brand-name">WordWise</span>
     </a>
     <nav class="nav" aria-label="Main menu">
       <div class="nav-group" data-group="explore">
@@ -43,6 +43,7 @@
           <a href="#/levelup" data-nav="levelup"><span class="nm-ico" aria-hidden="true">⚡</span><span><strong>Level Up!</strong><small>Make your writing more exciting</small></span></a>
           <a href="#/figurative" data-nav="figurative"><span class="nm-ico" aria-hidden="true">🎨</span><span><strong>Figurative Language</strong><small>Similes, metaphors and more</small></span></a>
           <a href="#/peat" data-nav="peat"><span class="nm-ico" aria-hidden="true">🧱</span><span><strong>Alan Peat Sentences</strong><small>Sentence types to try</small></span></a>
+          <a href="#/builder" data-nav="builder"><span class="nm-ico" aria-hidden="true">🧩</span><span><strong>Sentence Builder</strong><small>Build sentences part by part</small></span></a>
         </div>
       </div>
       <a class="nav-btn" href="#/notebook" data-nav="notebook">
@@ -63,7 +64,12 @@
   <script src="js/grammar.js"></script>
   <script src="js/lookup.js"></script>
   <script src="js/wordparts.js"></script>
+  <script src="js/wordhistory.js"></script>
   <script src="js/levelup.js"></script>
+  <script src="js/punctuation.js"></script>
+  <script src="js/tenses.js"></script>
+  <script src="js/structure.js"></script>
+  <script src="js/sentencebuilder.js"></script>
   <script src="js/figurative.js"></script>
   <script src="js/peat.js"></script>
   <script src="js/audioclips.js"></script>
