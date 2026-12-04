@@ -869,6 +869,51 @@
     ['punct', '.'],
   ]);
 
+  // ------------------------------------------------------------------ Year 6: colon and semi-colon posters
+  // Each poster line is a list of [text, role]; roles are coloured by the poster's key.
+  const SEMI_SETS = [
+    [[['I ordered a drink', 'clause'], [' and ', 'conj'], ['my friend asked for a burger', 'clause'], ['.']],
+      [['I ordered a drink', 'clause'], ['; ', 'mark'], ['my friend asked for a burger', 'clause'], ['.']]],
+    [[['The sun was setting', 'clause'], [' and ', 'conj'], ['the birds fell silent', 'clause'], ['.']],
+      [['The sun was setting', 'clause'], ['; ', 'mark'], ['the birds fell silent', 'clause'], ['.']]],
+    [[['Ben loves football', 'clause'], [', but ', 'conj'], ['his sister prefers tennis', 'clause'], ['.']],
+      [['Ben loves football', 'clause'], ['; ', 'mark'], ['his sister prefers tennis', 'clause'], ['.']]],
+    [[['The rain poured down', 'clause'], [' and ', 'conj'], ['the streets turned into rivers', 'clause'], ['.']],
+      [['The rain poured down', 'clause'], ['; ', 'mark'], ['the streets turned into rivers', 'clause'], ['.']]],
+  ];
+  // phrase / clause after the colon; the poster says 'just like a dash'
+  const COLON_SETS = [
+    [[['There were two options'], [': ', 'mark'], ['fight or run', 'detail'], ['.']], [['There was no escape'], [': ', 'mark'], ['the door was locked', 'detail'], ['.']]],
+    [[['The cupboard held only one thing'], [': ', 'mark'], ['a dusty old key', 'detail'], ['.']], [['Mia had a secret'], [': ', 'mark'], ['she had never learned to swim', 'detail'], ['.']]],
+    [[['The recipe needed three ingredients'], [': ', 'mark'], ['flour, eggs and sugar', 'detail'], ['.']], [['The picnic was ruined'], [': ', 'mark'], ['ants had invaded the sandwiches', 'detail'], ['.']]],
+    [[['Only one word could describe the view'], [': ', 'mark'], ['breathtaking', 'detail'], ['.']], [['The answer was obvious'], [': ', 'mark'], ['the butler had lied', 'detail'], ['.']]],
+  ];
+  const COLON_PHRASE = COLON_SETS.map(([ph]) => [ph[0][0], ph[2][0]]);
+  const COLON_PHRASE_PATTERN = {
+    id: 'colon-phrase', name: 'Colon to add detail', blurb: 'A colon after a main clause can introduce a phrase that adds detail or sums up.',
+    slots: [
+      { part: 'mainclause', opts: COLON_PHRASE.map(([a]) => o(a)) },
+      { part: 'punct', opts: [
+        o(':', { note: 'The colon points to the detail, like a drum roll before the reveal.' }),
+        o(';', bad('A semi-colon needs a main clause on both sides. What comes next is only a phrase, so use a colon.')),
+      ] },
+      { part: 'nounphrase', label: 'the detail', opts: COLON_PHRASE.map(([a, b]) => o(b, { need: [a] })) },
+      stop('The colon adds detail. A dash would work too, but a colon is a little more formal.'),
+    ],
+  };
+  const SEMI_CHANGE = change('I ordered a drink and my friend asked for a burger.', 'Replace the co-ordinating conjunction with a semi-colon.', [
+    ['mainclause', 'I ordered a drink'],
+    ['punct', ';', [[',', 'A comma can’t join two main clauses on its own – that’s a comma splice.'], [':', 'The second clause doesn’t explain the first, so use a semi-colon.']]],
+    ['mainclause', 'my friend asked for a burger', [['and my friend asked for a burger', 'The semi-colon replaces ‘and’ – you don’t need both.']]],
+    ['punct', '.'],
+  ]);
+  const COLON_DASH_CHANGE = change('There were two options – fight or run.', 'Swap the dash for a colon.', [
+    ['mainclause', 'There were two options'],
+    ['punct', ':', [[';', 'A semi-colon needs a main clause on both sides – ‘fight or run’ is only a phrase.']]],
+    ['nounphrase', 'fight or run', [['Fight or run', 'After a colon in the middle of a sentence, carry on in lower case.']]],
+    ['punct', '.'],
+  ]);
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -1220,10 +1265,12 @@
       ],
     },
     {
-      id: 'colons', codes: '6Wg.03', title: 'Colons and semi-colons', short: 'Colons and semi-colons', icon: '⏸️',
+      id: 'colons', codes: '6Wg.03', title: 'Colons and semi-colons', short: 'Colons and semi-colons', icon: '⏸️', mats: ['semicolon', 'colon'],
       teach: [
         'A <strong>semi-colon ( ; )</strong> joins two main clauses that are closely related and equally important: <em>The sun was setting; the birds fell silent.</em>',
+        'A semi-colon often <strong>replaces a co-ordinating conjunction</strong>: <em>I ordered a drink <s>and</s>; my friend asked for a burger.</em> Only use it when there is a main clause on <strong>both</strong> sides.',
         'A <strong>colon ( : )</strong> comes after a main clause and introduces an <strong>explanation</strong> (or a list): <em>There was only one problem: the bridge had collapsed.</em>',
+        'A colon <strong>adds detail</strong> or <strong>sums up</strong>, and what follows can be a <strong>phrase</strong> or a <strong>clause</strong> – just like a dash: <em>There were two options: fight or run.</em>',
         'A comma on its own can’t join two main clauses – that is called a <strong>comma splice</strong>.',
         'After a colon or semi-colon in the middle of a sentence, carry on in lower case (unless it’s a name or ‘I’).',
       ],
@@ -1254,8 +1301,11 @@
             stop('The explanation ends with a full stop.'),
           ],
         },
+        COLON_PHRASE_PATTERN,
       ],
       changes: [
+        SEMI_CHANGE,
+        COLON_DASH_CHANGE,
         change('The sun was setting. The birds fell silent.', 'Join the two sentences with a semi-colon.', [
           ['mainclause', 'The sun was setting'],
           ['punct', ';', [[',', 'A comma can’t join two main clauses – that’s a comma splice.'], [':', 'Use a semi-colon this time.']]],
@@ -2840,6 +2890,21 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    semicolon: {
+      title: '🟠 Semi-colons', intro: 'Tap ‘Another example’ to see more.', poster: true,
+      colour: '#D9480F', soft: '#FFF4E6', roles: { clause: '#1971C2', conj: '#237032', mark: '#D9480F' },
+      rule: [['Semi-colons link related '], ['independent clauses', 'clause'], ['. They often replace '], ['co-ordinating conjunctions', 'conj'], ['.']],
+      sets: SEMI_SETS, tags: ['with a conjunction', 'with a semi-colon'],
+      watch: 'Watch out: “I ordered a drink and a burger.” ‘A burger’ isn’t a clause, so a semi-colon can’t replace ‘and’ here.',
+      builds: [['🧱 Build with a semi-colon', 'semi']],
+    },
+    colon: {
+      title: '🌸 Colons', intro: 'Tap ‘Another example’ to see more, or swap the colon for a dash.', poster: true,
+      colour: '#C2255C', soft: '#FFF0F6', roles: { detail: '#1971C2', mark: '#C2255C' },
+      rule: [['Colons '], ['add detail', 'detail'], [' and '], ['sum up', 'detail'], [' a phrase or clause – just like a dash.']],
+      sets: COLON_SETS, tags: ['+ a phrase', '+ a clause'], dash: true,
+      builds: [['🧱 Colon + phrase', 'colon-phrase'], ['🧱 Colon + clause', 'colon']],
+    },
     reportvocab: {
       title: '🗞️ Reported speech vocabulary', intro: 'Challenge yourself to use these instead of ‘said’. Tap a word to see it in a reported speech sentence.',
       types: Object.fromEntries(REPORT_ORDER.map((w) => [w, { label: w, does: REPORT_MEANING[w], colour: '#1971C2', soft: '#E7F5FF', words: [w] }])),

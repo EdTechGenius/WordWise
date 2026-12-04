@@ -2720,11 +2720,11 @@
         <summary>📘 Teach me: what do I need to know?</summary>
         <ul>${unit.teach.map((t) => `<li>${t}</li>`).join('')}</ul>
       </details>
-      ${unitMats(unit).map((key) => `<section class="card sb-mat" aria-labelledby="mat-h-${key}">
+      ${unitMats(unit).length && unitMats(unit).every((key) => SB.MATS[key].poster) ? '<div class="sb-posters">' : '<div>'}${unitMats(unit).map((key) => `<section class="card sb-mat ${SB.MATS[key].poster ? 'sb-poster' : ''}" aria-labelledby="mat-h-${key}" ${SB.MATS[key].poster ? `style="--mc:${SB.MATS[key].colour};--ms:${SB.MATS[key].soft}"` : ''}>
         <h2 id="mat-h-${key}">${esc(SB.MATS[key].title)}</h2>
         <p class="muted" style="margin:0 0 10px">${esc(SB.MATS[key].intro)}</p>
         <div class="sb-mat-body" id="sb-mat-${key}"></div>
-      </section>`).join('')}
+      </section>`).join('')}</div>
       ${unit.gauge === 'modal' ? `<section class="card sb-gauge" aria-labelledby="gauge-h">
         <h2 id="gauge-h">🎚️ How strong is the modal verb?</h2>
         <p class="muted" style="margin:0 0 6px">From weakest (might) to strongest (have to). Tap a modal verb to find out more.</p>
@@ -2959,10 +2959,54 @@
 
   // ---------------------------------------------------------- the adverbials for cohesion word mat
   const unitMats = (unit) => unit.mats || (unit.mat ? [unit.mat] : []);
+  // a punctuation poster: the rule, a dashed 'e.g.' box of examples, and buttons
+  function drawPoster(year, unit, key, state) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    let [n, dash] = String(state || '0|0').split('|').map(Number);
+    if (!(n >= 0 && n < M.sets.length)) n = 0;
+    dash = M.dash && dash === 1;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = `${n}|${dash ? 1 : 0}`;
+    const piece = ([t, role]) => {
+      if (role === 'mark') {
+        const mark = dash ? '–' : t.trim();
+        return `${dash ? ' ' : ''}<span class="poster-mark" style="color:${M.roles.mark}">${esc(mark)}</span> `;
+      }
+      return role ? `<span style="color:${M.roles[role]}">${esc(t)}</span>` : esc(t);
+    };
+    const plain = (line) => line.map(([t, role]) => (role === 'mark' && dash ? ' – ' : t)).join('');
+    const lines = M.sets[n];
+    const builds = M.builds.map(([label, id]) => [label, unit.patterns.findIndex((q) => q.id === id)]).filter(([, i]) => i >= 0);
+    el.innerHTML = `
+      <p class="poster-rule">${M.rule.map(([t, role]) => (role ? `<strong style="color:${M.roles[role]}">${esc(t)}</strong>` : esc(t))).join('')}</p>
+      <div class="poster-eg" aria-live="polite">
+        <p class="poster-eg-h">e.g. <span class="muted">${n + 1} of ${M.sets.length}</span></p>
+        ${lines.map((line, i) => `<p class="poster-line"><span class="poster-tag">${esc(dash ? `${M.tags[i]} · with a dash` : M.tags[i])}</span><span class="poster-text">${line.map(piece).join('')}</span></p>`).join('')}
+      </div>
+      ${M.watch ? `<p class="poster-watch">⚠️ ${esc(M.watch)}</p>` : ''}
+      <div class="sb-actions" style="justify-content:center">
+        <button class="btn small" data-poster-next>🔁 Another example</button>
+        <button class="btn small" data-poster-say>🔊 Hear it</button>
+        ${M.dash ? `<button class="btn small" data-poster-dash aria-pressed="${dash}">${dash ? '↩️ Back to a colon' : '➖ Swap for a dash'}</button>` : ''}
+        ${builds.map(([label, i]) => `<button class="btn small" data-mat-build="${i}">${esc(label)}</button>`).join('')}
+      </div>`;
+    $('[data-poster-next]', el).onclick = () => drawPoster(year, unit, key, `${(n + 1) % M.sets.length}|${dash ? 1 : 0}`);
+    $('[data-poster-say]', el).onclick = () => speak(lines.map(plain).join(' '));
+    const d = $('[data-poster-dash]', el);
+    if (d) d.onclick = () => drawPoster(year, unit, key, `${n}|${dash ? 0 : 1}`);
+    $$('[data-mat-build]', el).forEach((go) => { go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    }; });
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
+    if (M.poster) return drawPoster(year, unit, key, word);
     const C = M.types;
     if (word && !M.order.some((x) => C[x].words.includes(word))) word = null;
     sb.matWords = sb.matWords || {};

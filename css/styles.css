@@ -1148,3 +1148,20 @@ button.sb-tile:active { transform: translateY(1px); }
 @media (max-width: 1000px) { .mat-cards.five { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .mat-cards.five { grid-template-columns: repeat(2, 1fr); } }
 .mat-cards.five .mat-card .mc-word { font-size: 18px; white-space: nowrap; }
+
+/* punctuation posters (colons and semi-colons) */
+.sb-posters { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.sb-posters .sb-mat { margin-bottom: 0; }
+@media (max-width: 900px) { .sb-posters { grid-template-columns: 1fr; } }
+.sb-poster { border: 4px solid var(--mc); display: flex; flex-direction: column; }
+.sb-poster .sb-mat-body { display: flex; flex-direction: column; flex: 1; }
+.sb-poster .sb-actions { margin-top: auto; padding-top: 10px; }
+.poster-rule { font-size: 22px; font-weight: 700; text-align: center; margin: 4px 0 12px; line-height: 1.35; }
+.poster-eg { border: 3px dashed var(--mc); border-radius: 14px; padding: 8px 14px 12px; text-align: center; background: #fff; }
+.poster-eg-h { font-weight: 800; font-size: 18px; margin: 0 0 6px; }
+.poster-eg-h .muted { font-weight: 600; font-size: 14px; margin-left: 6px; }
+.poster-line { margin: 8px 0; display: grid; gap: 2px; }
+.poster-tag { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+.poster-text { font-size: 20px; font-weight: 600; }
+.poster-mark { font-size: 30px; font-weight: 900; line-height: 0; vertical-align: -2px; }
+.poster-watch { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--ms); font-size: 15px; }

@@ -233,7 +233,11 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * Build it patterns for "S + E" and the full SEAT sentence, for a sinister witch and a frightened child.
     * A Change it task that replaces ‘said’ and adds emotion.
   * Year 6 reported speech also has a **reported speech vocabulary** word bank: 15 precise reporting verbs and phrases (according to, suggested, recommended, insisted, announced, explained, agreed, disagreed, commented, answered, denied, decided, accused, blamed, promised). Tap a card for its meaning and a model sentence. The "Powerful reporting verbs" and "According to…" Build it patterns nudge students away from plain ‘said’ and explain the structures that follow each verb (*accused* someone **of**, *blamed* someone **for**, *denied* do**ing**). There is also a Change it task.
-  * colons and semi-colons (6Wg.03)
+  * colons and semi-colons (6Wg.03), with interactive **Semi-colons** and **Colons** posters side by side:
+    * Semi-colons show a sentence with a co-ordinating conjunction next to the same sentence with a semi-colon, plus a "watch out" note.
+    * Colons show a phrase and a clause after the colon, with a "Swap for a dash" button.
+    * "Another example" cycles through four sets, and the Build buttons jump to the matching pattern, including the new "Colon to add detail" (colon + phrase).
+    * Two new Change it tasks: replace ‘and’ with a semi-colon, and swap a dash for a colon.
   * simple, compound and complex sentences for effect (6Wg.04), with interactive **FANBOYS** (co-ordinating conjunctions) and **A WHITE BUS** (subordinating conjunctions) posters. Tap a word for a model sentence, or build with it. This unit is also in Year 4 (4Wg.05) and Year 5 (5Wg.04).
   * active and passive voice (6Wg.05)
   * *less* and *fewer* (6Wg.06)
