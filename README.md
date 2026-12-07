@@ -197,7 +197,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
 * **Year 3 skills** (from the Stage 3 writing objectives, including spelling objectives chosen by the school):
-  * sentence types and end punctuation (3Wg.01 · 3Wg.04)
+  * the four sentence types – statement, question, command, exclamation – with end punctuation (3Wg.01 · 3Wg.04). A tabbed **four sentence types** poster shows each type's definition, examples and a tip, with question words, bossy verbs and What/How to tap. There is a Build it pattern for each type (including a command with a fronted adverbial), “Which type? Which mark?”, and a Change it task for turning a statement into a question
   * apostrophes for missing letters, with the full form shown (3Wg.02)
   * speech marks and speech verbs, with a ⭐ SEAT taster (S + E) and the SEAT poster (3Wg.03 · 3Wv.03)
   * joining clauses with connectives of time, place and cause, with a word mat (3Wg.05)

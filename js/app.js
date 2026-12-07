@@ -3021,27 +3021,36 @@
     if (T.grid) {
       examples = `<table class="pt-grid"><thead><tr><th></th><th scope="col">Single noun</th><th scope="col">Plural noun</th></tr></thead><tbody>${T.grid.map((row, r) => `<tr><th scope="row">${r ? 'Noun is far away' : 'Noun is close'}</th>${row.map((w) => `<td class="${w === word ? 'on' : ''}"><span class="pt-emoji ${r ? 'far' : ''}" aria-hidden="true">${T.emoji[w]}</span> ${bold(T.words[w].replace(new RegExp(`\\b${w}\\b`), `**${w}**`))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     }
-    let info = '<p class="mat-info-empty">Tap a pronoun to see it in a sentence.</p>';
+    const noun = M.noun || 'pronoun';
+    const buildLabel = T.buildLabel || `${T.name.toLowerCase()} ${noun}s`;
+    let info = `<p class="mat-info-empty">${esc(M.tapText || 'Tap a pronoun to see it in a sentence.')}</p>`;
     const pi = T.build ? unit.patterns.findIndex((q) => q.id === T.build) : -1;
+    if (!Object.keys(T.words).length) {
+      words = '';
+      info = `<div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-mat-say>🔊 Hear the examples</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build ${esc(buildLabel)}</button>` : ''}
+        </div>`;
+    }
     if (word) {
       const ex = T.words[word];
       const m = new RegExp(`\\b${reEsc(word)}\\b`, word === 'I' ? '' : 'i').exec(ex);
       const html = m ? esc(ex.slice(0, m.index)) + `<mark style="--mc:${T.colour};--ms:${T.soft}">${esc(m[0])}</mark>` + esc(ex.slice(m.index + m[0].length)) : esc(ex);
       info = `
-        <p class="mat-info-type" style="--mc:${T.colour}"><strong>${esc(word)}</strong> – ${/^[aeiou]/i.test(T.name) ? 'an' : 'a'} ${esc(T.name.toLowerCase())} pronoun</p>
+        <p class="mat-info-type" style="--mc:${T.colour}"><strong>${esc(word)}</strong> – ${esc(T.wordKind || `${/^[aeiou]/i.test(T.name) ? 'an' : 'a'} ${T.name.toLowerCase()} ${noun}`)}</p>
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-mat-say>🔊 Hear it</button>
-          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with ${esc(T.name.toLowerCase())} pronouns</button>` : ''}
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build ${T.buildLabel ? '' : 'with '}${esc(buildLabel)}</button>` : ''}
         </div>`;
     }
     el.innerHTML = `
       <div class="pt-tabs">
-        <div class="pt-tabgroup"><span class="pt-tabgroup-label">⭐ Year 5 focus</span>${M.tabs.filter((t) => t.focus).map(tab).join('')}</div>
-        <div class="pt-tabgroup"><span class="pt-tabgroup-label">🔎 Explore more</span>${M.tabs.filter((t) => !t.focus).map(tab).join('')}</div>
+        ${M.tabs.some((t) => t.focus) ? `<div class="pt-tabgroup"><span class="pt-tabgroup-label">⭐ ${esc(M.focusLabel || 'Year 5 focus')}</span>${M.tabs.filter((t) => t.focus).map(tab).join('')}</div>
+        <div class="pt-tabgroup"><span class="pt-tabgroup-label">🔎 Explore more</span>${M.tabs.filter((t) => !t.focus).map(tab).join('')}</div>` : `<div class="pt-tabgroup">${M.tabs.map(tab).join('')}</div>`}
       </div>
       <div class="pt-panel" style="--mc:${T.colour};--ms:${T.soft}">
-        <h3 class="pt-title">${esc(T.name)} pronouns</h3>
+        <h3 class="pt-title">${esc(T.title || `${T.name} ${noun}s`)}</h3>
         <p class="pt-rule">${esc(T.rule)}</p>
         ${words}
         ${examples}
@@ -3050,7 +3059,7 @@
       </div>`;
     $$('[data-pt-tab]', el).forEach((b) => { b.onclick = () => drawTabs(year, unit, key, `${b.dataset.ptTab}|`); });
     $$('[data-pt-word]', el).forEach((b) => { b.onclick = () => { drawTabs(year, unit, key, `${T.key}|${b.dataset.ptWord}`); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
-    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(T.words[word]);
+    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(word ? T.words[word] : (T.examples || []).flat().join(' ').replace(/\*\*/g, '').replace(/→/g, ''));
     const go = $('[data-mat-build]', el);
     if (go) go.onclick = () => {
       sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;

@@ -1204,10 +1204,14 @@
     ['Where did you hide the treasure', 'question'], ['Can we go to the park after lunch', 'question'],
     ['Put your coat on the hook', 'command'], ['Stir the mixture slowly', 'command'],
     ['What a huge wave that was', 'exclaim'], ['How brave you are', 'exclaim'],
+    ['What is the name of a baby goat', 'question'], ['How annoying this puzzle is', 'exclaim'],
   ];
+  const STATEMENTS3 = [['Michelle’s stepdad', 'works at the local butcher’s shop'], ['Our class', 'has a new reading corner'], ['Penguins', 'cannot fly'], ['I', 'have read 100 books so far this year']];
+  const COMMANDS_FA3 = [['Before you go upstairs', 'put', 'the toys back in the cupboard'], ['When the bell rings', 'line up', 'by the door'], ['After you have finished', 'wash', 'your paintbrush']];
+  const EXCLAIM3 = [['What', ['a generous friend you are', 'a huge wave that was', 'a mess this room is']], ['How', ['annoying this puzzle is', 'brave you are', 'tall that giraffe is']]];
   const st3 = (k) => STYPES3.filter((s) => s[1] === k).map((s) => s[0]);
   const QUESTIONS3 = [['Where', 'is my reading book'], ['When', 'does the film start'], ['Why', 'is the sky blue'], ['Who', 'left the gate open'], ['How', 'do bees make honey']];
-  const COMMANDS3 = [['Wash', 'your hands before lunch'], ['Turn', 'left at the traffic lights'], ['Close', 'the door quietly'], ['Watch', 'out for the puddle']];
+  const COMMANDS3 = [['Mix', 'the eggs together with the flour and sugar'], ['Wash', 'your hands before lunch'], ['Turn', 'left at the traffic lights'], ['Close', 'the door quietly']];
 
   // contractions
   const CONTRACT3 = [['Don’t', 'do not', 'forget your PE kit'], ['I’m', 'I am', 'so excited about the trip'], ['We’re', 'we are', 'having pizza tonight'],
@@ -3399,6 +3403,31 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    sentencetypes3: {
+      title: '❓ The four sentence types', intro: 'Choose a sentence type to find out what it does and how it ends.', noun: 'sentence', tapText: 'Tap a word above to see it in a sentence.',
+      tabs: [
+        { key: 'statement', name: 'Statement', title: 'Statement', colour: '#862E9C', soft: '#F8F0FC', build: 'statement', buildLabel: 'a statement',
+          rule: 'A statement is a sentence that gives a simple piece of information.',
+          examples: [['Michelle’s stepdad works at the local butcher’s shop.'], ['I have read 100 books so far this year**!**']],
+          note: 'Statements almost always end with a full stop. Sometimes a writer ends a statement with an exclamation mark for effect – but that doesn’t make it an exclamation sentence.',
+          words: {} },
+        { key: 'question', name: 'Question', title: 'Question', colour: '#B3470B', soft: '#FFF4E6', build: 'question', buildLabel: 'a question', wordKind: 'a question word',
+          rule: 'A question is used to find out more information from the person or people answering.',
+          examples: [['**What** is the name of a baby goat?'], ['Put that down, **will you?**'], ['He **was** the winner.', '**Was** he the winner?']],
+          note: 'Questions often begin with a question word and always end with a question mark. You can also swap the pronoun and verb (He was → Was he…?) or add a question tag at the end (…, will you?).',
+          words: { What: 'What is the name of a baby goat?', Where: 'Where is my reading book?', When: 'When does the film start?', Who: 'Who left the gate open?', Why: 'Why is the sky blue?', How: 'How do bees make honey?' } },
+        { key: 'command', name: 'Command', title: 'Command', colour: '#1864AB', soft: '#E7F5FF', build: 'command', buildLabel: 'a command', wordKind: 'a bossy (imperative) verb',
+          rule: 'A command is a sentence containing a direct instruction telling someone to do something.',
+          examples: [['**Mix** the eggs together with the flour and sugar.'], ['Before you go upstairs, **put** the toys back in the cupboard.'], ['**Stop** right there!']],
+          note: 'Commands almost always have a bossy (imperative) verb at the start of the main clause. If there is a fronted adverbial, the bossy verb comes after the comma. Commands usually end with a full stop, but can end with an exclamation mark for effect.',
+          words: { Mix: 'Mix the eggs together with the flour and sugar.', Put: 'Before you go upstairs, put the toys back in the cupboard.', Stop: 'Stop right there!', Wash: 'Wash your hands before lunch.', Turn: 'Turn left at the traffic lights.', Close: 'Close the door quietly.' } },
+        { key: 'exclaim', name: 'Exclamation', title: 'Exclamation', colour: '#C92A2A', soft: '#FFF5F5', build: 'exclaim', buildLabel: 'an exclamation', wordKind: 'it begins an exclamation sentence',
+          rule: 'An exclamation sentence is a sentence that expresses surprise or wonder.',
+          examples: [['**What** a generous friend you **are**!'], ['**How** annoying this puzzle **is**!']],
+          note: 'Exclamation sentences begin with ‘What’ or ‘How’, always contain a verb and end with an exclamation mark. Questions can begin with What or How too – look at the end punctuation and think: does the sentence need an answer?',
+          words: { What: 'What a generous friend you are!', How: 'How annoying this puzzle is!' } },
+      ],
+    },
     joining3: {
       title: '🔗 Connectives for joining clauses', intro: 'Tap a connective to see it join two clauses.',
       types: JOIN3, order: JOIN3_ORDER, example: JOIN3_EXAMPLE,
@@ -3642,52 +3671,94 @@
   const Y4_SCRIPT = Y4.find((u) => u.id === 'playscript');
   const Y3 = [
     {
-      id: 'types3', codes: '3Wg.01 · 3Wg.04', title: 'Sentence types and end punctuation', short: 'Sentence types', icon: '❓',
+      id: 'types3', codes: '3Wg.01 · 3Wg.04', title: 'The four sentence types', short: 'Sentence types', icon: '❓', mats: ['sentencetypes3'],
       teach: [
-        'A <strong>statement</strong> tells you something. It ends with a <strong>full stop</strong>: <em>The puppy chased the ball.</em>',
-        'A <strong>question</strong> asks something. It ends with a <strong>question mark</strong>: <em>Where did you hide the treasure?</em>',
-        'A <strong>command</strong> tells someone to do something. It starts with a <strong>bossy verb</strong> and ends with a full stop – or an exclamation mark if it’s urgent: <em>Put your coat on the hook.</em>',
-        'An <strong>exclamation</strong> shows a strong feeling, like surprise. It often starts with <strong>What</strong> or <strong>How</strong> and ends with an <strong>exclamation mark</strong>: <em>What a huge wave that was!</em>',
-        'Every sentence starts with a <strong>capital letter</strong>.',
+        'There are <strong>four types of sentence</strong>. Each one has a different job.',
+        'A <strong>statement</strong> gives a simple piece of information. It almost always ends with a <strong>full stop</strong>: <em>Michelle’s stepdad works at the local butcher’s shop.</em>',
+        'A <strong>question</strong> asks for information. It often begins with a <strong>question word</strong> (what, where, when, who, why, how) and always ends with a <strong>question mark</strong>: <em>What is the name of a baby goat?</em>',
+        'A <strong>command</strong> tells someone to do something. It has a <strong>bossy (imperative) verb</strong> at the start of the main clause and usually ends with a full stop: <em>Mix the eggs with the flour.</em>',
+        'An <strong>exclamation</strong> shows surprise or wonder. It begins with <strong>What</strong> or <strong>How</strong>, contains a <strong>verb</strong> and ends with an <strong>exclamation mark</strong>: <em>What a generous friend you are!</em>',
+        '<strong>Remember:</strong> an exclamation mark used for effect (<em>Stop right there!</em>) doesn’t turn a statement or command into an exclamation sentence.',
+        'Questions and exclamations can both begin with <em>What</em> or <em>How</em>. To tell the difference, look at the end punctuation and think: <strong>does it need an answer?</strong>',
       ],
       patterns: [
         {
-          id: 'which', name: 'Which punctuation?', blurb: 'Read the sentence. What type is it? Choose the right end mark.',
+          id: 'statement', name: 'Statement', blurb: 'A statement gives a simple piece of information.',
           slots: [
-            { part: 'mainclause', label: 'sentence', opts: STYPES3.map(([s]) => o(s)) },
-            { part: 'punct', label: 'end mark', opts: [
-              o('.', { wrong: [wrongIf(st3('question'), 'This sentence asks something, so it needs a question mark.'), wrongIf(st3('exclaim'), 'This shows a strong feeling – it’s an exclamation, so use an exclamation mark.')], note: 'A full stop ends a statement or a command.' }),
-              o('?', { wrong: [wrongIf(st3('statement'), 'This sentence tells us something – it’s a statement, so it ends with a full stop.'), wrongIf(st3('command'), 'This sentence tells someone what to do – it’s a command, so it ends with a full stop (or ! if it’s urgent).'), wrongIf(st3('exclaim'), 'This shows a strong feeling – use an exclamation mark.')], note: 'A question mark ends a question.' }),
-              o('!', { wrong: [wrongIf(st3('statement'), 'This sentence just tells us something – it’s a statement, so a full stop is best.'), wrongIf(st3('question'), 'This sentence asks something, so it needs a question mark.')], note: 'An exclamation mark shows strong feeling – or an urgent command.' }),
+            { part: 'subject', opts: STATEMENTS3.map(([s]) => o(s, s === 'Penguins' ? { part: 'noun' } : {})) },
+            { part: 'mainclause', label: 'information', opts: STATEMENTS3.map(([s, r]) => o(r, { need: [s], part: 'prepphrase' })) },
+            { part: 'punct', opts: [
+              o('.', { note: 'A statement almost always ends with a full stop.' }),
+              o('!', { note: 'An exclamation mark can add effect – but this is still a statement, not an exclamation sentence.' }),
+              o('?', bad('This sentence gives information – it doesn’t ask anything. Use a full stop.')),
             ] },
           ],
         },
         {
-          id: 'question', name: 'Ask a question', blurb: 'Start with a question word and end with a question mark.',
+          id: 'question', name: 'Question', blurb: 'Start with a question word and end with a question mark.',
           slots: [
             { part: 'qword', opts: QUESTIONS3.map(([q]) => o(q)) },
             { part: 'mainclause', label: 'rest of the question', opts: QUESTIONS3.map(([q, r]) => o(r, { need: [q] })) },
-            { part: 'punct', opts: [o('?', { note: 'A question ends with a question mark.' }), o('.', bad('This sentence asks something – it needs a question mark.'))] },
+            { part: 'punct', opts: [o('?', { note: 'A question always ends with a question mark.' }), o('.', bad('This sentence asks something – it needs a question mark.')), o('!', bad('This sentence asks something and needs an answer – use a question mark.'))] },
           ],
         },
         {
-          id: 'command', name: 'Give a command', blurb: 'Start with a bossy verb.',
+          id: 'command', name: 'Command', blurb: 'Start with a bossy (imperative) verb.',
           slots: [
-            { part: 'verb', label: 'bossy verb', opts: COMMANDS3.map(([v]) => o(v, { note: `‘${v}’ is a bossy verb – it tells someone what to do.` })) },
+            { part: 'verb', label: 'bossy verb', opts: COMMANDS3.map(([v]) => o(v, { note: `‘${v}’ is a bossy (imperative) verb – it tells someone what to do.` })) },
             { part: 'mainclause', label: 'rest of the command', opts: COMMANDS3.map(([v, r]) => o(r, { need: [v] })) },
-            { part: 'punct', opts: [o('.', { note: 'Most commands end with a full stop.' }), o('!', { note: 'An exclamation mark makes the command sound urgent.' }), o('?', bad('A command tells someone to do something – it isn’t a question.'))] },
+            { part: 'punct', opts: [o('.', { note: 'Commands usually end with a full stop.' }), o('!', { note: 'An exclamation mark makes the command sound urgent – it is still a command.' }), o('?', bad('A command tells someone to do something – it isn’t a question.'))] },
+          ],
+        },
+        {
+          id: 'commandfa', name: 'Command with a fronted adverbial', blurb: 'The bossy verb comes after the comma.',
+          slots: [
+            { part: 'fronted', label: 'when', opts: COMMANDS_FA3.map(([f]) => o(f, { part: 'subclause' })) },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma comes after the fronted adverbial.' })] },
+            { part: 'verb', label: 'bossy verb', opts: COMMANDS_FA3.map(([f, v]) => o(v, { need: [f], note: 'The bossy verb comes straight after the comma.' })) },
+            { part: 'mainclause', label: 'rest of the command', opts: COMMANDS_FA3.map(([f, , r]) => o(r, { need: [f] })) },
+            stop('A command with a fronted adverbial.'),
+          ],
+        },
+        {
+          id: 'exclaim', name: 'Exclamation', blurb: 'Begin with What or How, include a verb, end with an exclamation mark.',
+          slots: [
+            { part: 'starter', label: 'What or How', opts: [o('What', { note: '‘What’ is followed by a noun phrase: What a generous friend…' }), o('How', { note: '‘How’ is followed by an adjective: How annoying…' })] },
+            { part: 'mainclause', label: 'the rest', opts: EXCLAIM3.flatMap(([w, list]) => list.map((r) => o(r, { need: [w] }))) },
+            { part: 'punct', opts: [
+              o('!', { note: 'An exclamation sentence ends with an exclamation mark.' }),
+              o('?', bad('It begins with What or How, but it doesn’t need an answer – it’s an exclamation. Use an exclamation mark.')),
+              o('.', bad('This shows surprise or wonder – it’s an exclamation, so use an exclamation mark.')),
+            ] },
+          ],
+        },
+        {
+          id: 'which', name: 'Which type? Which mark?', blurb: 'Read the sentence. What type is it? Choose the right end mark.',
+          slots: [
+            { part: 'mainclause', label: 'sentence', opts: STYPES3.map(([s]) => o(s)) },
+            { part: 'punct', label: 'end mark', opts: [
+              o('.', { wrong: [wrongIf(st3('question'), 'This sentence asks something and needs an answer – it’s a question, so use a question mark.'), wrongIf(st3('exclaim'), 'This begins with What or How and shows surprise – it’s an exclamation, so use an exclamation mark.')], note: 'A full stop ends a statement or a command.' }),
+              o('?', { wrong: [wrongIf(st3('statement'), 'This sentence gives information – it’s a statement, so it ends with a full stop.'), wrongIf(st3('command'), 'This sentence tells someone what to do – it’s a command, so it ends with a full stop.'), wrongIf(st3('exclaim'), 'It begins with What or How, but does it need an answer? No – it’s an exclamation. Use an exclamation mark.')], note: 'It needs an answer – it’s a question.' }),
+              o('!', { wrong: [wrongIf(st3('statement'), 'This sentence just gives information – it’s a statement, so a full stop is best.'), wrongIf(st3('question'), 'This sentence needs an answer – it’s a question, so use a question mark.')], note: 'An exclamation mark ends an exclamation – or adds effect to an urgent command.' }),
+            ] },
           ],
         },
       ],
       changes: [
+        change('He was the winner.', 'Turn the statement into a question by swapping the pronoun and verb.', [
+          ['aux', 'Was', [['He', 'To make a question, swap the order: the verb comes first – Was he…?']]],
+          ['subject', 'he'],
+          ['nounphrase', 'the winner'],
+          ['punct', '?', [['.', 'It’s a question now – it needs a question mark.']]],
+        ]),
         change('where are you going.', 'Correct the capital letter and the end punctuation.', [
           ['qword', 'Where', [['where', 'Every sentence starts with a capital letter.']]],
           ['mainclause', 'are you going'],
           ['punct', '?', [['.', 'This sentence asks something, so it needs a question mark.']]],
         ]),
-        change('What a mess this room is.', 'This is an exclamation. Change the end punctuation.', [
+        change('What a mess this room is.', 'This is an exclamation sentence. Change the end punctuation.', [
           ['mainclause', 'What a mess this room is'],
-          ['punct', '!', [['.', 'An exclamation shows a strong feeling – it ends with an exclamation mark.'], ['?', 'It isn’t asking anything – it’s an exclamation.']]],
+          ['punct', '!', [['.', 'An exclamation shows surprise or wonder – it ends with an exclamation mark.'], ['?', 'It begins with What, but it doesn’t need an answer – it’s an exclamation.']]],
         ]),
       ],
     },
