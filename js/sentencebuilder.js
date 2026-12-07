@@ -1110,6 +1110,44 @@
     ]],
   ];
 
+  // ------------------------------------------------------------------ Year 4: quantifiers poster (countable / uncountable / both)
+  const QUANT_WORDS = {
+    few: 'Few people came to the fair because of the rain.', many: 'There are many cars parked on the road.', several: 'Several birds are sitting in the tree.',
+    'a number of': 'A number of children forgot their PE kits.', 'a great number of': 'A great number of stars twinkled in the sky.', 'a majority of': 'A majority of people said that blue was their favourite colour.',
+    much: 'I have so much work to do.', little: 'He put a little sugar in his porridge.', 'very little': 'There was very little water left in the bottle.',
+    'a large quantity of': 'The farmer stored a large quantity of hay for the winter.', 'a bit': 'I like a bit of cheese on my pasta.', 'a great deal of': 'Building the model took a great deal of patience.',
+    less: 'Our class used less paper this week.', least: 'Of all the teams, ours made the least noise.',
+    all: 'All the children cheered. All the milk had gone.', 'lots of': 'There are lots of fish in the pond. There is lots of mud by the gate.',
+    enough: 'We have enough chairs. We have enough time.', more: 'Can I have more grapes? Can I have more juice?',
+    most: 'Most children walk to school. Most snow melts by spring.', no: 'There were no buses. I had no sleep last night.',
+    none: 'None of the biscuits were left. None of the milk was left.', 'plenty of': 'There are plenty of pencils. There is plenty of paint.',
+    some: 'I ate some raisins at break time. I drank some water.', any: 'Are there any apples? Is there any bread?',
+  };
+  const QUANT_C = ['many', 'several', 'a number of', 'few'];
+  const QUANT_U = ['a little', 'very little', 'a great deal of'];
+  const QUANT_B = ['lots of', 'plenty of', 'some', 'no'];
+  // start → [noun phrase, countable?, the noun]
+  const QUANT_NOUNS = [
+    ['We bought', [['apples at the market', 1, 'apples'], ['flour at the market', 0, 'flour']]],
+    ['The chef used', [['eggs in the cake', 1, 'eggs'], ['butter in the cake', 0, 'butter']]],
+    ['I drank', [['cups of tea', 1, 'cups of tea'], ['water after the race', 0, 'water']]],
+    ['We spotted', [['birds in the garden', 1, 'birds'], ['snow on the hills', 0, 'snow']]],
+  ];
+  const QUANT_PATTERN = {
+    id: 'quant', name: 'Countable or uncountable?', blurb: 'Choose a quantifier that fits the noun.',
+    slots: [
+      { part: 'mainclause', label: 'start', opts: QUANT_NOUNS.map(([s]) => o(s)) },
+      { part: 'determiner', label: 'quantifier', opts: QUANT_C.map((q) => o(q, { note: `‘${q}’ goes with countable nouns.` }))
+        .concat(QUANT_U.map((q) => o(q, { note: `‘${q}’ goes with uncountable nouns.` })), QUANT_B.map((q) => o(q, { note: `‘${q}’ goes with both countable and uncountable nouns.` }))) },
+      { part: 'noun', label: 'noun', opts: QUANT_NOUNS.flatMap(([s, list]) => list.map(([n, c, key]) => o(n, {
+        need: [s],
+        wrong: [c ? wrongIf(QUANT_U, `You can count ${key}, but that quantifier is for uncountable nouns. Choose the other noun, or go back and pick a quantifier like many or several.`)
+          : wrongIf(QUANT_C, `You can’t count ${key} one by one, but that quantifier is for countable nouns. Choose the other noun, or go back and pick a quantifier like a little.`)],
+      }))) },
+      stop('The quantifier tells us how much or how many.'),
+    ],
+  };
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -2784,13 +2822,14 @@
       ],
     },
     {
-      id: 'quantifiers', codes: '4Wg.09', title: 'Quantifiers: both, either, neither', short: 'Quantifiers', icon: '⚖️',
+      id: 'quantifiers', codes: '4Wg.09', title: 'Quantifiers: both, either, neither', short: 'Quantifiers', icon: '⚖️', mats: ['quantifiers'],
       teach: [
         '<strong>both … and</strong> – the two of them: <em>Both Sam and Ali are in the team.</em> (Use a plural verb.)',
         '<strong>either … or</strong> – one or the other: <em>Either Mia or Leo is reading the poem.</em>',
         '<strong>neither … nor</strong> – not one and not the other: <em>Neither the cat nor the dog was hungry.</em>',
         'With either/or and neither/nor, the verb agrees with the noun closest to it – one person or thing takes <em>is / was</em>.',
         '<strong>each</strong> and <strong>every</strong> go with a singular noun (<em>each child has</em>); <strong>all</strong> goes with a plural (<em>all the children have</em>).',
+        'Quantifiers come at the start of a noun phrase and tell us <strong>how much</strong> or <strong>how many</strong>. Some go with <strong>countable</strong> nouns (<em>many cars</em>), some with <strong>uncountable</strong> nouns (<em>much work</em>), and some with both (<em>lots of</em>).',
       ],
       patterns: [
         {
@@ -2825,6 +2864,7 @@
             stop('The quantifier, noun and verb all agree.'),
           ],
         },
+        QUANT_PATTERN,
       ],
       changes: [
         change('Both Sam and Ali is in the team.', 'Make the verb agree.', [
@@ -3094,6 +3134,21 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    quantifiers: {
+      title: '🔢 Quantifiers', intro: 'Quantifiers are used at the beginning of noun phrases. They tell us about the amount or quantity of something. Tap one to see it in a sentence.', gridClass: 'quant', markAll: true,
+      types: {
+        countable: { label: 'Countable nouns', does: 'goes with countable nouns – things you can count', colour: '#C2255C', soft: '#FFF0F6', words: ['few', 'many', 'several', 'a number of', 'a great number of', 'a majority of'],
+          eg: ['**A majority of** people said that blue was their favourite colour.', 'There are **many** cars parked on the road.', '**Several** birds are sitting in the tree.'] },
+        uncountable: { label: 'Uncountable nouns', does: 'goes with uncountable nouns – things you can’t count one by one', colour: '#1864AB', soft: '#E7F5FF', words: ['much', 'little', 'very little', 'a large quantity of', 'a bit', 'a great deal of', 'less', 'least'],
+          eg: ['I have so **much** work to do.', 'I like **a bit** of cheese on my pasta.', 'He put a **little** sugar in his porridge.'] },
+        both: { label: 'Both', does: 'goes with both countable and uncountable nouns', colour: '#237032', soft: '#EBFBEE', words: ['all', 'lots of', 'enough', 'more', 'most', 'no', 'none', 'plenty of', 'some', 'any'],
+          eg: ['There are **lots of** fish in the pond.', 'I ate **some** raisins at break time.', 'I had **no** sleep last night.'] },
+      },
+      order: ['countable', 'uncountable', 'both'],
+      example: (w) => QUANT_WORDS[w] || '',
+      patternId: () => 'quant', what: () => 'a quantifier', buildWith: () => 'quantifiers',
+      note: '‘less’ and ‘least’ go with uncountable nouns (less paper). For countable nouns, use ‘fewer’ and ‘fewest’ (fewer pencils).',
+    },
     tenses: {
       title: '⏳ Verb tenses', intro: 'Tap a box to find out when we use that verb form.',
       tenseGrid: TENSE_GRID, cols: ['past', 'present', 'future'], build: 'time',

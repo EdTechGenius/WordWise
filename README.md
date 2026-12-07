@@ -199,7 +199,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * **Year 4 skills** (from the Stage 4 writing objectives, leaving out the ones the school highlighted):
   * varying verb forms, including in direct speech (4Wg.07), with an interactive **Verb tenses** grid. It shows past, present and future against simple, continuous and perfect, with perfect continuous behind a ⭐ challenge button. Tap a box for when it's used and two examples
   * the verb *to be* and subject–verb agreement, including *there is / there are* and *we were* (not *we was*) (4Wg.08)
-  * quantifiers: *both…and, either…or, neither…nor, each, every, all* (4Wg.09)
+  * quantifiers: *both…and, either…or, neither…nor, each, every, all* (4Wg.09). Includes an interactive **Quantifiers** poster: countable, uncountable and both, with *less* and *least* moved to uncountable to match standard English. Tap a quantifier for a model sentence. There is also a new “Countable or uncountable?” Build it pattern
   * bulleted and numbered lists (4Ws.04)
   * story beginnings and endings: setting, action, dialogue and question openers; cliffhanger and happy endings (4Wc.05). The unit also covers **fronted adverbials** (4Wg.10):
     * An interactive word mat of 92 fronted adverbials in five types: time, frequency, place, manner and degrees of possibility. Each has a story example sentence.

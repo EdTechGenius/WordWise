@@ -1236,3 +1236,15 @@ button.sb-tile:active { transform: translateY(1px); }
   .tg-cell { padding: 6px 4px; justify-content: flex-start; }
   .tg-eg { font-size: 13px; padding: 3px 4px; }
 }
+
+/* quantifiers poster */
+.mat-grid.quant { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+.mat-grid.quant .mat-box { border-left: 0; padding: 0 0 10px; background: var(--ms); overflow: hidden; display: flex; flex-direction: column; }
+.mat-grid.quant .mat-box h3 { background: var(--mc); color: #fff; text-align: center; font-size: 19px; padding: 10px; margin: 0 0 10px; }
+.mat-grid.quant .mat-words { justify-content: center; padding: 0 10px; }
+.mat-grid.quant .mat-word { font-size: 16px; min-height: 40px; }
+.mat-grid.quant .mat-box-eg { margin: 10px 10px 0; padding: 8px 10px; border-top: 0; background: #fff; border-radius: 10px; font-size: 15px; }
+.mat-grid.quant .mat-box-eg p { margin: 4px 0; }
+.mat-box-eg p { margin: 0; }
+.mat-grid.quant .mat-box-eg strong { text-decoration: none; }
+@media (max-width: 800px) { .mat-grid.quant { grid-template-columns: 1fr; } }

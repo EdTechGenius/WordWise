@@ -3140,6 +3140,8 @@
       if (given && ex.includes(given)) {
         const at = ex.indexOf(given);
         html = esc(ex.slice(0, at)) + `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">${esc(given)}</mark>` + esc(ex.slice(at + given.length));
+      } else if (M.markAll) {
+        html = esc(ex).replace(new RegExp(`\\b(${reEsc(esc(word))})\\b`, 'gi'), `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">$1</mark>`);
       } else if (m) {
         const hit = m[2] || m[4];
         const at = m.index + (m[1] ? m[1].length : 0);
@@ -3162,10 +3164,11 @@
         <div class="mat-box" style="--mc:${C[k].colour};--ms:${C[k].soft}">
           <h3>${esc(C[k].label)}${C[k].name ? `<span class="mat-name">${esc(C[k].name)}</span>` : ''}</h3>
           <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${M.emoji && M.emoji[w] ? `<span aria-hidden="true">${M.emoji[w]}</span> ` : ''}${esc(w)}</button>`).join('')}</div>
-          ${C[k].eg ? `<p class="mat-box-eg">${esc(C[k].eg).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>` : ''}
+          ${C[k].eg ? `<div class="mat-box-eg">${[].concat(C[k].eg).map((e) => `<p>${esc(e).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')}</div>` : ''}
           ${C[k].use ? `<p class="mat-box-use">${esc(C[k].use)}</p>` : ''}
         </div>`).join('')}
       </div>`}
+      ${M.note && !M.tabs && !M.tenseGrid ? `<p class="pt-note">💡 ${esc(M.note)}</p>` : ''}
       <div class="mat-info" aria-live="polite">${info}</div>
       ${M.steps ? `<details class="seat-steps"${word ? '' : ' open'}><summary>🪜 SEAT step by step</summary><ol>${M.steps.map(([l, name, t]) => `<li><span class="seat-step" style="--mc:${C[l].colour}">${esc(l)}</span><span class="seat-step-name">${esc(name)}</span><span class="seat-line">${t.split('|').map((bit, n, arr) => {
         // |E|text| marks a coloured part
