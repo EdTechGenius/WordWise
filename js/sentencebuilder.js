@@ -1412,6 +1412,118 @@
     ['we mixed the flour, eggs and sugar', 'we poured the mixture into a tin', 'we baked the cake for thirty minutes'],
     ['a tiny caterpillar hatched from an egg', 'it ate lots and lots of leaves', 'it turned into a beautiful butterfly']];
 
+  // ------------------------------------------------------------------ Years 5 and 6: advanced expanded noun phrases
+  // compound adjective → [example sentence, the expanded noun phrase in it]
+  const COMPOUND_ADJ = {
+    character: { label: 'Personality', does: 'describes what someone is like', colour: '#C2255C', soft: '#FFF0F6', words: {
+      'bad-tempered': ['The bad-tempered child stamped her feet.', 'The bad-tempered child'],
+      'well-mannered': ['The well-mannered children always say please and thank you.', 'The well-mannered children'],
+      'kind-hearted': ['A kind-hearted stranger returned my lost purse.', 'A kind-hearted stranger'],
+      'quick-witted': ['The quick-witted detective solved the mystery in minutes.', 'The quick-witted detective'],
+      'good-natured': ['Our good-natured dog lets the kittens climb all over him.', 'Our good-natured dog'],
+      'light-hearted': ['Grandpa told a light-hearted story about his childhood.', 'a light-hearted story about his childhood'],
+    } },
+    appearance: { label: 'Appearance', does: 'describes what someone or something looks like', colour: '#1971C2', soft: '#E7F5FF', words: {
+      'wide-eyed': ['The wide-eyed toddler stared at the fireworks.', 'The wide-eyed toddler'],
+      'googly-eyed': ['A large, googly-eyed monster lurched out of the cave.', 'A large, googly-eyed monster'],
+      'curly-haired': ['The curly-haired girl in the yellow raincoat splashed through the puddles.', 'The curly-haired girl in the yellow raincoat'],
+      'long-legged': ['A long-legged heron waded through the shallow water.', 'A long-legged heron'],
+      'red-cheeked': ['The red-cheeked runners crossed the finish line.', 'The red-cheeked runners'],
+      'broad-shouldered': ['A broad-shouldered knight guarded the castle gate.', 'A broad-shouldered knight'],
+    } },
+    colour: { label: 'Colour and light', does: 'paints a picture of colour or light', colour: '#5F3DC4', soft: '#F3F0FF', words: {
+      'midnight-black': ['The midnight-black raven perched on the tree.', 'The midnight-black raven'],
+      'snow-white': ['A snow-white owl swooped across the field.', 'A snow-white owl'],
+      'sky-blue': ['She wore a sky-blue dress with silver buttons.', 'a sky-blue dress with silver buttons'],
+      'sun-drenched': ['We spent the whole day on a sun-drenched beach.', 'a sun-drenched beach'],
+      'star-soaked': ['Lyla looked up at the beautiful, star-soaked skies.', 'the beautiful, star-soaked skies'],
+      'silver-tipped': ['The wolf had a thick, silver-tipped tail.', 'a thick, silver-tipped tail'],
+    } },
+    time: { label: 'Time, age and fame', does: 'tells the reader how old, rare or famous something is', colour: '#B3470B', soft: '#FFF4E6', words: {
+      'once-in-a-lifetime': ['Seeing the Northern Lights was a once-in-a-lifetime experience.', 'a once-in-a-lifetime experience'],
+      'world-famous': ['The film starred many world-famous actors.', 'many world-famous actors'],
+      'old-fashioned': ['He drives an old-fashioned car with a convertible roof.', 'an old-fashioned car with a convertible roof'],
+      'long-forgotten': ['The explorers discovered an ancient, long-forgotten temple.', 'an ancient, long-forgotten temple'],
+      'brand-new': ['Mia rode her brand-new bike to school.', 'her brand-new bike'],
+      'well-known': ['A well-known author visited our school.', 'A well-known author'],
+    } },
+  };
+  const COMPOUND_ORDER = ['character', 'appearance', 'colour', 'time'];
+  const COMPOUND_ALL = Object.assign({}, ...COMPOUND_ORDER.map((k) => COMPOUND_ADJ[k].words));
+  // noun → [compound adjectives that fit, what happened]
+  const ADVNP_ROWS = [['child', ['bad-tempered', 'red-faced'], 'stamped her feet'], ['raven', ['midnight-black', 'beady-eyed'], 'perched on the tree'],
+    ['actors', ['world-famous', 'well-known'], 'arrived at the premiere'], ['children', ['well-mannered', 'kind-hearted'], 'always say please and thank you'],
+    ['monster', ['googly-eyed', 'long-legged'], 'lurched out of the cave']];
+  const ADVNP_AFTER = [['monster', 'large', 'with googly eyes', 'lurched out of the cave'], ['car', 'old-fashioned', 'with a convertible roof', 'rumbled down the lane'],
+    ['house', 'crumbling', 'at the end of the lane', 'stood empty'], ['girl', 'curly-haired', 'in the yellow raincoat', 'splashed through the puddles']];
+  const ADVNP_TWO = [['Lyla looked up at the', 'beautiful', 'star-soaked', 'skies'], ['We tiptoed past the', 'enormous', 'bad-tempered', 'giant'],
+    ['The explorers discovered an', 'ancient', 'long-forgotten', 'temple'], ['Dad cooked some', 'delicious', 'mouth-watering', 'pancakes']];
+  const ADVNP_UNIT = {
+    id: 'advnp', title: 'Advanced expanded noun phrases', short: 'Advanced noun phrases', icon: '🔍', mats: ['compoundadj'],
+    teach: [
+      'An <strong>expanded noun phrase</strong> adds detail to a noun. The whole phrase includes the <strong>determiner</strong>, any <strong>adjectives</strong> and any detail <strong>after</strong> the noun: <em>the beautiful, star-soaked skies</em>.',
+      'Advanced writers use <strong>compound adjectives</strong>: two or more words joined with <strong>hyphens</strong> to make one describing word – <em>bad-tempered, world-famous, midnight-black, once-in-a-lifetime</em>.',
+      'Detail can come <strong>before</strong> the noun (adjectives) or <strong>after</strong> it (a preposition phrase): <em>the large, googly-eyed monster</em> · <em>the large monster with googly eyes</em>.',
+      'Use a <strong>comma</strong> between two adjectives if you could put ‘and’ between them: <em>the beautiful, star-soaked skies</em>.',
+      'An expanded noun phrase doesn’t always need two adjectives – one well-chosen adjective can be enough!',
+      'When you underline an expanded noun phrase, include <strong>all</strong> of it – the determiner too.',
+    ],
+    patterns: [
+      {
+        id: 'compound', name: 'Compound adjective', blurb: 'Join words with a hyphen to make one powerful adjective.',
+        brackets: [{ from: 0, to: 2, part: 'nounphrase', label: 'expanded noun phrase' }],
+        slots: [
+          { part: 'determiner', opts: [o('The')] },
+          { part: 'adjective', label: 'compound adjective', opts: ADVNP_ROWS.flatMap(([, adjs]) => adjs.map((a) => o(a, { note: `‘${a}’ is a compound adjective – the hyphen joins the words into one describing word.` })))
+            .concat([o('bad tempered', bad('Join the two words with a hyphen so they work as one adjective: bad-tempered.')), o('world famous', bad('Join the two words with a hyphen so they work as one adjective: world-famous.'))]) },
+          { part: 'noun', opts: ADVNP_ROWS.map(([n, adjs]) => o(n, { need: adjs })) },
+          { part: 'mainclause', label: 'what happened', opts: ADVNP_ROWS.map(([n, , r]) => o(r, { need: [n], part: 'verb' })) },
+          stop('A compound adjective makes the noun phrase precise and vivid.'),
+        ],
+      },
+      {
+        id: 'after', name: 'Detail after the noun', blurb: 'Add a preposition phrase after the noun for even more detail.',
+        brackets: [{ from: 0, to: 3, part: 'nounphrase', label: 'expanded noun phrase' }],
+        slots: [
+          { part: 'determiner', opts: [o('The')] },
+          { part: 'adjective', opts: ADVNP_AFTER.map(([, a]) => o(a)) },
+          { part: 'noun', opts: ADVNP_AFTER.map(([n, a]) => o(n, { need: [a] })) },
+          { part: 'prepphrase', label: 'detail after the noun', opts: ADVNP_AFTER.map(([n, , p]) => o(p, { need: [n], note: 'This preposition phrase adds detail after the noun – it is still part of the noun phrase.' })) },
+          { part: 'verb', label: 'what happened', opts: ADVNP_AFTER.map(([n, , , v]) => o(v, { need: [n] })) },
+          stop('Detail before and after the noun!'),
+        ],
+      },
+      {
+        id: 'two', name: 'Two adjectives and a comma', blurb: 'An adjective, a comma, then a compound adjective.',
+        slots: [
+          { part: 'mainclause', label: 'start', opts: ADVNP_TWO.map(([s]) => o(s)) },
+          { part: 'adjective', opts: ADVNP_TWO.map(([s, a]) => o(a, { need: [s] })) },
+          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma separates the two adjectives – you could say ‘and’ between them.' }), o('.', bad('The sentence isn’t finished – put a comma between the two adjectives.'))] },
+          { part: 'adjective', label: 'compound adjective', opts: ADVNP_TWO.map(([s, , c]) => o(c, { need: [s] })) },
+          { part: 'noun', opts: ADVNP_TWO.map(([s, , , n]) => o(n, { need: [s] })) },
+          stop('Two carefully chosen adjectives, separated by a comma.'),
+        ],
+      },
+    ],
+    changes: [
+      change('The ______ children always say please and thank you.', 'Choose the most appropriate compound adjective.', [
+        ['determiner', 'The'],
+        ['adjective', 'well-mannered', [['wide-eyed', '‘wide-eyed’ means amazed or surprised. Which word describes children who say please and thank you?'], ['bad-tempered', '‘bad-tempered’ children would be grumpy, not polite!']]],
+        ['noun', 'children'], ['verb', 'always say please and thank you'], ['punct', '.'],
+      ]),
+      change('The bad tempered child stamped her feet.', 'Add the missing hyphen to make a compound adjective.', [
+        ['determiner', 'The'],
+        ['adjective', 'bad-tempered', [['bad tempered', 'Join the two words with a hyphen so they work as one adjective: bad-tempered.']]],
+        ['noun', 'child'], ['verb', 'stamped'], ['object', 'her feet'], ['punct', '.'],
+      ]),
+      change('The film starred actors.', 'Expand the noun phrase ‘actors’ with a determiner and a compound adjective.', [
+        ['nounphrase', 'The film'], ['verb', 'starred'], ['determiner', 'many'],
+        ['adjective', 'world-famous', [['world famous', 'Use a hyphen to join the two words: world-famous.']]],
+        ['noun', 'actors'], ['punct', '.'],
+      ]),
+    ],
+  };
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -3403,6 +3515,12 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    compoundadj: {
+      title: '🔍 Compound adjectives', intro: 'Words joined with hyphens to make one powerful adjective. Tap one to see it in an expanded noun phrase.',
+      types: Object.fromEntries(COMPOUND_ORDER.map((k) => [k, Object.assign({}, COMPOUND_ADJ[k], { words: Object.keys(COMPOUND_ADJ[k].words) })])),
+      order: COMPOUND_ORDER, example: (w) => (COMPOUND_ALL[w] || [])[0] || '', highlight: (w) => (COMPOUND_ALL[w] || [])[1] || w,
+      patternId: () => 'compound', what: () => 'a compound adjective', buildWith: () => 'a compound adjective',
+    },
     prepscene: {
       title: '🐈 Where is the cat?', intro: 'Tap a preposition and watch the cat move!', scene: true, build: 'prep',
       // pos: [left %, bottom %, scale, layer]  layer 1 = behind the furniture, 2 = inside the basket, 3 = normal, 4 = in front of everything, 5 = among the cushions
@@ -3674,6 +3792,10 @@
   LINK6.teach = LINK6.teach.concat([
     'Use the <strong>adverbials for cohesion</strong> word mat to choose from eight types: <strong>time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition</strong>. Pick the one that matches how the ideas are linked.',
   ]);
+
+  // advanced expanded noun phrases in Years 5 and 6
+  Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));
+  Y6.push(Object.assign({}, ADVNP_UNIT, { codes: '6Wv.04' }));
 
   // simple, compound and complex sentences are taught in Years 4 and 5 too
   const EFFECT6 = Y6.find((u) => u.id === 'effect');

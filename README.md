@@ -231,6 +231,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 
   Year 4 adds **stage direction** to the key, and has Change it.
 * **Year 5 skills** (from the Stage 5 writing objectives, leaving out the ones the school highlighted):
+  * advanced expanded noun phrases (5Wv.03), shared by Years 5 and 6. It has a **compound adjectives** word bank (personality, appearance, colour and light, time/age/fame) where each word shows its whole expanded noun phrase. Build it patterns cover a compound adjective (a missing hyphen is explained), detail after the noun, and two adjectives with a comma. There are three Change it tasks.
   * apostrophes for contraction and possession, including *its/it's* (5Wg.02). Contractions always show the full form: under the tile (*= I have*) and as an **In full** line under the sentence, with the missing letters highlighted (*I **ha**ve finished my homework*). This also works for contractions typed in Write your own, such as *can't = can**no**t*.
   * direct speech with a simpler reported speech section (5Wg.03 · 5Rg.01)
   * modal verbs and how likely something is, including *should have*, not *should of* (5Wg.05). A **modal verb gauge** shows their strength from weakest to strongest (*might, may, could, can, should, would, will, must, have to*). Tap a word for its meaning and an example; the needle also moves to the modal verb chosen in Build it or Change it.
@@ -245,6 +246,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * There is also a linked recount (First… After that… Finally…) and five Change it tasks.
 * Year 5 adds **contraction** and **modal verb** to the key. Year 5 also has Change it.
 * **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
+  * advanced expanded noun phrases (6Wv.04), shared by Years 5 and 6. It has a **compound adjectives** word bank (personality, appearance, colour and light, time/age/fame) where each word shows its whole expanded noun phrase. Build it patterns cover a compound adjective (a missing hyphen is explained), detail after the noun, and two adjectives with a comma. There are three Change it tasks.
   * parenthesis with commas, dashes and brackets (6Wg.01)
   * relative clauses (6Wg.07), including *whom*, with an interactive **relative pronouns** poster: who, whose, whom, that, which, when and where. Tap a card for a model sentence with the relative clause highlighted.
   * direct speech, including split speech, and reported speech (6Wg.02). This unit, and Year 5's speech unit, also include **SEAT – characterising speech**:
