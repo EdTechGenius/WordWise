@@ -2672,9 +2672,9 @@
         <p style="margin-top:0">Each part of a sentence keeps the same colour, shape and label in every year group, so colour is never the only clue. Tap any part to find out what it means.</p>
         ${sbKeyHtml()}
       </section>`;
-    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Year 2 is ready to use now!`); });
+    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Years 2 to 6 are ready to use now!`); });
     wireKey(app);
-    if (soon) toast(`${soon.name} is coming soon. Year 2 is ready to use now!`);
+    if (soon) toast(`${soon.name} is coming soon. Years 2 to 6 are ready to use now!`);
   }
 
   function renderBuilderYear(year) {
@@ -3021,27 +3021,36 @@
     if (T.grid) {
       examples = `<table class="pt-grid"><thead><tr><th></th><th scope="col">Single noun</th><th scope="col">Plural noun</th></tr></thead><tbody>${T.grid.map((row, r) => `<tr><th scope="row">${r ? 'Noun is far away' : 'Noun is close'}</th>${row.map((w) => `<td class="${w === word ? 'on' : ''}"><span class="pt-emoji ${r ? 'far' : ''}" aria-hidden="true">${T.emoji[w]}</span> ${bold(T.words[w].replace(new RegExp(`\\b${w}\\b`), `**${w}**`))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     }
-    let info = '<p class="mat-info-empty">Tap a pronoun to see it in a sentence.</p>';
+    const noun = M.noun || 'pronoun';
+    const buildLabel = T.buildLabel || `${T.name.toLowerCase()} ${noun}s`;
+    let info = `<p class="mat-info-empty">${esc(M.tapText || 'Tap a pronoun to see it in a sentence.')}</p>`;
     const pi = T.build ? unit.patterns.findIndex((q) => q.id === T.build) : -1;
+    if (!Object.keys(T.words).length) {
+      words = '';
+      info = `<div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-mat-say>🔊 Hear the examples</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build ${esc(buildLabel)}</button>` : ''}
+        </div>`;
+    }
     if (word) {
       const ex = T.words[word];
       const m = new RegExp(`\\b${reEsc(word)}\\b`, word === 'I' ? '' : 'i').exec(ex);
       const html = m ? esc(ex.slice(0, m.index)) + `<mark style="--mc:${T.colour};--ms:${T.soft}">${esc(m[0])}</mark>` + esc(ex.slice(m.index + m[0].length)) : esc(ex);
       info = `
-        <p class="mat-info-type" style="--mc:${T.colour}"><strong>${esc(word)}</strong> – ${/^[aeiou]/i.test(T.name) ? 'an' : 'a'} ${esc(T.name.toLowerCase())} pronoun</p>
+        <p class="mat-info-type" style="--mc:${T.colour}"><strong>${esc(word)}</strong> – ${esc(T.wordKind || `${/^[aeiou]/i.test(T.name) ? 'an' : 'a'} ${T.name.toLowerCase()} ${noun}`)}</p>
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-mat-say>🔊 Hear it</button>
-          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with ${esc(T.name.toLowerCase())} pronouns</button>` : ''}
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build ${T.buildLabel ? '' : 'with '}${esc(buildLabel)}</button>` : ''}
         </div>`;
     }
     el.innerHTML = `
       <div class="pt-tabs">
-        <div class="pt-tabgroup"><span class="pt-tabgroup-label">⭐ Year 5 focus</span>${M.tabs.filter((t) => t.focus).map(tab).join('')}</div>
-        <div class="pt-tabgroup"><span class="pt-tabgroup-label">🔎 Explore more</span>${M.tabs.filter((t) => !t.focus).map(tab).join('')}</div>
+        ${M.tabs.some((t) => t.focus) ? `<div class="pt-tabgroup"><span class="pt-tabgroup-label">⭐ ${esc(M.focusLabel || 'Year 5 focus')}</span>${M.tabs.filter((t) => t.focus).map(tab).join('')}</div>
+        <div class="pt-tabgroup"><span class="pt-tabgroup-label">🔎 Explore more</span>${M.tabs.filter((t) => !t.focus).map(tab).join('')}</div>` : `<div class="pt-tabgroup">${M.tabs.map(tab).join('')}</div>`}
       </div>
       <div class="pt-panel" style="--mc:${T.colour};--ms:${T.soft}">
-        <h3 class="pt-title">${esc(T.name)} pronouns</h3>
+        <h3 class="pt-title">${esc(T.title || `${T.name} ${noun}s`)}</h3>
         <p class="pt-rule">${esc(T.rule)}</p>
         ${words}
         ${examples}
@@ -3050,10 +3059,275 @@
       </div>`;
     $$('[data-pt-tab]', el).forEach((b) => { b.onclick = () => drawTabs(year, unit, key, `${b.dataset.ptTab}|`); });
     $$('[data-pt-word]', el).forEach((b) => { b.onclick = () => { drawTabs(year, unit, key, `${T.key}|${b.dataset.ptWord}`); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
-    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(T.words[word]);
+    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(word ? T.words[word] : (T.examples || []).flat().join(' ').replace(/\*\*/g, '').replace(/→/g, ''));
     const go = $('[data-mat-build]', el);
     if (go) go.onclick = () => {
       sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
+  // the verb tenses grid (rows: simple, continuous, perfect; challenge row hidden until asked for)
+  function drawTenseGrid(year, unit, key, state) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    let [cell, ch] = String(state || '|0').split('|');
+    let [r, c] = (cell || '').split(',').map(Number);
+    const challenge = ch === '1';
+    const rows = M.tenseGrid.filter((row) => challenge || !row[4]);
+    if (!(rows[r] && rows[r][5][c])) { r = -1; c = -1; }
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = `${r >= 0 ? `${r},${c}` : ''}|${challenge ? 1 : 0}`;
+    const markIn = (text, v, row) => {
+      const at = text.indexOf(v);
+      return at < 0 ? esc(text) : esc(text.slice(0, at)) + `<mark style="--mc:${row[2]};--ms:${row[3]}">${esc(v)}</mark>` + esc(text.slice(at + v.length));
+    };
+    let info = '<p class="mat-info-empty">Tap a box to see when we use it.</p>';
+    const pi = M.build ? unit.patterns.findIndex((q) => q.id === M.build) : -1;
+    if (r >= 0) {
+      const row = rows[r];
+      const [does, v, more, mv] = row[5][c];
+      info = `
+        <p class="mat-info-type" style="--mc:${row[2]}"><strong>${esc(M.cols[c])} ${esc(row[1].toLowerCase())}</strong> – ${esc(does.replace(/^Describes/, 'describes'))}</p>
+        <p class="mat-info-ex">${markIn(`I ${v} tennis.`, v, row)}</p>
+        <p class="mat-info-ex">${markIn(more, mv, row)}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-mat-say>🔊 Hear it</button>
+          ${pi >= 0 && !row[4] ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with verb forms</button>` : ''}
+        </div>`;
+    }
+    el.innerHTML = `
+      <div class="tg" role="group" aria-label="Verb tenses">
+        <div class="tg-corner"></div>${M.cols.map((col) => `<div class="tg-colhead">${esc(col)}</div>`).join('')}
+        ${rows.map((row, ri) => `
+          <div class="tg-rowhead" style="--mc:${row[2]}">${esc(row[1])}${row[4] ? '<span class="tg-star">⭐ challenge</span>' : ''}</div>
+          ${row[5].map(([does, v], ci) => `<button class="tg-cell ${ri === r && ci === c ? 'on' : ''}" data-tg="${ri},${ci}" aria-pressed="${ri === r && ci === c}" style="--mc:${row[2]};--ms:${row[3]}">
+            <span class="tg-col">${esc(M.cols[ci])}</span>
+            <span class="tg-does">${esc(does)}</span>
+            <span class="tg-eg">I ${esc(v)} tennis.</span>
+          </button>`).join('')}`).join('')}
+      </div>
+      <div class="sb-actions" style="justify-content:center;margin-top:10px">
+        <button class="btn small" data-tg-challenge aria-pressed="${challenge}">${challenge ? '🙈 Hide the challenge row' : '⭐ Challenge: show perfect continuous'}</button>
+      </div>
+      ${M.note ? `<p class="pt-note">💡 ${esc(M.note)}</p>` : ''}
+      <div class="mat-info" aria-live="polite">${info}</div>`;
+    $$('[data-tg]', el).forEach((b) => { b.onclick = () => { drawTenseGrid(year, unit, key, `${b.dataset.tg}|${challenge ? 1 : 0}`); const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 120) i.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
+    $('[data-tg-challenge]', el).onclick = () => drawTenseGrid(year, unit, key, `${r >= 0 ? `${r},${c}` : ''}|${challenge ? 0 : 1}`);
+    const say = $('[data-mat-say]', el);
+    if (say) say.onclick = () => { const row = rows[r]; speak(`I ${row[5][c][1]} tennis. ${row[5][c][2]}`); };
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
+  // ---------------------------------------------------------- the moving-cat prepositions scene
+  const CAT_SVG = `<svg viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+    <path d="M22 64 C6 58 2 34 14 20" fill="none" stroke="#7A3E00" stroke-width="9" stroke-linecap="round"/>
+    <path d="M22 64 C6 58 2 34 14 20" fill="none" stroke="#F08C00" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="74" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <rect x="70" y="74" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <ellipse cx="55" cy="66" rx="36" ry="22" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <path d="M44 48 l4 16 M56 46 l2 18 M68 48 l-1 16" stroke="#C25E00" stroke-width="4" stroke-linecap="round"/>
+    <rect x="42" y="76" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <rect x="80" y="74" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <path d="M78 30 L80 8 L94 24 Z M100 24 L112 8 L112 32 Z" fill="#F08C00" stroke="#7A3E00" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="96" cy="40" r="21" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <circle cx="90" cy="36" r="3.5" fill="#1B1B1B"/><circle cx="104" cy="36" r="3.5" fill="#1B1B1B"/>
+    <path d="M95 44 l3 3 l3 -3 Z" fill="#E64980"/>
+    <path d="M90 48 q4 5 8 0 q4 5 8 0" fill="none" stroke="#7A3E00" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+  // 1000 × 437.5 units = a 16:7 room. Floor at y 402.5.
+  const ROOM_SVG = `<svg class="pp-room" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <rect x="0" y="402.5" width="1000" height="35" fill="#E9D8C4"/>
+    <line x1="0" y1="402.5" x2="1000" y2="402.5" stroke="#B08968" stroke-width="3"/>
+    <rect x="380" y="98" width="240" height="12" rx="3" fill="#B08968" stroke="#7F5539" stroke-width="3"/>
+    <path d="M405 110 v18 h18 M597 110 v18 h-18" fill="none" stroke="#7F5539" stroke-width="5"/>
+    <path d="M60 340 h160 l-14 62 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="140" cy="340" rx="80" ry="12" fill="#C98B2C" stroke="#8C5A1A" stroke-width="4"/>
+    <path d="M800 340 h80 l-10 62 h-60 Z" fill="#D9480F" stroke="#842B09" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M840 340 C820 300 790 280 800 240 C830 260 840 300 840 340 C840 300 850 250 880 230 C890 270 860 300 840 340" fill="#40C057" stroke="#2B8A3E" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="352" y="323" width="18" height="80" rx="4" fill="#7F5539"/><rect x="650" y="323" width="18" height="80" rx="4" fill="#7F5539"/>
+    <rect x="360" y="166" width="300" height="104" rx="22" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
+    <rect x="340" y="258" width="340" height="68" rx="16" fill="#74C0FC" stroke="#1864AB" stroke-width="5"/>
+    <line x1="510" y1="262" x2="510" y2="322" stroke="#1864AB" stroke-width="4"/>
+    <rect x="330" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
+    <rect x="644" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
+  </svg>`;
+  const BASKET_FRONT_SVG = `<svg class="pp-front" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <path d="M64 352 h152 l-10 50 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M80 368 h120 M86 386 h108" stroke="#C98B2C" stroke-width="4"/>
+  </svg>`;
+
+  // smooth movement along a curved path (positions are [left %, bottom %, scale, layer])
+  function animateCat(cat, scene, from, to, how, flip) {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = scene.clientWidth, H = scene.clientHeight;
+    const pt = (p) => ({ x: (p[0] / 100) * W, y: -(p[1] / 100) * H });
+    const a = pt(from), b = pt(to);
+    const sx = flip ? -1 : 1;
+    const rest = `translate(0px, 0px) rotate(0deg) scale(${to[2] * sx}, ${to[2]})`;
+    cat.style.left = to[0] + '%'; cat.style.bottom = to[1] + '%'; cat.style.transform = rest;
+    const dist = Math.hypot(b.x - a.x, b.y - a.y);
+    if (reduce || !cat.animate || dist < 2) return Promise.resolve();
+    const run = how.run || (how.arc == null && from[1] < 12 && to[1] < 12);
+    const peak = run ? null : (how.arc != null ? how.arc : Math.max(from[1], to[1]) + 10 + dist / W * 25);
+    // a quadratic curve whose highest point is at 'peak'
+    const c = run ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : { x: (a.x + b.x) / 2, y: 2 * -(peak / 100) * H - (a.y + b.y) / 2 };
+    const ease = (t) => (run ? (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) : 0.5 - Math.cos(Math.PI * t) / 2);
+    const frames = [];
+    const N = 36;
+    for (let i = 0; i <= N; i++) {
+      const e = ease(i / N), u = 1 - e;
+      const x = u * u * a.x + 2 * u * e * c.x + e * e * b.x;
+      const y = u * u * a.y + 2 * u * e * c.y + e * e * b.y;
+      const dx = 2 * u * (c.x - a.x) + 2 * e * (b.x - c.x), dy = 2 * u * (c.y - a.y) + 2 * e * (b.y - c.y);
+      let rot = run ? 0 : (Math.atan2(dy, Math.abs(dx) + 1) * 180 / Math.PI) * 0.45;
+      rot = Math.max(-28, Math.min(28, rot)) * (flip ? -1 : 1);
+      const s = from[2] + (to[2] - from[2]) * e;
+      frames.push({ transform: `translate(${x - b.x}px, ${y - b.y}px) rotate(${rot}deg) scale(${s * sx}, ${s})` });
+    }
+    frames[N].transform = rest;
+    cat.classList.toggle('walking', run);
+    const duration = Math.max(650, Math.min(1800, (run ? 520 : 420) + dist * (run ? 1.9 : 1.3)));
+    const anim = cat.animate(frames, { duration, easing: 'linear' });
+    return anim.finished.then(() => cat.classList.remove('walking'), () => cat.classList.remove('walking'));
+  }
+
+  function drawPrepScene(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const all = M.groups.flatMap(([, list]) => list);
+    if (!all.some(([w]) => w === word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const quiz = !!sb.ppQuiz;
+    const hidden = quiz && word && !sb.ppRevealed;
+    const sentence = word ? all.find(([w]) => w === word)[1] : '';
+    const pi = unit.patterns.findIndex((q) => q.id === M.build);
+    let html = esc(sentence);
+    if (word) {
+      const at = sentence.indexOf(` ${word} `) + 1;
+      html = esc(sentence.slice(0, at)) + `<mark style="--mc:#0B7285;--ms:#E3FAFC">${esc(word)}</mark>` + esc(sentence.slice(at + word.length));
+    }
+    const going = word && M.groups[1][1].some(([w]) => w === word);
+    el.innerHTML = `
+      <div class="pp-scene" role="img" aria-label="${esc(hidden || !sentence ? 'A cat in a room with a sofa, a basket, a plant and a shelf.' : sentence)}">
+        ${ROOM_SVG}
+        <div class="pp-cat" title="Drag me!">${CAT_SVG}</div>
+        <div class="pp-guess" aria-hidden="true"></div>
+        ${BASKET_FRONT_SVG}
+      </div>
+      <div class="sb-actions pp-tools">
+        <span class="pp-hint">✋ Drag the cat, or tap a preposition.</span>
+        <button class="btn small" data-pp-quiz aria-pressed="${quiz}">${quiz ? '👀 Quiz mode: on' : '🙈 Quiz the class'}</button>
+      </div>
+      ${M.groups.map(([label, list]) => `<p class="pp-group-label">${esc(label)}</p>
+        <div class="mat-words pp-words">${list.map(([w]) => `<button class="mat-word pp-word ${w === word && !hidden ? 'on' : ''}" data-pp="${esc(w)}" aria-pressed="${w === word && !hidden}">${esc(w)}</button>`).join('')}</div>`).join('')}
+      <div class="mat-info" aria-live="polite">${!word ? '<p class="mat-info-empty">Drag the cat or tap a preposition.</p>' : hidden ? `
+        <p class="mat-info-ex">🤔 Where is the cat? Ask the class!</p>
+        <div class="sb-actions" style="justify-content:center"><button class="btn small primary" data-pp-reveal>👀 Reveal</button></div>` : `
+        <p class="mat-info-type" style="--mc:#0B7285"><strong>${esc(word)}</strong> – a preposition: it tells us ${going ? 'where the cat is going' : 'where the cat is'}.</p>
+        <p class="mat-info-ex">${html}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-pp-again>🔁 Watch again</button>
+          <button class="btn small" data-mat-say>🔊 Hear it</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with prepositions</button>` : ''}
+        </div>`}</div>`;
+    const scene = $('.pp-scene', el);
+    const cat = $('.pp-cat', el);
+    const front = $('.pp-front', el);
+    const guess = $('.pp-guess', el);
+    const layer = (p) => { cat.style.zIndex = String(p[3]); front.style.zIndex = p[3] === 2 ? '3' : '0'; };
+    const last = sb.catAt || M.places.start;
+    const lastFlip = !!sb.catFlip;
+
+    // move the cat to the chosen place
+    const go = async () => {
+      if (!word) { animateCat(cat, scene, last, last, {}, lastFlip); layer(last); return; }
+      const target = M.places[word];
+      const how = M.moves[word] || {};
+      let from = last, flip = lastFlip;
+      sb.catAt = target;
+      const turn = (x0, x1) => (x1 < x0 - 0.5 ? true : x1 > x0 + 0.5 ? false : flip);
+      cat.style.zIndex = '4';
+      if (how.from && (Math.abs(how.from[0] - from[0]) > 0.5 || Math.abs(how.from[1] - from[1]) > 0.5)) {
+        flip = turn(from[0], how.from[0]);
+        await animateCat(cat, scene, from, how.from, {}, flip);
+        from = how.from;
+      }
+      flip = turn(from[0], target[0]);
+      sb.catFlip = flip;
+      const behindOrIn = target[3] === 1 || target[3] === 2;
+      const p = animateCat(cat, scene, from, target, how, flip);
+      if (behindOrIn) setTimeout(() => layer(target), 450); else layer([0, 0, 0, Math.max(3, target[3])]);
+      await p;
+      layer(target);
+    };
+    go();
+
+    // drag the cat yourself
+    const spots = M.groups[0][1].map(([w]) => w);
+    const nearest = (l, bt) => spots.reduce((best, w) => {
+      const p = M.places[w];
+      const d = Math.hypot((p[0] - l) * 1, (p[1] - bt) * 0.75);
+      return !best || d < best[1] ? [w, d] : best;
+    }, null)[0];
+    let drag = null;
+    cat.onpointerdown = (e) => {
+      e.preventDefault();
+      // pick the cat up exactly where it is on screen, even in mid-jump
+      const r = scene.getBoundingClientRect(), c = cat.getBoundingClientRect();
+      cat.getAnimations().forEach((an) => an.cancel());
+      cat.classList.remove('walking');
+      const l0 = ((c.left + c.width / 2 - r.left) / r.width) * 100 - 5, b0 = ((r.bottom - c.bottom) / r.height) * 100;
+      cat.style.left = l0 + '%'; cat.style.bottom = b0 + '%';
+      cat.style.transform = `scale(${lastFlip ? -1.08 : 1.08}, 1.08)`;
+      drag = { id: e.pointerId, dx: e.clientX - (c.left + c.width / 2), dy: e.clientY - c.bottom, moved: false, r };
+      cat.setPointerCapture(e.pointerId);
+      cat.classList.add('dragging');
+      cat.style.zIndex = '5';
+    };
+    cat.onpointermove = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { r } = drag;
+      const l = Math.max(0, Math.min(90, ((e.clientX - drag.dx - r.left) / r.width) * 100 - 5));
+      const bt = Math.max(0, Math.min(80, ((r.bottom - (e.clientY - drag.dy)) / r.height) * 100));
+      drag.moved = drag.moved || Math.abs(l - parseFloat(cat.style.left)) > 0.5 || Math.abs(bt - parseFloat(cat.style.bottom)) > 0.5;
+      drag.pos = [l, bt, 1, 5];
+      cat.style.left = l + '%'; cat.style.bottom = bt + '%';
+      cat.style.transform = `scale(${lastFlip ? -1.08 : 1.08}, 1.08)`;
+      const w = nearest(l, bt);
+      guess.textContent = quiz ? '?' : w;
+      guess.style.left = (l + 5) + '%'; guess.style.bottom = (bt + 22) + '%';
+      guess.classList.add('on');
+    };
+    const drop = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      cat.classList.remove('dragging'); guess.classList.remove('on');
+      const d = drag; drag = null;
+      if (!d.moved || !d.pos) { cat.style.transform = `scale(${lastFlip ? -1 : 1}, 1)`; return; }
+      sb.catAt = [d.pos[0], d.pos[1], 1, 4];
+      sb.ppRevealed = false;
+      drawPrepScene(year, unit, key, nearest(d.pos[0], d.pos[1]));
+    };
+    cat.onpointerup = drop;
+    cat.onpointercancel = drop;
+
+    $$('[data-pp]', el).forEach((b) => { b.onclick = () => { sb.ppRevealed = false; drawPrepScene(year, unit, key, b.dataset.pp); }; });
+    $('[data-pp-quiz]', el).onclick = () => { sb.ppQuiz = !quiz; sb.ppRevealed = false; sb.catAt = sb.catAt || M.places.start; drawPrepScene(year, unit, key, word); };
+    const reveal = $('[data-pp-reveal]', el);
+    if (reveal) reveal.onclick = () => { sb.ppRevealed = true; drawPrepScene(year, unit, key, word); };
+    const again = $('[data-pp-again]', el);
+    if (again) again.onclick = () => { sb.catAt = M.places.start; sb.catFlip = false; drawPrepScene(year, unit, key, word); };
+    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(sentence);
+    const build = $('[data-mat-build]', el);
+    if (build) build.onclick = () => {
+      sb.pattern = +build.dataset.matBuild; sb.chosen = []; sb.feedback = null;
       if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
       setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
     };
@@ -3063,6 +3337,8 @@
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
+    if (M.scene) return drawPrepScene(year, unit, key, word);
+    if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);
     if (M.poster) return drawPoster(year, unit, key, word);
     if (M.tabs) return drawTabs(year, unit, key, word);
     const C = M.types;
@@ -3082,6 +3358,8 @@
       if (given && ex.includes(given)) {
         const at = ex.indexOf(given);
         html = esc(ex.slice(0, at)) + `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">${esc(given)}</mark>` + esc(ex.slice(at + given.length));
+      } else if (M.markAll) {
+        html = esc(ex).replace(new RegExp(`\\b(${reEsc(esc(word))})\\b`, 'gi'), `<mark style="--mc:${C[k].colour};--ms:${C[k].soft}">$1</mark>`);
       } else if (m) {
         const hit = m[2] || m[4];
         const at = m.index + (m[1] ? m[1].length : 0);
@@ -3103,11 +3381,12 @@
       ${M.cards ? `<div class="mat-cards ${M.cardCols === 5 ? 'five' : ''}">${M.order.map((k) => `<button class="mat-card ${C[k].words[0] === word ? 'on' : ''}" data-mat="${esc(C[k].words[0])}" aria-pressed="${C[k].words[0] === word}" style="--mc:${C[k].colour};--ms:${C[k].soft}"><span class="mc-word">${esc(C[k].label)}</span><span class="mc-does">${esc(C[k].does)}</span></button>`).join('')}</div>` : `<div class="mat-grid ${M.letters ? 'letters' : ''} ${M.gridClass || ''} ${M.order.length === 5 ? 'five' : ''}" style="--n:${M.order.length}">${M.order.map((k) => `
         <div class="mat-box" style="--mc:${C[k].colour};--ms:${C[k].soft}">
           <h3>${esc(C[k].label)}${C[k].name ? `<span class="mat-name">${esc(C[k].name)}</span>` : ''}</h3>
-          <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${M.emoji && M.emoji[w] ? `<span aria-hidden="true">${M.emoji[w]}</span> ` : ''}${esc(w)}</button>`).join('')}</div>
-          ${C[k].eg ? `<p class="mat-box-eg">${esc(C[k].eg).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>` : ''}
+          <div class="mat-words">${C[k].words.map((w) => `<button class="mat-word ${w === word ? 'on' : ''}" data-mat="${esc(w)}" aria-pressed="${w === word}">${M.emoji && M.emoji[w] ? `<span aria-hidden="true">${M.emoji[w]}</span> ` : ''}${esc(w)}${M.from ? `<span class="mat-from">${esc(M.from(w))}</span>` : ''}</button>`).join('')}</div>
+          ${C[k].eg ? `<div class="mat-box-eg">${[].concat(C[k].eg).map((e) => `<p>${esc(e).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')}</div>` : ''}
           ${C[k].use ? `<p class="mat-box-use">${esc(C[k].use)}</p>` : ''}
         </div>`).join('')}
       </div>`}
+      ${M.note && !M.tabs && !M.tenseGrid ? `<p class="pt-note">💡 ${esc(M.note)}</p>` : ''}
       <div class="mat-info" aria-live="polite">${info}</div>
       ${M.steps ? `<details class="seat-steps"${word ? '' : ' open'}><summary>🪜 SEAT step by step</summary><ol>${M.steps.map(([l, name, t]) => `<li><span class="seat-step" style="--mc:${C[l].colour}">${esc(l)}</span><span class="seat-step-name">${esc(name)}</span><span class="seat-line">${t.split('|').map((bit, n, arr) => {
         // |E|text| marks a coloured part
