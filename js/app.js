@@ -2672,9 +2672,9 @@
         <p style="margin-top:0">Each part of a sentence keeps the same colour, shape and label in every year group, so colour is never the only clue. Tap any part to find out what it means.</p>
         ${sbKeyHtml()}
       </section>`;
-    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Year 2 is ready to use now!`); });
+    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Years 2 to 6 are ready to use now!`); });
     wireKey(app);
-    if (soon) toast(`${soon.name} is coming soon. Year 2 is ready to use now!`);
+    if (soon) toast(`${soon.name} is coming soon. Years 2 to 6 are ready to use now!`);
   }
 
   function renderBuilderYear(year) {

@@ -139,7 +139,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * All the content is in `js/peat.js`.
 
 ### 🧩 Sentence Builder
-* Choose a year group: Early Years or Years 1 to 6. **Years 2, 4, 5 and 6 are ready**; the other year groups say "coming soon".
+* Choose a year group: Early Years or Years 1 to 6. **Years 2, 3, 4, 5 and 6 are ready**; the other year groups say "coming soon".
 * **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
   * what it is
   * why it has that shape
@@ -196,6 +196,23 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 
   Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
+* **Year 3 skills** (from the Stage 3 writing objectives, including spelling objectives chosen by the school):
+  * sentence types and end punctuation (3Wg.01 · 3Wg.04)
+  * apostrophes for missing letters, with the full form shown (3Wg.02)
+  * speech marks and speech verbs, with a ⭐ SEAT taster (S + E) and the SEAT poster (3Wg.03 · 3Wv.03)
+  * joining clauses with connectives of time, place and cause, with a word mat (3Wg.05)
+  * present and past tense used consistently (3Wg.06)
+  * irregular past tense verbs, with a card for each verb (3Wg.07)
+  * prepositions of place and time, with a word mat (3Wg.08)
+  * sentence openers of time, place and manner that link sentences, with a word mat (3Wv.04 · 3Ws.03)
+  * synonyms for big, little, good and bad, with a word mat (3Wv.02)
+  * noun phrases for settings and characters (3Wv.05 · 3Wc.03)
+  * sound effects and onomatopoeia, with a word mat (3Wv.06)
+  * homophones: to, two, too and right, write (3Ww.04)
+  * adding -s, -ed and -ing to verbs: just add, drop the e, double the last letter. There is a poster (3Ww.02)
+  * prefixes and suffixes: re-, in-, -ment, -ness, -less (3Ww.03)
+  * putting events in a logical order with time words (3Ws.01)
+  * bulleted and numbered lists (3Ws.04) and a simple playscript (3Wc.04), shared with Year 4
 * **Year 4 skills** (from the Stage 4 writing objectives, leaving out the ones the school highlighted):
   * varying verb forms, including in direct speech (4Wg.07), with an interactive **Verb tenses** grid. It shows past, present and future against simple, continuous and perfect, with perfect continuous behind a ⭐ challenge button. Tap a box for when it's used and two examples
   * the verb *to be* and subject–verb agreement, including *there is / there are* and *we were* (not *we was*) (4Wg.08)
@@ -249,7 +266,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * ellipsis and dashes for effect (6Rg.01), with an interactive **Ellipsis** poster. It shows that someone is hesitating (*I’m not sure… should we?*) or that a thought is trailing off (*If only she had listened…*). There are four sets of examples, plus new “Ellipsis for hesitation” and “Ellipsis to trail off” Build it patterns and a Change it task
   * lists with colons and bullet points (6Ws.04)
 * Year 6 adds new parts to the key: subject, object, relative pronoun, relative clause, parenthesis, spoken words, reporting clause and linking adverbial. Spot it uses harder choices (main clause, subordinate clause, relative clause…).
-* **🔄 Change it (Years 4, 5 and 6):** students rewrite a given sentence, piece by piece. Examples:
+* **🔄 Change it (Years 3, 4, 5 and 6):** students rewrite a given sentence, piece by piece. Examples:
   * active → passive
   * direct → reported speech
   * add parenthesis
