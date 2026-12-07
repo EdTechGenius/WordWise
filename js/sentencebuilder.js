@@ -3403,6 +3403,29 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    prepscene: {
+      title: '🐈 Where is the cat?', intro: 'Tap a preposition and watch the cat move!', scene: true, build: 'prep',
+      // pos: [left %, bottom %, scale, layer]  layer 1 = behind the sofa, 2 = inside the basket, 3 = normal, 4 = in front of everything
+      places: {
+        start: [24, 8, 1, 3],
+        on: [46, 40, 1, 3], under: [46.5, 8.6, 0.8, 3], behind: [44, 48, 1, 1], 'in front of': [45, 2, 1.25, 4],
+        beside: [24, 8, 1, 3], 'next to': [89, 8, 1, 3], between: [69.5, 8, 1, 3], above: [45, 75.5, 1, 3], in: [8, 10, 1, 2],
+        across: [87, 1, 1.15, 4], over: [69.5, 8, 1, 3], into: [8, 10, 1, 2], off: [69.5, 8, 1, 3], towards: [69, 8, 1, 3],
+      },
+      groups: [
+        ['Where is the cat?', [
+          ['on', 'The cat is sleeping on the sofa.'], ['under', 'The cat ran under the sofa.'], ['behind', 'The cat is hiding behind the sofa.'],
+          ['in front of', 'The cat is sitting in front of the sofa.'], ['beside', 'The cat is sitting beside the sofa.'], ['next to', 'The cat is sitting next to the plant.'],
+          ['between', 'The cat is between the sofa and the plant.'], ['above', 'The cat is on the shelf above the sofa.'], ['in', 'The cat is curled up in the basket.'],
+        ]],
+        ['Where is the cat going?', [
+          ['over', 'The cat jumped over the sofa.'], ['across', 'The cat ran across the room.'], ['into', 'The cat jumped into the basket.'],
+          ['off', 'The cat jumped off the sofa.'], ['towards', 'The cat walked towards the plant.'],
+        ]],
+      ],
+      // how the cat gets there: 'from' = jump to this place first, 'arc' = jump through the air, 'run' = run along the floor
+      moves: { across: { from: [0, 1, 1.15, 4], run: true }, over: { from: [24, 8, 1, 3], arc: 72 }, into: { arc: 38 }, off: { from: [46, 40, 1, 3], arc: 52 }, under: { from: [24, 8, 1, 3], run: true }, towards: { from: [24, 8, 1, 3], run: true }, above: { arc: 92 }, on: { arc: 56 } },
+    },
     sentencetypes3: {
       title: '❓ The four sentence types', intro: 'Choose a sentence type to find out what it does and how it ends.', noun: 'sentence', tapText: 'Tap a word above to see it in a sentence.',
       tabs: [
@@ -3913,7 +3936,7 @@
       ],
     },
     {
-      id: 'prepositions3', codes: '3Wg.08', title: 'Prepositions', short: 'Prepositions', icon: '📍', mats: ['prepositions3'],
+      id: 'prepositions3', codes: '3Wg.08', title: 'Prepositions', short: 'Prepositions', icon: '📍', mats: ['prepscene', 'prepositions3'],
       teach: [
         'A <strong>preposition</strong> shows how one thing is linked to another – often <strong>where</strong> or <strong>when</strong>.',
         'Prepositions of <strong>place</strong>: under, over, behind, between, beside, through, across, into, towards, on.',

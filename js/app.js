@@ -3125,10 +3125,125 @@
     };
   }
 
+  // ---------------------------------------------------------- the moving-cat prepositions scene
+  const CAT_SVG = `<svg viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+    <path d="M22 64 C6 58 2 34 14 20" fill="none" stroke="#7A3E00" stroke-width="9" stroke-linecap="round"/>
+    <path d="M22 64 C6 58 2 34 14 20" fill="none" stroke="#F08C00" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="74" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <rect x="70" y="74" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <ellipse cx="55" cy="66" rx="36" ry="22" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <path d="M44 48 l4 16 M56 46 l2 18 M68 48 l-1 16" stroke="#C25E00" stroke-width="4" stroke-linecap="round"/>
+    <rect x="42" y="76" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <rect x="80" y="74" width="10" height="20" rx="5" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <path d="M78 30 L80 8 L94 24 Z M100 24 L112 8 L112 32 Z" fill="#F08C00" stroke="#7A3E00" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="96" cy="40" r="21" fill="#F08C00" stroke="#7A3E00" stroke-width="3"/>
+    <circle cx="90" cy="36" r="3.5" fill="#1B1B1B"/><circle cx="104" cy="36" r="3.5" fill="#1B1B1B"/>
+    <path d="M95 44 l3 3 l3 -3 Z" fill="#E64980"/>
+    <path d="M90 48 q4 5 8 0 q4 5 8 0" fill="none" stroke="#7A3E00" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+  // 1000 × 437.5 units = a 16:7 room. Floor at y 402.5.
+  const ROOM_SVG = `<svg class="pp-room" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <rect x="0" y="402.5" width="1000" height="35" fill="#E9D8C4"/>
+    <line x1="0" y1="402.5" x2="1000" y2="402.5" stroke="#B08968" stroke-width="3"/>
+    <rect x="380" y="98" width="240" height="12" rx="3" fill="#B08968" stroke="#7F5539" stroke-width="3"/>
+    <path d="M405 110 v18 h18 M597 110 v18 h-18" fill="none" stroke="#7F5539" stroke-width="5"/>
+    <path d="M60 340 h160 l-14 62 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="140" cy="340" rx="80" ry="12" fill="#C98B2C" stroke="#8C5A1A" stroke-width="4"/>
+    <path d="M800 340 h80 l-10 62 h-60 Z" fill="#D9480F" stroke="#842B09" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M840 340 C820 300 790 280 800 240 C830 260 840 300 840 340 C840 300 850 250 880 230 C890 270 860 300 840 340" fill="#40C057" stroke="#2B8A3E" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="352" y="323" width="18" height="80" rx="4" fill="#7F5539"/><rect x="650" y="323" width="18" height="80" rx="4" fill="#7F5539"/>
+    <rect x="360" y="166" width="300" height="104" rx="22" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
+    <rect x="340" y="258" width="340" height="68" rx="16" fill="#74C0FC" stroke="#1864AB" stroke-width="5"/>
+    <line x1="510" y1="262" x2="510" y2="322" stroke="#1864AB" stroke-width="4"/>
+    <rect x="330" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
+    <rect x="644" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
+  </svg>`;
+  const BASKET_FRONT_SVG = `<svg class="pp-front" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <path d="M64 352 h152 l-10 50 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M80 368 h120 M86 386 h108" stroke="#C98B2C" stroke-width="4"/>
+  </svg>`;
+
+  function drawPrepScene(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const all = M.groups.flatMap(([, list]) => list);
+    if (!all.some(([w]) => w === word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const sentence = word ? all.find(([w]) => w === word)[1] : '';
+    const pi = unit.patterns.findIndex((q) => q.id === M.build);
+    let html = esc(sentence);
+    if (word) {
+      const at = sentence.indexOf(` ${word} `) + 1;
+      html = esc(sentence.slice(0, at)) + `<mark style="--mc:#0B7285;--ms:#E3FAFC">${esc(word)}</mark>` + esc(sentence.slice(at + word.length));
+    }
+    el.innerHTML = `
+      <div class="pp-scene" role="img" aria-label="${esc(sentence || 'A cat in a room with a sofa, a basket, a plant and a shelf.')}">
+        ${ROOM_SVG}
+        <div class="pp-cat">${CAT_SVG}</div>
+        ${BASKET_FRONT_SVG}
+      </div>
+      ${M.groups.map(([label, list]) => `<p class="pp-group-label">${esc(label)}</p>
+        <div class="mat-words pp-words">${list.map(([w]) => `<button class="mat-word pp-word ${w === word ? 'on' : ''}" data-pp="${esc(w)}" aria-pressed="${w === word}">${esc(w)}</button>`).join('')}</div>`).join('')}
+      <div class="mat-info" aria-live="polite">${word ? `
+        <p class="mat-info-type" style="--mc:#0B7285"><strong>${esc(word)}</strong> – a preposition: it tells us ${M.groups[1][1].some(([w]) => w === word) ? 'where the cat is going' : 'where the cat is'}.</p>
+        <p class="mat-info-ex">${html}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-pp-again>🔁 Watch again</button>
+          <button class="btn small" data-mat-say>🔊 Hear it</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with prepositions</button>` : ''}
+        </div>` : '<p class="mat-info-empty">Tap a preposition to move the cat.</p>'}</div>`;
+    const cat = $('.pp-cat', el);
+    const front = $('.pp-front', el);
+    const place = (p, flip) => {
+      cat.style.left = p[0] + '%'; cat.style.bottom = p[1] + '%';
+      cat.style.transform = `scale(${p[2] * (flip ? -1 : 1)}, ${p[2]})`;
+      cat.style.zIndex = String(p[3]);
+      front.style.zIndex = p[3] === 2 ? '3' : '0';
+    };
+    const frame = (p, flip) => ({ left: p[0] + '%', bottom: p[1] + '%', transform: `scale(${p[2] * (flip ? -1 : 1)}, ${p[2]})` });
+    const last = sb.catAt || M.places.start;
+    const lastFlip = !!sb.catFlip;
+    const move = (from) => {
+      if (!word) { place(last, lastFlip); return; }
+      const target = M.places[word];
+      const how = M.moves[word] || {};
+      const start = how.from || from;
+      const flip = target[0] < start[0] - 0.5 ? true : target[0] > start[0] + 0.5 ? false : lastFlip;
+      sb.catAt = target; sb.catFlip = flip;
+      place(target, flip);
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !cat.animate) return;
+      const frames = [];
+      if (how.from && (how.from[0] !== from[0] || how.from[1] !== from[1])) frames.push(frame(from, lastFlip));
+      frames.push(frame(start, flip));
+      const mid = [(start[0] + target[0]) / 2, how.arc || Math.max(start[1], target[1]) + (how.run ? 0 : 14), (start[2] + target[2]) / 2];
+      frames.push(frame(mid, flip));
+      frames.push(frame(target, flip));
+      cat.classList.add('walking');
+      cat.style.zIndex = String(Math.max(target[3], start[3], 3));
+      if (target[3] === 1 || target[3] === 2) setTimeout(() => { cat.style.zIndex = String(target[3]); }, 900);
+      const a = cat.animate(frames, { duration: how.run ? 1600 : 1300, easing: 'ease-in-out' });
+      a.onfinish = () => cat.classList.remove('walking');
+    };
+    move(last);
+    $$('[data-pp]', el).forEach((b) => { b.onclick = () => drawPrepScene(year, unit, key, b.dataset.pp); });
+    const again = $('[data-pp-again]', el);
+    if (again) again.onclick = () => { sb.catAt = M.places.start; sb.catFlip = false; drawPrepScene(year, unit, key, word); };
+    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(sentence);
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
+    if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);
     if (M.poster) return drawPoster(year, unit, key, word);
     if (M.tabs) return drawTabs(year, unit, key, word);

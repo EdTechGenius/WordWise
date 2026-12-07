@@ -1260,3 +1260,19 @@ button.sb-tile:active { transform: translateY(1px); }
 .mat-word .mat-from { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); font-style: italic; }
 .mat-word.on .mat-from { color: #fff; }
 .mat-grid.opinions .mat-word { border-radius: 14px; padding: 4px 12px; line-height: 1.25; }
+
+/* moving-cat prepositions scene */
+.pp-scene { position: relative; width: 100%; aspect-ratio: 16 / 7; border-radius: 16px; overflow: hidden; background: linear-gradient(#FFF9DB, #FFF3BF); border: 3px solid #E9D8C4; }
+.pp-room, .pp-front { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pp-room { z-index: 2; pointer-events: none; }
+.pp-front { z-index: 0; pointer-events: none; }
+.pp-cat { position: absolute; width: 10%; aspect-ratio: 6 / 5; transform-origin: 50% 100%; z-index: 3; left: 24%; bottom: 8%; }
+.pp-cat svg { width: 100%; height: 100%; display: block; }
+.pp-cat.walking svg { animation: pp-trot .22s ease-in-out infinite alternate; }
+@keyframes pp-trot { from { transform: translateY(0); } to { transform: translateY(-6%); } }
+.pp-group-label { margin: 12px 0 6px; font-weight: 800; text-align: center; color: #0B7285; }
+.pp-words { justify-content: center; }
+.pp-word { border-color: #0B7285; font-size: 17px; min-height: 44px; padding: 4px 16px; }
+@media (prefers-reduced-motion: reduce) { .pp-cat.walking svg { animation: none; } }
+.pp-words { --mc: #0B7285; --ms: #E3FAFC; }
+.pp-scene { max-width: 860px; margin: 0 auto; }
