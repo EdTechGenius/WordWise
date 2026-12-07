@@ -1248,3 +1248,15 @@ button.sb-tile:active { transform: translateY(1px); }
 .mat-box-eg p { margin: 0; }
 .mat-grid.quant .mat-box-eg strong { text-decoration: none; }
 @media (max-width: 800px) { .mat-grid.quant { grid-template-columns: 1fr; } }
+
+/* expressing opinions poster */
+.mat-grid.opinions { grid-template-columns: 1fr 1fr; }
+.mat-grid.opinions .mat-box { border-left: 0; border: 3px solid var(--mc); border-radius: 18px; }
+.mat-grid.opinions .mat-box h3 { font-size: 18px; color: var(--mc); text-align: center; }
+.mat-grid.opinions .mat-words { justify-content: center; }
+.mat-grid.opinions .mat-word { font-size: 16px; min-height: 40px; }
+@media (max-width: 700px) { .mat-grid.opinions { grid-template-columns: 1fr; } }
+
+.mat-word .mat-from { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); font-style: italic; }
+.mat-word.on .mat-from { color: #fff; }
+.mat-grid.opinions .mat-word { border-radius: 14px; padding: 4px 12px; line-height: 1.25; }

@@ -1148,6 +1148,55 @@
     ],
   };
 
+  // ------------------------------------------------------------------ Year 4: expressing opinions poster, turned into past-tense narration
+  // past-tense phrase → [the poster's present-tense phrase, the words to highlight, a story sentence]
+  const OPINION_PAST = {
+    opinion: {
+      'in her opinion': ['In my opinion…', 'In Goldilocks’s opinion', 'In Goldilocks’s opinion, the little chair was just right.'],
+      'felt that': ['I feel that…', 'felt that', 'Goldilocks felt that the cottage was cosy.'],
+      'said that': ['I would say that…', 'said that', 'Baby Bear said that his porridge was the best.'],
+      'it seemed to him that': ['It seems to me that…', 'It seemed to the wolf that', 'It seemed to the wolf that the straw house would be easy to blow down.'],
+      'was of the opinion that': ['I am of the opinion that…', 'was of the opinion that', 'The third little pig was of the opinion that bricks were best.'],
+      personally: ['Speaking personally…', 'Personally', 'Personally, Cinderella thought that the ball was magical.'],
+      'as she saw it': ['As I see it…', 'As Red Riding Hood saw it', 'As Red Riding Hood saw it, the forest path was the quickest way.'],
+      'in his view': ['In my view…', 'In the giant’s view', 'In the giant’s view, Jack was nothing but a thief.'],
+      'thought that': ['I think that…', 'thought that', 'The first little pig thought that the straw house was perfect.'],
+    },
+    reasons: {
+      'told them … because': ['I tell you all this because…', 'told', 'The wolf told Red Riding Hood about the flowers because he wanted to trick her.'],
+      'based his opinion on': ['I base my argument on…', 'based his opinion on', 'The third little pig based his opinion on what had happened to his brothers.'],
+      'was already thinking that … because': ['I’m already thinking that because…', 'was already thinking that', 'Red Riding Hood was already thinking that something was wrong because Grandma’s ears were so big.'],
+    },
+    doubt: {
+      'was not sure if': ['I’m not sure if…', 'was not sure if', 'Goldilocks was not sure if anyone lived in the cottage.'],
+      'was not satisfied that': ['I’m not satisfied that…', 'was not satisfied that', 'The king was not satisfied that the giant had gone for good.'],
+      'was not convinced that': ['I’m not convinced that…', 'was not convinced that', 'Red Riding Hood was not convinced that it was really Grandma.'],
+      'doubted that': ['I doubt that…', 'doubted that', 'The second little pig doubted that sticks would keep the wolf out.'],
+    },
+    disagree: {
+      'was of a different opinion': ['I’m sorry but I’m of a different opinion.', 'was of a different opinion', 'The third little pig was of a different opinion.'],
+      'did not agree with … about': ['I don’t agree with you about…', 'did not agree with', 'Baby Bear did not agree with Mummy Bear about the porridge.'],
+      'could not accept … opinion': ['Sorry, I can’t accept your opinion…', 'could not accept', 'The third little pig could not accept his brothers’ opinion that straw was strong enough.'],
+    },
+  };
+  const OPINION_ALL = Object.assign({}, ...Object.values(OPINION_PAST));
+  const DOUBTS = [['Goldilocks', 'anyone lived in the cottage', 'if'], ['The second little pig', 'sticks would keep the wolf out', 'that'], ['Red Riding Hood', 'it was really Grandma', 'that'], ['Jack', 'the beans were really magic', 'that']];
+  const DOUBT_PATTERN = {
+    id: 'doubt', name: 'Doubt', blurb: 'The character isn’t sure – use a past-tense doubt phrase.',
+    slots: [
+      { part: 'propernoun', label: 'character', opts: DOUBTS.map(([c]) => o(c, c.startsWith('The') ? { part: 'nounphrase' } : {})) },
+      { part: 'verb', label: 'doubt phrase', opts: [
+        o('was not sure if', { need: DOUBTS.filter((d) => d[2] === 'if').map((d) => d[0]), note: '‘was not sure if’ shows the character is uncertain.' }),
+        o('was not convinced that', { need: DOUBTS.filter((d) => d[2] === 'that').map((d) => d[0]), note: '‘was not convinced that’ shows the character doubts something.' }),
+        o('doubted that', { need: DOUBTS.filter((d) => d[2] === 'that').map((d) => d[0]), note: '‘doubted that’ is the past tense of ‘I doubt that…’.' }),
+        o('doubts that', { need: DOUBTS.filter((d) => d[2] === 'that').map((d) => d[0]), ...bad('The story is told in the past tense, so use ‘doubted’, not ‘doubts’.') }),
+        o('is not sure if', { need: DOUBTS.filter((d) => d[2] === 'if').map((d) => d[0]), ...bad('The story is told in the past tense, so use ‘was not sure if’.') }),
+      ] },
+      { part: 'subclause', label: 'what they doubted', opts: DOUBTS.map(([c, w]) => o(w, { need: [c] })) },
+      stop('The reader can tell the character has doubts.'),
+    ],
+  };
+
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
   const FANBOYS_EX = [
@@ -2984,11 +3033,12 @@
       ],
     },
     {
-      id: 'opinions', codes: '4Wc.06', title: 'Viewpoint: characters’ opinions', short: 'Characters’ opinions', icon: '💭',
+      id: 'opinions', codes: '4Wc.06', title: 'Viewpoint: characters’ opinions', short: 'Characters’ opinions', icon: '💭', mats: ['opinions'],
       teach: [
         'A character’s <strong>opinion</strong> shows their <strong>viewpoint</strong> – how they see a setting or another character.',
         'Use opinion verbs: <strong>thought, believed, felt, decided</strong>, often followed by <strong>that</strong>.',
         'Give a <strong>reason</strong> with <strong>because</strong>, so the reader understands why they feel that way.',
+        'Stories are usually told in the <strong>past tense</strong>, so change opinion phrases to match: <em>I think that</em> → <em>thought that</em>, <em>I doubt that</em> → <em>doubted that</em>, <em>I’m not sure if</em> → <em>was not sure if</em>.',
         'Different characters can have very different opinions about the same thing!',
       ],
       patterns: [
@@ -2996,7 +3046,10 @@
           id: 'opinion', name: 'Opinion + reason', blurb: 'What does the character think, and why?',
           slots: [
             { part: 'propernoun', label: 'character', opts: OPINIONS.map(([c]) => o(c, c.startsWith('The') ? { part: 'nounphrase' } : {})) },
-            { part: 'verb', label: 'opinion verb', opts: each(['thought', 'believed', 'felt']) },
+            { part: 'verb', label: 'opinion verb', opts: each(['thought', 'believed', 'felt', 'was of the opinion']).concat([
+              o('thinks', bad('The story is told in the past tense, so use ‘thought’, not ‘thinks’.')),
+              o('feels', bad('The story is told in the past tense, so use ‘felt’, not ‘feels’.')),
+            ]) },
             { part: 'conjs', opts: [o('that')] },
             { part: 'subclause', label: 'opinion', opts: OPINIONS.map(([c, op]) => o(op, { need: [c] })) },
             { part: 'conjs', opts: [o('because', { note: '‘because’ introduces the reason for the opinion.' }), o('but', { part: 'conjc', ...bad('‘but’ shows a contrast. To explain why they think this, use ‘because’.') })] },
@@ -3020,6 +3073,7 @@
             stop('Two characters see the same thing in different ways.'),
           ],
         },
+        DOUBT_PATTERN,
       ],
       changes: [
         change('The cottage was cosy.', 'Rewrite it as Goldilocks’s opinion, with a reason.', [
@@ -3134,6 +3188,22 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    opinions: {
+      title: '💬 Expressing opinions – in the past tense', intro: 'Stories are usually told in the past tense, so these opinion phrases have been changed to match. Tap one to see where it came from and how to use it.', gridClass: 'opinions',
+      types: {
+        opinion: { label: 'Expressing a personal opinion', does: 'shows a character’s personal opinion', colour: '#237032', soft: '#EBFBEE', words: Object.keys(OPINION_PAST.opinion) },
+        reasons: { label: 'Giving reasons', does: 'explains why a character has that opinion', colour: '#1864AB', soft: '#E7F5FF', words: Object.keys(OPINION_PAST.reasons) },
+        doubt: { label: 'Expressing personal doubt', does: 'shows a character isn’t sure', colour: '#C92A2A', soft: '#FFF5F5', words: Object.keys(OPINION_PAST.doubt) },
+        disagree: { label: 'Expressing disagreement', does: 'shows a character disagrees with someone', colour: '#6741D9', soft: '#F3F0FF', words: Object.keys(OPINION_PAST.disagree) },
+      },
+      order: ['opinion', 'reasons', 'doubt', 'disagree'],
+      example: (w) => (OPINION_ALL[w] || [])[2] || '',
+      highlight: (w) => (OPINION_ALL[w] || [])[1] || w,
+      from: (w) => (OPINION_ALL[w] || [])[0],
+      patternId: (k) => (k === 'doubt' ? 'doubt' : k === 'disagree' ? 'two' : 'opinion'),
+      what: (l, w) => `the story version of ‘${(OPINION_ALL[w] || [])[0]}’`,
+      buildWith: (k) => ({ opinion: 'an opinion', reasons: 'a reason', doubt: 'doubt', disagree: 'two viewpoints' })[k],
+    },
     quantifiers: {
       title: '🔢 Quantifiers', intro: 'Quantifiers are used at the beginning of noun phrases. They tell us about the amount or quantity of something. Tap one to see it in a sentence.', gridClass: 'quant', markAll: true,
       types: {

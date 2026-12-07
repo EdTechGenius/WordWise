@@ -205,7 +205,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * An interactive word mat of 92 fronted adverbials in five types: time, frequency, place, manner and degrees of possibility. Each has a story example sentence.
     * A Build it opener for each type, with the comma checked.
     * Change it tasks that move an adverbial to the front of a sentence.
-  * characters' opinions using traditional tales (4Wc.06)
+  * characters' opinions using traditional tales (4Wc.06), with an **Expressing opinions – in the past tense** poster. Every phrase from the poster is changed to past-tense narration (e.g. *I feel that…* → *Goldilocks felt that…*), with the original wording shown underneath. There is a new “Doubt” Build it pattern, and present-tense verbs (*thinks, feels, doubts*) are flagged in the story patterns
   * direct speech and **SEAT** characterising speech: speech first, reporting clause first, S + E, and the full SEAT sentence, with the SEAT poster (4Wg.04)
   * playscripts: name and colon, stage directions in brackets in the present tense, no inverted commas (4Wc.07)
   * character profiles: appearance, and personality with evidence (4Wc.03)
