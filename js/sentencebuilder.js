@@ -4175,9 +4175,36 @@
     Object.assign({}, Y4_SCRIPT, { codes: '3Wc.04', title: 'Writing a simple playscript' }),
   ];
 
+  // Years 1 and 2: the moving-cat prepositions scene, with place prepositions only
+  const PREP_Y3 = Y3.find((u) => u.id === 'prepositions3');
+  const PLACE_ROWS = PREP3.filter((r) => r[3] === 'place');
+  function prepUnit(yearName) {
+    return {
+      id: 'prepositions', title: 'Prepositions: where is it?', short: 'Prepositions', icon: '📍', mats: ['prepscene'],
+      teach: [
+        'A <strong>preposition</strong> tells us <strong>where</strong> something is: <em>The cat is <strong>under</strong> the sofa.</em>',
+        'Some prepositions tell us where something is <strong>going</strong>: <em>The cat jumped <strong>over</strong> the sofa.</em>',
+        `Useful prepositions in ${yearName}: on, in, under, below, behind, in front of, next to, beside, between, above.`,
+        'Move the cat, then say the whole sentence out loud!',
+      ],
+      patterns: [{
+        id: 'prep', name: 'Where did it go?', blurb: 'Choose a preposition that makes sense.',
+        slots: [
+          { part: 'mainclause', label: 'start', opts: PLACE_ROWS.map(([st]) => o(st)) },
+          { part: 'preposition', opts: merge(PLACE_ROWS.flatMap(([st, ps]) => ps.map((pr) => o(pr, { need: [st], note: `‘${pr}’ tells us where.` })))) },
+          { part: 'nounphrase', opts: PLACE_ROWS.map(([st, , n]) => o(n, { need: [st] })) },
+          stop('The preposition tells us where.'),
+        ],
+      }],
+      changes: [PREP_Y3.changes[0]],
+    };
+  }
+  Y2.push(prepUnit('Year 2'));
+  const Y1 = [prepUnit('Year 1')];
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
-    { id: 'y1', name: 'Year 1', icon: '🐣', units: null },
+    { id: 'y1', name: 'Year 1', icon: '🐣', units: Y1 },
     { id: 'y2', name: 'Year 2', icon: '🚀', units: Y2 },
     { id: 'y3', name: 'Year 3', icon: '⭐', units: Y3 },
     { id: 'y4', name: 'Year 4', icon: '🌍', units: Y4 },

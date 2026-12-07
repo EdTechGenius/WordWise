@@ -139,7 +139,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * All the content is in `js/peat.js`.
 
 ### 🧩 Sentence Builder
-* Choose a year group: Early Years or Years 1 to 6. **Years 2, 3, 4, 5 and 6 are ready**; the other year groups say "coming soon".
+* Choose a year group: Early Years or Years 1 to 6. **Years 1 to 6 are ready**; Early Years says "coming soon".
 * **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
   * what it is
   * why it has that shape
@@ -168,7 +168,9 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 | subordinate clause | dotted box |
 | punctuation | circle |
 
-* **Year 2 skills:**
+* **Year 1 skills:**
+  * prepositions, with the same animated **Where is the cat?** scene as Year 3 (place prepositions only). More Year 1 units will come when the objectives are added.
+* **Year 2 skills:** (including a **Prepositions** unit with the **Where is the cat?** scene)
   * statements, questions, exclamations and commands
   * expanded noun phrases
   * co-ordinating conjunctions (and, or, but)

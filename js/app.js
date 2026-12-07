@@ -2664,7 +2664,7 @@
       <h2 class="sb-h2">Choose a year group</h2>
       <div class="sb-years">
         ${SB.YEARS.map((y) => y.units
-          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skills</span></a>`
+          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skill${y.units.length === 1 ? '' : 's'}</span></a>`
           : `<button class="sb-year" data-soon="${esc(y.name)}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">Coming soon</span></button>`).join('')}
       </div>
       <section class="card sb-key" aria-labelledby="key-h">
@@ -2672,9 +2672,9 @@
         <p style="margin-top:0">Each part of a sentence keeps the same colour, shape and label in every year group, so colour is never the only clue. Tap any part to find out what it means.</p>
         ${sbKeyHtml()}
       </section>`;
-    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Years 2 to 6 are ready to use now!`); });
+    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Years 1 to 6 are ready to use now!`); });
     wireKey(app);
-    if (soon) toast(`${soon.name} is coming soon. Years 2 to 6 are ready to use now!`);
+    if (soon) toast(`${soon.name} is coming soon. Years 1 to 6 are ready to use now!`);
   }
 
   function renderBuilderYear(year) {
