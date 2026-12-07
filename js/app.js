@@ -3145,6 +3145,9 @@
   const ROOM_SVG = `<svg class="pp-room" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
     <rect x="0" y="402.5" width="1000" height="35" fill="#E9D8C4"/>
     <line x1="0" y1="402.5" x2="1000" y2="402.5" stroke="#B08968" stroke-width="3"/>
+    <rect x="66" y="116" width="148" height="142" rx="6" fill="none" stroke="#7F5539" stroke-width="10"/>
+    <line x1="140" y1="118" x2="140" y2="256" stroke="#7F5539" stroke-width="6"/><line x1="68" y1="186" x2="212" y2="186" stroke="#7F5539" stroke-width="6"/>
+    <rect x="56" y="256" width="168" height="12" rx="3" fill="#B08968" stroke="#7F5539" stroke-width="3"/>
     <rect x="380" y="98" width="240" height="12" rx="3" fill="#B08968" stroke="#7F5539" stroke-width="3"/>
     <path d="M405 110 v18 h18 M597 110 v18 h-18" fill="none" stroke="#7F5539" stroke-width="5"/>
     <path d="M60 340 h160 l-14 62 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
@@ -3158,13 +3161,23 @@
     <rect x="330" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
     <rect x="644" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
   </svg>`;
+  const SKY_SVG = `<svg class="pp-sky" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <rect x="70" y="120" width="140" height="136" fill="#A5D8FF"/>
+    <circle cx="186" cy="146" r="14" fill="#FFE066"/>
+    <path d="M70 230 Q140 205 210 228 V256 H70 Z" fill="#69DB7C"/>
+  </svg>`;
+  const CUSHIONS_SVG = `<svg class="pp-cushions" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <rect x="512" y="214" width="58" height="56" rx="16" fill="#F783AC" stroke="#A61E4D" stroke-width="4" transform="rotate(-8 541 242)"/>
+    <rect x="612" y="214" width="56" height="56" rx="16" fill="#FFD43B" stroke="#E67700" stroke-width="4" transform="rotate(8 640 242)"/>
+    <rect x="556" y="244" width="64" height="40" rx="14" fill="#8CE99A" stroke="#2B8A3E" stroke-width="4"/>
+  </svg>`;
   const BASKET_FRONT_SVG = `<svg class="pp-front" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
     <path d="M64 352 h152 l-10 50 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
     <path d="M80 368 h120 M86 386 h108" stroke="#C98B2C" stroke-width="4"/>
   </svg>`;
 
   // smooth movement along a curved path (positions are [left %, bottom %, scale, layer])
-  function animateCat(cat, scene, from, to, how, flip) {
+  function animateCat(cat, scene, from, to, how, flip, midway) {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const W = scene.clientWidth, H = scene.clientHeight;
     const pt = (p) => ({ x: (p[0] / 100) * W, y: -(p[1] / 100) * H });
@@ -3173,7 +3186,7 @@
     const rest = `translate(0px, 0px) rotate(0deg) scale(${to[2] * sx}, ${to[2]})`;
     cat.style.left = to[0] + '%'; cat.style.bottom = to[1] + '%'; cat.style.transform = rest;
     const dist = Math.hypot(b.x - a.x, b.y - a.y);
-    if (reduce || !cat.animate || dist < 2) return Promise.resolve();
+    if (reduce || !cat.animate || dist < 2) { if (midway) midway(); return Promise.resolve(); }
     const run = how.run || (how.arc == null && from[1] < 12 && to[1] < 12);
     const peak = run ? null : (how.arc != null ? how.arc : Math.max(from[1], to[1]) + 10 + dist / W * 25);
     // a quadratic curve whose highest point is at 'peak'
@@ -3195,6 +3208,7 @@
     cat.classList.toggle('walking', run);
     const duration = Math.max(650, Math.min(1800, (run ? 520 : 420) + dist * (run ? 1.9 : 1.3)));
     const anim = cat.animate(frames, { duration, easing: 'linear' });
+    if (midway) setTimeout(midway, duration * 0.62);
     return anim.finished.then(() => cat.classList.remove('walking'), () => cat.classList.remove('walking'));
   }
 
@@ -3216,8 +3230,10 @@
     }
     const going = word && M.groups[1][1].some(([w]) => w === word);
     el.innerHTML = `
-      <div class="pp-scene" role="img" aria-label="${esc(hidden || !sentence ? 'A cat in a room with a sofa, a basket, a plant and a shelf.' : sentence)}">
+      <div class="pp-scene" role="img" aria-label="${esc(hidden || !sentence ? 'A cat in a room with a sofa, cushions, a basket, a plant, a shelf and a window.' : sentence)}">
+        ${SKY_SVG}
         ${ROOM_SVG}
+        ${CUSHIONS_SVG}
         <div class="pp-cat" title="Drag me!">${CAT_SVG}</div>
         <div class="pp-guess" aria-hidden="true"></div>
         ${BASKET_FRONT_SVG}
@@ -3241,8 +3257,9 @@
     const scene = $('.pp-scene', el);
     const cat = $('.pp-cat', el);
     const front = $('.pp-front', el);
+    const cushions = $('.pp-cushions', el);
     const guess = $('.pp-guess', el);
-    const layer = (p) => { cat.style.zIndex = String(p[3]); front.style.zIndex = p[3] === 2 ? '3' : '0'; };
+    const layer = (p) => { cat.style.zIndex = String(p[3] === 5 ? 3 : p[3]); front.style.zIndex = p[3] === 2 ? '3' : '0'; cushions.style.zIndex = p[3] === 5 ? '4' : '2'; };
     const last = sb.catAt || M.places.start;
     const lastFlip = !!sb.catFlip;
 
@@ -3260,13 +3277,16 @@
         await animateCat(cat, scene, from, how.from, {}, flip);
         from = how.from;
       }
-      flip = turn(from[0], target[0]);
+      const stops = how.path || [target];
+      for (const stop of stops) {
+        flip = turn(from[0], stop[0]);
+        const tucked = stop[3] === 1 || stop[3] === 2 || stop[3] === 5;
+        if (!tucked) layer([0, 0, 0, Math.max(3, stop[3])]);
+        await animateCat(cat, scene, from, stop, how.path ? { run: true } : how, flip, tucked ? () => layer(stop) : null);
+        layer(stop);
+        from = stop;
+      }
       sb.catFlip = flip;
-      const behindOrIn = target[3] === 1 || target[3] === 2;
-      const p = animateCat(cat, scene, from, target, how, flip);
-      if (behindOrIn) setTimeout(() => layer(target), 450); else layer([0, 0, 0, Math.max(3, target[3])]);
-      await p;
-      layer(target);
     };
     go();
 

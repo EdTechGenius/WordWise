@@ -3405,26 +3405,31 @@
   const MATS = {
     prepscene: {
       title: '🐈 Where is the cat?', intro: 'Tap a preposition and watch the cat move!', scene: true, build: 'prep',
-      // pos: [left %, bottom %, scale, layer]  layer 1 = behind the sofa, 2 = inside the basket, 3 = normal, 4 = in front of everything
+      // pos: [left %, bottom %, scale, layer]  layer 1 = behind the furniture, 2 = inside the basket, 3 = normal, 4 = in front of everything, 5 = among the cushions
       places: {
         start: [24, 8, 1, 3],
-        on: [46, 40, 1, 3], under: [46.5, 8.6, 0.8, 3], behind: [44, 48, 1, 1], 'in front of': [45, 2, 1.25, 4],
-        beside: [24, 8, 1, 3], 'next to': [89, 8, 1, 3], between: [69.5, 8, 1, 3], above: [45, 75.5, 1, 3], in: [8, 10, 1, 2],
-        across: [87, 1, 1.15, 4], over: [69.5, 8, 1, 3], into: [8, 10, 1, 2], off: [69.5, 8, 1, 3], towards: [69, 8, 1, 3],
+        on: [38, 40, 1, 3], under: [46.5, 8.6, 0.8, 3], below: [45, 62, 1, 3], behind: [44, 48, 1, 1], 'in front of': [45, 2, 1.25, 4],
+        beside: [24, 8, 1, 3], 'next to': [89, 8, 1, 3], between: [69.5, 8, 1, 3], above: [45, 75.5, 1, 3], among: [55, 40, 0.9, 5], in: [8, 10, 1, 2],
+        over: [69.5, 8, 1, 3], through: [11.3, 43, 0.55, 1], around: [70, 8, 1, 3], across: [87, 1, 1.15, 4], into: [8, 10, 1, 2], off: [69.5, 8, 1, 3], towards: [69, 8, 1, 3],
       },
       groups: [
         ['Where is the cat?', [
-          ['on', 'The cat is sleeping on the sofa.'], ['under', 'The cat ran under the sofa.'], ['behind', 'The cat is hiding behind the sofa.'],
+          ['on', 'The cat is sleeping on the sofa.'], ['under', 'The cat ran under the sofa.'], ['below', 'The cat is sitting below the shelf.'], ['behind', 'The cat is hiding behind the sofa.'],
           ['in front of', 'The cat is sitting in front of the sofa.'], ['beside', 'The cat is sitting beside the sofa.'], ['next to', 'The cat is sitting next to the plant.'],
-          ['between', 'The cat is between the sofa and the plant.'], ['above', 'The cat is on the shelf above the sofa.'], ['in', 'The cat is curled up in the basket.'],
+          ['between', 'The cat is between the sofa and the plant.'], ['above', 'The cat is on the shelf above the sofa.'], ['among', 'The cat is hiding among the cushions.'], ['in', 'The cat is curled up in the basket.'],
         ]],
         ['Where is the cat going?', [
-          ['over', 'The cat jumped over the sofa.'], ['across', 'The cat ran across the room.'], ['into', 'The cat jumped into the basket.'],
-          ['off', 'The cat jumped off the sofa.'], ['towards', 'The cat walked towards the plant.'],
+          ['over', 'The cat jumped over the sofa.'], ['through', 'The cat jumped through the window.'], ['around', 'The cat ran around the plant.'], ['across', 'The cat ran across the room.'],
+          ['into', 'The cat jumped into the basket.'], ['off', 'The cat jumped off the sofa.'], ['towards', 'The cat walked towards the plant.'],
         ]],
       ],
-      // how the cat gets there: 'from' = jump to this place first, 'arc' = jump through the air, 'run' = run along the floor
-      moves: { across: { from: [0, 1, 1.15, 4], run: true }, over: { from: [24, 8, 1, 3], arc: 63 }, into: { arc: 38 }, off: { from: [46, 40, 1, 3], arc: 52 }, under: { from: [24, 8, 1, 3], run: true }, towards: { from: [24, 8, 1, 3], run: true }, above: { arc: 92 }, on: { arc: 56 } },
+      // how the cat gets there: 'from' = go here first, 'arc' = highest point of the jump, 'run' = run along the floor, 'path' = a route of stops (each with its own layer)
+      moves: {
+        across: { from: [0, 1, 1.15, 4], run: true }, over: { from: [24, 8, 1, 3], arc: 63 }, into: { arc: 38 }, off: { from: [38, 40, 1, 3], arc: 52 },
+        under: { from: [24, 8, 1, 3], run: true }, towards: { from: [24, 8, 1, 3], run: true }, above: { arc: 92 }, on: { arc: 56 }, below: { arc: 74 }, among: { arc: 58 },
+        through: { from: [24, 8, 1, 3], arc: 62 },
+        around: { from: [69.5, 8, 1, 3], path: [[83, 12, 0.85, 1], [89.5, 7, 1, 3], [83, 1, 1.15, 4], [70, 8, 1, 3]] },
+      },
     },
     sentencetypes3: {
       title: '❓ The four sentence types', intro: 'Choose a sentence type to find out what it does and how it ends.', noun: 'sentence', tapText: 'Tap a word above to see it in a sentence.',
