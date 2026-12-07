@@ -3163,6 +3163,41 @@
     <path d="M80 368 h120 M86 386 h108" stroke="#C98B2C" stroke-width="4"/>
   </svg>`;
 
+  // smooth movement along a curved path (positions are [left %, bottom %, scale, layer])
+  function animateCat(cat, scene, from, to, how, flip) {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = scene.clientWidth, H = scene.clientHeight;
+    const pt = (p) => ({ x: (p[0] / 100) * W, y: -(p[1] / 100) * H });
+    const a = pt(from), b = pt(to);
+    const sx = flip ? -1 : 1;
+    const rest = `translate(0px, 0px) rotate(0deg) scale(${to[2] * sx}, ${to[2]})`;
+    cat.style.left = to[0] + '%'; cat.style.bottom = to[1] + '%'; cat.style.transform = rest;
+    const dist = Math.hypot(b.x - a.x, b.y - a.y);
+    if (reduce || !cat.animate || dist < 2) return Promise.resolve();
+    const run = how.run || (how.arc == null && from[1] < 12 && to[1] < 12);
+    const peak = run ? null : (how.arc != null ? how.arc : Math.max(from[1], to[1]) + 10 + dist / W * 25);
+    // a quadratic curve whose highest point is at 'peak'
+    const c = run ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : { x: (a.x + b.x) / 2, y: 2 * -(peak / 100) * H - (a.y + b.y) / 2 };
+    const ease = (t) => (run ? (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) : 0.5 - Math.cos(Math.PI * t) / 2);
+    const frames = [];
+    const N = 36;
+    for (let i = 0; i <= N; i++) {
+      const e = ease(i / N), u = 1 - e;
+      const x = u * u * a.x + 2 * u * e * c.x + e * e * b.x;
+      const y = u * u * a.y + 2 * u * e * c.y + e * e * b.y;
+      const dx = 2 * u * (c.x - a.x) + 2 * e * (b.x - c.x), dy = 2 * u * (c.y - a.y) + 2 * e * (b.y - c.y);
+      let rot = run ? 0 : (Math.atan2(dy, Math.abs(dx) + 1) * 180 / Math.PI) * 0.45;
+      rot = Math.max(-28, Math.min(28, rot)) * (flip ? -1 : 1);
+      const s = from[2] + (to[2] - from[2]) * e;
+      frames.push({ transform: `translate(${x - b.x}px, ${y - b.y}px) rotate(${rot}deg) scale(${s * sx}, ${s})` });
+    }
+    frames[N].transform = rest;
+    cat.classList.toggle('walking', run);
+    const duration = Math.max(650, Math.min(1800, (run ? 520 : 420) + dist * (run ? 1.9 : 1.3)));
+    const anim = cat.animate(frames, { duration, easing: 'linear' });
+    return anim.finished.then(() => cat.classList.remove('walking'), () => cat.classList.remove('walking'));
+  }
+
   function drawPrepScene(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     const M = SB.MATS[key];
@@ -3170,6 +3205,8 @@
     if (!all.some(([w]) => w === word)) word = null;
     sb.matWords = sb.matWords || {};
     sb.matWords[key] = word;
+    const quiz = !!sb.ppQuiz;
+    const hidden = quiz && word && !sb.ppRevealed;
     const sentence = word ? all.find(([w]) => w === word)[1] : '';
     const pi = unit.patterns.findIndex((q) => q.id === M.build);
     let html = esc(sentence);
@@ -3177,63 +3214,120 @@
       const at = sentence.indexOf(` ${word} `) + 1;
       html = esc(sentence.slice(0, at)) + `<mark style="--mc:#0B7285;--ms:#E3FAFC">${esc(word)}</mark>` + esc(sentence.slice(at + word.length));
     }
+    const going = word && M.groups[1][1].some(([w]) => w === word);
     el.innerHTML = `
-      <div class="pp-scene" role="img" aria-label="${esc(sentence || 'A cat in a room with a sofa, a basket, a plant and a shelf.')}">
+      <div class="pp-scene" role="img" aria-label="${esc(hidden || !sentence ? 'A cat in a room with a sofa, a basket, a plant and a shelf.' : sentence)}">
         ${ROOM_SVG}
-        <div class="pp-cat">${CAT_SVG}</div>
+        <div class="pp-cat" title="Drag me!">${CAT_SVG}</div>
+        <div class="pp-guess" aria-hidden="true"></div>
         ${BASKET_FRONT_SVG}
       </div>
+      <div class="sb-actions pp-tools">
+        <span class="pp-hint">✋ Drag the cat, or tap a preposition.</span>
+        <button class="btn small" data-pp-quiz aria-pressed="${quiz}">${quiz ? '👀 Quiz mode: on' : '🙈 Quiz the class'}</button>
+      </div>
       ${M.groups.map(([label, list]) => `<p class="pp-group-label">${esc(label)}</p>
-        <div class="mat-words pp-words">${list.map(([w]) => `<button class="mat-word pp-word ${w === word ? 'on' : ''}" data-pp="${esc(w)}" aria-pressed="${w === word}">${esc(w)}</button>`).join('')}</div>`).join('')}
-      <div class="mat-info" aria-live="polite">${word ? `
-        <p class="mat-info-type" style="--mc:#0B7285"><strong>${esc(word)}</strong> – a preposition: it tells us ${M.groups[1][1].some(([w]) => w === word) ? 'where the cat is going' : 'where the cat is'}.</p>
+        <div class="mat-words pp-words">${list.map(([w]) => `<button class="mat-word pp-word ${w === word && !hidden ? 'on' : ''}" data-pp="${esc(w)}" aria-pressed="${w === word && !hidden}">${esc(w)}</button>`).join('')}</div>`).join('')}
+      <div class="mat-info" aria-live="polite">${!word ? '<p class="mat-info-empty">Drag the cat or tap a preposition.</p>' : hidden ? `
+        <p class="mat-info-ex">🤔 Where is the cat? Ask the class!</p>
+        <div class="sb-actions" style="justify-content:center"><button class="btn small primary" data-pp-reveal>👀 Reveal</button></div>` : `
+        <p class="mat-info-type" style="--mc:#0B7285"><strong>${esc(word)}</strong> – a preposition: it tells us ${going ? 'where the cat is going' : 'where the cat is'}.</p>
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-pp-again>🔁 Watch again</button>
           <button class="btn small" data-mat-say>🔊 Hear it</button>
           ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with prepositions</button>` : ''}
-        </div>` : '<p class="mat-info-empty">Tap a preposition to move the cat.</p>'}</div>`;
+        </div>`}</div>`;
+    const scene = $('.pp-scene', el);
     const cat = $('.pp-cat', el);
     const front = $('.pp-front', el);
-    const place = (p, flip) => {
-      cat.style.left = p[0] + '%'; cat.style.bottom = p[1] + '%';
-      cat.style.transform = `scale(${p[2] * (flip ? -1 : 1)}, ${p[2]})`;
-      cat.style.zIndex = String(p[3]);
-      front.style.zIndex = p[3] === 2 ? '3' : '0';
-    };
-    const frame = (p, flip) => ({ left: p[0] + '%', bottom: p[1] + '%', transform: `scale(${p[2] * (flip ? -1 : 1)}, ${p[2]})` });
+    const guess = $('.pp-guess', el);
+    const layer = (p) => { cat.style.zIndex = String(p[3]); front.style.zIndex = p[3] === 2 ? '3' : '0'; };
     const last = sb.catAt || M.places.start;
     const lastFlip = !!sb.catFlip;
-    const move = (from) => {
-      if (!word) { place(last, lastFlip); return; }
+
+    // move the cat to the chosen place
+    const go = async () => {
+      if (!word) { animateCat(cat, scene, last, last, {}, lastFlip); layer(last); return; }
       const target = M.places[word];
       const how = M.moves[word] || {};
-      const start = how.from || from;
-      const flip = target[0] < start[0] - 0.5 ? true : target[0] > start[0] + 0.5 ? false : lastFlip;
-      sb.catAt = target; sb.catFlip = flip;
-      place(target, flip);
-      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce || !cat.animate) return;
-      const frames = [];
-      if (how.from && (how.from[0] !== from[0] || how.from[1] !== from[1])) frames.push(frame(from, lastFlip));
-      frames.push(frame(start, flip));
-      const mid = [(start[0] + target[0]) / 2, how.arc || Math.max(start[1], target[1]) + (how.run ? 0 : 14), (start[2] + target[2]) / 2];
-      frames.push(frame(mid, flip));
-      frames.push(frame(target, flip));
-      cat.classList.add('walking');
-      cat.style.zIndex = String(Math.max(target[3], start[3], 3));
-      if (target[3] === 1 || target[3] === 2) setTimeout(() => { cat.style.zIndex = String(target[3]); }, 900);
-      const a = cat.animate(frames, { duration: how.run ? 1600 : 1300, easing: 'ease-in-out' });
-      a.onfinish = () => cat.classList.remove('walking');
+      let from = last, flip = lastFlip;
+      sb.catAt = target;
+      const turn = (x0, x1) => (x1 < x0 - 0.5 ? true : x1 > x0 + 0.5 ? false : flip);
+      cat.style.zIndex = '4';
+      if (how.from && (Math.abs(how.from[0] - from[0]) > 0.5 || Math.abs(how.from[1] - from[1]) > 0.5)) {
+        flip = turn(from[0], how.from[0]);
+        await animateCat(cat, scene, from, how.from, {}, flip);
+        from = how.from;
+      }
+      flip = turn(from[0], target[0]);
+      sb.catFlip = flip;
+      const behindOrIn = target[3] === 1 || target[3] === 2;
+      const p = animateCat(cat, scene, from, target, how, flip);
+      if (behindOrIn) setTimeout(() => layer(target), 450); else layer([0, 0, 0, Math.max(3, target[3])]);
+      await p;
+      layer(target);
     };
-    move(last);
-    $$('[data-pp]', el).forEach((b) => { b.onclick = () => drawPrepScene(year, unit, key, b.dataset.pp); });
+    go();
+
+    // drag the cat yourself
+    const spots = M.groups[0][1].map(([w]) => w);
+    const nearest = (l, bt) => spots.reduce((best, w) => {
+      const p = M.places[w];
+      const d = Math.hypot((p[0] - l) * 1, (p[1] - bt) * 0.75);
+      return !best || d < best[1] ? [w, d] : best;
+    }, null)[0];
+    let drag = null;
+    cat.onpointerdown = (e) => {
+      e.preventDefault();
+      // pick the cat up exactly where it is on screen, even in mid-jump
+      const r = scene.getBoundingClientRect(), c = cat.getBoundingClientRect();
+      cat.getAnimations().forEach((an) => an.cancel());
+      cat.classList.remove('walking');
+      const l0 = ((c.left + c.width / 2 - r.left) / r.width) * 100 - 5, b0 = ((r.bottom - c.bottom) / r.height) * 100;
+      cat.style.left = l0 + '%'; cat.style.bottom = b0 + '%';
+      cat.style.transform = `scale(${lastFlip ? -1.08 : 1.08}, 1.08)`;
+      drag = { id: e.pointerId, dx: e.clientX - (c.left + c.width / 2), dy: e.clientY - c.bottom, moved: false, r };
+      cat.setPointerCapture(e.pointerId);
+      cat.classList.add('dragging');
+      cat.style.zIndex = '5';
+    };
+    cat.onpointermove = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { r } = drag;
+      const l = Math.max(0, Math.min(90, ((e.clientX - drag.dx - r.left) / r.width) * 100 - 5));
+      const bt = Math.max(0, Math.min(80, ((r.bottom - (e.clientY - drag.dy)) / r.height) * 100));
+      drag.moved = drag.moved || Math.abs(l - parseFloat(cat.style.left)) > 0.5 || Math.abs(bt - parseFloat(cat.style.bottom)) > 0.5;
+      drag.pos = [l, bt, 1, 5];
+      cat.style.left = l + '%'; cat.style.bottom = bt + '%';
+      cat.style.transform = `scale(${lastFlip ? -1.08 : 1.08}, 1.08)`;
+      const w = nearest(l, bt);
+      guess.textContent = quiz ? '?' : w;
+      guess.style.left = (l + 5) + '%'; guess.style.bottom = (bt + 22) + '%';
+      guess.classList.add('on');
+    };
+    const drop = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      cat.classList.remove('dragging'); guess.classList.remove('on');
+      const d = drag; drag = null;
+      if (!d.moved || !d.pos) { cat.style.transform = `scale(${lastFlip ? -1 : 1}, 1)`; return; }
+      sb.catAt = [d.pos[0], d.pos[1], 1, 4];
+      sb.ppRevealed = false;
+      drawPrepScene(year, unit, key, nearest(d.pos[0], d.pos[1]));
+    };
+    cat.onpointerup = drop;
+    cat.onpointercancel = drop;
+
+    $$('[data-pp]', el).forEach((b) => { b.onclick = () => { sb.ppRevealed = false; drawPrepScene(year, unit, key, b.dataset.pp); }; });
+    $('[data-pp-quiz]', el).onclick = () => { sb.ppQuiz = !quiz; sb.ppRevealed = false; sb.catAt = sb.catAt || M.places.start; drawPrepScene(year, unit, key, word); };
+    const reveal = $('[data-pp-reveal]', el);
+    if (reveal) reveal.onclick = () => { sb.ppRevealed = true; drawPrepScene(year, unit, key, word); };
     const again = $('[data-pp-again]', el);
     if (again) again.onclick = () => { sb.catAt = M.places.start; sb.catFlip = false; drawPrepScene(year, unit, key, word); };
     const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(sentence);
-    const go = $('[data-mat-build]', el);
-    if (go) go.onclick = () => {
-      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+    const build = $('[data-mat-build]', el);
+    if (build) build.onclick = () => {
+      sb.pattern = +build.dataset.matBuild; sb.chosen = []; sb.feedback = null;
       if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
       setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
     };

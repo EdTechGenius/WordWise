@@ -3424,7 +3424,7 @@
         ]],
       ],
       // how the cat gets there: 'from' = jump to this place first, 'arc' = jump through the air, 'run' = run along the floor
-      moves: { across: { from: [0, 1, 1.15, 4], run: true }, over: { from: [24, 8, 1, 3], arc: 72 }, into: { arc: 38 }, off: { from: [46, 40, 1, 3], arc: 52 }, under: { from: [24, 8, 1, 3], run: true }, towards: { from: [24, 8, 1, 3], run: true }, above: { arc: 92 }, on: { arc: 56 } },
+      moves: { across: { from: [0, 1, 1.15, 4], run: true }, over: { from: [24, 8, 1, 3], arc: 63 }, into: { arc: 38 }, off: { from: [46, 40, 1, 3], arc: 52 }, under: { from: [24, 8, 1, 3], run: true }, towards: { from: [24, 8, 1, 3], run: true }, above: { arc: 92 }, on: { arc: 56 } },
     },
     sentencetypes3: {
       title: '❓ The four sentence types', intro: 'Choose a sentence type to find out what it does and how it ends.', noun: 'sentence', tapText: 'Tap a word above to see it in a sentence.',
