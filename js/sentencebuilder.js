@@ -1327,7 +1327,8 @@
 
   // sound effects and onomatopoeia
   const SOUNDS3 = [['Crash', 'The plates smashed on the kitchen floor'], ['Splash', 'Ben jumped into the pool'], ['Buzz', 'A bee zoomed past my ear'], ['Boom', 'Thunder rumbled across the sky'],
-    ['Sizzle', 'The sausages cooked in the pan'], ['Tick-tock', 'The old clock counted the seconds'], ['Pop', 'The balloon burst'], ['Hiss', 'The snake slid out from under the rock']];
+    ['Sizzle', 'The sausages cooked in the pan'], ['Tick-tock', 'The old clock counted the seconds'], ['Pop', 'The balloon burst'], ['Hiss', 'The snake slid out from under the rock'],
+    ['Whoosh', 'The superhero zoomed into the sky'], ['Zap', 'A bolt of lightning lit up the sky'], ['Kapow', 'The superhero burst through the wall']];
   const ONO_VERBS3 = [['The fire', 'crackled', 'in the fireplace'], ['The bees', 'buzzed', 'around the flowers'], ['The bacon', 'sizzled', 'in the pan'], ['The snake', 'hissed', 'at the mouse'], ['The rain', 'pattered', 'on the window']];
   const SOUND3_MAT = {
     loud: { label: 'Loud and sudden', colour: '#C92A2A', soft: '#FFF5F5', words: ['crash', 'bang', 'boom', 'pop', 'thud'] },
@@ -1345,6 +1346,47 @@
   // homophones
   const TO3 = [['We walked', 'to', 'the park'], ['I ate', 'two', 'apples for lunch'], ['This soup is', 'too', 'hot to eat'], ['She gave the book', 'to', 'her friend'], ['There were', 'two', 'cats on the wall'], ['These shoes are', 'too', 'small for me']];
   const RW3 = [['Please', 'write', 'your name at the top'], ['Turn', 'right', 'at the end of the road'], ['I like to', 'write', 'stories about dragons'], ['Hold the pencil in your', 'right', 'hand']];
+  // ---- Year 3 homophone notebook: one set per page, each word with a picture and a sentence
+  // [[[word, emoji, sentence], …], memory tip or '']
+  const HOMO_BOOK = [
+    [[['to', '➡️', 'We walked to the park after lunch.'], ['two', '✌️', 'I have two pet rabbits.'], ['too', '🥵', 'This soup is too hot to eat.']], '‘two’ has a w, like twin and twelve. ‘too’ has too many o’s!'],
+    [[['right', '✅', 'Well done – that is the right answer!'], ['write', '✍️', 'Please write your name at the top.']], 'You write with your hand: w-r-i-t-e.'],
+    [[['there', '👉', 'Put the box over there.'], ['their', '🏠', 'The children walked to their house.'], ['they’re', '🏃', 'They’re running in a race.']], '‘there’ has ‘here’ inside it – it’s about places. ‘they’re’ = they are.'],
+    [[['I', '🙋', 'I like to eat strawberries.'], ['eye', '👁️', 'The pirate wore a patch over one eye.']], '‘eye’ looks like a face: two e’s for eyes and a y for a nose!'],
+    [[['piece', '🥧', 'Can I have a piece of pie, please?'], ['peace', '🕊️', 'The dove is a sign of peace.']], 'A piece of pie.'],
+    [[['hole', '🕳️', 'The rabbit hopped down a hole.'], ['whole', '🎂', 'Tom ate the whole cake!']], ''],
+    [[['be', '🏞️', 'We will be at the park at three o’clock.'], ['bee', '🐝', 'A bee buzzed around the flowers.']], ''],
+    [[['see', '👀', 'I can see a boat far away.'], ['sea', '🌊', 'We paddled in the sea.']], 'You see with your eyes: two e’s, like two eyes.'],
+    [[['new', '🆕', 'Ella wore her new shoes to school.'], ['knew', '💡', 'Sam knew the answer straight away.']], '‘knew’ comes from ‘know’ – both have a silent k.'],
+    [[['no', '🚫', 'There are no biscuits left.'], ['know', '🧠', 'I know how to tie my shoelaces.']], ''],
+    [[['hear', '🎧', 'Can you hear the music?'], ['here', '📍', 'Come and sit here, next to me.']], 'You hear with your ear!'],
+    [[['one', '1️⃣', 'There is one sweet left in the jar.'], ['won', '🏆', 'Our team won the match!']], ''],
+    [[['sun', '☀️', 'The sun is shining brightly.'], ['son', '👦', 'Mrs Patel walked her son to school.']], ''],
+    [[['ate', '🍽️', 'The hungry dog ate all of its dinner.'], ['eight', '🕷️', 'A spider has eight legs.']], ''],
+    [[['for', '🎁', 'This present is for you.'], ['four', '4️⃣', 'A car has four wheels.']], ''],
+    [[['pair', '🧦', 'I need a clean pair of socks.'], ['pear', '🍐', 'I had a juicy pear for my snack.']], 'Eat a pear!'],
+    [[['blue', '🔵', 'The sky is bright blue today.'], ['blew', '🎈', 'Dad blew up the balloons for the party.']], '‘blew’ is the past of ‘blow’.'],
+    [[['witch', '🧙', 'The witch flew away on her broomstick.'], ['which', '🤔', 'Which book would you like to read?']], '‘which’ is a question word, like what, where and when.'],
+    [[['your', '🎒', 'Is this your bag?'], ['you’re', '🤝', 'You’re my best friend.']], '‘you’re’ = you are.'],
+    [[['knight', '🛡️', 'The brave knight rode to the castle.'], ['night', '🌙', 'Owls hunt at night.']], ''],
+    [[['meet', '👋', 'Let’s meet at the school gate.'], ['meat', '🍖', 'The lion ate the meat.']], 'Eat meat!'],
+    [[['through', '🚇', 'The train went through the tunnel.'], ['threw', '⚾', 'Jack threw the ball to his sister.']], '‘threw’ is the past of ‘throw’.'],
+    [[['heard', '👂', 'I heard a noise outside.'], ['herd', '🐄', 'A herd of cows stood in the field.']], 'You heard it with your ear.'],
+    [[['great', '🌟', 'We had a great time at the zoo.'], ['grate', '🧀', 'Can you grate the cheese, please?']], ''],
+    [[['bury', '🦴', 'The dog likes to bury its bone.'], ['berry', '🫐', 'The bird ate a juicy berry.']], ''],
+    [[['flour', '🌾', 'We need flour to make bread.'], ['flower', '🌷', 'Amira picked a yellow flower.']], ''],
+    [[['tail', '🐕', 'The puppy wagged its tail.'], ['tale', '📖', 'Grandpa told us a funny tale.']], ''],
+    [[['sail', '⛵', 'The boat has a big white sail.'], ['sale', '🏷️', 'The shop is having a sale.']], ''],
+    [[['bear', '🐻', 'The bear caught a fish in the river.'], ['bare', '🦶', 'We walked on the sand in bare feet.']], ''],
+    [[['knot', '🪢', 'Can you tie a knot in the rope?'], ['not', '❌', 'We are not allowed to run in the corridor.']], ''],
+    [[['brake', '🚲', 'Use the brake to stop your bike.'], ['break', '🏺', 'Be careful not to break the vase.']], ''],
+    [[['fair', '🎡', 'We rode the big wheel at the fair.'], ['fare', '🎫', 'We paid the bus fare.']], ''],
+    [[['main', '🛣️', 'The shop is on the main road.'], ['mane', '🦁', 'The lion shook his shaggy mane.']], ''],
+    [[['missed', '🚌', 'We missed the bus this morning.'], ['mist', '🌫️', 'Thick mist covered the hills.']], '‘missed’ is the past of ‘miss’.'],
+    [[['plain', '📄', 'Draw on a plain piece of paper.'], ['plane', '✈️', 'We flew to Spain on a plane.']], ''],
+    [[['whose', '🧥', 'Whose coat is on the floor?'], ['who’s', '🚪', 'Who’s knocking at the door?']], '‘who’s’ = who is.'],
+  ];
+
   const HOMO3 = {
     to: ['shows where something is going (towards), or comes before a verb', 'We walked to the park.'],
     two: ['is the number 2', 'I ate two apples for lunch.'],
@@ -1411,6 +1453,118 @@
   const STORIES3 = [['Jack swapped the cow for some magic beans', 'an enormous beanstalk grew overnight', 'Jack climbed up it to the giant’s castle'],
     ['we mixed the flour, eggs and sugar', 'we poured the mixture into a tin', 'we baked the cake for thirty minutes'],
     ['a tiny caterpillar hatched from an egg', 'it ate lots and lots of leaves', 'it turned into a beautiful butterfly']];
+
+  // ------------------------------------------------------------------ Years 5 and 6: advanced expanded noun phrases
+  // compound adjective → [example sentence, the expanded noun phrase in it]
+  const COMPOUND_ADJ = {
+    character: { label: 'Personality', does: 'describes what someone is like', colour: '#C2255C', soft: '#FFF0F6', words: {
+      'bad-tempered': ['The bad-tempered child stamped her feet.', 'The bad-tempered child'],
+      'well-mannered': ['The well-mannered children always say please and thank you.', 'The well-mannered children'],
+      'kind-hearted': ['A kind-hearted stranger returned my lost purse.', 'A kind-hearted stranger'],
+      'quick-witted': ['The quick-witted detective solved the mystery in minutes.', 'The quick-witted detective'],
+      'good-natured': ['Our good-natured dog lets the kittens climb all over him.', 'Our good-natured dog'],
+      'light-hearted': ['Grandpa told a light-hearted story about his childhood.', 'a light-hearted story about his childhood'],
+    } },
+    appearance: { label: 'Appearance', does: 'describes what someone or something looks like', colour: '#1971C2', soft: '#E7F5FF', words: {
+      'wide-eyed': ['The wide-eyed toddler stared at the fireworks.', 'The wide-eyed toddler'],
+      'googly-eyed': ['A large, googly-eyed monster lurched out of the cave.', 'A large, googly-eyed monster'],
+      'curly-haired': ['The curly-haired girl in the yellow raincoat splashed through the puddles.', 'The curly-haired girl in the yellow raincoat'],
+      'long-legged': ['A long-legged heron waded through the shallow water.', 'A long-legged heron'],
+      'red-cheeked': ['The red-cheeked runners crossed the finish line.', 'The red-cheeked runners'],
+      'broad-shouldered': ['A broad-shouldered knight guarded the castle gate.', 'A broad-shouldered knight'],
+    } },
+    colour: { label: 'Colour and light', does: 'paints a picture of colour or light', colour: '#5F3DC4', soft: '#F3F0FF', words: {
+      'midnight-black': ['The midnight-black raven perched on the tree.', 'The midnight-black raven'],
+      'snow-white': ['A snow-white owl swooped across the field.', 'A snow-white owl'],
+      'sky-blue': ['She wore a sky-blue dress with silver buttons.', 'a sky-blue dress with silver buttons'],
+      'sun-drenched': ['We spent the whole day on a sun-drenched beach.', 'a sun-drenched beach'],
+      'star-soaked': ['Lyla looked up at the beautiful, star-soaked skies.', 'the beautiful, star-soaked skies'],
+      'silver-tipped': ['The wolf had a thick, silver-tipped tail.', 'a thick, silver-tipped tail'],
+    } },
+    time: { label: 'Time, age and fame', does: 'tells the reader how old, rare or famous something is', colour: '#B3470B', soft: '#FFF4E6', words: {
+      'once-in-a-lifetime': ['Seeing the Northern Lights was a once-in-a-lifetime experience.', 'a once-in-a-lifetime experience'],
+      'world-famous': ['The film starred many world-famous actors.', 'many world-famous actors'],
+      'old-fashioned': ['He drives an old-fashioned car with a convertible roof.', 'an old-fashioned car with a convertible roof'],
+      'long-forgotten': ['The explorers discovered an ancient, long-forgotten temple.', 'an ancient, long-forgotten temple'],
+      'brand-new': ['Mia rode her brand-new bike to school.', 'her brand-new bike'],
+      'well-known': ['A well-known author visited our school.', 'A well-known author'],
+    } },
+  };
+  const COMPOUND_ORDER = ['character', 'appearance', 'colour', 'time'];
+  const COMPOUND_ALL = Object.assign({}, ...COMPOUND_ORDER.map((k) => COMPOUND_ADJ[k].words));
+  // noun → [compound adjectives that fit, what happened]
+  const ADVNP_ROWS = [['child', ['bad-tempered', 'red-faced'], 'stamped her feet'], ['raven', ['midnight-black', 'beady-eyed'], 'perched on the tree'],
+    ['actors', ['world-famous', 'well-known'], 'arrived at the premiere'], ['children', ['well-mannered', 'kind-hearted'], 'always say please and thank you'],
+    ['monster', ['googly-eyed', 'long-legged'], 'lurched out of the cave']];
+  const ADVNP_AFTER = [['monster', 'large', 'with googly eyes', 'lurched out of the cave'], ['car', 'old-fashioned', 'with a convertible roof', 'rumbled down the lane'],
+    ['house', 'crumbling', 'at the end of the lane', 'stood empty'], ['girl', 'curly-haired', 'in the yellow raincoat', 'splashed through the puddles']];
+  const ADVNP_TWO = [['Lyla looked up at the', 'beautiful', 'star-soaked', 'skies'], ['We tiptoed past the', 'enormous', 'bad-tempered', 'giant'],
+    ['The explorers discovered an', 'ancient', 'long-forgotten', 'temple'], ['Dad cooked some', 'delicious', 'mouth-watering', 'pancakes']];
+  const ADVNP_UNIT = {
+    id: 'advnp', title: 'Advanced expanded noun phrases', short: 'Advanced noun phrases', icon: '🔍', mats: ['compoundadj'],
+    teach: [
+      'An <strong>expanded noun phrase</strong> adds detail to a noun. The whole phrase includes the <strong>determiner</strong>, any <strong>adjectives</strong> and any detail <strong>after</strong> the noun: <em>the beautiful, star-soaked skies</em>.',
+      'Advanced writers use <strong>compound adjectives</strong>: two or more words joined with <strong>hyphens</strong> to make one describing word – <em>bad-tempered, world-famous, midnight-black, once-in-a-lifetime</em>.',
+      'Detail can come <strong>before</strong> the noun (adjectives) or <strong>after</strong> it (a preposition phrase): <em>the large, googly-eyed monster</em> · <em>the large monster with googly eyes</em>.',
+      'Use a <strong>comma</strong> between two adjectives if you could put ‘and’ between them: <em>the beautiful, star-soaked skies</em>.',
+      'An expanded noun phrase doesn’t always need two adjectives – one well-chosen adjective can be enough!',
+      'When you underline an expanded noun phrase, include <strong>all</strong> of it – the determiner too.',
+    ],
+    patterns: [
+      {
+        id: 'compound', name: 'Compound adjective', blurb: 'Join words with a hyphen to make one powerful adjective.',
+        brackets: [{ from: 0, to: 2, part: 'nounphrase', label: 'expanded noun phrase' }],
+        slots: [
+          { part: 'determiner', opts: [o('The')] },
+          { part: 'adjective', label: 'compound adjective', opts: ADVNP_ROWS.flatMap(([, adjs]) => adjs.map((a) => o(a, { note: `‘${a}’ is a compound adjective – the hyphen joins the words into one describing word.` })))
+            .concat([o('bad tempered', bad('Join the two words with a hyphen so they work as one adjective: bad-tempered.')), o('world famous', bad('Join the two words with a hyphen so they work as one adjective: world-famous.'))]) },
+          { part: 'noun', opts: ADVNP_ROWS.map(([n, adjs]) => o(n, { need: adjs })) },
+          { part: 'mainclause', label: 'what happened', opts: ADVNP_ROWS.map(([n, , r]) => o(r, { need: [n], part: 'verb' })) },
+          stop('A compound adjective makes the noun phrase precise and vivid.'),
+        ],
+      },
+      {
+        id: 'after', name: 'Detail after the noun', blurb: 'Add a preposition phrase after the noun for even more detail.',
+        brackets: [{ from: 0, to: 3, part: 'nounphrase', label: 'expanded noun phrase' }],
+        slots: [
+          { part: 'determiner', opts: [o('The')] },
+          { part: 'adjective', opts: ADVNP_AFTER.map(([, a]) => o(a)) },
+          { part: 'noun', opts: ADVNP_AFTER.map(([n, a]) => o(n, { need: [a] })) },
+          { part: 'prepphrase', label: 'detail after the noun', opts: ADVNP_AFTER.map(([n, , p]) => o(p, { need: [n], note: 'This preposition phrase adds detail after the noun – it is still part of the noun phrase.' })) },
+          { part: 'verb', label: 'what happened', opts: ADVNP_AFTER.map(([n, , , v]) => o(v, { need: [n] })) },
+          stop('Detail before and after the noun!'),
+        ],
+      },
+      {
+        id: 'two', name: 'Two adjectives and a comma', blurb: 'An adjective, a comma, then a compound adjective.',
+        slots: [
+          { part: 'mainclause', label: 'start', opts: ADVNP_TWO.map(([s]) => o(s)) },
+          { part: 'adjective', opts: ADVNP_TWO.map(([s, a]) => o(a, { need: [s] })) },
+          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma separates the two adjectives – you could say ‘and’ between them.' }), o('.', bad('The sentence isn’t finished – put a comma between the two adjectives.'))] },
+          { part: 'adjective', label: 'compound adjective', opts: ADVNP_TWO.map(([s, , c]) => o(c, { need: [s] })) },
+          { part: 'noun', opts: ADVNP_TWO.map(([s, , , n]) => o(n, { need: [s] })) },
+          stop('Two carefully chosen adjectives, separated by a comma.'),
+        ],
+      },
+    ],
+    changes: [
+      change('The ______ children always say please and thank you.', 'Choose the most appropriate compound adjective.', [
+        ['determiner', 'The'],
+        ['adjective', 'well-mannered', [['wide-eyed', '‘wide-eyed’ means amazed or surprised. Which word describes children who say please and thank you?'], ['bad-tempered', '‘bad-tempered’ children would be grumpy, not polite!']]],
+        ['noun', 'children'], ['verb', 'always say please and thank you'], ['punct', '.'],
+      ]),
+      change('The bad tempered child stamped her feet.', 'Add the missing hyphen to make a compound adjective.', [
+        ['determiner', 'The'],
+        ['adjective', 'bad-tempered', [['bad tempered', 'Join the two words with a hyphen so they work as one adjective: bad-tempered.']]],
+        ['noun', 'child'], ['verb', 'stamped'], ['object', 'her feet'], ['punct', '.'],
+      ]),
+      change('The film starred actors.', 'Expand the noun phrase ‘actors’ with a determiner and a compound adjective.', [
+        ['nounphrase', 'The film'], ['verb', 'starred'], ['determiner', 'many'],
+        ['adjective', 'world-famous', [['world famous', 'Use a hyphen to join the two words: world-famous.']]],
+        ['noun', 'actors'], ['punct', '.'],
+      ]),
+    ],
+  };
 
   // ------------------------------------------------------------------ FANBOYS and A WHITE BUS
   // co-ordinating conjunctions (compound sentences): [main clause 1, conjunction, main clause 2]
@@ -3403,28 +3557,39 @@
     ['where', 'refers to a place', 'This is the park where we learnt to ride our bikes.', 'where we learnt to ride our bikes', 'end', ['#C2255C', '#FFF0F6']],
   ];
   const MATS = {
+    compoundadj: {
+      title: '🔍 Compound adjectives', intro: 'Words joined with hyphens to make one powerful adjective. Tap one to see it in an expanded noun phrase.',
+      types: Object.fromEntries(COMPOUND_ORDER.map((k) => [k, Object.assign({}, COMPOUND_ADJ[k], { words: Object.keys(COMPOUND_ADJ[k].words) })])),
+      order: COMPOUND_ORDER, example: (w) => (COMPOUND_ALL[w] || [])[0] || '', highlight: (w) => (COMPOUND_ALL[w] || [])[1] || w,
+      patternId: () => 'compound', what: () => 'a compound adjective', buildWith: () => 'a compound adjective',
+    },
     prepscene: {
       title: '🐈 Where is the cat?', intro: 'Tap a preposition and watch the cat move!', scene: true, build: 'prep',
-      // pos: [left %, bottom %, scale, layer]  layer 1 = behind the sofa, 2 = inside the basket, 3 = normal, 4 = in front of everything
+      // pos: [left %, bottom %, scale, layer]  layer 1 = behind the furniture, 2 = inside the basket, 3 = normal, 4 = in front of everything, 5 = among the cushions
       places: {
         start: [24, 8, 1, 3],
-        on: [46, 40, 1, 3], under: [46.5, 8.6, 0.8, 3], behind: [44, 48, 1, 1], 'in front of': [45, 2, 1.25, 4],
-        beside: [24, 8, 1, 3], 'next to': [89, 8, 1, 3], between: [69.5, 8, 1, 3], above: [45, 75.5, 1, 3], in: [8, 10, 1, 2],
-        across: [87, 1, 1.15, 4], over: [69.5, 8, 1, 3], into: [8, 10, 1, 2], off: [69.5, 8, 1, 3], towards: [69, 8, 1, 3],
+        on: [38, 40, 1, 3], under: [46.5, 8.6, 0.8, 3], below: [45, 62, 1, 3], behind: [44, 48, 1, 1], 'in front of': [45, 2, 1.25, 4],
+        beside: [24, 8, 1, 3], 'next to': [89, 8, 1, 3], between: [69.5, 8, 1, 3], above: [45, 75.5, 1, 3], among: [55, 40, 0.9, 5], in: [8, 10, 1, 2],
+        over: [69.5, 8, 1, 3], through: [11.3, 43, 0.55, 1], around: [70, 8, 1, 3], across: [87, 1, 1.15, 4], into: [8, 10, 1, 2], off: [69.5, 8, 1, 3], towards: [69, 8, 1, 3],
       },
       groups: [
         ['Where is the cat?', [
-          ['on', 'The cat is sleeping on the sofa.'], ['under', 'The cat ran under the sofa.'], ['behind', 'The cat is hiding behind the sofa.'],
+          ['on', 'The cat is sleeping on the sofa.'], ['under', 'The cat ran under the sofa.'], ['below', 'The cat is sitting below the shelf.'], ['behind', 'The cat is hiding behind the sofa.'],
           ['in front of', 'The cat is sitting in front of the sofa.'], ['beside', 'The cat is sitting beside the sofa.'], ['next to', 'The cat is sitting next to the plant.'],
-          ['between', 'The cat is between the sofa and the plant.'], ['above', 'The cat is on the shelf above the sofa.'], ['in', 'The cat is curled up in the basket.'],
+          ['between', 'The cat is between the sofa and the plant.'], ['above', 'The cat is on the shelf above the sofa.'], ['among', 'The cat is hiding among the cushions.'], ['in', 'The cat is curled up in the basket.'],
         ]],
         ['Where is the cat going?', [
-          ['over', 'The cat jumped over the sofa.'], ['across', 'The cat ran across the room.'], ['into', 'The cat jumped into the basket.'],
-          ['off', 'The cat jumped off the sofa.'], ['towards', 'The cat walked towards the plant.'],
+          ['over', 'The cat jumped over the sofa.'], ['through', 'The cat jumped through the window.'], ['around', 'The cat ran around the plant.'], ['across', 'The cat ran across the room.'],
+          ['into', 'The cat jumped into the basket.'], ['off', 'The cat jumped off the sofa.'], ['towards', 'The cat walked towards the plant.'],
         ]],
       ],
-      // how the cat gets there: 'from' = jump to this place first, 'arc' = jump through the air, 'run' = run along the floor
-      moves: { across: { from: [0, 1, 1.15, 4], run: true }, over: { from: [24, 8, 1, 3], arc: 63 }, into: { arc: 38 }, off: { from: [46, 40, 1, 3], arc: 52 }, under: { from: [24, 8, 1, 3], run: true }, towards: { from: [24, 8, 1, 3], run: true }, above: { arc: 92 }, on: { arc: 56 } },
+      // how the cat gets there: 'from' = go here first, 'arc' = highest point of the jump, 'run' = run along the floor, 'path' = a route of stops (each with its own layer)
+      moves: {
+        across: { from: [0, 1, 1.15, 4], run: true }, over: { from: [24, 8, 1, 3], arc: 63 }, into: { arc: 38 }, off: { from: [38, 40, 1, 3], arc: 52 },
+        under: { from: [24, 8, 1, 3], run: true }, towards: { from: [24, 8, 1, 3], run: true }, above: { arc: 92 }, on: { arc: 56 }, below: { arc: 74 }, among: { arc: 58 },
+        through: { from: [24, 8, 1, 3], arc: 62 },
+        around: { from: [69.5, 8, 1, 3], path: [[83, 12, 0.85, 1], [89.5, 7, 1, 3], [83, 1, 1.15, 4], [70, 8, 1, 3]] },
+      },
     },
     sentencetypes3: {
       title: '❓ The four sentence types', intro: 'Choose a sentence type to find out what it does and how it ends.', noun: 'sentence', tapText: 'Tap a word above to see it in a sentence.',
@@ -3483,10 +3648,51 @@
       order: Object.keys(SYN3), example: SYN3_EXAMPLE, patternId: () => 'syn', what: () => 'a synonym', buildWith: () => 'synonyms',
     },
     sounds3: {
-      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap one to hear it in a sentence.',
-      types: Object.fromEntries(Object.entries(SOUND3_MAT).map(([k, t]) => [k, Object.assign({ does: 'sounds like the noise it describes' }, t)])),
-      order: Object.keys(SOUND3_MAT), example: (w) => SOUND3_EX[w] || '', markAll: true,
-      patternId: () => 'sound', what: () => 'onomatopoeia', buildWith: () => 'a sound effect',
+      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap a burst to hear the sound and see what makes it – or try the listening quiz! (Turn the sound up.)', bursts: true, build: 'sound',
+      // group → [label, burst colour, darker edge, [[word, picture, what makes it, sentence], …]]
+      groups: [
+        ['🦸 Superhero sounds', '#7048E8', '#4C2FB0', [
+          ['pow', '🥊', 'a punch', 'Pow! Captain Comet knocked the robot’s helmet clean off.'],
+          ['wham', '💥', 'something hitting hard', 'Wham! The door slammed against the wall.'],
+          ['zap', '⚡', 'a flash of lightning', 'Zap! A bolt of lightning lit up the sky.'],
+          ['kapow', '🦸', 'a superhero', 'Kapow! The superhero burst through the wall.'],
+          ['whoosh', '💨', 'something zooming past', 'Whoosh! The superhero zoomed into the sky.'],
+          ['boom', '🎆', 'fireworks', 'Boom! The fireworks exploded above the castle.'],
+        ]],
+        ['💢 Loud and sudden', '#F03E3E', '#B02525', [
+          ['crash', '🍽️', 'plates breaking', 'Crash! The plates smashed on the kitchen floor.'],
+          ['bang', '🚪', 'a door slamming', 'Bang! The door slammed shut behind us.'],
+          ['pop', '🎈', 'a balloon', 'Pop! The balloon burst.'],
+          ['thud', '📚', 'a heavy book falling', 'Thud! The heavy book fell off the shelf.'],
+          ['crack', '🥚', 'an egg', 'Crack! The egg broke open on the side of the bowl.'],
+        ]],
+        ['💧 Water', '#1C7ED6', '#1257A0', [
+          ['splash', '🏊', 'someone jumping into a pool', 'Splash! Ben jumped into the pool.'],
+          ['drip', '🚰', 'a leaky tap', 'Drip, drip, drip went the leaky tap all night.'],
+          ['gurgle', '🏞️', 'a stream', 'The stream gurgled over the stones.'],
+          ['pitter-patter', '🌧️', 'rain', 'Pitter-patter went the rain on the roof.'],
+          ['splosh', '🥾', 'wellies in a puddle', 'Splosh! Mia jumped into the muddy puddle.'],
+        ]],
+        ['🐾 Animals and insects', '#2F9E44', '#1F6E30', [
+          ['buzz', '🐝', 'a bee', 'Buzz! A bee zoomed past my ear.'],
+          ['hiss', '🐍', 'a snake', 'Hiss! The snake slid out from under the rock.'],
+          ['woof', '🐶', 'a dog', 'Woof! The puppy wanted to play.'],
+          ['quack', '🦆', 'a duck', 'Quack! The ducks waddled towards the pond.'],
+          ['moo', '🐄', 'a cow', 'Moo! The cows called to each other across the field.'],
+          ['tweet', '🐦', 'a bird', 'Tweet, tweet! The birds woke us up early.'],
+          ['roar', '🦁', 'a lion', 'Roar! The lion shook its golden mane.'],
+        ]],
+        ['🏠 Everyday sounds', '#F08C00', '#B86B00', [
+          ['sizzle', '🍳', 'food frying', 'Sizzle! The sausages cooked in the pan.'],
+          ['tick-tock', '⏰', 'a clock', 'Tick-tock! The old clock counted the seconds.'],
+          ['crackle', '🔥', 'a fire', 'The fire crackled in the fireplace.'],
+          ['crunch', '🍎', 'an apple', 'Crunch! Leo bit into the crisp red apple.'],
+          ['ding-dong', '🔔', 'a doorbell', 'Ding-dong! Someone was at the door.'],
+          ['boing', '🤸', 'a trampoline', 'Boing! Amira bounced high on the trampoline.'],
+          ['slurp', '🥤', 'a drink through a straw', 'Slurp! Sam finished his milkshake.'],
+          ['zzz', '😴', 'someone snoring', 'Zzz… Grandad was fast asleep in his chair.'],
+        ]],
+      ],
     },
     homophones3: {
       title: '👂 Homophones', intro: 'They sound the same but mean different things. Tap one to see it in a sentence.',
@@ -3494,6 +3700,10 @@
       order: Object.keys(HOMO3), cards: true, cardCols: 5,
       example: (w) => (HOMO3[w] || [])[1] || '', highlight: (w) => w,
       patternId: (k) => (['right', 'write'].includes(k) ? 'rightwrite' : 'tototoo'), what: () => 'a homophone', wordDoes: (w) => HOMO3[w][0],
+    },
+    homobook3: {
+      title: '📒 Homophone notebook', intro: 'Turn the page to meet a new set of homophones. They sound the same but are spelled differently and mean different things.',
+      book: HOMO_BOOK,
     },
     endings3: {
       title: '✏️ Adding -s, -ed and -ing', intro: 'Tap ‘Another example’ to see more.', poster: true,
@@ -3669,6 +3879,10 @@
   LINK6.teach = LINK6.teach.concat([
     'Use the <strong>adverbials for cohesion</strong> word mat to choose from eight types: <strong>time, place, number and frequency, exception, cause and effect, contrast and comparison, clarification, emphasis and addition</strong>. Pick the one that matches how the ideas are linked.',
   ]);
+
+  // advanced expanded noun phrases in Years 5 and 6
+  Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));
+  Y6.push(Object.assign({}, ADVNP_UNIT, { codes: '6Wv.04' }));
 
   // simple, compound and complex sentences are taught in Years 4 and 5 too
   const EFFECT6 = Y6.find((u) => u.id === 'effect');
@@ -4067,7 +4281,7 @@
       ],
     },
     {
-      id: 'homophones3', codes: '3Ww.04', title: 'Homophones: to, two, too and right, write', short: 'Homophones', icon: '👂', mats: ['homophones3'],
+      id: 'homophones3', codes: '3Ww.04', title: 'Homophones: to, two, too and right, write', short: 'Homophones', icon: '👂', mats: ['homophones3', 'homobook3'],
       teach: [
         '<strong>Homophones</strong> are words that <strong>sound the same</strong> but have <strong>different meanings and spellings</strong>.',
         '<strong>to</strong> – towards, or before a verb: <em>We walked to the park.</em> · <strong>two</strong> – the number 2: <em>two apples</em> · <strong>too</strong> – as well, or more than enough: <em>too hot</em>.',
@@ -4170,9 +4384,36 @@
     Object.assign({}, Y4_SCRIPT, { codes: '3Wc.04', title: 'Writing a simple playscript' }),
   ];
 
+  // Years 1 and 2: the moving-cat prepositions scene, with place prepositions only
+  const PREP_Y3 = Y3.find((u) => u.id === 'prepositions3');
+  const PLACE_ROWS = PREP3.filter((r) => r[3] === 'place');
+  function prepUnit(yearName) {
+    return {
+      id: 'prepositions', title: 'Prepositions: where is it?', short: 'Prepositions', icon: '📍', mats: ['prepscene'],
+      teach: [
+        'A <strong>preposition</strong> tells us <strong>where</strong> something is: <em>The cat is <strong>under</strong> the sofa.</em>',
+        'Some prepositions tell us where something is <strong>going</strong>: <em>The cat jumped <strong>over</strong> the sofa.</em>',
+        `Useful prepositions in ${yearName}: on, in, under, below, behind, in front of, next to, beside, between, above.`,
+        'Move the cat, then say the whole sentence out loud!',
+      ],
+      patterns: [{
+        id: 'prep', name: 'Where did it go?', blurb: 'Choose a preposition that makes sense.',
+        slots: [
+          { part: 'mainclause', label: 'start', opts: PLACE_ROWS.map(([st]) => o(st)) },
+          { part: 'preposition', opts: merge(PLACE_ROWS.flatMap(([st, ps]) => ps.map((pr) => o(pr, { need: [st], note: `‘${pr}’ tells us where.` })))) },
+          { part: 'nounphrase', opts: PLACE_ROWS.map(([st, , n]) => o(n, { need: [st] })) },
+          stop('The preposition tells us where.'),
+        ],
+      }],
+      changes: [PREP_Y3.changes[0]],
+    };
+  }
+  Y2.push(prepUnit('Year 2'));
+  const Y1 = [prepUnit('Year 1')];
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
-    { id: 'y1', name: 'Year 1', icon: '🐣', units: null },
+    { id: 'y1', name: 'Year 1', icon: '🐣', units: Y1 },
     { id: 'y2', name: 'Year 2', icon: '🚀', units: Y2 },
     { id: 'y3', name: 'Year 3', icon: '⭐', units: Y3 },
     { id: 'y4', name: 'Year 4', icon: '🌍', units: Y4 },

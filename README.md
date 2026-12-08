@@ -111,13 +111,17 @@ Students type or paste their writing and choose **Lower** or **Upper primary** (
 * **“very big”**, **“really happy”** and similar phrases are replaced with one powerful word.
 * A sentence starting with **“Then”** can become a fronted adverbial (*Moments later, …*), and the comma is added automatically.
 * Tap **any other** noun, verb, adjective or adverb to search for upgrades online.
+* **Practice sentences to level up independently:** under the writing box are three short practice texts and twelve one-tap sentences in two groups, so children can see that it isn’t only story writing that can be levelled up:
+  * **📖 Fiction:** traditional tale sentences (*Red Riding Hood walked to her grandmother’s house.*, *Goldilocks ate the hot porridge.*…)
+  * **📰 Non-fiction:** facts, instructions and a recount, each labelled (*Cheetahs run very fast.*, *Cut the bread into small pieces.*, *We saw a big dinosaur at the museum.*…)
+  * Tapping a sentence opens it straight away in Level Up. Every sentence has at least one plain word to swap and a ＋ for an opener and a conjunction; all but *Elephants are very big animals.* have one for an adverb.
 
 Level Up! has **four ways to level up**, as tabs:
 | Tab | What students do | Lower primary | Upper primary |
 | --- | --- | --- | --- |
 | 🔁 Swap words | swap underlined plain words | more exciting words | ✨ ambitious and 🚀 challenge words |
-| ➕ Add adverbs | tap a ＋ next to a verb to add an adverb (one per sentence, placed before or after the verb) | *quietly, carefully, happily…* | *hesitantly, stealthily, ravenously…*, chosen to suit the verb (speaking, moving, eating, looking) |
-| 🎬 Sentence openers | tap a ＋ at the start of a sentence to add a fronted adverbial (*when / where / how*), or write their own. The comma is added and the next letter becomes lower case | *Later that day, In the distance, Slowly* | *In the dead of night, Beneath the flickering streetlight, With trembling hands* |
+| ➕ Add adverbs | tap a ＋ next to a verb to add an adverb (one per sentence, placed before or after the verb) | *quietly, carefully, happily…* | *hesitantly, stealthily, ravenously…*, chosen to suit the verb (speaking, moving, eating, looking). Feeling verbs (*like, love, hate, enjoy…*) get “how much” adverbs instead, placed before the verb: *really, absolutely, totally* / *utterly, completely, wholeheartedly* |
+| 🎬 Sentence openers | tap a ＋ at the start of a sentence to add a fronted adverbial (*when / where / how*), or write their own. The comma is added and the next letter becomes lower case, except for names (*Goldilocks*, *Red Riding Hood*) | *Later that day, In the distance, Slowly*, plus non-fiction openers such as *Every day, In the wild, Around the world* | *In the dead of night, Beneath the flickering streetlight, With trembling hands*, plus *Every spring, In hot countries, In their natural habitat* |
 | 🔗 Conjunctions | tap a ＋ at the end of a sentence to **join** it to the next one, or **add** a clause in their own words | *and, but, so, or* + *because, when, if, until* | coordinating (FANBOYS) + subordinating (*although, while, unless, whereas, even though…*) |
 
 Each tab shows how many upgrades have been made. Every upgrade can be tapped again to change or remove it.
@@ -139,7 +143,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * All the content is in `js/peat.js`.
 
 ### 🧩 Sentence Builder
-* Choose a year group: Early Years or Years 1 to 6. **Years 2, 3, 4, 5 and 6 are ready**; the other year groups say "coming soon".
+* Choose a year group: Early Years or Years 1 to 6. **Years 1 to 6 are ready**; Early Years says "coming soon".
 * **The key:** every part of a sentence has its own colour, its own shape and a written label, so colour is never the only clue. It is the same in every year group. Tap any part in the key to see:
   * what it is
   * why it has that shape
@@ -168,7 +172,9 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 | subordinate clause | dotted box |
 | punctuation | circle |
 
-* **Year 2 skills:**
+* **Year 1 skills:**
+  * prepositions, with the same animated **Where is the cat?** scene as Year 3 (place prepositions only). More Year 1 units will come when the objectives are added.
+* **Year 2 skills:** (including a **Prepositions** unit with the **Where is the cat?** scene)
   * statements, questions, exclamations and commands
   * expanded noun phrases
   * co-ordinating conjunctions (and, or, but)
@@ -203,12 +209,12 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * joining clauses with connectives of time, place and cause, with a word mat (3Wg.05)
   * present and past tense used consistently (3Wg.06)
   * irregular past tense verbs, with a card for each verb (3Wg.07)
-  * prepositions of place and time (3Wg.08), with an animated **Where is the cat?** scene for ESL learners. Tap a preposition and a cartoon cat runs, jumps or hops there: on, under, behind, in front of, beside, next to, between, above and in, plus over, across, into, off and towards. The sentence appears underneath. Teachers can also **drag the cat** anywhere: it settles into the nearest place and shows that sentence. **Quiz the class** hides the answer until Reveal. Movement follows smooth curved jumps. There is also a word mat. It is drawn in the page, so it works offline and respects reduced motion
+  * prepositions of place and time (3Wg.08), with an animated **Where is the cat?** scene for ESL learners. Tap a preposition and a cartoon cat runs, jumps or hops there: on, under, below, behind, in front of, beside, next to, between, above, among and in, plus over, through (the window), around (the plant), across, into, off and towards. The sentence appears underneath. Teachers can also **drag the cat** anywhere: it settles into the nearest place and shows that sentence. **Quiz the class** hides the answer until Reveal. Movement follows smooth curved jumps. There is also a word mat. It is drawn in the page, so it works offline and respects reduced motion
   * sentence openers of time, place and manner that link sentences, with a word mat (3Wv.04 · 3Ws.03)
   * synonyms for big, little, good and bad, with a word mat (3Wv.02)
   * noun phrases for settings and characters (3Wv.05 · 3Wc.03)
-  * sound effects and onomatopoeia, with a word mat (3Wv.06)
-  * homophones: to, two, too and right, write (3Ww.04)
+  * sound effects and onomatopoeia (3Wv.06), with **comic-book sound bursts**: 31 sounds in five colour groups (superhero sounds POW! WHAM! ZAP! KAPOW! WHOOSH! BOOM!, loud and sudden, water, animals, everyday). Each has a picture of what makes it. Tap a burst to make it pop and **play its sound effect** (the six animals moo, quack, woof, buzz, tweet and roar are **real recordings** from Wikimedia Commons: 1–2 second MP3 clips in audio/sfx/, under 100 KB in total, public domain, CC0, CC BY and CC BY-SA, credited in audio/sfx/CREDITS.md and under **🎵 Sound credits** on the mat. The other sounds are cartoon sounds made on the device with the Web Audio API in js/sfx.js. Everything is cached for offline use, and if a clip can’t load the made-up sound plays instead). The sentence appears just under that group of sounds, for the teacher to read, with an optional read-aloud button. The **🎯 listening quiz** plays a mystery sound, and children choose from three bursts; the picture is revealed with confetti for a right answer
+  * homophones: to, two, too and right, write (3Ww.04), plus a **📒 homophone notebook**: a spiral notebook with one set of homophones per page (36 sets, from *to, two, too* to *whose, who’s*). Each word has a picture and its own sentence, with a memory tip where there is a good one. Turn the page with the buttons, a swipe or the arrow keys (the page flips over), or jump to a set from the contents list. **🙈 Cover the words** hides the spellings so children work out which word goes with each picture, then tap to check
   * adding -s, -ed and -ing to verbs: just add, drop the e, double the last letter. There is a poster (3Ww.02)
   * prefixes and suffixes: re-, in-, -ment, -ness, -less (3Ww.03)
   * putting events in a logical order with time words (3Ws.01)
@@ -229,6 +235,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 
   Year 4 adds **stage direction** to the key, and has Change it.
 * **Year 5 skills** (from the Stage 5 writing objectives, leaving out the ones the school highlighted):
+  * advanced expanded noun phrases (5Wv.03), shared by Years 5 and 6. It has a **compound adjectives** word bank (personality, appearance, colour and light, time/age/fame) where each word shows its whole expanded noun phrase. Build it patterns cover a compound adjective (a missing hyphen is explained), detail after the noun, and two adjectives with a comma. There are three Change it tasks.
   * apostrophes for contraction and possession, including *its/it's* (5Wg.02). Contractions always show the full form: under the tile (*= I have*) and as an **In full** line under the sentence, with the missing letters highlighted (*I **ha**ve finished my homework*). This also works for contractions typed in Write your own, such as *can't = can**no**t*.
   * direct speech with a simpler reported speech section (5Wg.03 · 5Rg.01)
   * modal verbs and how likely something is, including *should have*, not *should of* (5Wg.05). A **modal verb gauge** shows their strength from weakest to strongest (*might, may, could, can, should, would, will, must, have to*). Tap a word for its meaning and an example; the needle also moves to the modal verb chosen in Build it or Change it.
@@ -243,6 +250,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
     * There is also a linked recount (First… After that… Finally…) and five Change it tasks.
 * Year 5 adds **contraction** and **modal verb** to the key. Year 5 also has Change it.
 * **Year 6 skills** (from the Cambridge Primary English Stage 6 writing objectives; each unit shows its objective code):
+  * advanced expanded noun phrases (6Wv.04), shared by Years 5 and 6. It has a **compound adjectives** word bank (personality, appearance, colour and light, time/age/fame) where each word shows its whole expanded noun phrase. Build it patterns cover a compound adjective (a missing hyphen is explained), detail after the noun, and two adjectives with a comma. There are three Change it tasks.
   * parenthesis with commas, dashes and brackets (6Wg.01)
   * relative clauses (6Wg.07), including *whom*, with an interactive **relative pronouns** poster: who, whose, whom, that, which, when and where. Tap a card for a model sentence with the relative clause highlighted.
   * direct speech, including split speech, and reported speech (6Wg.02). This unit, and Year 5's speech unit, also include **SEAT – characterising speech**:

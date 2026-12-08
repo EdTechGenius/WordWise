@@ -1577,6 +1577,25 @@
     { title: 'The spooky house', text: '"Who is there?" said Sam. He walked into the dark house. It was very cold. He was scared. Then he saw a strange thing on the floor.' },
     { title: 'Lunch time', text: 'I was very hungry. I ate my sandwich quickly. It was really good. Then I got a small cake and we had fun.' },
   ];
+  // single sentences children can tap and level up on their own (every one has a word to swap and a ＋ in each way)
+  const LU_SENTENCES = {
+    fiction: [
+      ['🧺', 'Red Riding Hood walked to her grandmother’s house.'],
+      ['🐺', 'The big bad wolf ran into the dark woods.'],
+      ['🥣', 'Goldilocks ate the hot porridge.'],
+      ['🌱', 'Jack looked up at the big beanstalk.'],
+      ['🧌', 'The angry giant jumped out of bed.'],
+      ['🧜', 'The little mermaid swam in the cold sea.'],
+    ],
+    nonfiction: [
+      ['🐆', 'Cheetahs run very fast.', 'fact'],
+      ['🐘', 'Elephants are very big animals.', 'fact'],
+      ['🦔', 'Hedgehogs eat slugs and beetles.', 'fact'],
+      ['🐸', 'Frogs like wet places.', 'fact'],
+      ['🍞', 'Cut the bread into small pieces.', 'instructions'],
+      ['🦖', 'We saw a big dinosaur at the museum.', 'recount'],
+    ],
+  };
   const LU_TIER = {
     lower: ['⭐ Try one of these', ''],
     ambitious: ['✨ Ambitious', 'great for upgrading your writing'],
@@ -1652,12 +1671,29 @@
           <h3>Need something to practise on? Try one of these:</h3>
           <div class="chips">${LU_SAMPLES.map((s, i) => `<button class="chip" data-lu-sample="${i}">${esc(s.title)}</button>`).join('')}</div>
         </div>
+        <div class="samples lu-sentences">
+          <h3>Or tap a sentence and level it up yourself:</h3>
+          <div class="lu-sent-cols">
+            ${[['fiction', '📖 Fiction', 'story sentences'], ['nonfiction', '📰 Non-fiction', 'facts, instructions and recounts']].map(([k, head, sub]) => `
+            <div class="lu-sent-col ${k}">
+              <p class="lu-sent-head">${head} <span>${sub}</span></p>
+              ${LU_SENTENCES[k].map(([pic, text, type], i) => `<button class="lu-sent" data-lu-sentence="${k}:${i}"><span class="lu-sent-pic" aria-hidden="true">${pic}</span><span class="lu-sent-text">${esc(text)}</span>${type ? `<span class="lu-sent-type">${type}</span>` : ''}</button>`).join('')}
+            </div>`).join('')}
+          </div>
+        </div>
       </div>`;
     const ta = $('#lu-in');
     ta.addEventListener('input', () => { lu.text = ta.value; store.set('lutext', ta.value); });
     $('#lu-clear').onclick = () => { ta.value = ''; lu.text = ''; store.set('lutext', ''); ta.focus(); };
     $$('[data-lu-sample]').forEach((b) => {
       b.onclick = () => { ta.value = LU_SAMPLES[b.dataset.luSample].text; lu.text = ta.value; store.set('lutext', ta.value); };
+    });
+    $$('[data-lu-sentence]').forEach((b) => {
+      b.onclick = () => {
+        const [k, i] = b.dataset.luSentence.split(':');
+        ta.value = LU_SENTENCES[k][i][1]; lu.text = ta.value; store.set('lutext', ta.value); lu.mode = 'swap';
+        $('#lu-go').onclick();
+      };
     });
     $('#lu-go').onclick = () => {
       const text = ta.value.trim();
@@ -1705,6 +1741,20 @@
    * Build the levelled-up writing.
    * mode: 'html' (tappable, for the current way), 'after' (changes highlighted), 'plain' (text only).
    */
+  // A capital at the start of a sentence that must stay when an opener or conjunction comes first:
+  // names the tagger misses (Goldilocks), names of more than one word (Red Riding Hood) and
+  // words written with a capital somewhere else in the middle of a sentence.
+  const STORY_NAMES = ['goldilocks', 'cinderella', 'rapunzel', 'pinocchio', 'rumpelstiltskin', 'aladdin', 'hansel', 'gretel', 'anansi', 'thumbelina', 'paddington', 'gruffalo'];
+  function keepsCapital(tokens, i) {
+    const t = tokens[i];
+    if (t.cls === 'propernoun' || t.tags.has('Person') || t.tags.has('Place')) return true;
+    const w = t.text.toLowerCase();
+    if (STORY_NAMES.includes(w)) return true;
+    const next = tokens[i + 1];
+    if (next && next.sentence === t.sentence && /^[A-Z]/.test(next.text) && next.text !== 'I' && !['determiner', 'pronoun', 'preposition', 'conjunction'].includes(t.cls)) return true;
+    return tokens.some((x, k) => k !== i && x.text === t.text && k > 0 && tokens[k - 1].sentence === x.sentence && /^[A-Z]/.test(x.text));
+  }
+
   function buildLevelUp(mode) {
     const tokens = lu.analysis.tokens;
     const at = unitAt();
@@ -1746,7 +1796,7 @@
       const startI = i;
       const isFirstWord = i === firstOf[s];
       const opener = lu.adds.opener[s] && !joinedInto(s) ? lu.adds.opener[s] : null;
-      const lower = isFirstWord && (opener || joinedInto(s)) && t.text !== 'I' && !/^I[’']/.test(t.text) && t.cls !== 'propernoun';
+      const lower = isFirstWord && (opener || joinedInto(s)) && t.text !== 'I' && !/^I[’']/.test(t.text) && !keepsCapital(tokens, i);
       if (hit) {
         const u = hit.u;
         const last = tokens[u.ids[u.ids.length - 1]];
@@ -2063,7 +2113,11 @@
       const verbUnit = lu.units.find((u) => u.ids.includes(slot.verb) && u.chosen);
       const verbText = verbUnit ? verbUnit.chosen : verb.text;
       const groups = LU.adverbsFor(slot.group, level);
-      const why = level === 'upper'
+      const why = slot.group === 'feel'
+        ? (level === 'upper'
+          ? `‘${esc(verbText)}’ is a feeling. Add an adverb to show exactly HOW STRONG the feeling is. It will go just before the verb.`
+          : `‘${esc(verbText)}’ is a feeling. Add an adverb to say HOW MUCH.`)
+        : level === 'upper'
         ? `Add an adverb to show exactly HOW ${esc(`‘${verbText}’`)} happens. It will go ${slot.pos === 'before' ? 'just before' : 'just after'} the verb. Choose one that fits the mood of your writing.`
         : `Add an adverb to say HOW ${esc(`‘${verbText}’`)} happens.`;
       modal = openModal(pickerShell('Add an adverb', 'adverb', 'Adverb', why, luSentenceHtml(s, [slot.verb], 'verb'), optionGroups(groups), foot), 'adverb');
@@ -2664,7 +2718,7 @@
       <h2 class="sb-h2">Choose a year group</h2>
       <div class="sb-years">
         ${SB.YEARS.map((y) => y.units
-          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skills</span></a>`
+          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skill${y.units.length === 1 ? '' : 's'}</span></a>`
           : `<button class="sb-year" data-soon="${esc(y.name)}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">Coming soon</span></button>`).join('')}
       </div>
       <section class="card sb-key" aria-labelledby="key-h">
@@ -2672,9 +2726,9 @@
         <p style="margin-top:0">Each part of a sentence keeps the same colour, shape and label in every year group, so colour is never the only clue. Tap any part to find out what it means.</p>
         ${sbKeyHtml()}
       </section>`;
-    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Years 2 to 6 are ready to use now!`); });
+    $$('[data-soon]').forEach((b) => { b.onclick = () => toast(`${b.dataset.soon} is coming soon. Years 1 to 6 are ready to use now!`); });
     wireKey(app);
-    if (soon) toast(`${soon.name} is coming soon. Years 2 to 6 are ready to use now!`);
+    if (soon) toast(`${soon.name} is coming soon. Years 1 to 6 are ready to use now!`);
   }
 
   function renderBuilderYear(year) {
@@ -3145,6 +3199,9 @@
   const ROOM_SVG = `<svg class="pp-room" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
     <rect x="0" y="402.5" width="1000" height="35" fill="#E9D8C4"/>
     <line x1="0" y1="402.5" x2="1000" y2="402.5" stroke="#B08968" stroke-width="3"/>
+    <rect x="66" y="116" width="148" height="142" rx="6" fill="none" stroke="#7F5539" stroke-width="10"/>
+    <line x1="140" y1="118" x2="140" y2="256" stroke="#7F5539" stroke-width="6"/><line x1="68" y1="186" x2="212" y2="186" stroke="#7F5539" stroke-width="6"/>
+    <rect x="56" y="256" width="168" height="12" rx="3" fill="#B08968" stroke="#7F5539" stroke-width="3"/>
     <rect x="380" y="98" width="240" height="12" rx="3" fill="#B08968" stroke="#7F5539" stroke-width="3"/>
     <path d="M405 110 v18 h18 M597 110 v18 h-18" fill="none" stroke="#7F5539" stroke-width="5"/>
     <path d="M60 340 h160 l-14 62 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
@@ -3158,13 +3215,23 @@
     <rect x="330" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
     <rect x="644" y="230" width="46" height="96" rx="18" fill="#4DABF7" stroke="#1864AB" stroke-width="5"/>
   </svg>`;
+  const SKY_SVG = `<svg class="pp-sky" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <rect x="70" y="120" width="140" height="136" fill="#A5D8FF"/>
+    <circle cx="186" cy="146" r="14" fill="#FFE066"/>
+    <path d="M70 230 Q140 205 210 228 V256 H70 Z" fill="#69DB7C"/>
+  </svg>`;
+  const CUSHIONS_SVG = `<svg class="pp-cushions" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
+    <rect x="512" y="214" width="58" height="56" rx="16" fill="#F783AC" stroke="#A61E4D" stroke-width="4" transform="rotate(-8 541 242)"/>
+    <rect x="612" y="214" width="56" height="56" rx="16" fill="#FFD43B" stroke="#E67700" stroke-width="4" transform="rotate(8 640 242)"/>
+    <rect x="556" y="244" width="64" height="40" rx="14" fill="#8CE99A" stroke="#2B8A3E" stroke-width="4"/>
+  </svg>`;
   const BASKET_FRONT_SVG = `<svg class="pp-front" viewBox="0 0 1000 437.5" aria-hidden="true" focusable="false">
     <path d="M64 352 h152 l-10 50 h-132 Z" fill="#E8B04B" stroke="#8C5A1A" stroke-width="4" stroke-linejoin="round"/>
     <path d="M80 368 h120 M86 386 h108" stroke="#C98B2C" stroke-width="4"/>
   </svg>`;
 
   // smooth movement along a curved path (positions are [left %, bottom %, scale, layer])
-  function animateCat(cat, scene, from, to, how, flip) {
+  function animateCat(cat, scene, from, to, how, flip, midway) {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const W = scene.clientWidth, H = scene.clientHeight;
     const pt = (p) => ({ x: (p[0] / 100) * W, y: -(p[1] / 100) * H });
@@ -3173,7 +3240,7 @@
     const rest = `translate(0px, 0px) rotate(0deg) scale(${to[2] * sx}, ${to[2]})`;
     cat.style.left = to[0] + '%'; cat.style.bottom = to[1] + '%'; cat.style.transform = rest;
     const dist = Math.hypot(b.x - a.x, b.y - a.y);
-    if (reduce || !cat.animate || dist < 2) return Promise.resolve();
+    if (reduce || !cat.animate || dist < 2) { if (midway) midway(); return Promise.resolve(); }
     const run = how.run || (how.arc == null && from[1] < 12 && to[1] < 12);
     const peak = run ? null : (how.arc != null ? how.arc : Math.max(from[1], to[1]) + 10 + dist / W * 25);
     // a quadratic curve whose highest point is at 'peak'
@@ -3195,6 +3262,7 @@
     cat.classList.toggle('walking', run);
     const duration = Math.max(650, Math.min(1800, (run ? 520 : 420) + dist * (run ? 1.9 : 1.3)));
     const anim = cat.animate(frames, { duration, easing: 'linear' });
+    if (midway) setTimeout(midway, duration * 0.62);
     return anim.finished.then(() => cat.classList.remove('walking'), () => cat.classList.remove('walking'));
   }
 
@@ -3216,8 +3284,10 @@
     }
     const going = word && M.groups[1][1].some(([w]) => w === word);
     el.innerHTML = `
-      <div class="pp-scene" role="img" aria-label="${esc(hidden || !sentence ? 'A cat in a room with a sofa, a basket, a plant and a shelf.' : sentence)}">
+      <div class="pp-scene" role="img" aria-label="${esc(hidden || !sentence ? 'A cat in a room with a sofa, cushions, a basket, a plant, a shelf and a window.' : sentence)}">
+        ${SKY_SVG}
         ${ROOM_SVG}
+        ${CUSHIONS_SVG}
         <div class="pp-cat" title="Drag me!">${CAT_SVG}</div>
         <div class="pp-guess" aria-hidden="true"></div>
         ${BASKET_FRONT_SVG}
@@ -3241,8 +3311,9 @@
     const scene = $('.pp-scene', el);
     const cat = $('.pp-cat', el);
     const front = $('.pp-front', el);
+    const cushions = $('.pp-cushions', el);
     const guess = $('.pp-guess', el);
-    const layer = (p) => { cat.style.zIndex = String(p[3]); front.style.zIndex = p[3] === 2 ? '3' : '0'; };
+    const layer = (p) => { cat.style.zIndex = String(p[3] === 5 ? 3 : p[3]); front.style.zIndex = p[3] === 2 ? '3' : '0'; cushions.style.zIndex = p[3] === 5 ? '4' : '2'; };
     const last = sb.catAt || M.places.start;
     const lastFlip = !!sb.catFlip;
 
@@ -3260,13 +3331,16 @@
         await animateCat(cat, scene, from, how.from, {}, flip);
         from = how.from;
       }
-      flip = turn(from[0], target[0]);
+      const stops = how.path || [target];
+      for (const stop of stops) {
+        flip = turn(from[0], stop[0]);
+        const tucked = stop[3] === 1 || stop[3] === 2 || stop[3] === 5;
+        if (!tucked) layer([0, 0, 0, Math.max(3, stop[3])]);
+        await animateCat(cat, scene, from, stop, how.path ? { run: true } : how, flip, tucked ? () => layer(stop) : null);
+        layer(stop);
+        from = stop;
+      }
       sb.catFlip = flip;
-      const behindOrIn = target[3] === 1 || target[3] === 2;
-      const p = animateCat(cat, scene, from, target, how, flip);
-      if (behindOrIn) setTimeout(() => layer(target), 450); else layer([0, 0, 0, Math.max(3, target[3])]);
-      await p;
-      layer(target);
     };
     go();
 
@@ -3333,10 +3407,206 @@
     };
   }
 
+  // ---------------------------------------------------------- comic-book sound bursts (onomatopoeia)
+  function burstSvg(word, fill, edge) {
+    let h = 0;
+    for (const ch of word) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => { h = (h * 1103515245 + 12345) >>> 0; return (h % 1000) / 1000; };
+    const n = 13, pts = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = (Math.PI * 2 * i) / (n * 2) - Math.PI / 2;
+      const r = i % 2 ? 0.62 + rnd() * 0.08 : 0.9 + rnd() * 0.12;
+      pts.push(`${(80 + Math.cos(a) * r * 76).toFixed(1)},${(56 + Math.sin(a) * r * 52).toFixed(1)}`);
+    }
+    const label = word.toUpperCase() + (word === 'zzz' ? '…' : '!');
+    const size = Math.min(30, 170 / Math.max(4, label.length));
+    return `<svg viewBox="0 0 160 112" aria-hidden="true" focusable="false">
+      <polygon points="${pts.join(' ')}" fill="${edge}" stroke="#1B1B1B" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="${pts.join(' ')}" fill="${fill}" transform="translate(80 56) scale(0.86) translate(-80 -56)"/>
+      <text x="80" y="${56 + size * 0.36}" text-anchor="middle" font-size="${size}" font-weight="900" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" fill="#fff" stroke="#1B1B1B" stroke-width="${size / 5.5}" stroke-linejoin="round" paint-order="stroke" transform="rotate(-6 80 56)">${esc(label)}</text>
+    </svg>`;
+  }
+
+  const playSound = (w) => { if (!(window.SFX && SFX.play(w))) speak(w.replace(/-/g, ' ')); };
+  function drawBursts(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    if (window.SFX && SFX.preload && !drawBursts.preloaded) { drawBursts.preloaded = true; SFX.preload(); }
+    const M = SB.MATS[key];
+    const all = M.groups.flatMap(([, fill, edge, list]) => list.map((it) => [...it, fill, edge]));
+    const find = (w) => all.find((it) => it[0] === w);
+    if (word && !find(word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const quiz = sb.soundQuiz;
+    const pi = unit.patterns.findIndex((q) => q.id === M.build);
+    const card = (it, extra = '') => `<button class="sb-burst ${it[0] === word ? 'on' : ''}" ${extra || `data-burst="${esc(it[0])}"`} aria-pressed="${it[0] === word}" aria-label="${esc(it[0])}${extra ? '' : ` – ${esc(it[2])}`}">
+        ${burstSvg(it[0], it[4], it[5])}${extra ? '' : `<span class="sb-burst-pic" aria-hidden="true">${it[1]}</span>`}</button>`;
+    let info = '';
+    if (word && !quiz) {
+      const it = find(word);
+      const re = new RegExp(`\\b(${word.replace(/-/g, '\\-')})\\w*`, 'gi');
+      info = `
+        <div class="sb-burst-show"><span class="sb-burst-big" aria-hidden="true">${it[1]}</span>
+          <div><p class="mat-info-type" style="--mc:${it[5]}"><strong>${esc(word)}</strong> – the sound of ${esc(it[2])}</p>
+          <p class="mat-info-ex">${esc(it[3]).replace(re, `<mark style="--mc:${it[5]};--ms:#fff">$&</mark>`)}</p></div></div>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-sfx="${esc(word)}">🔊 Play the sound again</button>
+          <button class="btn small" data-mat-say>🗣️ Read the sentence</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with a sound effect</button>` : ''}
+        </div>`;
+    }
+    if (quiz) {
+      const q = quiz;
+      const target = find(q.answer);
+      info = `
+        <div class="sb-quiz" aria-live="polite">
+          <p class="sb-quiz-q">👂 Listen! Which sound is it?</p>
+          <button class="sb-quiz-play ${q.right ? 'yay' : ''}" data-sfx="${esc(target[0])}" aria-label="${q.right ? esc(target[2]) + ' – play the sound again' : 'Play the mystery sound'}"><span class="sb-burst-big" aria-hidden="true">${q.right ? target[1] : '🔊'}</span><span class="sb-quiz-cap">${q.right ? esc(target[2]) : 'Tap to play the sound'}</span></button>
+          <div class="sb-burst-row">${q.options.map((w) => card(find(w), `data-quiz="${esc(w)}"`)).join('')}</div>
+          <p class="sb-quiz-fb ${q.right ? 'good' : q.wrong ? 'bad' : ''}">${q.right ? `🎉 ${esc(target[0].toUpperCase())}! Brilliant – ${esc(target[3])}` : q.wrong ? `🤔 Not quite – that wasn’t ‘${esc(q.wrong)}’. Listen again and have another go!` : 'Tap the right sound!'}</p>
+          <div class="sb-actions" style="justify-content:center">
+            ${q.right ? '<button class="btn small primary" data-quiz-next>➡️ Next sound</button>' : ''}
+            <button class="btn small" data-quiz-stop>✖️ Stop the quiz</button>
+          </div>
+        </div>`;
+    }
+    el.innerHTML = `
+      <div class="sb-actions" style="justify-content:center;margin:0 0 6px">
+        ${quiz ? '' : '<button class="btn small primary" data-quiz-start>🎯 Sound quiz</button>'}
+      </div>
+      ${quiz ? `<div class="mat-info">${info}</div>` : `<p class="mat-info-empty sb-burst-hint">👆 Tap a sound to hear it and see what makes it.</p>` + M.groups.map(([label, fill, edge, list]) => `<p class="sb-burst-group">${esc(label)}</p>
+        <div class="sb-burst-row">${list.map((it) => card([...it, fill, edge])).join('')}</div>
+        ${info && list.some((it) => it[0] === word) ? `<div class="mat-info sb-burst-info">${info}</div>` : ''}`).join('')}
+      ${!quiz && window.SFX && SFX.credits ? `<details class="sb-credits"><summary>🎵 Sound credits</summary>
+        <p>The animal sounds are real recordings from Wikimedia Commons, trimmed to fit. The other sounds are made by WordWise.</p>
+        <ul>${SFX.credits.map(([w, t, by, lic, url]) => `<li><strong>${esc(w)}</strong>: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a> by ${esc(by)}, ${esc(lic)}</li>`).join('')}</ul></details>` : ''}`;
+    const pop = (b) => { if (b && b.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) b.animate([{ transform: 'scale(1) rotate(0deg)' }, { transform: 'scale(1.28) rotate(-6deg)' }, { transform: 'scale(0.94) rotate(3deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 520, easing: 'ease-out' }); };
+    $$('[data-burst]', el).forEach((b) => { b.onclick = () => {
+      drawBursts(year, unit, key, b.dataset.burst);
+      pop($(`[data-burst="${b.dataset.burst}"]`, el));
+      playSound(b.dataset.burst);
+      const i = $('.mat-info', el); if (i && i.getBoundingClientRect().bottom > innerHeight - 8) i.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }; });
+    const newQuestion = () => {
+      const answer = all[Math.floor(Math.random() * all.length)];
+      const others = all.filter((it) => it[4] !== answer[4]).sort(() => Math.random() - 0.5).slice(0, 2);
+      sb.soundQuiz = { answer: answer[0], options: [answer, ...others].map((it) => it[0]).sort(() => Math.random() - 0.5), wrong: null, right: false };
+      drawBursts(year, unit, key, null);
+      setTimeout(() => playSound(answer[0]), 250);
+    };
+    const start = $('[data-quiz-start]', el); if (start) start.onclick = newQuestion;
+    const next = $('[data-quiz-next]', el); if (next) next.onclick = newQuestion;
+    const stopQ = $('[data-quiz-stop]', el); if (stopQ) stopQ.onclick = () => { sb.soundQuiz = null; drawBursts(year, unit, key, null); };
+    $$('[data-quiz]', el).forEach((b) => { b.onclick = () => {
+      const w = b.dataset.quiz;
+      if (w === quiz.answer) { quiz.right = true; quiz.wrong = null; drawBursts(year, unit, key, null); pop($(`[data-quiz="${w}"]`, el)); celebrate(); playSound(w); }
+      else { quiz.wrong = w; drawBursts(year, unit, key, null); const nb = $(`[data-quiz="${w}"]`, el); if (nb && nb.animate) nb.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
+    }; });
+    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(find(word)[3]);
+    $$('[data-sfx]', el).forEach((b) => { b.onclick = () => { playSound(b.dataset.sfx); pop(b); }; });
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
+  // ---- homophone notebook: one set of homophones per page, turned like a spiral notebook
+  const HB_COLOURS = [['#1864AB', '#E7F5FF'], ['#C2255C', '#FFF0F6'], ['#237032', '#EBFBEE']];
+  function drawHomoBook(year, unit, key, dir) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const B = M.book;
+    sb.book = sb.book || {};
+    const st = sb.book[key] = sb.book[key] || { page: 0, cover: false, shown: {} };
+    const [words, tip] = B[st.page];
+    const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const mark = (sentence, w, c) => esc(sentence).replace(new RegExp(`(^|[^A-Za-z’'])(${reEsc(esc(w))})(?![A-Za-z])`, w === 'I' ? 'g' : 'gi'),
+      (m, pre, x) => `${pre}<mark style="--mc:${c[0]};--ms:${c[1]}">${st.cover && !st.shown[w] ? '<span class="hb-blank">?</span>' : x}</mark>`);
+    const names = words.map(([w]) => w);
+    const join = (list) => (list.length > 2 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list.join(' and '));
+    const title = st.cover
+      ? `<span class="hb-title-q">Which is which?</span> ${names.slice().sort().map((w) => `<span class="hb-chip">${esc(w)}</span>`).join(' ')}`
+      : names.map((w, i) => `<span class="hb-w" style="color:${HB_COLOURS[i][0]}">${esc(w)}</span>`).reduce((a, x, i) => a + (i ? (i === names.length - 1 ? ' and ' : ', ') : '') + x, '');
+    const cards = words.map(([w, pic, sentence], i) => {
+      const c = HB_COLOURS[i];
+      const hidden = st.cover && !st.shown[w];
+      return `<div class="hb-card" style="--mc:${c[0]};--ms:${c[1]}">
+          <div class="hb-pic" aria-hidden="true">${pic}</div>
+          ${hidden ? `<button class="hb-word hb-reveal" data-hb-show="${esc(w)}" aria-label="Show the word">❓ Tap to check</button>` : `<p class="hb-word">${esc(w)}</p>`}
+          <p class="hb-sent">${mark(sentence, w, c)}</p>
+          <button class="hb-say" data-hb-say="${i}" aria-label="Read the sentence aloud">🔊</button>
+        </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="hb">
+        <div class="hb-bar">
+          <label class="hb-jump">📑 <span class="hb-jump-t">Jump to</span> <select id="hb-jump-${key}">${B.map(([ws], i) => `<option value="${i}" ${i === st.page ? 'selected' : ''}>${i + 1}. ${esc(ws.map(([w]) => w).join(' / '))}</option>`).join('')}</select></label>
+          <button class="btn small ${st.cover ? 'primary' : ''}" data-hb-cover aria-pressed="${st.cover}">🙈 Cover the words</button>
+        </div>
+        <div class="hb-book">
+          <div class="hb-rings" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+          <article class="hb-page" tabindex="0" aria-roledescription="notebook page" aria-label="Page ${st.page + 1} of ${B.length}: ${esc(join(names))}">
+            <h3 class="hb-title">${title}</h3>
+            <div class="hb-cards n${words.length}">${cards}</div>
+            ${tip ? `<p class="hb-tip">💡 ${esc(tip)}</p>` : ''}
+            <span class="hb-num" aria-hidden="true">${st.page + 1}</span>
+          </article>
+        </div>
+        <div class="hb-nav">
+          <button class="btn" data-hb-turn="-1" ${st.page === 0 ? 'disabled' : ''} aria-label="Previous page">◀ Back</button>
+          <span class="hb-count" aria-live="polite">Page ${st.page + 1} of ${B.length}</span>
+          <button class="btn primary" data-hb-turn="1" ${st.page === B.length - 1 ? 'disabled' : ''} aria-label="Turn the page">Turn the page ▶</button>
+        </div>
+      </div>`;
+    const page = $('.hb-page', el);
+    const turn = (d, keyboard) => {
+      const next = st.page + d;
+      if (next < 0 || next >= B.length) return;
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const old = page.cloneNode(true);
+      st.page = next; st.shown = {};
+      drawHomoBook(year, unit, key);
+      const fresh = $('.hb-page', el);
+      if (keyboard) fresh.focus({ preventScroll: true });
+      if (reduce || !fresh.animate) return;
+      old.classList.add('hb-ghost'); old.removeAttribute('tabindex'); old.setAttribute('aria-hidden', 'true');
+      const book = $('.hb-book', el);
+      if (d > 0) {
+        book.appendChild(old);   // the old page lifts away over the new one
+        old.animate([{ transform: 'rotateY(0deg)', filter: 'brightness(1)' }, { transform: 'rotateY(-100deg)', filter: 'brightness(.85)' }], { duration: 650, easing: 'cubic-bezier(.4,.1,.3,1)' }).onfinish = () => old.remove();
+      } else {
+        old.style.zIndex = 1; fresh.style.zIndex = 2;   // the earlier page swings back down on top
+        book.insertBefore(old, fresh);
+        fresh.animate([{ transform: 'rotateY(-100deg)', filter: 'brightness(.85)' }, { transform: 'rotateY(0deg)', filter: 'brightness(1)' }], { duration: 650, easing: 'cubic-bezier(.4,.1,.3,1)' }).onfinish = () => { old.remove(); fresh.style.zIndex = ''; };
+      }
+    };
+    $$('[data-hb-turn]', el).forEach((b) => { b.onclick = () => turn(+b.dataset.hbTurn); });
+    $('#hb-jump-' + key).onchange = (e) => { const to = +e.target.value; if (to !== st.page) turn(to - st.page); };
+    $('[data-hb-cover]', el).onclick = () => { st.cover = !st.cover; st.shown = {}; drawHomoBook(year, unit, key); };
+    $$('[data-hb-show]', el).forEach((b) => { b.onclick = () => {
+      st.shown[b.dataset.hbShow] = true; drawHomoBook(year, unit, key);
+      if (words.every(([w]) => st.shown[w])) celebrate();
+    }; });
+    $$('[data-hb-say]', el).forEach((b) => { b.onclick = () => speak(words[+b.dataset.hbSay][2]); });
+    page.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); turn(1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1, true); } });
+    let sx = null, sy = 0;
+    page.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    page.addEventListener('pointerup', (e) => {
+      if (sx == null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+    });
+    page.addEventListener('pointercancel', () => { sx = null; });
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
+    if (M.book) return drawHomoBook(year, unit, key);
+    if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);
     if (M.poster) return drawPoster(year, unit, key, word);

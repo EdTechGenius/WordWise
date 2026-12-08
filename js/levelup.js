@@ -127,9 +127,9 @@
     },
     small: {
       cls: 'adjective', why: 'How small? A more precise adjective helps the reader picture it.',
-      lower: L('tiny, dainty, slight, teeny'),
-      ambitious: L('miniature, petite, puny, compact, minute'),
-      challenge: L('microscopic, minuscule, diminutive, infinitesimal'),
+      lower: L('tiny, teeny, titchy, mini, bite-sized, pocket-sized, dainty'),
+      ambitious: L('miniature, petite, compact, puny, pint-sized, slight, undersized'),
+      challenge: L('microscopic, minuscule, diminutive, minute, infinitesimal'),
     },
     nice: {
       cls: 'adjective', why: '‘Nice’ is a very plain word – it doesn’t tell the reader much. What was it really like?',
@@ -431,7 +431,8 @@
    */
   function shape(word, form, inflect, capital) {
     let out = word;
-    if (form && !/\s/.test(word)) out = inflect ? inflect(word, form) : word;
+    if ((form === 'comparative' || form === 'superlative') && (/-/.test(word) || word === 'mini')) out = null;   // not “more bite-sized”
+    else if (form && !/\s/.test(word)) out = inflect ? inflect(word, form) : word;
     else if (form === 'comparative' || form === 'superlative') out = null;
     if (!out) return null;
     if (capital) out = out.charAt(0).toUpperCase() + out.slice(1);
@@ -465,6 +466,11 @@
       ambitious: L('cautiously, eagerly, wearily, briskly, gracefully, nervously'),
       challenge: L('stealthily, hesitantly, purposefully, frantically, sluggishly, nimbly'),
     },
+    feel: {
+      lower: L('really, truly, absolutely, totally, simply'),
+      ambitious: L('completely, genuinely, utterly, thoroughly, particularly'),
+      challenge: L('wholeheartedly, passionately, immensely, positively, unreservedly'),
+    },
     eat: {
       lower: L('hungrily, greedily, noisily, slowly, happily'),
       ambitious: L('eagerly, messily, politely, quickly, gratefully'),
@@ -485,6 +491,7 @@
     speech: L('say, shout, whisper, ask, reply, yell, call, cry, scream, mutter, mumble, exclaim, announce, answer, tell, sing, giggle, laugh, sigh, snap, bellow, murmur, explain, speak, talk, shriek, gasp, moan, groan'),
     move: L('go, run, walk, come, climb, jump, swim, fly, move, rush, hurry, crawl, creep, march, ride, race, dash, leave, arrive, wander, stroll, skip, hop, step, travel, escape, sneak, tiptoe, dance, chase, follow, return, enter, slip, slide, trudge, stride, fall, sprint, scurry, head'),
     eat: L('eat, drink, munch, gobble, chew, bite, swallow, sip, gulp, lick, taste, nibble, devour'),
+    feel: L('like, love, adore, enjoy, hate, dislike, detest, loathe, prefer, want, need, admire, cherish, treasure, fancy, relish, appreciate, despise'),
     look: L('look, see, watch, stare, peer, glance, gaze, peek, notice, spot, read, search, glare, study'),
   };
 
@@ -492,15 +499,15 @@
   const OPENERS = {
     when: {
       label: '⏰ When?',
-      lower: L('Later that day, After lunch, One morning, At last, Suddenly, The next day'),
-      ambitious: L('As the sun set, Before long, Moments later, Without warning, Early the next morning, As soon as the bell rang'),
-      challenge: L('In the dead of night, In the blink of an eye, As dawn broke, Without a moment’s hesitation, Long before anyone woke, As the clock struck midnight'),
+      lower: L('Later that day, After lunch, One morning, At last, Suddenly, The next day, First, Every day'),
+      ambitious: L('As the sun set, Before long, Moments later, Without warning, Early the next morning, As soon as the bell rang, Every spring, Most of the time'),
+      challenge: L('In the dead of night, In the blink of an eye, As dawn broke, Without a moment’s hesitation, Long before anyone woke, As the clock struck midnight, Throughout the year'),
     },
     where: {
       label: '📍 Where?',
-      lower: L('Outside, In the distance, Nearby, Inside the house, At the park'),
-      ambitious: L('Far in the distance, Deep in the forest, Beneath the old bridge, High above the clouds, Across the busy street'),
-      challenge: L('Under a blanket of fog, Beneath the flickering streetlight, In the shadow of the mountain, Amid the crowded market, On the edge of the cliff'),
+      lower: L('Outside, In the distance, Nearby, Inside the house, At the park, In the wild, Around the world'),
+      ambitious: L('Far in the distance, Deep in the forest, Beneath the old bridge, High above the clouds, Across the busy street, In hot countries, All around the world'),
+      challenge: L('Under a blanket of fog, Beneath the flickering streetlight, In the shadow of the mountain, Amid the crowded market, On the edge of the cliff, In their natural habitat'),
     },
     how: {
       label: '🎭 How?',
@@ -579,7 +586,9 @@
         } else if (next && !/[,.;:!?]/.test(t.post) && !['preposition', 'conjunction'].includes(next.cls)) {
           pos = 'before';                                 // hungrily ate her sandwich
         }
-        out[s] = { verb: i, at, pos, group: verbGroup(t) };
+        const group = verbGroup(t);
+        if (group === 'feel') { at = i; pos = 'before'; }   // really like, absolutely adore
+        out[s] = { verb: i, at, pos, group };
         break;
       }
     });
