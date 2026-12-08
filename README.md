@@ -174,14 +174,21 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 
 * **Year 1 skills:**
   * prepositions, with the same animated **Where is the cat?** scene as Year 3 (place prepositions only). More Year 1 units will come when the objectives are added.
-* **Year 2 skills:** (including a **Prepositions** unit with the **Where is the cat?** scene)
-  * statements, questions, exclamations and commands
-  * expanded noun phrases
-  * co-ordinating conjunctions (and, or, but)
-  * subordinating conjunctions (when, if, that, because)
-  * past and present tense
-  * progressive verb forms
-  * commas in a list
+* **Year 2 skills** (from the Cambridge Primary English Stage 2 objectives; each unit shows its objective code):
+  * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04)
+  * expanded noun phrases (2Wv.02 · 2Wv.04)
+  * co-ordinating conjunctions (and, or, but) (2Wg.05)
+  * subordinating conjunctions (when, if, that, because) (2Wg.06)
+  * past and present tense (2Wg.07 · 2Ww.05) and progressive verb forms (2Wg.07)
+  * commas in a list (2Wg.02)
+  * **pronouns** (2Wg.09): use a pronoun instead of repeating the noun (*Mia found a shell. She…*), and make the verb agree (*I am, she is, they are*), with a pronouns word mat
+  * **quantifiers: some, most, all** (2Wg.08): read a clue sentence and choose how many, with a simple all / most / some poster
+  * **comparing with -er and -est** (2Wg.10): *bigger than*, *the tallest*, including doubled letters (bigger, hottest)
+  * **time openers** (2Wv.03 · 2Rv.05): *One day, Suddenly, After that, At last* – choose the one that fits, or write a sentence with your own, with a time openers word mat
+  * **speech marks** (2Wg.03 · 2Rg.01): spoken words inside “ ”, the right end punctuation, and *said / asked / shouted*; Teach me reminds children to start a new line for each speaker
+  * **beginning, middle and end** (2Ws.01 · 2Rs.01): three sentences in order with *First, Next, Then, Finally*
+  * a **Prepositions** unit with the **Where is the cat?** scene
+  * spelling: **homophones** (2Ww.07, the notebook below), **irregular plurals** (2Ww.04: mice, sheep, children, teeth, feet, men, women, people, with picture cards) and **prefixes and suffixes** (2Ww.06 · 2Rw.03: un-, dis-, -er, -est, -ful, -ly)
 
   Each skill has a **Teach me** panel with the key points.
 * **🧱 Build it:** the sentence frame shows a shaped, striped slot for each part, and an arrow marks the next one.
@@ -234,7 +241,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * character profiles: appearance, and personality with evidence (4Wc.03)
 
   Year 4 adds **stage direction** to the key, and has Change it.
-* **Homophones for Year 2:** a **Homophones** unit with a 16-page **📒 homophone notebook** of the simplest sets from the Year 2 spelling list (to/two/too, there/their/they’re, hear/here, see/sea, be/bee, one/won, sun/son, blue/blew, knight/night, no/know, for/four, I/eye, ate/eight, pair/pear, bear/bare, quite/quiet), shared with the Year 3 notebook. Build it has *to, two or too?*, *see or sea?* and *hear or here?*.
+* **Homophones for Year 2:** a **Homophones** unit with an 18-page **📒 homophone notebook** of the simplest sets from the Year 2 spelling list, including the objective’s examples tail/tale and stair/stare (to/two/too, there/their/they’re, hear/here, see/sea, be/bee, one/won, sun/son, blue/blew, knight/night, no/know, for/four, I/eye, ate/eight, pair/pear, bear/bare, quite/quiet), shared with the Year 3 notebook. Build it has *to, two or too?*, *see or sea?* and *hear or here?*.
 * **Homophones for Years 4, 5 and 6:** each year has its own **Homophones** unit (no objective code yet) with a **📒 homophone notebook** like Year 3's, with 24 new sets per year that get harder each year:
   * **Year 4:** accept/except, weather/whether, rain/rein/reign, heel/heal/he’ll, wood/would, by/buy/bye, allowed/aloud…
   * **Year 5:** affect/effect, past/passed, guessed/guest, led/lead, aisle/isle/I’ll, desert/dessert, check/cheque…

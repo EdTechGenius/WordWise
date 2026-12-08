@@ -4041,6 +4041,335 @@
       bookPattern('hearhere', HEAR2, [['Can you', 'hear', 'the birds'], ['I', 'hear', 'the school bell'], ['Come and sit', 'here', 'next to me'], ['Put your bag', 'here', 'by the door']]),
     ],
   });
+  // ------------------------------------------------------------------ Year 2: Stage 2 writing objectives
+  // codes for the units Year 2 already had
+  const Y2_CODES = { types: '2Wg.01 · 2Wg.04', enp: '2Wv.02 · 2Wv.04', coord: '2Wg.05', subord: '2Wg.06', tense: '2Wg.07 · 2Ww.05', progressive: '2Wg.07', list: '2Wg.02', homophones2: '2Ww.07' };
+  Y2.forEach((u) => { if (Y2_CODES[u.id]) u.codes = Y2_CODES[u.id]; });
+  // the homophone examples in 2Ww.07 (tail/tale, stair/stare, blew/blue)
+  HOMO_BOOK2.splice(8, 0, hb3('tail'), [[['stair', '🪜', 'The cat sat on the bottom stair.'], ['stare', '😳', 'It is rude to stare at people.']], '']);
+
+  // ---- pronouns (2Wg.09)
+  const PRON2 = [
+    ['Mia found a shell', 'She', 'put it in her bucket', '‘Mia’ is a girl, so we use ‘She’.'],
+    ['Grandpa planted some seeds', 'He', 'watered them every day', '‘Grandpa’ is a man, so we use ‘He’.'],
+    ['The dog was hungry', 'It', 'ate all of its dinner', 'The dog is an animal (one thing), so we use ‘It’.'],
+    ['Ben and Leo built a den', 'They', 'played in it all day', 'Ben and Leo are two people, so we use ‘They’.'],
+    ['My sister and I baked a cake', 'We', 'shared it with our friends', '‘My sister and I’ includes me, so we use ‘We’.'],
+  ];
+  const AGREE2 = { am: ['I'], is: ['He', 'She', 'It'], are: ['We', 'They', 'You'] };
+  const agreeMsg = { am: 'We only use ‘am’ with ‘I’: I am.', is: '‘is’ is for one person or thing: he is, she is, it is.', are: '‘are’ is for more than one, or for ‘you’: we are, they are, you are.' };
+  const PRONOUNS2 = {
+    id: 'pronouns2', codes: '2Wg.09', title: 'Pronouns: I, you, he, she, it, we, they', short: 'Pronouns', icon: '👥', mats: ['pronouns2'],
+    teach: [
+      'A <strong>pronoun</strong> takes the place of a noun, so we don’t have to keep repeating it: <em>Mia found a shell. <strong>She</strong> put it in her bucket.</em>',
+      '<strong>he</strong> for a boy or man, <strong>she</strong> for a girl or woman, <strong>it</strong> for a thing or an animal, <strong>they</strong> for more than one.',
+      '<strong>I</strong> and <strong>we</strong> are for me and my group. <strong>you</strong> is for the person we are talking to.',
+      'The verb must <strong>agree</strong> with the pronoun: <em>I am, he is, she is, it is, we are, they are, you are.</em>',
+    ],
+    patterns: [
+      {
+        id: 'replace', name: 'Don’t repeat the noun', blurb: 'Use a pronoun in the second sentence instead of the noun.',
+        slots: [
+          { part: 'mainclause', label: 'first sentence', opts: PRON2.map(([s]) => o(s)) },
+          { part: 'punct', opts: [o('.')] },
+          { part: 'pronoun', opts: ['She', 'He', 'It', 'They', 'We'].map((p) => o(p, { note: `‘${p}’ takes the place of the noun.`, wrong: PRON2.filter((r) => r[1] !== p).map((r) => wrongIf([r[0]], r[3])) })) },
+          { part: 'mainclause', label: 'rest of the sentence', opts: PRON2.map(([s, , r]) => o(r, { need: [s] })) },
+          stop('The pronoun stops us repeating the noun.'),
+        ],
+      },
+      {
+        id: 'agree', name: 'Pronoun + verb that agrees', blurb: 'Choose a pronoun, then the verb that goes with it.',
+        slots: [
+          { part: 'pronoun', opts: each(['I', 'You', 'He', 'She', 'It', 'We', 'They']) },
+          { part: 'aux', opts: Object.keys(AGREE2).map((v) => o(v, { note: agreeMsg[v], wrong: [wrongIf(Object.values(AGREE2).flat().filter((p) => !AGREE2[v].includes(p)), agreeMsg[v])] })) },
+          { part: 'verb', label: '-ing verb', opts: [o('playing'), o('reading', { need: ['I', 'You', 'He', 'She', 'We', 'They'] }), o('singing', { need: ['I', 'You', 'He', 'She', 'We', 'They'] }), o('barking', { need: ['It'] }), o('sleeping')] },
+          { part: 'prepphrase', label: 'more detail', opts: each(['in the garden', 'after lunch', 'on the sofa']) },
+          stop('The verb agrees with the pronoun.'),
+        ],
+      },
+    ],
+  };
+
+  // ---- quantifiers (2Wg.08)
+  const QUANT2 = [
+    ['Every cake on the plate had icing', 'All', 'of the cakes were sweet', 'Every single cake had icing, so use ‘All’.'],
+    ['Every duck jumped into the pond', 'All', 'of the ducks got wet', 'Every single duck jumped in, so use ‘All’.'],
+    ['Nearly every child put up a hand', 'Most', 'of the children knew the answer', 'Nearly every child – that’s almost all of them – so use ‘Most’.'],
+    ['Nearly everyone laughed at the clown', 'Most', 'of the people liked the show', 'Nearly everyone – almost all of them – so use ‘Most’.'],
+    ['A few of the pencils were broken', 'Some', 'of the pencils needed sharpening', 'Only a few, not all of them – so use ‘Some’.'],
+    ['Only three birds sang in the big tree', 'Some', 'of the birds were singing', 'Only a few birds, not all of them – so use ‘Some’.'],
+  ];
+  const QUANTIFIERS2 = {
+    id: 'quantifiers2', codes: '2Wg.08', title: 'Quantifiers: some, most, all', short: 'some, most, all', icon: '🔢', mats: ['quant2'],
+    teach: [
+      'A <strong>quantifier</strong> tells us <strong>how many</strong> or <strong>how much</strong>.',
+      '<strong>all</strong> means every single one. <strong>most</strong> means nearly all of them. <strong>some</strong> means a few, but not all.',
+      '<em>All of the ducks got wet. Most of the children knew the answer. Some of the pencils were broken.</em>',
+    ],
+    patterns: [{
+      id: 'quant', name: 'All, most or some?', blurb: 'Read the first sentence. How many? Choose the quantifier that fits.',
+      slots: [
+        { part: 'mainclause', label: 'clue', opts: QUANT2.map(([s]) => o(s)) },
+        { part: 'punct', opts: [o('.')] },
+        { part: 'determiner', label: 'how many?', opts: ['All', 'Most', 'Some'].map((q) => o(q, { note: { All: '‘All’ means every single one.', Most: '‘Most’ means nearly all of them.', Some: '‘Some’ means a few, but not all.' }[q], wrong: QUANT2.filter((r) => r[1] !== q).map((r) => wrongIf([r[0]], r[3])) })) },
+        { part: 'prepphrase', label: 'rest of the sentence', opts: merge(QUANT2.map(([s, , r]) => o(r, { need: [s] }))) },
+        stop('The quantifier tells us how many.'),
+      ],
+    }],
+  };
+
+  // ---- comparing with -er and -est (2Wg.10)
+  const CMP2 = [
+    ['An elephant is', 'bigger', 'biggest', 'than a mouse', 'We are comparing two animals, so use -er: bigger.'],
+    ['A cheetah is', 'faster', 'fastest', 'than a tortoise', 'We are comparing two animals, so use -er: faster.'],
+    ['My brother is', 'taller', 'tallest', 'than me', 'We are comparing two people, so use -er: taller.'],
+    ['Ice is', 'colder', 'coldest', 'than water', 'We are comparing two things, so use -er: colder.'],
+  ];
+  const SUP2 = [
+    ['The giraffe is the', 'tallest', 'taller', 'animal at the zoo', 'It is the most of all the animals, so use -est: tallest.'],
+    ['Today is the', 'hottest', 'hotter', 'day of the year', 'It is the most of all the days, so use -est: hottest.'],
+    ['Ella is the', 'fastest', 'faster', 'runner in our class', 'She is the most of the whole class, so use -est: fastest.'],
+    ['This is the', 'smallest', 'smaller', 'shell on the beach', 'It is the most of all the shells, so use -est: smallest.'],
+  ];
+  const cmpPattern = (id, name, blurb, rows, why) => ({
+    id, name, blurb,
+    slots: [
+      { part: 'mainclause', label: 'start', opts: rows.map(([s]) => o(s)) },
+      { part: 'adjective', opts: rows.flatMap(([s, right, wrongW, , msg]) => [o(right, { need: [s], note: why }), o(wrongW, { need: [s], ...bad(msg) })]) },
+      { part: 'prepphrase', label: 'rest of the sentence', opts: rows.map(([s, , , r]) => o(r, { need: [s] })) },
+      stop(why),
+    ],
+  });
+  const COMPARE2 = {
+    id: 'compare2', codes: '2Wg.10', title: 'Comparing with -er and -est', short: 'Comparing: -er, -est', icon: '📏',
+    teach: [
+      'Add <strong>-er</strong> to an adjective to compare <strong>two</strong> things, and use <strong>than</strong>: <em>An elephant is bigger than a mouse.</em>',
+      'Add <strong>-est</strong> when something is the most of <strong>all</strong>, and use <strong>the</strong>: <em>The giraffe is the tallest animal at the zoo.</em>',
+      'Watch the spelling! After a short vowel, double the last letter: big → bi<strong>gg</strong>er, hot → ho<strong>tt</strong>est.',
+    ],
+    patterns: [
+      cmpPattern('er', 'Comparing two (-er)', 'Two things: -er + than.', CMP2, '-er compares two things.'),
+      cmpPattern('est', 'The most of all (-est)', 'The most of all: the + -est.', SUP2, '-est means the most of all.'),
+    ],
+  };
+
+  // ---- time openers (2Wv.03)
+  const TIME2 = [
+    ['Once upon a time, there was a little fox.', 'One day', 'he went for a walk in the woods', 'This is the start of the story – ‘One day’ gets it going.'],
+    ['The children were playing quietly.', 'Suddenly', 'a loud bang made everyone jump', 'Something surprising happens – ‘Suddenly’ shows the surprise.'],
+    ['We ate our breakfast.', 'After that', 'we walked to school', 'This happens next – ‘After that’ shows the order.'],
+    ['It rained all week.', 'At last', 'the sun came out', 'We waited a long time – ‘At last’ shows that.'],
+  ];
+  const TIMEOPENERS2 = {
+    id: 'timeopeners2', codes: '2Wv.03 · 2Rv.05', title: 'Time openers: Suddenly…, That morning…', short: 'Time openers', icon: '⏰', mats: ['timeopen2'],
+    teach: [
+      'Don’t start every sentence with ‘The’ or ‘I’! Start some with a <strong>time opener</strong>: <em>One day, … Suddenly, … After that, … At last, …</em>',
+      'Time openers tell the reader <strong>when</strong> something happened, and help the story move along.',
+      'Put a <strong>comma</strong> after the time opener.',
+    ],
+    patterns: [
+      {
+        id: 'fit', name: 'Which opener fits?', blurb: 'Read the first sentence, then choose the time opener that fits.',
+        slots: [
+          { part: 'mainclause', label: 'first sentence', opts: TIME2.map(([s]) => o(s)) },
+          { part: 'fronted', label: 'time opener', opts: ['One day', 'Suddenly', 'After that', 'At last'].map((t) => o(t, { note: 'A time opener tells us when.', wrong: TIME2.filter((r) => r[1] !== t).map((r) => wrongIf([r[0]], r[3])) })) },
+          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma goes after the time opener.' })] },
+          { part: 'mainclause', label: 'rest of the sentence', opts: TIME2.map(([s, , r]) => o(r, { need: [s] })) },
+          stop('The time opener links the two sentences.'),
+        ],
+      },
+      {
+        id: 'own', name: 'My own time opener', blurb: 'Choose any time opener to start the sentence.',
+        slots: [
+          { part: 'fronted', label: 'time opener', opts: each(['That morning', 'Later', 'Early one morning', 'The next day', 'Then']) },
+          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma goes after the time opener.' })] },
+          { part: 'mainclause', opts: each(['we went to the park', 'it started to snow', 'Grandma came to visit', 'the puppy ran away']) },
+          stop('Starting with a time opener makes your writing more interesting.'),
+        ],
+      },
+    ],
+  };
+
+  // ---- irregular plurals (2Ww.04)
+  const PLUR2 = [
+    ['The cat chased three', 'mice', 'mouses', 'around the barn', 'mouse', '🐭'],
+    ['The farmer has ten', 'sheep', 'sheeps', 'in the field', 'sheep', '🐑'],
+    ['The', 'children', 'childs', 'played in the park', 'child', '🧒'],
+    ['I brush my', 'teeth', 'tooths', 'every morning', 'tooth', '🦷'],
+    ['My', 'feet', 'foots', 'were cold and wet', 'foot', '🦶'],
+    ['Two', 'men', 'mans', 'carried the heavy box', 'man', '👨'],
+    ['Three', 'women', 'womans', 'sang in the choir', 'woman', '👩'],
+    ['Lots of', 'people', 'peoples', 'came to the fair', 'person', '🧑‍🤝‍🧑'],
+  ];
+  const plural2Why = (r) => r[4] === r[1] ? `‘${r[1]}’ stays the same for more than one: one ${r[4]}, two ${r[1]}.` : `We don’t add -s to ‘${r[4]}’. The word changes: one ${r[4]}, two ${r[1]}.`;
+  const PLURALS2 = {
+    id: 'plurals2', codes: '2Ww.04', title: 'Irregular plurals: mice, sheep, children', short: 'Irregular plurals', icon: '🐭', mats: ['plurals2'],
+    teach: [
+      'Most nouns add <strong>-s</strong> for more than one: one cat, two cat<strong>s</strong>.',
+      'Some nouns <strong>change</strong> instead: one mouse → two <strong>mice</strong>, one child → two <strong>children</strong>, one tooth → two <strong>teeth</strong>.',
+      'Some stay <strong>the same</strong>: one sheep → two <strong>sheep</strong>.',
+    ],
+    patterns: [{
+      id: 'plural', name: 'More than one', blurb: 'Choose the right word for more than one.',
+      slots: [
+        { part: 'mainclause', label: 'start', opts: PLUR2.map(([s]) => o(s)) },
+        { part: 'noun', label: 'more than one', opts: PLUR2.flatMap((r) => [o(r[1], { need: [r[0]], emoji: r[5], note: plural2Why(r) }), o(r[2], { need: [r[0]], ...bad(plural2Why(r)) })]) },
+        { part: 'prepphrase', label: 'rest of the sentence', opts: PLUR2.map(([s, , , r]) => o(r, { need: [s] })) },
+        stop('Some nouns don’t just add -s for more than one.'),
+      ],
+    }],
+  };
+
+  // ---- prefixes and suffixes (2Ww.06)
+  const AFF2 = [
+    ['I was', 'unhappy', 'adjective', 'when it rained', 'dishappy', '‘un-’ means not: not happy = unhappy.'],
+    ['My little brother', 'dislikes', 'verb', 'carrots', 'unlikes', 'With ‘like’, we use dis-: dislike.'],
+    ['Our', 'teacher', 'noun', 'read us a story', 'teachful', 'Add -er to make the person who does it: teach → teacher.'],
+    ['That was the', 'longest', 'adjective', 'day ever', 'longful', 'Add -est to mean the most: long → longest.'],
+    ['Thank you for being so', 'helpful', 'adjective', 'today', 'helply', 'Add -ful to mean full of help: helpful.'],
+    ['The tortoise walked', 'slowly', 'adverb', 'to the finish line', 'slowful', 'Add -ly to say how something was done: slow → slowly.'],
+  ];
+  const AFFIX2 = {
+    'un-': ['means ‘not’', 'I was unhappy when it rained.', 'unhappy'],
+    'dis-': ['means ‘not’ or ‘the opposite’', 'My little brother dislikes carrots.', 'dislikes'],
+    '-er': ['a person who does it, or ‘more’', 'Our teacher read us a story.', 'teacher'],
+    '-est': ['means ‘the most’', 'That was the longest day ever.', 'longest'],
+    '-ful': ['means ‘full of’', 'Thank you for being so helpful.', 'helpful'],
+    '-ly': ['tells us how', 'The tortoise walked slowly to the finish line.', 'slowly'],
+  };
+  const AFFIXES2 = {
+    id: 'affixes2', codes: '2Ww.06 · 2Rw.03', title: 'Prefixes and suffixes: un-, dis-, -er, -est, -ful, -ly', short: 'Prefixes and suffixes', icon: '🧩', mats: ['affixes2'],
+    teach: [
+      'A <strong>prefix</strong> goes at the <strong>start</strong> of a word: <strong>un-</strong> and <strong>dis-</strong> mean ‘not’ (unhappy, dislike).',
+      'A <strong>suffix</strong> goes at the <strong>end</strong> of a word: <strong>-er</strong> (teacher, faster), <strong>-est</strong> (longest), <strong>-ful</strong> (helpful), <strong>-ly</strong> (slowly).',
+      'The root word usually stays the same: help + ful = help<strong>ful</strong>.',
+    ],
+    patterns: [{
+      id: 'affix', name: 'Choose the right word', blurb: 'Which prefix or suffix makes the right word?',
+      slots: [
+        { part: 'mainclause', label: 'start', opts: AFF2.map(([s]) => o(s)) },
+        { part: 'noun', label: 'word', opts: AFF2.flatMap(([s, right, part, , wrongW, why]) => [o(right, { need: [s], part, note: 'That’s the right prefix or suffix!' }), o(wrongW, { need: [s], part, ...bad(why) })]) },
+        { part: 'prepphrase', label: 'rest of the sentence', opts: AFF2.map(([s, , , r]) => o(r, { need: [s] })) },
+        stop('Prefixes and suffixes change what a word means.'),
+      ],
+    }],
+  };
+
+  // ---- simple speech (2Wg.03)
+  const SPEECH2 = [['Can I play too', '?', 'question'], ['Where is my teddy', '?', 'question'], ['Look out', '!', 'exclaim'], ['I like your hat', ',', 'statement'], ['It is time for lunch', ',', 'statement']];
+  const sp2 = (k) => SPEECH2.filter((s) => s[2] === k).map((s) => s[0]);
+  const SPEECH2_UNIT = {
+    id: 'speech2', codes: '2Wg.03 · 2Rg.01', title: 'Speech marks: who said it?', short: 'Speech marks', icon: '💬',
+    teach: [
+      '<strong>Speech marks</strong> go around the <strong>words someone says</strong>: <em>“I like your hat,” said Sam.</em>',
+      'The punctuation at the end of the spoken words goes <strong>inside</strong> the speech marks: a comma, a question mark <strong>?</strong> or an exclamation mark <strong>!</strong>',
+      'Use <strong>asked</strong> for a question and <strong>shouted</strong> for something loud.',
+      'Start a <strong>new line</strong> each time a different person speaks.',
+    ],
+    patterns: [{
+      id: 'said', name: 'Speech marks', blurb: 'Put the spoken words inside speech marks, then say who said it.',
+      slots: [
+        { part: 'punct', label: 'open', opts: [o('“', { note: 'Open the speech marks before the spoken words.' })] },
+        { part: 'speech', opts: SPEECH2.map(([w]) => o(w)) },
+        { part: 'punct', label: 'end of speech', opts: [
+          o('?', { wrong: [wrongIf(sp2('statement').concat(sp2('exclaim')), 'This isn’t a question.')], note: 'A question mark goes inside the speech marks.' }),
+          o('!', { wrong: [wrongIf(sp2('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp2('statement'), 'This is said calmly – end the speech with a comma.')], note: 'An exclamation mark shows it was said loudly.' }),
+          o(',', { wrong: [wrongIf(sp2('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp2('exclaim'), 'This is shouted – it needs an exclamation mark.')], note: 'The sentence carries on, so the speech ends with a comma.' }),
+        ] },
+        { part: 'punct', label: 'close', opts: [o('”', { note: 'Close the speech marks after the punctuation.' })] },
+        { part: 'verb', label: 'speech verb', opts: [
+          o('asked', { wrong: [wrongIf(sp2('statement').concat(sp2('exclaim')), '‘asked’ is for questions.')] }),
+          o('shouted', { wrong: [wrongIf(sp2('question').concat(sp2('statement')), '‘shouted’ is for loud words that end with !')] }),
+          o('said', { wrong: [wrongIf(sp2('question'), 'This is a question – use ‘asked’.')] })] },
+        { part: 'propernoun', label: 'who said it', opts: [o('Sam'), o('Mum', { part: 'noun' }), o('the teacher', { part: 'nounphrase' })] },
+        stop('The whole sentence ends with a full stop.'),
+      ],
+    }],
+  };
+
+  // ---- beginning, middle and end (2Ws.01)
+  const STORIES2 = [['the three bears went for a walk', 'Goldilocks ate their porridge', 'the bears found Goldilocks asleep'],
+    ['we planted a seed in a pot', 'we watered it every day', 'a tall sunflower grew'],
+    ['I woke up and got dressed', 'I ate my breakfast', 'I walked to school']];
+  const SEQUENCE2 = {
+    id: 'sequence2', codes: '2Ws.01 · 2Rs.01', title: 'Beginning, middle and end', short: 'Beginning, middle, end', icon: '🔢',
+    teach: [
+      'A story has a <strong>beginning</strong>, a <strong>middle</strong> and an <strong>end</strong>.',
+      'Use <strong>time words</strong> to show the order: <em>First, … Next, … Then, … Finally, …</em>',
+      'Put a <strong>comma</strong> after the time word.',
+    ],
+    patterns: [{
+      id: 'order', name: 'Beginning, middle, end', blurb: 'Three sentences in the right order, with time words.',
+      slots: [
+        { part: 'linker', label: 'beginning', opts: [o('First'), o('One day'), o('Finally', bad('‘Finally’ is for the end. How does it begin?'))] },
+        { part: 'punct', label: 'comma', opts: [o(',')] },
+        { part: 'mainclause', label: 'beginning', opts: STORIES2.map(([a]) => o(a)) },
+        { part: 'punct', opts: [o('.')] },
+        { part: 'linker', label: 'middle', opts: [o('Next'), o('Then'), o('First', bad('We have already started! Use Next or Then.'))] },
+        { part: 'punct', label: 'comma', opts: [o(',')] },
+        { part: 'mainclause', label: 'middle', opts: STORIES2.flatMap(([a, b, c]) => [o(b, { need: [a] }), o(c, { need: [a], ...bad('That happens at the end! What happens next?') })]) },
+        { part: 'punct', opts: [o('.')] },
+        { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('Next', bad('This is the last thing that happens – use Finally or In the end.'))] },
+        { part: 'punct', label: 'comma', opts: [o(',')] },
+        { part: 'mainclause', label: 'end', opts: STORIES2.map(([, b, c]) => o(c, { need: [b] })) },
+        stop('The story has a beginning, a middle and an end.'),
+      ],
+    }],
+  };
+
+  // ---- Year 2 word mats
+  MATS.pronouns2 = {
+    title: '👥 Pronouns', intro: 'Pronouns take the place of nouns. Tap one to see it in a sentence.',
+    types: {
+      me: { label: 'Me and my group', does: 'is about me, or me and others', colour: '#5F3DC4', soft: '#F3F0FF', words: ['I', 'we'] },
+      you: { label: 'The person I’m talking to', does: 'is about the person you are talking to', colour: '#1971C2', soft: '#E7F5FF', words: ['you'] },
+      others: { label: 'Other people and things', does: 'takes the place of a noun', colour: '#237032', soft: '#EBFBEE', words: ['he', 'she', 'it', 'they'] },
+    },
+    order: ['me', 'you', 'others'],
+    example: (w) => ({ I: 'I am reading a book.', we: 'We are playing in the garden.', you: 'You are my best friend.', he: 'Grandpa planted some seeds. He watered them every day.', she: 'Mia found a shell. She put it in her bucket.', it: 'The dog was hungry. It ate all of its dinner.', they: 'Ben and Leo built a den. They played in it all day.' })[w] || '',
+    patternId: (k) => (k === 'others' ? 'replace' : 'agree'), what: () => 'a pronoun', buildWith: () => 'pronouns',
+  };
+  MATS.quant2 = {
+    title: '🔢 some, most, all', intro: 'Quantifiers tell us how many. Tap one to see it in a sentence.',
+    types: {
+      All: { label: 'all', does: 'every single one 🍎🍎🍎🍎🍎', colour: '#237032', soft: '#EBFBEE', words: ['All'] },
+      Most: { label: 'most', does: 'nearly all of them 🍎🍎🍎🍎🍏', colour: '#1971C2', soft: '#E7F5FF', words: ['Most'] },
+      Some: { label: 'some', does: 'a few, but not all 🍎🍎🍏🍏🍏', colour: '#C2255C', soft: '#FFF0F6', words: ['Some'] },
+    },
+    order: ['All', 'Most', 'Some'], cards: true,
+    example: (w) => ({ All: 'All of the ducks got wet.', Most: 'Most of the children knew the answer.', Some: 'Some of the pencils were broken.' })[w] || '',
+    patternId: () => 'quant', what: () => 'a quantifier', wordDoes: (w) => ({ All: 'means every single one', Most: 'means nearly all of them', Some: 'means a few, but not all' })[w], buildWith: () => 'quantifiers',
+  };
+  MATS.timeopen2 = {
+    title: '⏰ Time openers', intro: 'Start a sentence with a time opener. Tap one to see it in a sentence.',
+    types: {
+      start: { label: 'Starting', does: 'gets the story going', colour: '#237032', soft: '#EBFBEE', words: ['One day', 'Once upon a time', 'Early one morning', 'That morning'] },
+      next: { label: 'What happened next', does: 'moves the story on', colour: '#1971C2', soft: '#E7F5FF', words: ['Then', 'Next', 'After that', 'Later'] },
+      surprise: { label: 'A surprise', does: 'shows something unexpected', colour: '#C92A2A', soft: '#FFF5F5', words: ['Suddenly', 'All of a sudden'] },
+      end: { label: 'The end', does: 'shows the story is ending', colour: '#6741D9', soft: '#F3F0FF', words: ['At last', 'Finally', 'In the end'] },
+    },
+    order: ['start', 'next', 'surprise', 'end'],
+    example: (w) => ({ 'One day': 'One day, a little fox went for a walk.', 'Once upon a time': 'Once upon a time, there was a brave princess.', 'Early one morning': 'Early one morning, the farmer fed the hens.', 'That morning': 'That morning, it was snowing.', Then: 'Then, we had a picnic.', Next: 'Next, we went on the swings.', 'After that': 'After that, we walked home.', Later: 'Later, Grandma came to visit.', Suddenly: 'Suddenly, a loud bang made everyone jump.', 'All of a sudden': 'All of a sudden, the lights went out.', 'At last': 'At last, the sun came out.', Finally: 'Finally, we went to bed.', 'In the end': 'In the end, everyone was happy.' })[w] || '',
+    patternId: (k) => (k === 'start' || k === 'next' ? 'own' : 'fit'), what: () => 'a time opener', buildWith: () => 'a time opener',
+  };
+  MATS.plurals2 = {
+    title: '🐭 Irregular plurals', intro: 'These nouns don’t just add -s for more than one. Tap a card to see it in a sentence.',
+    types: Object.fromEntries(PLUR2.map((r) => [r[1], { label: `${r[5]} ${r[1]}`, does: `one ${r[4]} → two ${r[1]}`, colour: '#C2255C', soft: '#FFF0F6', words: [r[1]] }])),
+    order: PLUR2.map((r) => r[1]), cards: true, cardCols: 5,
+    example: (w) => { const r = PLUR2.find((x) => x[1] === w); return r ? `${r[0]} ${w} ${r[3]}.` : ''; },
+    patternId: () => 'plural', what: () => 'an irregular plural', wordDoes: (w) => { const r = PLUR2.find((x) => x[1] === w); return r[4] === w ? `stays the same: one ${r[4]}, two ${w}` : `is more than one ${r[4]}, not ‘${r[2]}’`; },
+    buildWith: () => 'irregular plurals',
+  };
+  MATS.affixes2 = {
+    title: '🧩 Prefixes and suffixes', intro: 'Tap a card to see the prefix or suffix in a word.',
+    types: Object.fromEntries(Object.entries(AFFIX2).map(([a, [does]]) => [a, { label: a, does, colour: a.startsWith('-') ? '#237032' : '#1971C2', soft: a.startsWith('-') ? '#EBFBEE' : '#E7F5FF', words: [a] }])),
+    order: Object.keys(AFFIX2), cards: true,
+    example: (w) => (AFFIX2[w] || [])[1] || '', highlight: (w) => (AFFIX2[w] || [])[2] || w,
+    patternId: () => 'affix', what: (l, w) => (w.startsWith('-') ? 'a suffix' : 'a prefix'), wordDoes: (w) => AFFIX2[w][0], buildWith: () => 'prefixes and suffixes',
+  };
+
+  Y2.push(PRONOUNS2, QUANTIFIERS2, COMPARE2, TIMEOPENERS2, SPEECH2_UNIT, SEQUENCE2, PLURALS2, AFFIXES2);
+
   Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));
   Y6.push(Object.assign({}, ADVNP_UNIT, { codes: '6Wv.04' }));
 
@@ -4569,6 +4898,8 @@
     };
   }
   Y2.push(prepUnit('Year 2'));
+  const Y2_ORDER = ['types', 'enp', 'coord', 'subord', 'tense', 'progressive', 'list', 'pronouns2', 'quantifiers2', 'compare2', 'timeopeners2', 'speech2', 'sequence2', 'prepositions', 'homophones2', 'plurals2', 'affixes2'];
+  Y2.sort((a, b) => Y2_ORDER.indexOf(a.id) - Y2_ORDER.indexOf(b.id));
   const Y1 = [prepUnit('Year 1')];
 
   const YEARS = [
