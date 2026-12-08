@@ -111,11 +111,37 @@
     zzz() { for (const at of [0, 0.75, 1.5]) tone(at, { type: 'sawtooth', f0: 95, f1: 85, dur: 0.6, gain: 0.3, attack: 0.25, filter: ['lowpass', 380, 2], vib: [30, 5] }); },
   };
 
+  // real recordings for the animals (see audio/sfx/CREDITS.md); the synthesised sound is the fallback
+  const CLIPS = { moo: 1, quack: 1, woof: 1, buzz: 1, tweet: 1, roar: 1, squeak: 1 };
+  const buffers = {}, loading = {};
+  function load(name) {
+    if (buffers[name]) return Promise.resolve(buffers[name]);
+    if (!loading[name]) {
+      loading[name] = fetch(`audio/sfx/${name}.mp3`)
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then((data) => new Promise((ok, bad) => ctx.decodeAudioData(data, ok, bad)))
+        .then((buf) => { buffers[name] = buf; return buf; })
+        .catch(() => { loading[name] = null; return null; });
+    }
+    return loading[name];
+  }
+  function playClip(buf) {
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = buf; g.gain.value = 1.2;
+    s.connect(g); g.connect(out); s.start();
+  }
+
   root.SFX = {
     has: (name) => !!SOUNDS[name],
     play(name) {
       if (!SOUNDS[name] || !audio()) return false;
+      if (CLIPS[name]) {
+        load(name).then((buf) => { if (buf) playClip(buf); else try { SOUNDS[name](); } catch (e) { /* no sound */ } });
+        return true;
+      }
       try { SOUNDS[name](); return true; } catch (e) { return false; }
     },
+    // fetch the recordings in advance (decoding waits for the first tap, when sound is allowed)
+    preload() { Object.keys(CLIPS).forEach((n) => fetch(`audio/sfx/${n}.mp3`).catch(() => {})); },
   };
 })(typeof window !== 'undefined' ? window : globalThis);

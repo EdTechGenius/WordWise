@@ -3376,6 +3376,7 @@
   const playSound = (w) => { if (!(window.SFX && SFX.play(w))) speak(w.replace(/-/g, ' ')); };
   function drawBursts(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
+    if (window.SFX && SFX.preload && !drawBursts.preloaded) { drawBursts.preloaded = true; SFX.preload(); }
     const M = SB.MATS[key];
     const all = M.groups.flatMap(([, fill, edge, list]) => list.map((it) => [...it, fill, edge]));
     const find = (w) => all.find((it) => it[0] === w);
