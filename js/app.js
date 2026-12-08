@@ -3512,10 +3512,100 @@
     };
   }
 
+  // ---- homophone notebook: one set of homophones per page, turned like a spiral notebook
+  const HB_COLOURS = [['#1864AB', '#E7F5FF'], ['#C2255C', '#FFF0F6'], ['#237032', '#EBFBEE']];
+  function drawHomoBook(year, unit, key, dir) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const B = M.book;
+    sb.book = sb.book || {};
+    const st = sb.book[key] = sb.book[key] || { page: 0, cover: false, shown: {} };
+    const [words, tip] = B[st.page];
+    const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const mark = (sentence, w, c) => esc(sentence).replace(new RegExp(`(^|[^A-Za-z’'])(${reEsc(esc(w))})(?![A-Za-z])`, w === 'I' ? 'g' : 'gi'),
+      (m, pre, x) => `${pre}<mark style="--mc:${c[0]};--ms:${c[1]}">${st.cover && !st.shown[w] ? '<span class="hb-blank">?</span>' : x}</mark>`);
+    const names = words.map(([w]) => w);
+    const join = (list) => (list.length > 2 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list.join(' and '));
+    const title = st.cover
+      ? `<span class="hb-title-q">Which is which?</span> ${names.slice().sort().map((w) => `<span class="hb-chip">${esc(w)}</span>`).join(' ')}`
+      : names.map((w, i) => `<span class="hb-w" style="color:${HB_COLOURS[i][0]}">${esc(w)}</span>`).reduce((a, x, i) => a + (i ? (i === names.length - 1 ? ' and ' : ', ') : '') + x, '');
+    const cards = words.map(([w, pic, sentence], i) => {
+      const c = HB_COLOURS[i];
+      const hidden = st.cover && !st.shown[w];
+      return `<div class="hb-card" style="--mc:${c[0]};--ms:${c[1]}">
+          <div class="hb-pic" aria-hidden="true">${pic}</div>
+          ${hidden ? `<button class="hb-word hb-reveal" data-hb-show="${esc(w)}" aria-label="Show the word">❓ Tap to check</button>` : `<p class="hb-word">${esc(w)}</p>`}
+          <p class="hb-sent">${mark(sentence, w, c)}</p>
+          <button class="hb-say" data-hb-say="${i}" aria-label="Read the sentence aloud">🔊</button>
+        </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="hb">
+        <div class="hb-bar">
+          <label class="hb-jump">📑 <span class="hb-jump-t">Jump to</span> <select id="hb-jump-${key}">${B.map(([ws], i) => `<option value="${i}" ${i === st.page ? 'selected' : ''}>${i + 1}. ${esc(ws.map(([w]) => w).join(' / '))}</option>`).join('')}</select></label>
+          <button class="btn small ${st.cover ? 'primary' : ''}" data-hb-cover aria-pressed="${st.cover}">🙈 Cover the words</button>
+        </div>
+        <div class="hb-book">
+          <div class="hb-rings" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+          <article class="hb-page" tabindex="0" aria-roledescription="notebook page" aria-label="Page ${st.page + 1} of ${B.length}: ${esc(join(names))}">
+            <h3 class="hb-title">${title}</h3>
+            <div class="hb-cards n${words.length}">${cards}</div>
+            ${tip ? `<p class="hb-tip">💡 ${esc(tip)}</p>` : ''}
+            <span class="hb-num" aria-hidden="true">${st.page + 1}</span>
+          </article>
+        </div>
+        <div class="hb-nav">
+          <button class="btn" data-hb-turn="-1" ${st.page === 0 ? 'disabled' : ''} aria-label="Previous page">◀ Back</button>
+          <span class="hb-count" aria-live="polite">Page ${st.page + 1} of ${B.length}</span>
+          <button class="btn primary" data-hb-turn="1" ${st.page === B.length - 1 ? 'disabled' : ''} aria-label="Turn the page">Turn the page ▶</button>
+        </div>
+      </div>`;
+    const page = $('.hb-page', el);
+    const turn = (d, keyboard) => {
+      const next = st.page + d;
+      if (next < 0 || next >= B.length) return;
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const old = page.cloneNode(true);
+      st.page = next; st.shown = {};
+      drawHomoBook(year, unit, key);
+      const fresh = $('.hb-page', el);
+      if (keyboard) fresh.focus({ preventScroll: true });
+      if (reduce || !fresh.animate) return;
+      old.classList.add('hb-ghost'); old.removeAttribute('tabindex'); old.setAttribute('aria-hidden', 'true');
+      const book = $('.hb-book', el);
+      if (d > 0) {
+        book.appendChild(old);   // the old page lifts away over the new one
+        old.animate([{ transform: 'rotateY(0deg)', filter: 'brightness(1)' }, { transform: 'rotateY(-100deg)', filter: 'brightness(.85)' }], { duration: 650, easing: 'cubic-bezier(.4,.1,.3,1)' }).onfinish = () => old.remove();
+      } else {
+        old.style.zIndex = 1; fresh.style.zIndex = 2;   // the earlier page swings back down on top
+        book.insertBefore(old, fresh);
+        fresh.animate([{ transform: 'rotateY(-100deg)', filter: 'brightness(.85)' }, { transform: 'rotateY(0deg)', filter: 'brightness(1)' }], { duration: 650, easing: 'cubic-bezier(.4,.1,.3,1)' }).onfinish = () => { old.remove(); fresh.style.zIndex = ''; };
+      }
+    };
+    $$('[data-hb-turn]', el).forEach((b) => { b.onclick = () => turn(+b.dataset.hbTurn); });
+    $('#hb-jump-' + key).onchange = (e) => { const to = +e.target.value; if (to !== st.page) turn(to - st.page); };
+    $('[data-hb-cover]', el).onclick = () => { st.cover = !st.cover; st.shown = {}; drawHomoBook(year, unit, key); };
+    $$('[data-hb-show]', el).forEach((b) => { b.onclick = () => {
+      st.shown[b.dataset.hbShow] = true; drawHomoBook(year, unit, key);
+      if (words.every(([w]) => st.shown[w])) celebrate();
+    }; });
+    $$('[data-hb-say]', el).forEach((b) => { b.onclick = () => speak(words[+b.dataset.hbSay][2]); });
+    page.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); turn(1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1, true); } });
+    let sx = null, sy = 0;
+    page.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    page.addEventListener('pointerup', (e) => {
+      if (sx == null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+    });
+    page.addEventListener('pointercancel', () => { sx = null; });
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
+    if (M.book) return drawHomoBook(year, unit, key);
     if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);

@@ -1346,6 +1346,47 @@
   // homophones
   const TO3 = [['We walked', 'to', 'the park'], ['I ate', 'two', 'apples for lunch'], ['This soup is', 'too', 'hot to eat'], ['She gave the book', 'to', 'her friend'], ['There were', 'two', 'cats on the wall'], ['These shoes are', 'too', 'small for me']];
   const RW3 = [['Please', 'write', 'your name at the top'], ['Turn', 'right', 'at the end of the road'], ['I like to', 'write', 'stories about dragons'], ['Hold the pencil in your', 'right', 'hand']];
+  // ---- Year 3 homophone notebook: one set per page, each word with a picture and a sentence
+  // [[[word, emoji, sentence], …], memory tip or '']
+  const HOMO_BOOK = [
+    [[['to', '➡️', 'We walked to the park after lunch.'], ['two', '✌️', 'I have two pet rabbits.'], ['too', '🥵', 'This soup is too hot to eat.']], '‘two’ has a w, like twin and twelve. ‘too’ has too many o’s!'],
+    [[['right', '✅', 'Well done – that is the right answer!'], ['write', '✍️', 'Please write your name at the top.']], 'You write with your hand: w-r-i-t-e.'],
+    [[['there', '👉', 'Put the box over there.'], ['their', '🏠', 'The children walked to their house.'], ['they’re', '🏃', 'They’re running in a race.']], '‘there’ has ‘here’ inside it – it’s about places. ‘they’re’ = they are.'],
+    [[['I', '🙋', 'I like to eat strawberries.'], ['eye', '👁️', 'The pirate wore a patch over one eye.']], '‘eye’ looks like a face: two e’s for eyes and a y for a nose!'],
+    [[['piece', '🥧', 'Can I have a piece of pie, please?'], ['peace', '🕊️', 'The dove is a sign of peace.']], 'A piece of pie.'],
+    [[['hole', '🕳️', 'The rabbit hopped down a hole.'], ['whole', '🎂', 'Tom ate the whole cake!']], ''],
+    [[['be', '🏞️', 'We will be at the park at three o’clock.'], ['bee', '🐝', 'A bee buzzed around the flowers.']], ''],
+    [[['see', '👀', 'I can see a boat far away.'], ['sea', '🌊', 'We paddled in the sea.']], 'You see with your eyes: two e’s, like two eyes.'],
+    [[['new', '🆕', 'Ella wore her new shoes to school.'], ['knew', '💡', 'Sam knew the answer straight away.']], '‘knew’ comes from ‘know’ – both have a silent k.'],
+    [[['no', '🚫', 'There are no biscuits left.'], ['know', '🧠', 'I know how to tie my shoelaces.']], ''],
+    [[['hear', '🎧', 'Can you hear the music?'], ['here', '📍', 'Come and sit here, next to me.']], 'You hear with your ear!'],
+    [[['one', '1️⃣', 'There is one sweet left in the jar.'], ['won', '🏆', 'Our team won the match!']], ''],
+    [[['sun', '☀️', 'The sun is shining brightly.'], ['son', '👦', 'Mrs Patel walked her son to school.']], ''],
+    [[['ate', '🍽️', 'The hungry dog ate all of its dinner.'], ['eight', '🕷️', 'A spider has eight legs.']], ''],
+    [[['for', '🎁', 'This present is for you.'], ['four', '4️⃣', 'A car has four wheels.']], ''],
+    [[['pair', '🧦', 'I need a clean pair of socks.'], ['pear', '🍐', 'I had a juicy pear for my snack.']], 'Eat a pear!'],
+    [[['blue', '🔵', 'The sky is bright blue today.'], ['blew', '🎈', 'Dad blew up the balloons for the party.']], '‘blew’ is the past of ‘blow’.'],
+    [[['witch', '🧙', 'The witch flew away on her broomstick.'], ['which', '🤔', 'Which book would you like to read?']], '‘which’ is a question word, like what, where and when.'],
+    [[['your', '🎒', 'Is this your bag?'], ['you’re', '🤝', 'You’re my best friend.']], '‘you’re’ = you are.'],
+    [[['knight', '🛡️', 'The brave knight rode to the castle.'], ['night', '🌙', 'Owls hunt at night.']], ''],
+    [[['meet', '👋', 'Let’s meet at the school gate.'], ['meat', '🍖', 'The lion ate the meat.']], 'Eat meat!'],
+    [[['through', '🚇', 'The train went through the tunnel.'], ['threw', '⚾', 'Jack threw the ball to his sister.']], '‘threw’ is the past of ‘throw’.'],
+    [[['heard', '👂', 'I heard a noise outside.'], ['herd', '🐄', 'A herd of cows stood in the field.']], 'You heard it with your ear.'],
+    [[['great', '🌟', 'We had a great time at the zoo.'], ['grate', '🧀', 'Can you grate the cheese, please?']], ''],
+    [[['bury', '🦴', 'The dog likes to bury its bone.'], ['berry', '🫐', 'The bird ate a juicy berry.']], ''],
+    [[['flour', '🌾', 'We need flour to make bread.'], ['flower', '🌷', 'Amira picked a yellow flower.']], ''],
+    [[['tail', '🐕', 'The puppy wagged its tail.'], ['tale', '📖', 'Grandpa told us a funny tale.']], ''],
+    [[['sail', '⛵', 'The boat has a big white sail.'], ['sale', '🏷️', 'The shop is having a sale.']], ''],
+    [[['bear', '🐻', 'The bear caught a fish in the river.'], ['bare', '🦶', 'We walked on the sand in bare feet.']], ''],
+    [[['knot', '🪢', 'Can you tie a knot in the rope?'], ['not', '❌', 'We are not allowed to run in the corridor.']], ''],
+    [[['brake', '🚲', 'Use the brake to stop your bike.'], ['break', '🏺', 'Be careful not to break the vase.']], ''],
+    [[['fair', '🎡', 'We rode the big wheel at the fair.'], ['fare', '🎫', 'We paid the bus fare.']], ''],
+    [[['main', '🛣️', 'The shop is on the main road.'], ['mane', '🦁', 'The lion shook his shaggy mane.']], ''],
+    [[['missed', '🚌', 'We missed the bus this morning.'], ['mist', '🌫️', 'Thick mist covered the hills.']], '‘missed’ is the past of ‘miss’.'],
+    [[['plain', '📄', 'Draw on a plain piece of paper.'], ['plane', '✈️', 'We flew to Spain on a plane.']], ''],
+    [[['whose', '🧥', 'Whose coat is on the floor?'], ['who’s', '🚪', 'Who’s knocking at the door?']], '‘who’s’ = who is.'],
+  ];
+
   const HOMO3 = {
     to: ['shows where something is going (towards), or comes before a verb', 'We walked to the park.'],
     two: ['is the number 2', 'I ate two apples for lunch.'],
@@ -3660,6 +3701,10 @@
       example: (w) => (HOMO3[w] || [])[1] || '', highlight: (w) => w,
       patternId: (k) => (['right', 'write'].includes(k) ? 'rightwrite' : 'tototoo'), what: () => 'a homophone', wordDoes: (w) => HOMO3[w][0],
     },
+    homobook3: {
+      title: '📒 Homophone notebook', intro: 'Turn the page to meet a new set of homophones. They sound the same but are spelled differently and mean different things.',
+      book: HOMO_BOOK,
+    },
     endings3: {
       title: '✏️ Adding -s, -ed and -ing', intro: 'Tap ‘Another example’ to see more.', poster: true,
       colour: '#5F3DC4', soft: '#F3F0FF', roles: { end: '#C2255C', mark: '#5F3DC4' },
@@ -4236,7 +4281,7 @@
       ],
     },
     {
-      id: 'homophones3', codes: '3Ww.04', title: 'Homophones: to, two, too and right, write', short: 'Homophones', icon: '👂', mats: ['homophones3'],
+      id: 'homophones3', codes: '3Ww.04', title: 'Homophones: to, two, too and right, write', short: 'Homophones', icon: '👂', mats: ['homophones3', 'homobook3'],
       teach: [
         '<strong>Homophones</strong> are words that <strong>sound the same</strong> but have <strong>different meanings and spellings</strong>.',
         '<strong>to</strong> – towards, or before a verb: <em>We walked to the park.</em> · <strong>two</strong> – the number 2: <em>two apples</em> · <strong>too</strong> – as well, or more than enough: <em>too hot</em>.',
