@@ -3353,10 +3353,109 @@
     };
   }
 
+  // ---------------------------------------------------------- comic-book sound bursts (onomatopoeia)
+  function burstSvg(word, fill, edge) {
+    let h = 0;
+    for (const ch of word) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => { h = (h * 1103515245 + 12345) >>> 0; return (h % 1000) / 1000; };
+    const n = 13, pts = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = (Math.PI * 2 * i) / (n * 2) - Math.PI / 2;
+      const r = i % 2 ? 0.62 + rnd() * 0.08 : 0.9 + rnd() * 0.12;
+      pts.push(`${(80 + Math.cos(a) * r * 76).toFixed(1)},${(56 + Math.sin(a) * r * 52).toFixed(1)}`);
+    }
+    const label = word.toUpperCase() + (word === 'zzz' ? '…' : '!');
+    const size = Math.min(30, 170 / Math.max(4, label.length));
+    return `<svg viewBox="0 0 160 112" aria-hidden="true" focusable="false">
+      <polygon points="${pts.join(' ')}" fill="${edge}" stroke="#1B1B1B" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="${pts.join(' ')}" fill="${fill}" transform="translate(80 56) scale(0.86) translate(-80 -56)"/>
+      <text x="80" y="${56 + size * 0.36}" text-anchor="middle" font-size="${size}" font-weight="900" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" fill="#fff" stroke="#1B1B1B" stroke-width="${size / 5.5}" stroke-linejoin="round" paint-order="stroke" transform="rotate(-6 80 56)">${esc(label)}</text>
+    </svg>`;
+  }
+
+  function drawBursts(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const all = M.groups.flatMap(([, fill, edge, list]) => list.map((it) => [...it, fill, edge]));
+    const find = (w) => all.find((it) => it[0] === w);
+    if (word && !find(word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const quiz = sb.soundQuiz;
+    const pi = unit.patterns.findIndex((q) => q.id === M.build);
+    const card = (it, extra = '') => `<button class="sb-burst ${it[0] === word ? 'on' : ''}" ${extra || `data-burst="${esc(it[0])}"`} aria-pressed="${it[0] === word}" aria-label="${esc(it[0])}${extra ? '' : ` – ${esc(it[2])}`}">
+        ${burstSvg(it[0], it[4], it[5])}${extra ? '' : `<span class="sb-burst-pic" aria-hidden="true">${it[1]}</span>`}</button>`;
+    let info = '<p class="mat-info-empty">Tap a sound to see what makes it.</p>';
+    if (word && !quiz) {
+      const it = find(word);
+      const re = new RegExp(`\\b(${word.replace(/-/g, '\\-')})\\w*`, 'gi');
+      info = `
+        <div class="sb-burst-show"><span class="sb-burst-big" aria-hidden="true">${it[1]}</span>
+          <div><p class="mat-info-type" style="--mc:${it[5]}"><strong>${esc(word)}</strong> – the sound of ${esc(it[2])}</p>
+          <p class="mat-info-ex">${esc(it[3]).replace(re, `<mark style="--mc:${it[5]};--ms:#fff">$&</mark>`)}</p></div></div>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-mat-say>🔊 Hear it</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with a sound effect</button>` : ''}
+        </div>`;
+    }
+    if (quiz) {
+      const q = quiz;
+      const target = find(q.answer);
+      info = `
+        <div class="sb-quiz" aria-live="polite">
+          <p class="sb-quiz-q">Which sound matches the picture?</p>
+          <span class="sb-burst-big sb-quiz-pic ${q.right ? 'yay' : ''}" aria-hidden="true">${target[1]}</span>
+          <p class="sb-quiz-cap">${esc(target[2])}</p>
+          <div class="sb-burst-row">${q.options.map((w) => card(find(w), `data-quiz="${esc(w)}"`)).join('')}</div>
+          <p class="sb-quiz-fb ${q.right ? 'good' : q.wrong ? 'bad' : ''}">${q.right ? `🎉 ${esc(target[0].toUpperCase())}! Brilliant – ${esc(target[3])}` : q.wrong ? `🤔 Not quite – ‘${esc(q.wrong)}’ isn’t the sound of ${esc(target[2])}. Try again!` : 'Tap the right sound!'}</p>
+          <div class="sb-actions" style="justify-content:center">
+            ${q.right ? '<button class="btn small primary" data-quiz-next>➡️ Next picture</button>' : ''}
+            <button class="btn small" data-quiz-stop>✖️ Stop the quiz</button>
+          </div>
+        </div>`;
+    }
+    el.innerHTML = `
+      <div class="sb-actions" style="justify-content:center;margin:0 0 6px">
+        ${quiz ? '' : '<button class="btn small primary" data-quiz-start>🎯 Sound quiz</button>'}
+      </div>
+      ${quiz ? '' : M.groups.map(([label, fill, edge, list]) => `<p class="sb-burst-group">${esc(label)}</p>
+        <div class="sb-burst-row">${list.map((it) => card([...it, fill, edge])).join('')}</div>`).join('')}
+      <div class="mat-info">${info}</div>`;
+    const pop = (b) => { if (b && b.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) b.animate([{ transform: 'scale(1) rotate(0deg)' }, { transform: 'scale(1.28) rotate(-6deg)' }, { transform: 'scale(0.94) rotate(3deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 520, easing: 'ease-out' }); };
+    $$('[data-burst]', el).forEach((b) => { b.onclick = () => {
+      drawBursts(year, unit, key, b.dataset.burst);
+      pop($(`[data-burst="${b.dataset.burst}"]`, el));
+      const it = find(b.dataset.burst); speak(it[3]);
+      const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 160) i.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }; });
+    const newQuestion = () => {
+      const answer = all[Math.floor(Math.random() * all.length)];
+      const others = all.filter((it) => it[4] !== answer[4]).sort(() => Math.random() - 0.5).slice(0, 2);
+      sb.soundQuiz = { answer: answer[0], options: [answer, ...others].map((it) => it[0]).sort(() => Math.random() - 0.5), wrong: null, right: false };
+      drawBursts(year, unit, key, null);
+    };
+    const start = $('[data-quiz-start]', el); if (start) start.onclick = newQuestion;
+    const next = $('[data-quiz-next]', el); if (next) next.onclick = newQuestion;
+    const stopQ = $('[data-quiz-stop]', el); if (stopQ) stopQ.onclick = () => { sb.soundQuiz = null; drawBursts(year, unit, key, null); };
+    $$('[data-quiz]', el).forEach((b) => { b.onclick = () => {
+      const w = b.dataset.quiz;
+      if (w === quiz.answer) { quiz.right = true; quiz.wrong = null; drawBursts(year, unit, key, null); pop($(`[data-quiz="${w}"]`, el)); celebrate(); speak(find(w)[3]); }
+      else { quiz.wrong = w; drawBursts(year, unit, key, null); const nb = $(`[data-quiz="${w}"]`, el); if (nb && nb.animate) nb.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
+    }; });
+    const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(find(word)[3]);
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
+    if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);
     if (M.poster) return drawPoster(year, unit, key, word);

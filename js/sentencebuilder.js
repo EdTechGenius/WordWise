@@ -1327,7 +1327,8 @@
 
   // sound effects and onomatopoeia
   const SOUNDS3 = [['Crash', 'The plates smashed on the kitchen floor'], ['Splash', 'Ben jumped into the pool'], ['Buzz', 'A bee zoomed past my ear'], ['Boom', 'Thunder rumbled across the sky'],
-    ['Sizzle', 'The sausages cooked in the pan'], ['Tick-tock', 'The old clock counted the seconds'], ['Pop', 'The balloon burst'], ['Hiss', 'The snake slid out from under the rock']];
+    ['Sizzle', 'The sausages cooked in the pan'], ['Tick-tock', 'The old clock counted the seconds'], ['Pop', 'The balloon burst'], ['Hiss', 'The snake slid out from under the rock'],
+    ['Whoosh', 'The superhero zoomed into the sky'], ['Zap', 'A bolt of lightning lit up the sky'], ['Kapow', 'The superhero burst through the wall']];
   const ONO_VERBS3 = [['The fire', 'crackled', 'in the fireplace'], ['The bees', 'buzzed', 'around the flowers'], ['The bacon', 'sizzled', 'in the pan'], ['The snake', 'hissed', 'at the mouse'], ['The rain', 'pattered', 'on the window']];
   const SOUND3_MAT = {
     loud: { label: 'Loud and sudden', colour: '#C92A2A', soft: '#FFF5F5', words: ['crash', 'bang', 'boom', 'pop', 'thud'] },
@@ -3606,10 +3607,52 @@
       order: Object.keys(SYN3), example: SYN3_EXAMPLE, patternId: () => 'syn', what: () => 'a synonym', buildWith: () => 'synonyms',
     },
     sounds3: {
-      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap one to hear it in a sentence.',
-      types: Object.fromEntries(Object.entries(SOUND3_MAT).map(([k, t]) => [k, Object.assign({ does: 'sounds like the noise it describes' }, t)])),
-      order: Object.keys(SOUND3_MAT), example: (w) => SOUND3_EX[w] || '', markAll: true,
-      patternId: () => 'sound', what: () => 'onomatopoeia', buildWith: () => 'a sound effect',
+      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap a sound to see what makes it – or try the sound quiz!', bursts: true, build: 'sound',
+      // group → [label, burst colour, darker edge, [[word, picture, what makes it, sentence], …]]
+      groups: [
+        ['🦸 Superhero sounds', '#7048E8', '#4C2FB0', [
+          ['pow', '🥊', 'a punch', 'Pow! Captain Comet knocked the robot’s helmet clean off.'],
+          ['wham', '💥', 'something hitting hard', 'Wham! The door slammed against the wall.'],
+          ['zap', '⚡', 'a flash of lightning', 'Zap! A bolt of lightning lit up the sky.'],
+          ['kapow', '🦸', 'a superhero', 'Kapow! The superhero burst through the wall.'],
+          ['whoosh', '💨', 'something zooming past', 'Whoosh! The superhero zoomed into the sky.'],
+          ['boom', '🎆', 'fireworks', 'Boom! The fireworks exploded above the castle.'],
+        ]],
+        ['💢 Loud and sudden', '#F03E3E', '#B02525', [
+          ['crash', '🍽️', 'plates breaking', 'Crash! The plates smashed on the kitchen floor.'],
+          ['bang', '🚪', 'a door slamming', 'Bang! The door slammed shut behind us.'],
+          ['pop', '🎈', 'a balloon', 'Pop! The balloon burst.'],
+          ['thud', '📚', 'a heavy book falling', 'Thud! The heavy book fell off the shelf.'],
+          ['crack', '🥚', 'an egg', 'Crack! The egg broke open on the side of the bowl.'],
+        ]],
+        ['💧 Water', '#1C7ED6', '#1257A0', [
+          ['splash', '🏊', 'someone jumping into a pool', 'Splash! Ben jumped into the pool.'],
+          ['drip', '🚰', 'a leaky tap', 'Drip, drip, drip went the leaky tap all night.'],
+          ['gurgle', '🏞️', 'a stream', 'The stream gurgled over the stones.'],
+          ['pitter-patter', '🌧️', 'rain', 'Pitter-patter went the rain on the roof.'],
+          ['splosh', '🥾', 'wellies in a puddle', 'Splosh! Mia jumped into the muddy puddle.'],
+        ]],
+        ['🐾 Animals and insects', '#2F9E44', '#1F6E30', [
+          ['buzz', '🐝', 'a bee', 'Buzz! A bee zoomed past my ear.'],
+          ['hiss', '🐍', 'a snake', 'Hiss! The snake slid out from under the rock.'],
+          ['woof', '🐶', 'a dog', 'Woof! The puppy wanted to play.'],
+          ['quack', '🦆', 'a duck', 'Quack! The ducks waddled towards the pond.'],
+          ['moo', '🐄', 'a cow', 'Moo! The cows called to each other across the field.'],
+          ['squeak', '🐭', 'a mouse', 'Squeak! A tiny mouse ran across the floor.'],
+          ['tweet', '🐦', 'a bird', 'Tweet, tweet! The birds woke us up early.'],
+          ['roar', '🦁', 'a lion', 'Roar! The lion shook its golden mane.'],
+        ]],
+        ['🏠 Everyday sounds', '#F08C00', '#B86B00', [
+          ['sizzle', '🍳', 'food frying', 'Sizzle! The sausages cooked in the pan.'],
+          ['tick-tock', '⏰', 'a clock', 'Tick-tock! The old clock counted the seconds.'],
+          ['crackle', '🔥', 'a fire', 'The fire crackled in the fireplace.'],
+          ['crunch', '🍎', 'an apple', 'Crunch! Leo bit into the crisp red apple.'],
+          ['ding-dong', '🔔', 'a doorbell', 'Ding-dong! Someone was at the door.'],
+          ['boing', '🤸', 'a trampoline', 'Boing! Amira bounced high on the trampoline.'],
+          ['slurp', '🥤', 'a drink through a straw', 'Slurp! Sam finished his milkshake.'],
+          ['zzz', '😴', 'someone snoring', 'Zzz… Grandad was fast asleep in his chair.'],
+        ]],
+      ],
     },
     homophones3: {
       title: '👂 Homophones', intro: 'They sound the same but mean different things. Tap one to see it in a sentence.',
