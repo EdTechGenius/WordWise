@@ -3605,11 +3605,71 @@
     page.addEventListener('pointercancel', () => { sx = null; });
   }
 
+  // ---- Year 2 FANBOYS rainbow: all seven bands, with and / but / or bright and tappable
+  function drawRainbow(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const R = M.rainbow;
+    const live = R.filter((r) => r[3]);
+    if (word && !R.some((r) => r[0] === word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const cx = 400, cy = 392, n = R.length, gap = 0.6, span = 180 / n;
+    const pt = (r, a) => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(cy - r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+    const band = (r0, r1, a0, a1) => `M ${pt(r1, a0)} A ${r1} ${r1} 0 0 1 ${pt(r1, a1)} L ${pt(r0, a1)} A ${r0} ${r0} 0 0 0 ${pt(r0, a0)} Z`;
+    const label = (r, a, text, cls) => { const [x, y] = pt(r, a).split(' '); return `<text class="${cls}" x="${x}" y="${y}" transform="rotate(${(90 - a).toFixed(1)} ${x} ${y})" text-anchor="middle" dominant-baseline="central">${esc(text)}</text>`; };
+    const segs = R.map(([w, letter, colour, does], i) => {
+      const a0 = 180 - i * span - (i ? gap : 0), a1 = 180 - (i + 1) * span + (i < n - 1 ? gap : 0), am = 180 - (i + 0.5) * span;
+      const on = !!does, sel = w === word;
+      return `<g class="rb-seg ${on ? 'on' : 'off'} ${sel ? 'sel' : ''}" style="--c:${colour}" ${on ? `role="button" tabindex="0" data-rb="${w}" aria-pressed="${sel}" aria-label="${w}: ${esc(does)}"` : 'aria-hidden="true"'}>
+          <path class="rb-word" d="${band(236, 360, a0, a1)}"/>
+          <path class="rb-letter" d="${band(160, 236, a0, a1)}"/>
+          ${label(300, am, w, 'rb-wtext')}${label(198, am, letter, 'rb-ltext')}
+        </g>`;
+    }).join('');
+    const it = word && R.find((r) => r[0] === word);
+    const pi = unit.patterns.findIndex((q) => q.id === M.build);
+    const info = it ? `
+        <p class="mat-info-type" style="--mc:${it[2]}"><strong>${esc(it[0])}</strong> ${esc(it[3])}</p>
+        <p class="mat-info-ex">${esc(it[4]).replace(new RegExp(`\\b${it[0]}\\b`), `<mark style="--mc:${it[2]};--ms:#fff">${it[0]}</mark>`)}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-rb-say>🔊 Hear it</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with ‘${esc(it[0])}’</button>` : ''}
+        </div>`
+      : `<p class="mat-info-empty">Tap <strong>and</strong>, <strong>but</strong> or <strong>or</strong> on the rainbow. The pale ones are FANBOYS words you will meet when you are older.</p>`;
+    el.innerHTML = `
+      <div class="rb-wrap">
+        <svg class="rb" viewBox="30 20 740 390" role="group" aria-label="FANBOYS rainbow: for, and, nor, but, or, yet, so">
+          ${segs}
+          <text class="rb-mid" x="${cx}" y="${cy - 58}" text-anchor="middle">${live.map((r) => r[0]).join(' · ')}</text>
+          <text class="rb-mid small" x="${cx}" y="${cy - 22}" text-anchor="middle">join two main clauses</text>
+        </svg>
+      </div>
+      <div class="mat-info">${info}</div>`;
+    const pick = (w) => {
+      drawRainbow(year, unit, key, w === word ? null : w);
+      const g = $(`[data-rb="${w}"]`, el);
+      if (g) { g.focus({ preventScroll: true }); if (g.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) g.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' }); }
+    };
+    $$('[data-rb]', el).forEach((g) => {
+      g.addEventListener('click', () => pick(g.dataset.rb));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.rb); } });
+    });
+    const say = $('[data-rb-say]', el); if (say) say.onclick = () => speak(it[4]);
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
     if (M.book) return drawHomoBook(year, unit, key);
+    if (M.rainbow) return drawRainbow(year, unit, key, word);
     if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);

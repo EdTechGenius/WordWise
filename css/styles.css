@@ -1389,3 +1389,21 @@ button.sb-tile:active { transform: translateY(1px); }
 .hb-means { margin: -4px 0 10px; font-size: 16px; font-style: italic; color: var(--ink-soft); }
 .hb-means span { font-style: normal; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mc); margin-right: 2px; }
 .hb-near { margin: -6px auto 14px; width: fit-content; padding: 4px 14px; border-radius: 999px; background: #F3F0FF; border: 2px solid #7048E8; color: #5F3DC4; font-size: 15px; font-weight: 600; }
+
+/* ---- Year 2 FANBOYS rainbow */
+.rb-wrap { max-width: 760px; margin: 0 auto; }
+.rb { width: 100%; height: auto; display: block; overflow: visible; }
+.rb-seg { transform-box: view-box; transform-origin: 400px 392px; }
+.rb-seg .rb-word { fill: var(--c); stroke: #fff; stroke-width: 3; }
+.rb-seg .rb-letter { fill: color-mix(in srgb, var(--c) 30%, #fff); stroke: #fff; stroke-width: 3; }
+.rb-wtext { font-weight: 800; font-size: 52px; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 4px; pointer-events: none; }
+.rb-ltext { font-weight: 800; font-size: 34px; fill: #212529; pointer-events: none; }
+.rb-seg.off .rb-word { fill: color-mix(in srgb, var(--c) 22%, #F1F3F5); }
+.rb-seg.off .rb-letter { fill: #F8F9FA; }
+.rb-seg.off .rb-wtext { fill: #868E96; stroke: none; font-size: 40px; }
+.rb-seg.off .rb-ltext { fill: #ADB5BD; }
+.rb-seg.on { cursor: pointer; outline: none; }
+.rb-seg.on:hover .rb-word, .rb-seg.on:focus-visible .rb-word { filter: brightness(1.08); stroke: #212529; stroke-width: 5; }
+.rb-seg.sel .rb-word { stroke: #212529; stroke-width: 7; }
+.rb-mid { font-size: 32px; font-weight: 800; fill: #212529; }
+.rb-mid.small { font-size: 19px; font-weight: 600; fill: #495057; }

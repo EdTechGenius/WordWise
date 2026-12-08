@@ -177,7 +177,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * **Year 2 skills** (from the Cambridge Primary English Stage 2 objectives; each unit shows its objective code):
   * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04)
   * expanded noun phrases (2Wv.02 · 2Wv.04)
-  * co-ordinating conjunctions (and, or, but) (2Wg.05)
+  * co-ordinating conjunctions (and, or, but) (2Wg.05), with a colourful **🌈 FANBOYS rainbow**: all seven bands so children see the whole word, but only **and**, **but** and **or** are bright and tappable (each shows what it does, a Year 2 sentence, Hear it and Build with it); the other four are pale, for later years
   * subordinating conjunctions (when, if, that, because) (2Wg.06)
   * past and present tense (2Wg.07 · 2Ww.05) and progressive verb forms (2Wg.07)
   * commas in a list (2Wg.02)

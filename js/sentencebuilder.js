@@ -373,7 +373,7 @@
       ],
     },
     {
-      id: 'coord', title: 'Co-ordinating conjunctions (and, or, but)', short: 'and, or, but', icon: '🔗',
+      id: 'coord', title: 'Co-ordinating conjunctions (and, or, but)', short: 'and, or, but', icon: '🔗', mats: ['fanboys2'],
       teach: [
         'A <strong>co-ordinating conjunction</strong> joins two main clauses to make one longer sentence.',
         '<strong>and</strong> adds another idea that goes with the first one.',
@@ -3851,6 +3851,15 @@
       example: (w) => (RELPRON_CARDS.find((x) => x[0] === w) || [])[2] || '',
       highlight: (w) => (RELPRON_CARDS.find((x) => x[0] === w) || [])[3] || '',
       patternId: (k) => (RELPRON_CARDS.find((x) => x[0] === k) || [])[4] || null, what: () => 'a relative pronoun',
+    },
+    fanboys2: {
+      title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',
+      rainbow: [
+        ['for', 'F', '#E03131'], ['and', 'A', '#E8590C', 'adds another idea that goes with the first one', 'It started to rain and we ran inside.'],
+        ['nor', 'N', '#F59F00'], ['but', 'B', '#2B8A3E', 'shows a contrast – the second idea is different or surprising', 'I was hungry but there was no food left.'],
+        ['or', 'O', '#1971C2', 'gives a choice', 'We could play football or we could go on the swings.'], ['yet', 'Y', '#6741D9'], ['so', 'S', '#C2255C'],
+      ],
+      build: 'join',
     },
     fanboys: {
       title: '🔗 FANBOYS – co-ordinating conjunctions', intro: 'These join two main clauses to make a compound sentence. Tap a word to see it in a sentence.',
