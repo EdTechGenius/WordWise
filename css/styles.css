@@ -1315,3 +1315,8 @@ button.sb-tile:active { transform: translateY(1px); }
 .sb-quiz-play.yay { border-style: solid; border-color: #2F9E44; animation: sb-yay .6s ease-out; }
 .sb-quiz-play .sb-quiz-cap { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .sb-quiz-play.yay { animation: none; } }
+
+.sb-credits { margin: 10px auto 0; max-width: 640px; font-size: .85rem; color: var(--ink-soft); }
+.sb-credits summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.sb-credits ul { margin: 4px 0 0; padding-left: 1.2em; }
+.sb-credits li { margin: 2px 0; }

@@ -127,7 +127,7 @@
   }
   function playClip(buf) {
     const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = buf; g.gain.value = 1.2;
+    s.buffer = buf; g.gain.value = 0.8;
     s.connect(g); g.connect(out); s.start();
   }
 
@@ -142,6 +142,15 @@
       try { SOUNDS[name](); return true; } catch (e) { return false; }
     },
     // fetch the recordings in advance (decoding waits for the first tap, when sound is allowed)
+    credits: [
+      ['woof', 'Dog barking', 'Dr. Nono YesMaybe', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Dog_barking.webm'],
+      ['tweet', 'House sparrow (XC86749)', 'Jonathon Jongsma', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Passer_domesticus_-_House_Sparrow_XC86749.mp3'],
+      ['quack', 'Mallard (XC62258)', 'Jonathon Jongsma', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC62258.mp3'],
+      ['roar', 'Lion roar', 'J. Growcott, A. Lobora, A. Markham, C. E. Searle, J. Wahlström, M. Wijers, B. I. Simmons', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Lionroar.wav'],
+      ['buzz', 'Zumbido de abejorro (bumblebee)', 'Luis Alvaz', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Zumbido_de_abejorro.wav'],
+      ['squeak', 'Cuyes comiendo (guinea pigs)', 'Carlo Brescia', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Cuyes_comiendo_en_distrito_de_9_de_Julio,_Concepci%C3%B3n.wav'],
+      ['moo', 'Cow in Antefasy', 'Gasybeaugosse2020', 'CC0 (public domain)', 'https://commons.wikimedia.org/wiki/File:Cow_in_Antefasy.wav'],
+    ],
     preload() { Object.keys(CLIPS).forEach((n) => fetch(`audio/sfx/${n}.mp3`).catch(() => {})); },
   };
 })(typeof window !== 'undefined' ? window : globalThis);

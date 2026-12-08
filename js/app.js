@@ -3422,7 +3422,10 @@
       </div>
       ${quiz ? '' : M.groups.map(([label, fill, edge, list]) => `<p class="sb-burst-group">${esc(label)}</p>
         <div class="sb-burst-row">${list.map((it) => card([...it, fill, edge])).join('')}</div>`).join('')}
-      <div class="mat-info">${info}</div>`;
+      <div class="mat-info">${info}</div>
+      ${!quiz && window.SFX && SFX.credits ? `<details class="sb-credits"><summary>🎵 Sound credits</summary>
+        <p>The animal sounds are real recordings from Wikimedia Commons, trimmed to fit. The other sounds are made by WordWise.</p>
+        <ul>${SFX.credits.map(([w, t, by, lic, url]) => `<li><strong>${esc(w)}</strong>: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a> by ${esc(by)}, ${esc(lic)}</li>`).join('')}</ul></details>` : ''}`;
     const pop = (b) => { if (b && b.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) b.animate([{ transform: 'scale(1) rotate(0deg)' }, { transform: 'scale(1.28) rotate(-6deg)' }, { transform: 'scale(0.94) rotate(3deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 520, easing: 'ease-out' }); };
     $$('[data-burst]', el).forEach((b) => { b.onclick = () => {
       drawBursts(year, unit, key, b.dataset.burst);
