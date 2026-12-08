@@ -3881,6 +3881,142 @@
   ]);
 
   // advanced expanded noun phrases in Years 5 and 6
+  // ------------------------------------------------------------------ Homophone notebooks for Years 4–6
+  // [[[word, emoji, sentence, meaning, part], …], tip or ''] – the meaning reads after “‘word’ means …”
+  const NEAR = 'Near-homophones: these sound almost the same, so they are easy to mix up.';
+  const HOMO_BOOK4 = [
+    [[['accept', '🎁', 'Please accept this gift as a thank you.', 'to agree to take something', 'verb'], ['except', '🚫', 'Everyone came to the party except Ben.', 'apart from', 'preposition']], 'accept starts with ‘ac’ like ‘act’ – something you do. except starts with ‘ex’, like ‘exit’ – leaving someone out.'],
+    [[['weather', '⛈️', 'The weather was stormy all weekend.', 'what it is like outside: sun, rain, wind or snow', 'noun'], ['whether', '🤷', 'I wonder whether it will snow tomorrow.', 'if – used when there is a choice', 'conjs']], 'whether is a ‘wh’ question word, like which and where.'],
+    [[['rain', '🌧️', 'The rain fell all afternoon.', 'water falling from clouds', 'noun'], ['rein', '🐴', 'The rider pulled gently on the rein.', 'a strap used to guide a horse', 'noun'], ['reign', '👑', 'The queen’s reign lasted for many years.', 'the time a king or queen rules', 'noun']], ''],
+    [[['heel', '🦶', 'My new shoes rubbed my heel.', 'the back of your foot', 'noun'], ['heal', '🩹', 'The cut on my knee will heal soon.', 'to get better', 'verb'], ['he’ll', '🧒', 'He’ll be here after school.', 'he will', 'contraction']], 'he’ll = he will.'],
+    [[['scene', '🎭', 'The first scene of the play was in a forest.', 'a part of a play, or a view', 'noun'], ['seen', '👀', 'Have you seen my pencil case?', 'looked at (from ‘see’)', 'verb']], 'seen comes from see – both have ‘ee’.'],
+    [[['grown', '🌻', 'The sunflower has grown taller than me!', 'got bigger (from ‘grow’)', 'verb'], ['groan', '😩', 'There was a loud groan when the test began.', 'a low, unhappy sound', 'noun']], 'grown comes from grow.'],
+    [[['mail', '📬', 'The postman delivered the mail.', 'letters and parcels', 'noun'], ['male', '♂️', 'A male lion has a big mane.', 'a boy or man, or a boy animal', 'adjective']], ''],
+    [[['medal', '🥇', 'She won a gold medal for running.', 'a small metal disc given as a prize', 'noun'], ['meddle', '🙅', 'Please don’t meddle with my model!', 'to interfere with something that isn’t yours', 'verb']], ''],
+    [[['ball', '⚽', 'Kick the ball into the net.', 'a round thing used in games', 'noun'], ['bawl', '😭', 'The baby began to bawl loudly.', 'to cry very loudly', 'verb']], ''],
+    [[['road', '🛣️', 'Look both ways before you cross the road.', 'a way for cars to travel on', 'noun'], ['rode', '🚴', 'Maya rode her bike to the park.', 'travelled on a bike or horse (from ‘ride’)', 'verb'], ['rowed', '🚣', 'We rowed the boat across the lake.', 'moved a boat with oars (from ‘row’)', 'verb']], 'rode is the past of ride. rowed is the past of row.'],
+    [[['wait', '⏳', 'Please wait in the line.', 'to stay until something happens', 'verb'], ['weight', '⚖️', 'The vet checked the puppy’s weight.', 'how heavy something is', 'noun']], 'weight goes with eight – both have ‘eigh’.'],
+    [[['week', '📅', 'There are seven days in a week.', 'seven days', 'noun'], ['weak', '🥀', 'The flower looked weak without water.', 'not strong', 'adjective']], ''],
+    [[['wood', '🪵', 'The table is made of wood.', 'what trees are made of', 'noun'], ['would', '💭', 'I would like a glass of water, please.', 'a helping verb, as in ‘I would like…’', 'modal']], 'would goes with could and should.'],
+    [[['hour', '🕐', 'The film lasted for an hour.', 'sixty minutes', 'noun'], ['our', '🏡', 'Our house has a red door.', 'belonging to us', 'determiner']], 'hour has a silent h.'],
+    [[['by', '🚌', 'We went to the zoo by bus.', 'next to, or using', 'preposition'], ['buy', '🛒', 'I want to buy some new trainers.', 'to pay money for something', 'verb'], ['bye', '👋', 'We waved bye to Grandma.', 'a short way to say goodbye', 'noun']], 'buy has a u – you need money to buy things!'],
+    [[['allowed', '✅', 'We are allowed to play outside today.', 'let someone do something', 'verb'], ['aloud', '📢', 'Mr Khan read the poem aloud.', 'so that people can hear', 'adverb']], 'aloud has ‘loud’ inside it.'],
+    [[['hair', '💇', 'Zara has long, curly hair.', 'what grows on your head', 'noun'], ['hare', '🐇', 'The hare raced across the field.', 'an animal like a big rabbit', 'noun']], ''],
+    [[['dear', '💌', 'I began my letter with ‘Dear Gran’.', 'loved, or the start of a letter', 'adjective'], ['deer', '🦌', 'A deer was eating grass in the forest.', 'a wild animal with antlers', 'noun']], ''],
+    [[['stair', '🪜', 'The cat sat on the bottom stair.', 'one step on a staircase', 'noun'], ['stare', '😳', 'It is rude to stare at people.', 'to look at something for a long time', 'verb']], ''],
+    [[['board', '🧑‍🏫', 'Our teacher wrote on the board.', 'a flat piece of wood, or a whiteboard', 'noun'], ['bored', '🥱', 'I was bored on the long journey.', 'fed up because nothing is interesting', 'adjective']], ''],
+    [[['flew', '🦅', 'The eagle flew over the mountain.', 'moved through the air (from ‘fly’)', 'verb'], ['flu', '🤒', 'Dad stayed in bed with the flu.', 'an illness like a bad cold', 'noun']], 'flew is the past of fly.'],
+    [[['cell', '🔬', 'A cell is the smallest part of a living thing.', 'a tiny part of a living thing, or a small room', 'noun'], ['sell', '🏪', 'The shop will sell the toys cheaply.', 'to give something for money', 'verb']], ''],
+    [[['peer', '🔭', 'Let’s peer through the telescope at the moon.', 'to look closely', 'verb'], ['pier', '🎡', 'We walked along the pier at the seaside.', 'a walkway built out over the sea', 'noun']], ''],
+    [[['toe', '🦶', 'I stubbed my toe on the chair.', 'one of the five parts at the end of your foot', 'noun'], ['tow', '🚛', 'The truck will tow the broken car.', 'to pull along with a rope or chain', 'verb']], ''],
+  ];
+  const HOMO_BOOK5 = [
+    [[['affect', '🌧️', 'The rain will affect our sports day.', 'to change something (a doing word)', 'verb'], ['effect', '✨', 'The magic trick had an amazing effect.', 'the result of a change (a thing)', 'noun']], 'Affect is an Action. Effect is the End result.'],
+    [[['past', '🕰️', 'In the past, people wrote with quills.', 'the time before now, or beyond', 'noun'], ['passed', '🏃', 'The runner passed me on the last lap.', 'went by (from ‘pass’)', 'verb']], 'passed is a verb – it ends in -ed.'],
+    [[['guessed', '🤔', 'I guessed the answer to the riddle.', 'gave an answer without being sure (from ‘guess’)', 'verb'], ['guest', '🛎️', 'Our guest stayed for dinner.', 'a visitor', 'noun']], 'guessed comes from guess.'],
+    [[['led', '🧭', 'The guide led us through the cave.', 'showed the way (from ‘lead’)', 'verb'], ['lead', '🪨', 'Old water pipes were made of lead.', 'a heavy grey metal (said ‘led’)', 'noun']], 'The past of ‘to lead’ is led.'],
+    [[['cereal', '🥣', 'I have cereal for breakfast.', 'a breakfast food made from grain', 'noun'], ['serial', '📺', 'We watched the next part of the serial.', 'a story told in parts', 'noun']], ''],
+    [[['aisle', '🛒', 'The pasta is in the next aisle.', 'a walkway between rows', 'noun'], ['isle', '🏝️', 'They sailed to a tiny isle.', 'a small island', 'noun'], ['I’ll', '🙋', 'I’ll help you tidy up.', 'I will', 'contraction']], 'isle is short for island – both have an s.'],
+    [[['altar', '⛪', 'Candles stood on the altar.', 'a table in a place of worship', 'noun'], ['alter', '✂️', 'The tailor will alter my trousers.', 'to change something', 'verb']], ''],
+    [[['bridal', '👰', 'The bridal shop sells wedding dresses.', 'to do with a bride', 'adjective'], ['bridle', '🐴', 'She put the bridle on the pony.', 'the straps on a horse’s head', 'noun']], ''],
+    [[['morning', '🌅', 'The birds sing early in the morning.', 'the start of the day', 'noun'], ['mourning', '🖤', 'The family was in mourning for their grandad.', 'feeling sad because someone has died', 'noun']], 'mourning has ‘our’ in it, like ‘sorrow’.'],
+    [[['profit', '💷', 'The cake sale made a profit of £50.', 'money made after costs', 'noun'], ['prophet', '📜', 'The prophet spoke to the crowd.', 'someone who passes on a message from God, or tells the future', 'noun']], ''],
+    [[['father', '👨‍👧', 'My father drives a bus.', 'a dad', 'noun'], ['farther', '🏔️', 'The castle was farther away than we thought.', 'a longer distance', 'adverb']], 'farther has ‘far’ inside it.'],
+    [[['desert', '🏜️', 'Camels can live in the desert.', 'a dry, sandy place', 'noun'], ['dessert', '🍨', 'We had ice cream for dessert.', 'a sweet food after a meal', 'noun']], 'Dessert has two s’s, because you always want seconds! ' + NEAR],
+    [[['paws', '🐾', 'The dog had muddy paws.', 'an animal’s feet', 'noun'], ['pause', '⏸️', 'Press pause on the film.', 'a short stop', 'noun'], ['pours', '🫖', 'Gran pours the tea.', 'makes a liquid flow out (from ‘pour’)', 'verb']], ''],
+    [[['sight', '👓', 'The glasses helped his sight.', 'being able to see, or something you see', 'noun'], ['site', '🏗️', 'Hard hats must be worn on the building site.', 'a place where something is', 'noun']], 'sight is to do with seeing – like light and bright.'],
+    [[['waste', '🗑️', 'Don’t waste your food.', 'to use badly, or rubbish', 'verb'], ['waist', '👖', 'The belt was tight around his waist.', 'the middle part of your body', 'noun']], ''],
+    [[['sweet', '🍬', 'The strawberries tasted sweet.', 'tasting of sugar, or kind', 'adjective'], ['suite', '🛋️', 'They bought a new three-piece suite.', 'a set of furniture or rooms', 'noun']], ''],
+    [[['thrown', '🏀', 'The ball was thrown over the fence.', 'sent through the air (from ‘throw’)', 'verb'], ['throne', '🪑', 'The king sat on his golden throne.', 'a special chair for a king or queen', 'noun']], 'thrown comes from throw.'],
+    [[['tide', '🌊', 'The tide came in and covered the sand.', 'the rise and fall of the sea', 'noun'], ['tied', '🎀', 'She tied a bow in her hair.', 'fastened with a knot (from ‘tie’)', 'verb']], 'tied comes from tie.'],
+    [[['sole', '👟', 'There is a hole in the sole of my shoe.', 'the bottom of a foot or shoe, or only', 'noun'], ['soul', '🎶', 'She sang with all her heart and soul.', 'the deep feelings inside a person', 'noun']], ''],
+    [[['vain', '🪞', 'The vain prince looked in the mirror all day.', 'too proud of how you look', 'adjective'], ['vein', '🩸', 'A vein carries blood to your heart.', 'a tube that carries blood', 'noun'], ['vane', '🐓', 'The weather vane spun in the wind.', 'a pointer that shows which way the wind blows', 'noun']], ''],
+    [[['knead', '🍞', 'Knead the dough for ten minutes.', 'to press and squeeze dough', 'verb'], ['need', '🙏', 'Plants need water to grow.', 'to have to have something', 'verb']], 'knead has a silent k.'],
+    [[['bough', '🌳', 'A bird sat on the bough of the tree.', 'a big branch', 'noun'], ['bow', '🙇', 'The actors took a bow at the end.', 'to bend forward to say thank you', 'noun']], ''],
+    [[['course', '🏁', 'The runners raced around the course.', 'a route, or a set of lessons', 'noun'], ['coarse', '🧱', 'The sandpaper felt coarse.', 'rough', 'adjective']], ''],
+    [[['check', '✔️', 'Check your work before you hand it in.', 'to look carefully to make sure', 'verb'], ['cheque', '🧾', 'Grandad paid with a cheque.', 'a written paper that pays money from a bank', 'noun']], ''],
+  ];
+  const HOMO_BOOK6 = [
+    [[['principal', '🏫', 'The principal welcomed the new pupils.', 'the head of a school, or most important', 'noun'], ['principle', '⚖️', 'Being fair is an important principle.', 'a rule or belief', 'noun']], 'The principal is your pal!'],
+    [[['stationary', '🚗', 'The car was stationary at the lights.', 'not moving', 'adjective'], ['stationery', '✏️', 'The stationery cupboard is full of pens.', 'paper, pens and envelopes', 'noun']], 'stationEry is for Envelopes. stationAry means stAying still.'],
+    [[['compliment', '😊', 'She paid me a lovely compliment.', 'something kind you say about someone', 'noun'], ['complement', '🧩', 'The red scarf will complement your coat.', 'to go well with something, or complete it', 'verb']], 'A complement completes something – both have ‘comple’.'],
+    [[['practice', '🎹', 'Piano practice is every Tuesday.', 'the noun: the activity of practising', 'noun'], ['practise', '⚽', 'I practise my football skills every day.', 'the verb: to do something again and again', 'verb']], 'C for the thing (noun), S for the doing (verb) – like advice and advise. ' + NEAR],
+    [[['advice', '💡', 'My teacher gave me some good advice.', 'the noun: helpful ideas', 'noun'], ['advise', '🗣️', 'I advise you to bring a coat.', 'the verb: to give helpful ideas', 'verb']], 'You can hear the difference: advice ends with an ‘s’ sound, advise ends with a ‘z’ sound.'],
+    [[['licence', '🪪', 'Mum showed her driving licence.', 'the noun: a document that gives permission', 'noun'], ['license', '📝', 'The council will license the new café.', 'the verb: to give permission', 'verb']], 'Same rule as practice and practise: c for the noun, s for the verb. ' + NEAR],
+    [[['precede', '1️⃣', 'A short speech will precede the concert.', 'to come before', 'verb'], ['proceed', '➡️', 'Please proceed to the exit.', 'to go on or move forward', 'verb']], 'PREcede – PRE means before. PROceed – PRO means forward. ' + NEAR],
+    [[['ascent', '🧗', 'The climbers began their ascent of the mountain.', 'a climb upwards', 'noun'], ['assent', '👍', 'The head teacher gave her assent to the trip.', 'agreement', 'noun']], 'ascent goes with ascend – going up.'],
+    [[['descent', '🪂', 'The plane began its descent.', 'a journey downwards', 'noun'], ['dissent', '🙅', 'There was dissent among the team about the plan.', 'disagreement', 'noun']], NEAR],
+    [[['draft', '📝', 'I wrote a first draft of my story.', 'an early version of writing', 'noun'], ['draught', '🌬️', 'A cold draught came under the door.', 'cold air coming into a room', 'noun']], ''],
+    [[['its', '🐕', 'The dog wagged its tail.', 'belonging to it', 'determiner'], ['it’s', '☔', 'It’s raining again!', 'it is, or it has', 'contraction']], 'it’s = it is. If you can’t say ‘it is’, use its.'],
+    [[['lose', '😟', 'Don’t lose your house key.', 'to not be able to find something, or not win', 'verb'], ['loose', '🦷', 'My tooth is loose!', 'not tight', 'adjective']], 'loose has two o’s – it has room to wobble! ' + NEAR],
+    [[['cue', '🎱', 'He hit the ball with the cue.', 'a stick used in snooker, or a signal to start', 'noun'], ['queue', '🧍', 'We waited in a long queue for the ride.', 'a line of people waiting', 'noun']], 'queue has a queue of vowels: u-e-u-e!'],
+    [[['muscle', '💪', 'I pulled a muscle in my leg.', 'part of the body that helps you move', 'noun'], ['mussel', '🦪', 'We found a mussel shell on the beach.', 'a shellfish with a black shell', 'noun']], ''],
+    [[['key', '🔑', 'I found the key to the shed.', 'something that opens a lock', 'noun'], ['quay', '⚓', 'The fishing boats were tied up at the quay.', 'a place where boats are loaded', 'noun']], ''],
+    [[['foul', '🤢', 'The bins had a foul smell.', 'very unpleasant, or against the rules', 'adjective'], ['fowl', '🦃', 'Chickens and ducks are kinds of fowl.', 'birds kept for eggs or meat', 'noun']], 'fowl is a bird – like owl!'],
+    [[['idle', '😴', 'The machines stood idle all weekend.', 'not working or doing anything', 'adjective'], ['idol', '🎤', 'The singer was her idol.', 'someone who is greatly admired', 'noun']], ''],
+    [[['kernel', '🌽', 'A popcorn kernel popped in the pan.', 'a seed or the soft middle of a nut', 'noun'], ['colonel', '🎖️', 'The colonel gave orders to the soldiers.', 'a senior officer in the army', 'noun']], 'colonel is said ‘kernel’ – a very tricky spelling!'],
+    [[['council', '🏛️', 'The council will build a new library.', 'a group that runs a town', 'noun'], ['counsel', '🤝', 'The wise owl gave counsel to the animals.', 'advice', 'noun']], ''],
+    [[['pray', '🙏', 'They pray before meals.', 'to speak to God', 'verb'], ['prey', '🦅', 'The eagle swooped down on its prey.', 'an animal hunted by another', 'noun']], ''],
+    [[['dual', '🚗', 'The car has dual controls for learners.', 'having two parts', 'adjective'], ['duel', '⚔️', 'The two knights fought a duel.', 'a fight between two people', 'noun']], ''],
+    [[['currant', '🍇', 'There was a currant in my bun.', 'a small dried grape', 'noun'], ['current', '🌊', 'The current pulled the boat out to sea.', 'a flow of water, air or electricity, or happening now', 'noun']], 'a currAnt is in A cake.'],
+    [[['discreet', '🤫', 'Please be discreet about the surprise party.', 'careful not to tell others', 'adjective'], ['discrete', '🧱', 'The story is split into discrete chapters.', 'separate', 'adjective']], 'discrete: the t keeps the two e’s separate!'],
+    [[['aural', '👂', 'We had an aural test in music.', 'to do with hearing', 'adjective'], ['oral', '👄', 'Our oral presentation is on Friday.', 'spoken, or to do with the mouth', 'adjective']], 'aural – like ‘audio’. oral – like ‘orator’. ' + NEAR],
+  ];
+  // two practice sentences per word for 'which spelling makes sense?': [start, word, rest]
+  const HB_PRACTICE = {
+    y4: [
+      ['acceptexcept', HOMO_BOOK4[0], [['Please', 'accept', 'my apology'], ['Mia was happy to', 'accept', 'the prize'], ['Everyone sang', 'except', 'Tom'], ['The shop is open every day', 'except', 'Sunday']]],
+      ['weatherwhether', HOMO_BOOK4[1], [['The', 'weather', 'was hot and sunny'], ['We checked the', 'weather', 'before the trip'], ['I don’t know', 'whether', 'to choose pizza or pasta'], ['Ask Dad', 'whether', 'we can go swimming']]],
+      ['woodwould', HOMO_BOOK4[12], [['The old chair was made of', 'wood', 'from an oak tree'], ['We collected', 'wood', 'for the campfire'], ['I', 'would', 'love to visit Spain'], ['She said she', 'would', 'help us']]],
+      ['byBuyBye', HOMO_BOOK4[14], [['We sat', 'by', 'the fire'], ['The letter came', 'by', 'post'], ['Mum went to', 'buy', 'some bread'], ['I saved my money to', 'buy', 'a book'], ['We said', 'bye', 'at the gate'], ['The baby waved', 'bye', 'to everyone']]],
+    ],
+    y5: [
+      ['pastpassed', HOMO_BOOK5[1], [['We walked', 'past', 'the old church'], ['People used candles in the', 'past', 'before electricity'], ['A bus', 'passed', 'us on the hill'], ['Everyone', 'passed', 'the spelling test']]],
+      ['affecteffect', HOMO_BOOK5[0], [['Loud music can', 'affect', 'your hearing'], ['The cold weather will', 'affect', 'the plants'], ['The medicine had a good', 'effect', 'on my cough'], ['The film’s special', 'effect', 'was amazing']]],
+      ['guessedguest', HOMO_BOOK5[2], [['Leo', 'guessed', 'how many sweets were in the jar'], ['Nobody', 'guessed', 'the secret'], ['The', 'guest', 'rang the doorbell'], ['Our special', 'guest', 'was a famous author']]],
+      ['ledlead', HOMO_BOOK5[3], [['Our captain', 'led', 'the team onto the pitch'], ['The path', 'led', 'to the beach'], ['The church roof was covered in', 'lead', 'sheets'], ['A heavy pipe made of', 'lead', 'lay in the garden']]],
+    ],
+    y6: [
+      ['principalprinciple', HOMO_BOOK6[0], [['The', 'principal', 'spoke in assembly'], ['We met the school', 'principal', 'today'], ['Honesty is an important', 'principle', 'to live by'], ['She explained the', 'principle', 'behind the experiment']]],
+      ['stationarystationery', HOMO_BOOK6[1], [['The train was', 'stationary', 'for an hour'], ['Keep the bike', 'stationary', 'while I fix it'], ['We ordered new', 'stationery', 'for the office'], ['The shop sells', 'stationery', 'and books']]],
+      ['practicepractise', HOMO_BOOK6[3], [['Choir', 'practice', 'is after school'], ['She needs more', 'practice', 'before the concert'], ['We', 'practise', 'our spellings every week'], ['You should', 'practise', 'your lines for the play']]],
+      ['adviceadvise', HOMO_BOOK6[4], [['Thank you for your', 'advice', 'about the project'], ['Grandma always gives', 'advice', 'when I need it'], ['Doctors', 'advise', 'us to eat vegetables'], ['I would', 'advise', 'you to start early']]],
+    ],
+  };
+  function bookPattern(id, set, rows) {
+    const words = set[0];
+    const info = Object.fromEntries(words.map(([w, , , means, part]) => [w, { means, part }]));
+    const names = words.map(([w]) => w);
+    const list = names.length > 2 ? names.slice(0, -1).join(', ') + ' or ' + names[names.length - 1] : names.join(' or ');
+    return {
+      id, name: list + '?', blurb: 'Read the sentence. Which spelling makes sense?',
+      slots: [
+        { part: 'mainclause', label: 'start', opts: rows.map(([s]) => o(s)) },
+        { part: info[names[0]].part, label: 'which word?', opts: names.map((w) => o(w, { part: info[w].part, note: `‘${w}’ means ${info[w].means}.`,
+          wrong: names.filter((x) => x !== w).map((x) => wrongIf(rows.filter((r) => r[1] === x).map((r) => r[0]), `This sentence needs ‘${x}’, which means ${info[x].means}.`)) })) },
+        { part: 'prepphrase', label: 'rest of the sentence', opts: rows.map(([s, , r]) => o(r, { need: [s] })) },
+        stop('Homophones sound the same but have different meanings and spellings.'),
+      ],
+    };
+  }
+  function homoUnit(year, book, sets) {
+    return {
+      id: 'homophones' + year.slice(1), title: year === 'y4' ? 'Homophones' : 'Homophones and near-homophones', short: 'Homophones', icon: '👂', mats: ['homobook' + year.slice(1)],
+      teach: [
+        '<strong>Homophones</strong> are words that <strong>sound the same</strong> but have <strong>different meanings and spellings</strong>: <em>weather</em> and <em>whether</em>.',
+        year === 'y4' ? 'To choose the right spelling, think about what the word <strong>means</strong> in the sentence.' : '<strong>Near-homophones</strong> sound <strong>almost</strong> the same, so they are easy to mix up: <em>affect</em> and <em>effect</em>, <em>practice</em> and <em>practise</em>.',
+        'Spot the clue: is it a <strong>noun</strong> (a thing) or a <strong>verb</strong> (a doing word)? Is it a short form like <em>he’ll</em> or <em>it’s</em>, with an apostrophe for missing letters?',
+        'Make up a memory trick for the tricky ones – the notebook has some to get you started.',
+      ],
+      patterns: sets.map(([id, set, rows]) => bookPattern(id, set, rows)),
+    };
+  }
+  MATS.homobook4 = { title: '📒 Homophone notebook', intro: 'Turn the page to meet a new set of homophones. Each word has a picture, a meaning and a sentence.', book: HOMO_BOOK4 };
+  MATS.homobook5 = { title: '📒 Homophone notebook', intro: 'Turn the page to meet a new set of homophones and near-homophones. Each word has a picture, a meaning and a sentence.', book: HOMO_BOOK5 };
+  MATS.homobook6 = { title: '📒 Homophone notebook', intro: 'Turn the page to meet a new set of homophones and near-homophones. Each word has a picture, a meaning and a sentence.', book: HOMO_BOOK6 };
+  Y4.push(homoUnit('y4', HOMO_BOOK4, HB_PRACTICE.y4));
+  Y5.push(homoUnit('y5', HOMO_BOOK5, HB_PRACTICE.y5));
+  Y6.push(homoUnit('y6', HOMO_BOOK6, HB_PRACTICE.y6));
   Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));
   Y6.push(Object.assign({}, ADVNP_UNIT, { codes: '6Wv.04' }));
 

@@ -234,6 +234,12 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * character profiles: appearance, and personality with evidence (4Wc.03)
 
   Year 4 adds **stage direction** to the key, and has Change it.
+* **Homophones for Years 4, 5 and 6:** each year has its own **Homophones** unit (no objective code yet) with a **📒 homophone notebook** like Year 3's, with 24 new sets per year that get harder each year:
+  * **Year 4:** accept/except, weather/whether, rain/rein/reign, heel/heal/he’ll, wood/would, by/buy/bye, allowed/aloud…
+  * **Year 5:** affect/effect, past/passed, guessed/guest, led/lead, aisle/isle/I’ll, desert/dessert, check/cheque…
+  * **Year 6:** principal/principle, stationary/stationery, practice/practise, advice/advise, licence/license, its/it’s, kernel/colonel…
+  * In these notebooks each word also shows what it **means**. Near-homophones (sound *almost* the same, e.g. affect/effect) carry a small ≈ badge.
+  * **Build it** has four “which spelling makes sense?” patterns per year, using the same meanings to explain mistakes.
 * **Year 5 skills** (from the Stage 5 writing objectives, leaving out the ones the school highlighted):
   * advanced expanded noun phrases (5Wv.03), shared by Years 5 and 6. It has a **compound adjectives** word bank (personality, appearance, colour and light, time/age/fame) where each word shows its whole expanded noun phrase. Build it patterns cover a compound adjective (a missing hyphen is explained), detail after the noun, and two adjectives with a comma. There are three Change it tasks.
   * apostrophes for contraction and possession, including *its/it's* (5Wg.02). Contractions always show the full form: under the tile (*= I have*) and as an **In full** line under the sentence, with the missing letters highlighted (*I **ha**ve finished my homework*). This also works for contractions typed in Write your own, such as *can't = can**no**t*.

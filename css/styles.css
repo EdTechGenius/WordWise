@@ -1386,3 +1386,6 @@ button.sb-tile:active { transform: translateY(1px); }
   .hb-pic { font-size: 54px; } .hb-word { font-size: 26px; } .hb-sent { font-size: 18px; } .hb-card { padding-top: 10px; }
   .hb-nav .btn { white-space: nowrap; padding-left: 12px; padding-right: 12px; } .hb-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
+.hb-means { margin: -4px 0 10px; font-size: 16px; font-style: italic; color: var(--ink-soft); }
+.hb-means span { font-style: normal; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mc); margin-right: 2px; }
+.hb-near { margin: -6px auto 14px; width: fit-content; padding: 4px 14px; border-radius: 999px; background: #F3F0FF; border: 2px solid #7048E8; color: #5F3DC4; font-size: 15px; font-weight: 600; }

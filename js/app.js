@@ -3520,7 +3520,9 @@
     const B = M.book;
     sb.book = sb.book || {};
     const st = sb.book[key] = sb.book[key] || { page: 0, cover: false, shown: {} };
-    const [words, tip] = B[st.page];
+    const [words, tipAll] = B[st.page];
+    const near = /Near-homophones:/.test(tipAll || '');
+    const tip = (tipAll || '').replace(/\s*Near-homophones:.*$/, '');
     const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const mark = (sentence, w, c) => esc(sentence).replace(new RegExp(`(^|[^A-Za-z’'])(${reEsc(esc(w))})(?![A-Za-z])`, w === 'I' ? 'g' : 'gi'),
       (m, pre, x) => `${pre}<mark style="--mc:${c[0]};--ms:${c[1]}">${st.cover && !st.shown[w] ? '<span class="hb-blank">?</span>' : x}</mark>`);
@@ -3529,12 +3531,13 @@
     const title = st.cover
       ? `<span class="hb-title-q">Which is which?</span> ${names.slice().sort().map((w) => `<span class="hb-chip">${esc(w)}</span>`).join(' ')}`
       : names.map((w, i) => `<span class="hb-w" style="color:${HB_COLOURS[i][0]}">${esc(w)}</span>`).reduce((a, x, i) => a + (i ? (i === names.length - 1 ? ' and ' : ', ') : '') + x, '');
-    const cards = words.map(([w, pic, sentence], i) => {
+    const cards = words.map(([w, pic, sentence, means], i) => {
       const c = HB_COLOURS[i];
       const hidden = st.cover && !st.shown[w];
       return `<div class="hb-card" style="--mc:${c[0]};--ms:${c[1]}">
           <div class="hb-pic" aria-hidden="true">${pic}</div>
           ${hidden ? `<button class="hb-word hb-reveal" data-hb-show="${esc(w)}" aria-label="Show the word">❓ Tap to check</button>` : `<p class="hb-word">${esc(w)}</p>`}
+          ${means ? `<p class="hb-means"><span>means</span> ${esc(means)}</p>` : ''}
           <p class="hb-sent">${mark(sentence, w, c)}</p>
           <button class="hb-say" data-hb-say="${i}" aria-label="Read the sentence aloud">🔊</button>
         </div>`;
@@ -3549,6 +3552,7 @@
           <div class="hb-rings" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
           <article class="hb-page" tabindex="0" aria-roledescription="notebook page" aria-label="Page ${st.page + 1} of ${B.length}: ${esc(join(names))}">
             <h3 class="hb-title">${title}</h3>
+            ${near ? '<p class="hb-near">≈ Near-homophones: these sound <strong>almost</strong> the same</p>' : ''}
             <div class="hb-cards n${words.length}">${cards}</div>
             ${tip ? `<p class="hb-tip">💡 ${esc(tip)}</p>` : ''}
             <span class="hb-num" aria-hidden="true">${st.page + 1}</span>
