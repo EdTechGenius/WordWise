@@ -2113,7 +2113,11 @@
       const verbUnit = lu.units.find((u) => u.ids.includes(slot.verb) && u.chosen);
       const verbText = verbUnit ? verbUnit.chosen : verb.text;
       const groups = LU.adverbsFor(slot.group, level);
-      const why = level === 'upper'
+      const why = slot.group === 'feel'
+        ? (level === 'upper'
+          ? `‘${esc(verbText)}’ is a feeling. Add an adverb to show exactly HOW STRONG the feeling is. It will go just before the verb.`
+          : `‘${esc(verbText)}’ is a feeling. Add an adverb to say HOW MUCH.`)
+        : level === 'upper'
         ? `Add an adverb to show exactly HOW ${esc(`‘${verbText}’`)} happens. It will go ${slot.pos === 'before' ? 'just before' : 'just after'} the verb. Choose one that fits the mood of your writing.`
         : `Add an adverb to say HOW ${esc(`‘${verbText}’`)} happens.`;
       modal = openModal(pickerShell('Add an adverb', 'adverb', 'Adverb', why, luSentenceHtml(s, [slot.verb], 'verb'), optionGroups(groups), foot), 'adverb');
