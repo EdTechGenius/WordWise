@@ -1577,6 +1577,25 @@
     { title: 'The spooky house', text: '"Who is there?" said Sam. He walked into the dark house. It was very cold. He was scared. Then he saw a strange thing on the floor.' },
     { title: 'Lunch time', text: 'I was very hungry. I ate my sandwich quickly. It was really good. Then I got a small cake and we had fun.' },
   ];
+  // single sentences children can tap and level up on their own (every one has a word to swap and a ＋ in each way)
+  const LU_SENTENCES = {
+    fiction: [
+      ['🧺', 'Red Riding Hood walked to her grandmother’s house.'],
+      ['🐺', 'The big bad wolf ran into the dark woods.'],
+      ['🥣', 'Goldilocks ate the hot porridge.'],
+      ['🌱', 'Jack looked up at the big beanstalk.'],
+      ['🧌', 'The angry giant jumped out of bed.'],
+      ['🧜', 'The little mermaid swam in the cold sea.'],
+    ],
+    nonfiction: [
+      ['🐆', 'Cheetahs run very fast.', 'fact'],
+      ['🐘', 'Elephants are very big animals.', 'fact'],
+      ['🦔', 'Hedgehogs eat slugs and beetles.', 'fact'],
+      ['🐸', 'Frogs like wet places.', 'fact'],
+      ['🍞', 'Cut the bread into small pieces.', 'instructions'],
+      ['🦖', 'We saw a big dinosaur at the museum.', 'recount'],
+    ],
+  };
   const LU_TIER = {
     lower: ['⭐ Try one of these', ''],
     ambitious: ['✨ Ambitious', 'great for upgrading your writing'],
@@ -1652,12 +1671,29 @@
           <h3>Need something to practise on? Try one of these:</h3>
           <div class="chips">${LU_SAMPLES.map((s, i) => `<button class="chip" data-lu-sample="${i}">${esc(s.title)}</button>`).join('')}</div>
         </div>
+        <div class="samples lu-sentences">
+          <h3>Or tap a sentence and level it up yourself:</h3>
+          <div class="lu-sent-cols">
+            ${[['fiction', '📖 Fiction', 'story sentences'], ['nonfiction', '📰 Non-fiction', 'facts, instructions and recounts']].map(([k, head, sub]) => `
+            <div class="lu-sent-col ${k}">
+              <p class="lu-sent-head">${head} <span>${sub}</span></p>
+              ${LU_SENTENCES[k].map(([pic, text, type], i) => `<button class="lu-sent" data-lu-sentence="${k}:${i}"><span class="lu-sent-pic" aria-hidden="true">${pic}</span><span class="lu-sent-text">${esc(text)}</span>${type ? `<span class="lu-sent-type">${type}</span>` : ''}</button>`).join('')}
+            </div>`).join('')}
+          </div>
+        </div>
       </div>`;
     const ta = $('#lu-in');
     ta.addEventListener('input', () => { lu.text = ta.value; store.set('lutext', ta.value); });
     $('#lu-clear').onclick = () => { ta.value = ''; lu.text = ''; store.set('lutext', ''); ta.focus(); };
     $$('[data-lu-sample]').forEach((b) => {
       b.onclick = () => { ta.value = LU_SAMPLES[b.dataset.luSample].text; lu.text = ta.value; store.set('lutext', ta.value); };
+    });
+    $$('[data-lu-sentence]').forEach((b) => {
+      b.onclick = () => {
+        const [k, i] = b.dataset.luSentence.split(':');
+        ta.value = LU_SENTENCES[k][i][1]; lu.text = ta.value; store.set('lutext', ta.value); lu.mode = 'swap';
+        $('#lu-go').onclick();
+      };
     });
     $('#lu-go').onclick = () => {
       const text = ta.value.trim();
@@ -1705,6 +1741,20 @@
    * Build the levelled-up writing.
    * mode: 'html' (tappable, for the current way), 'after' (changes highlighted), 'plain' (text only).
    */
+  // A capital at the start of a sentence that must stay when an opener or conjunction comes first:
+  // names the tagger misses (Goldilocks), names of more than one word (Red Riding Hood) and
+  // words written with a capital somewhere else in the middle of a sentence.
+  const STORY_NAMES = ['goldilocks', 'cinderella', 'rapunzel', 'pinocchio', 'rumpelstiltskin', 'aladdin', 'hansel', 'gretel', 'anansi', 'thumbelina', 'paddington', 'gruffalo'];
+  function keepsCapital(tokens, i) {
+    const t = tokens[i];
+    if (t.cls === 'propernoun' || t.tags.has('Person') || t.tags.has('Place')) return true;
+    const w = t.text.toLowerCase();
+    if (STORY_NAMES.includes(w)) return true;
+    const next = tokens[i + 1];
+    if (next && next.sentence === t.sentence && /^[A-Z]/.test(next.text) && next.text !== 'I' && !['determiner', 'pronoun', 'preposition', 'conjunction'].includes(t.cls)) return true;
+    return tokens.some((x, k) => k !== i && x.text === t.text && k > 0 && tokens[k - 1].sentence === x.sentence && /^[A-Z]/.test(x.text));
+  }
+
   function buildLevelUp(mode) {
     const tokens = lu.analysis.tokens;
     const at = unitAt();
@@ -1746,7 +1796,7 @@
       const startI = i;
       const isFirstWord = i === firstOf[s];
       const opener = lu.adds.opener[s] && !joinedInto(s) ? lu.adds.opener[s] : null;
-      const lower = isFirstWord && (opener || joinedInto(s)) && t.text !== 'I' && !/^I[’']/.test(t.text) && t.cls !== 'propernoun';
+      const lower = isFirstWord && (opener || joinedInto(s)) && t.text !== 'I' && !/^I[’']/.test(t.text) && !keepsCapital(tokens, i);
       if (hit) {
         const u = hit.u;
         const last = tokens[u.ids[u.ids.length - 1]];

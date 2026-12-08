@@ -492,15 +492,15 @@
   const OPENERS = {
     when: {
       label: '⏰ When?',
-      lower: L('Later that day, After lunch, One morning, At last, Suddenly, The next day'),
-      ambitious: L('As the sun set, Before long, Moments later, Without warning, Early the next morning, As soon as the bell rang'),
-      challenge: L('In the dead of night, In the blink of an eye, As dawn broke, Without a moment’s hesitation, Long before anyone woke, As the clock struck midnight'),
+      lower: L('Later that day, After lunch, One morning, At last, Suddenly, The next day, First, Every day'),
+      ambitious: L('As the sun set, Before long, Moments later, Without warning, Early the next morning, As soon as the bell rang, Every spring, Most of the time'),
+      challenge: L('In the dead of night, In the blink of an eye, As dawn broke, Without a moment’s hesitation, Long before anyone woke, As the clock struck midnight, Throughout the year'),
     },
     where: {
       label: '📍 Where?',
-      lower: L('Outside, In the distance, Nearby, Inside the house, At the park'),
-      ambitious: L('Far in the distance, Deep in the forest, Beneath the old bridge, High above the clouds, Across the busy street'),
-      challenge: L('Under a blanket of fog, Beneath the flickering streetlight, In the shadow of the mountain, Amid the crowded market, On the edge of the cliff'),
+      lower: L('Outside, In the distance, Nearby, Inside the house, At the park, In the wild, Around the world'),
+      ambitious: L('Far in the distance, Deep in the forest, Beneath the old bridge, High above the clouds, Across the busy street, In hot countries, All around the world'),
+      challenge: L('Under a blanket of fog, Beneath the flickering streetlight, In the shadow of the mountain, Amid the crowded market, On the edge of the cliff, In their natural habitat'),
     },
     how: {
       label: '🎭 How?',
