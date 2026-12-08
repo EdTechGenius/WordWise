@@ -148,7 +148,7 @@
       ['quack', 'Mallard (XC62258)', 'Jonathon Jongsma', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC62258.mp3'],
       ['roar', 'Lion sound effect', 'Zagzav12', 'CC0 (public domain)', 'https://commons.wikimedia.org/wiki/File:Lion_sound_effect.wav'],
       ['buzz', 'A swarm of bees buzzing among the flowers', 'YleArkisto', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:263673_ylearkisto_mehilainen-tarhamehilainen-parvi-bees-honeybees-a-swarm-of-bees-buzzing-among-the-flowers-apis-mellifera.wav'],
-      ['moo', 'Cow in Antefasy', 'Gasybeaugosse2020', 'CC0 (public domain)', 'https://commons.wikimedia.org/wiki/File:Cow_in_Antefasy.wav'],
+      ['moo', 'Cow – single moo', 'Sound Ideas', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Sound_Ideas,_COW_-_SINGLE_MOO,_ANIMAL_02.wav'],
     ],
     preload() { Object.keys(CLIPS).forEach((n) => fetch(`audio/sfx/${n}.mp3`).catch(() => {})); },
   };
