@@ -4,7 +4,7 @@
 const VERSION = 'wtw-v56';
 const SHELL = [
   './', 'index.html', 'css/styles.css', 'js/app.js', 'js/wordforms.js', 'js/grammar.js', 'js/lookup.js', 'js/wordparts.js', 'js/wordhistory.js', 'js/levelup.js', 'js/punctuation.js', 'js/tenses.js', 'js/structure.js', 'js/sentencebuilder.js', 'js/figurative.js', 'js/peat.js', 'js/audioclips.js', 'js/sfx.js', 'audio/index.json',
-  'audio/sfx/moo.mp3', 'audio/sfx/quack.mp3', 'audio/sfx/woof.mp3', 'audio/sfx/buzz.mp3', 'audio/sfx/tweet.mp3', 'audio/sfx/roar.mp3', 'audio/sfx/squeak.mp3',
+  'audio/sfx/moo.mp3', 'audio/sfx/quack.mp3', 'audio/sfx/woof.mp3', 'audio/sfx/buzz.mp3', 'audio/sfx/tweet.mp3', 'audio/sfx/roar.mp3',
   'vendor/compromise.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/apple-touch-icon.png', 'icons/owl.svg',
   'fonts/opendyslexic-latin-400-normal.woff2', 'fonts/opendyslexic-latin-700-normal.woff2', 'fonts/opendyslexic-latin-400-italic.woff2',

@@ -3638,7 +3638,6 @@
           ['woof', '🐶', 'a dog', 'Woof! The puppy wanted to play.'],
           ['quack', '🦆', 'a duck', 'Quack! The ducks waddled towards the pond.'],
           ['moo', '🐄', 'a cow', 'Moo! The cows called to each other across the field.'],
-          ['squeak', '🐭', 'a mouse', 'Squeak! A tiny mouse ran across the floor.'],
           ['tweet', '🐦', 'a bird', 'Tweet, tweet! The birds woke us up early.'],
           ['roar', '🦁', 'a lion', 'Roar! The lion shook its golden mane.'],
         ]],

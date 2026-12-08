@@ -3437,7 +3437,7 @@
     const pi = unit.patterns.findIndex((q) => q.id === M.build);
     const card = (it, extra = '') => `<button class="sb-burst ${it[0] === word ? 'on' : ''}" ${extra || `data-burst="${esc(it[0])}"`} aria-pressed="${it[0] === word}" aria-label="${esc(it[0])}${extra ? '' : ` – ${esc(it[2])}`}">
         ${burstSvg(it[0], it[4], it[5])}${extra ? '' : `<span class="sb-burst-pic" aria-hidden="true">${it[1]}</span>`}</button>`;
-    let info = '<p class="mat-info-empty">Tap a sound to see what makes it.</p>';
+    let info = '';
     if (word && !quiz) {
       const it = find(word);
       const re = new RegExp(`\\b(${word.replace(/-/g, '\\-')})\\w*`, 'gi');
@@ -3470,9 +3470,9 @@
       <div class="sb-actions" style="justify-content:center;margin:0 0 6px">
         ${quiz ? '' : '<button class="btn small primary" data-quiz-start>🎯 Sound quiz</button>'}
       </div>
-      ${quiz ? '' : M.groups.map(([label, fill, edge, list]) => `<p class="sb-burst-group">${esc(label)}</p>
-        <div class="sb-burst-row">${list.map((it) => card([...it, fill, edge])).join('')}</div>`).join('')}
-      <div class="mat-info">${info}</div>
+      ${quiz ? `<div class="mat-info">${info}</div>` : `<p class="mat-info-empty sb-burst-hint">👆 Tap a sound to hear it and see what makes it.</p>` + M.groups.map(([label, fill, edge, list]) => `<p class="sb-burst-group">${esc(label)}</p>
+        <div class="sb-burst-row">${list.map((it) => card([...it, fill, edge])).join('')}</div>
+        ${info && list.some((it) => it[0] === word) ? `<div class="mat-info sb-burst-info">${info}</div>` : ''}`).join('')}
       ${!quiz && window.SFX && SFX.credits ? `<details class="sb-credits"><summary>🎵 Sound credits</summary>
         <p>The animal sounds are real recordings from Wikimedia Commons, trimmed to fit. The other sounds are made by WordWise.</p>
         <ul>${SFX.credits.map(([w, t, by, lic, url]) => `<li><strong>${esc(w)}</strong>: <a href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a> by ${esc(by)}, ${esc(lic)}</li>`).join('')}</ul></details>` : ''}`;
@@ -3481,7 +3481,7 @@
       drawBursts(year, unit, key, b.dataset.burst);
       pop($(`[data-burst="${b.dataset.burst}"]`, el));
       playSound(b.dataset.burst);
-      const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 160) i.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      const i = $('.mat-info', el); if (i && i.getBoundingClientRect().bottom > innerHeight - 8) i.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }; });
     const newQuestion = () => {
       const answer = all[Math.floor(Math.random() * all.length)];

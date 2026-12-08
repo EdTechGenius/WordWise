@@ -112,7 +112,7 @@
   };
 
   // real recordings for the animals (see audio/sfx/CREDITS.md); the synthesised sound is the fallback
-  const CLIPS = { moo: 1, quack: 1, woof: 1, buzz: 1, tweet: 1, roar: 1, squeak: 1 };
+  const CLIPS = { moo: 1, quack: 1, woof: 1, buzz: 1, tweet: 1, roar: 1 };
   const buffers = {}, loading = {};
   function load(name) {
     if (buffers[name]) return Promise.resolve(buffers[name]);
@@ -148,7 +148,6 @@
       ['quack', 'Mallard (XC62258)', 'Jonathon Jongsma', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC62258.mp3'],
       ['roar', 'Lion roar', 'J. Growcott, A. Lobora, A. Markham, C. E. Searle, J. Wahlström, M. Wijers, B. I. Simmons', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Lionroar.wav'],
       ['buzz', 'Zumbido de abejorro (bumblebee)', 'Luis Alvaz', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Zumbido_de_abejorro.wav'],
-      ['squeak', 'Cuyes comiendo (guinea pigs)', 'Carlo Brescia', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Cuyes_comiendo_en_distrito_de_9_de_Julio,_Concepci%C3%B3n.wav'],
       ['moo', 'Cow in Antefasy', 'Gasybeaugosse2020', 'CC0 (public domain)', 'https://commons.wikimedia.org/wiki/File:Cow_in_Antefasy.wav'],
     ],
     preload() { Object.keys(CLIPS).forEach((n) => fetch(`audio/sfx/${n}.mp3`).catch(() => {})); },

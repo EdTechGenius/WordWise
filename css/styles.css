@@ -1339,3 +1339,8 @@ button.sb-tile:active { transform: translateY(1px); }
   .lu-sent-text { flex-basis: calc(100% - 44px); }
   .lu-sent-type { margin-left: 34px; }
 }
+
+.sb-burst-hint { text-align: center; margin: 4px 0 0; }
+.sb-burst-info { margin: 10px auto 4px; max-width: 900px; border: 3px solid var(--line); animation: sb-info-in .18s ease-out; }
+@keyframes sb-info-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sb-burst-info { animation: none; } }

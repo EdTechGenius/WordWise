@@ -15,5 +15,4 @@ CC BY-SA may be reused under the same licence.
 | quack.mp3 | [Anas platyrhynchos – Mallard XC62258](https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC62258.mp3) | Jonathon Jongsma | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | roar.mp3 | [Lionroar](https://commons.wikimedia.org/wiki/File:Lionroar.wav) | Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers, Benno I. Simmons | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | buzz.mp3 | [Zumbido de abejorro](https://commons.wikimedia.org/wiki/File:Zumbido_de_abejorro.wav) | Luis Alvaz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| squeak.mp3 | [Cuyes comiendo en distrito de 9 de Julio, Concepción](https://commons.wikimedia.org/wiki/File:Cuyes_comiendo_en_distrito_de_9_de_Julio,_Concepci%C3%B3n.wav) | Carlo Brescia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | moo.mp3 | [Cow in Antefasy](https://commons.wikimedia.org/wiki/File:Cow_in_Antefasy.wav) | Gasybeaugosse2020 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
