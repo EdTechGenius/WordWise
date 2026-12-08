@@ -178,7 +178,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04)
   * expanded noun phrases (2Wv.02 · 2Wv.04)
   * co-ordinating conjunctions (and, or, but) (2Wg.05), with a colourful **🌈 FANBOYS rainbow**: all seven bands so children see the whole word, but only **and**, **but** and **or** are bright and tappable (each shows what it does, a Year 2 sentence, Hear it and Build with it); the other four are pale, for later years
-  * subordinating conjunctions (when, if, that, because) (2Wg.06)
+  * subordinating conjunctions (when, if, that, because) (2Wg.06), with **🚌 A WHITE BUS**: a white bus with A, WH, I, T, E, B, U, S in its windows. **when**, **if**, **that** and **because** are bright, coloured and tappable (what it does, a Year 2 sentence, Hear it, Build with it, and the bus bounces and its wheels spin); the other windows are pale, for later years
   * past and present tense (2Wg.07 · 2Ww.05) and progressive verb forms (2Wg.07)
   * commas in a list (2Wg.02)
   * **pronouns** (2Wg.09): use a pronoun instead of repeating the noun (*Mia found a shell. She…*), and make the verb agree (*I am, she is, they are*), with a pronouns word mat

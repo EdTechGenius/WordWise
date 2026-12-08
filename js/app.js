@@ -3664,12 +3664,86 @@
     };
   }
 
+  // ---- Year 2 A WHITE BUS: a bus with the letters in its windows; when / if / that / because are bright and tappable
+  function drawBus(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const W = M.bus;
+    const live = W.filter((w) => w[1]);
+    if (word && !live.some((w) => w[1] === word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const x0 = 100, step = 80, ww = 66, wy = 70, wh = 92;
+    const windows = W.map(([letter, w, colour, does], i) => {
+      const x = x0 + i * step, on = !!w, sel = on && w === word;
+      return `<g class="bus-win ${on ? 'on' : 'off'} ${sel ? 'sel' : ''}" ${on ? `style="--c:${colour}" role="button" tabindex="0" data-bus="${w}" aria-pressed="${sel}" aria-label="${w}: ${esc(does)}"` : 'aria-hidden="true"'}>
+          ${on ? `<rect class="bus-hit" x="${x - 7}" y="${wy - 10}" width="${step}" height="${wh + 62}"/>` : ''}
+          <rect class="bus-glass" x="${x}" y="${wy}" width="${ww}" height="${wh}" rx="10"/>
+          <path class="bus-shine" d="M ${x + 8} ${wy + 30} l 22 -22 M ${x + 8} ${wy + 50} l 40 -40"/>
+          <text class="bus-letter ${letter.length > 1 ? 'two' : ''}" x="${x + ww / 2}" y="${wy + wh / 2 + 2}" text-anchor="middle" dominant-baseline="central">${letter}</text>
+          ${on ? `<rect class="bus-tag" x="${x - 3}" y="${wy + wh + 14}" width="${ww + 6}" height="34" rx="17"/><text class="bus-word ${w.length > 4 ? 'long' : ''}" x="${x + ww / 2}" y="${wy + wh + 32}" text-anchor="middle" dominant-baseline="central">${w}</text>` : ''}
+        </g>`;
+    }).join('');
+    const wheel = (cx) => `<g class="bus-wheel" style="transform-origin:${cx}px 292px"><circle cx="${cx}" cy="292" r="42" class="bus-tyre"/><circle cx="${cx}" cy="292" r="20" class="bus-hub"/>
+        <path class="bus-spoke" d="M ${cx - 20} 292 H ${cx + 20} M ${cx} 272 V 312"/></g>`;
+    const it = word && live.find((w) => w[1] === word);
+    const pi = unit.patterns.findIndex((q) => q.id === M.build);
+    const info = it ? `
+        <p class="mat-info-type" style="--mc:${it[2]}"><strong>${esc(it[1])}</strong> ${esc(it[3])}</p>
+        <p class="mat-info-ex">${esc(it[4]).replace(new RegExp(`\\b${it[1]}\\b`), `<mark style="--mc:${it[2]};--ms:#fff">${it[1]}</mark>`)}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-bus-say>🔊 Hear it</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with ‘${esc(it[1])}’</button>` : ''}
+        </div>`
+      : `<p class="mat-info-empty">Tap <strong>when</strong>, <strong>if</strong>, <strong>that</strong> or <strong>because</strong> on the bus. The pale windows are A WHITE BUS words you will meet when you are older.</p>`;
+    el.innerHTML = `
+      <div class="bus-wrap">
+        <svg class="bus" viewBox="20 20 900 330" role="group" aria-label="A WHITE BUS: a bus with the letters A, WH, I, T, E, B, U, S in its windows">
+          <line class="bus-road" x1="30" y1="336" x2="910" y2="336"/>
+          <g class="bus-body-g">
+            <path class="bus-body" d="M 88 40 H 790 Q 822 40 830 70 L 850 158 Q 900 164 902 200 V 286 Q 902 300 888 300 H 76 Q 62 300 62 286 V 66 Q 62 40 88 40 Z"/>
+            <rect class="bus-stripe" x="62" y="222" width="840" height="10"/>
+            <rect class="bus-stripe thin" x="62" y="240" width="840" height="5"/>
+            <rect class="bus-front-win" x="748" y="70" width="70" height="92" rx="10"/>
+            <circle class="bus-light" cx="890" cy="208" r="9"/>
+            <rect class="bus-bumper" x="858" y="284" width="52" height="14" rx="7"/>
+            <rect class="bus-bumper" x="52" y="284" width="30" height="14" rx="7"/>
+            ${windows}
+          </g>
+          ${wheel(200)}${wheel(740)}
+        </svg>
+        <p class="bus-caption">${live.map((w) => `<span style="color:${w[2]}">${w[1]}</span>`).join(' · ')} <small>start a subordinate clause</small></p>
+      </div>
+      <div class="mat-info">${info}</div>`;
+    const pick = (w) => {
+      drawBus(year, unit, key, w === word ? null : w);
+      const g = $(`[data-bus="${w}"]`, el);
+      if (!g) return;
+      g.focus({ preventScroll: true });
+      if (w === word || !g.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      $('.bus-body-g', el).animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)' }, { transform: 'translateY(0)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration: 600, easing: 'ease-out' });
+      $$('.bus-wheel', el).forEach((wh) => wh.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 600, easing: 'ease-in-out' }));
+    };
+    $$('[data-bus]', el).forEach((g) => {
+      g.addEventListener('click', () => pick(g.dataset.bus));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.bus); } });
+    });
+    const say = $('[data-bus-say]', el); if (say) say.onclick = () => speak(it[4]);
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
     const M = SB.MATS[key];
     if (M.book) return drawHomoBook(year, unit, key);
     if (M.rainbow) return drawRainbow(year, unit, key, word);
+    if (M.bus) return drawBus(year, unit, key, word);
     if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);

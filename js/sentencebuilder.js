@@ -403,7 +403,7 @@
       ],
     },
     {
-      id: 'subord', title: 'Subordinating conjunctions (when, if, that, because)', short: 'when, if, that, because', icon: '🪝',
+      id: 'subord', title: 'Subordinating conjunctions (when, if, that, because)', short: 'when, if, that, because', icon: '🪝', mats: ['awhitebus2'],
       teach: [
         'A <strong>subordinating conjunction</strong> starts a <strong>subordinate clause</strong>: an extra part that gives more information but doesn’t make sense on its own.',
         '<strong>because</strong> gives a reason. <strong>when</strong> tells us when. <strong>if</strong> tells us what might happen. <strong>that</strong> adds more information, e.g. I hope that…',
@@ -3860,6 +3860,17 @@
         ['or', 'O', '#1971C2', 'gives a choice', 'We could play football or we could go on the swings.'], ['yet', 'Y', '#6741D9'], ['so', 'S', '#C2255C'],
       ],
       build: 'join',
+    },
+    awhitebus2: {
+      title: '🚌 A WHITE BUS: when, if, that, because', intro: 'A WHITE BUS words start a subordinate clause. In Year 2 we use the four bright windows: when, if, that and because. Tap one to see what it does.',
+      // [letter, word (Year 2 only), colour, what it does, example sentence]
+      bus: [
+        ['A'], ['WH', 'when', '#1971C2', 'tells us when something happens', 'I wore my coat when I went outside.'],
+        ['I', 'if', '#2B8A3E', 'tells us what might happen – it depends on something else', 'We will go to the beach if it is sunny.'],
+        ['T', 'that', '#6741D9', 'adds more information about what someone hopes, thinks or knows', 'I hope that you can come to my party.'],
+        ['E'], ['B', 'because', '#D9480F', 'gives a reason', 'Tom was sad because he lost his kite.'], ['U'], ['S'],
+      ],
+      build: 'end',
     },
     fanboys: {
       title: '🔗 FANBOYS – co-ordinating conjunctions', intro: 'These join two main clauses to make a compound sentence. Tap a word to see it in a sentence.',
