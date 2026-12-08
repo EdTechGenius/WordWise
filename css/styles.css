@@ -1309,3 +1309,9 @@ button.sb-tile:active { transform: translateY(1px); }
 @media (max-width: 600px) { .sb-burst { width: 108px; } .sb-burst-pic { font-size: 22px; padding: 3px; } .sb-burst-big { font-size: 56px; } }
 @media (prefers-reduced-motion: reduce) { .sb-quiz-pic.yay { animation: none; } }
 .sb-quiz-cap { margin: -4px 0 10px; font-weight: 700; color: var(--ink-soft); }
+
+.sb-quiz-play { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; font: inherit; border: 4px dashed #7048E8; border-radius: 20px; background: #fff; padding: 10px 26px; cursor: pointer; margin-bottom: 8px; }
+.sb-quiz-play:hover { background: #F3F0FF; }
+.sb-quiz-play.yay { border-style: solid; border-color: #2F9E44; animation: sb-yay .6s ease-out; }
+.sb-quiz-play .sb-quiz-cap { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .sb-quiz-play.yay { animation: none; } }

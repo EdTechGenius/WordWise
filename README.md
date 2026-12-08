@@ -209,7 +209,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * sentence openers of time, place and manner that link sentences, with a word mat (3Wv.04 · 3Ws.03)
   * synonyms for big, little, good and bad, with a word mat (3Wv.02)
   * noun phrases for settings and characters (3Wv.05 · 3Wc.03)
-  * sound effects and onomatopoeia (3Wv.06), with **comic-book sound bursts**: 32 sounds in five colour groups (superhero sounds POW! WHAM! ZAP! KAPOW! WHOOSH! BOOM!, loud and sudden, water, animals, everyday). Each has a picture of what makes it. Tap a burst to make it pop and see and hear a sentence. A **🎯 Sound quiz** shows a picture with three bursts to choose from, with confetti for a right answer
+  * sound effects and onomatopoeia (3Wv.06), with **comic-book sound bursts**: 32 sounds in five colour groups (superhero sounds POW! WHAM! ZAP! KAPOW! WHOOSH! BOOM!, loud and sudden, water, animals, everyday). Each has a picture of what makes it. Tap a burst to make it pop and **play its sound effect** (cartoon sounds made on the device with the Web Audio API in js/sfx.js, so there are no audio files and it works offline). The sentence appears for the teacher to read, with an optional read-aloud button. The **🎯 listening quiz** plays a mystery sound, and children choose from three bursts; the picture is revealed with confetti for a right answer
   * homophones: to, two, too and right, write (3Ww.04)
   * adding -s, -ed and -ing to verbs: just add, drop the e, double the last letter. There is a poster (3Ww.02)
   * prefixes and suffixes: re-, in-, -ment, -ness, -less (3Ww.03)

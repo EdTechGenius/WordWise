@@ -3373,6 +3373,7 @@
     </svg>`;
   }
 
+  const playSound = (w) => { if (!(window.SFX && SFX.play(w))) speak(w.replace(/-/g, ' ')); };
   function drawBursts(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     const M = SB.MATS[key];
@@ -3394,7 +3395,8 @@
           <div><p class="mat-info-type" style="--mc:${it[5]}"><strong>${esc(word)}</strong> – the sound of ${esc(it[2])}</p>
           <p class="mat-info-ex">${esc(it[3]).replace(re, `<mark style="--mc:${it[5]};--ms:#fff">$&</mark>`)}</p></div></div>
         <div class="sb-actions" style="justify-content:center">
-          <button class="btn small" data-mat-say>🔊 Hear it</button>
+          <button class="btn small" data-sfx="${esc(word)}">🔊 Play the sound again</button>
+          <button class="btn small" data-mat-say>🗣️ Read the sentence</button>
           ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with a sound effect</button>` : ''}
         </div>`;
     }
@@ -3403,13 +3405,12 @@
       const target = find(q.answer);
       info = `
         <div class="sb-quiz" aria-live="polite">
-          <p class="sb-quiz-q">Which sound matches the picture?</p>
-          <span class="sb-burst-big sb-quiz-pic ${q.right ? 'yay' : ''}" aria-hidden="true">${target[1]}</span>
-          <p class="sb-quiz-cap">${esc(target[2])}</p>
+          <p class="sb-quiz-q">👂 Listen! Which sound is it?</p>
+          <button class="sb-quiz-play ${q.right ? 'yay' : ''}" data-sfx="${esc(target[0])}" aria-label="${q.right ? esc(target[2]) + ' – play the sound again' : 'Play the mystery sound'}"><span class="sb-burst-big" aria-hidden="true">${q.right ? target[1] : '🔊'}</span><span class="sb-quiz-cap">${q.right ? esc(target[2]) : 'Tap to play the sound'}</span></button>
           <div class="sb-burst-row">${q.options.map((w) => card(find(w), `data-quiz="${esc(w)}"`)).join('')}</div>
-          <p class="sb-quiz-fb ${q.right ? 'good' : q.wrong ? 'bad' : ''}">${q.right ? `🎉 ${esc(target[0].toUpperCase())}! Brilliant – ${esc(target[3])}` : q.wrong ? `🤔 Not quite – ‘${esc(q.wrong)}’ isn’t the sound of ${esc(target[2])}. Try again!` : 'Tap the right sound!'}</p>
+          <p class="sb-quiz-fb ${q.right ? 'good' : q.wrong ? 'bad' : ''}">${q.right ? `🎉 ${esc(target[0].toUpperCase())}! Brilliant – ${esc(target[3])}` : q.wrong ? `🤔 Not quite – that wasn’t ‘${esc(q.wrong)}’. Listen again and have another go!` : 'Tap the right sound!'}</p>
           <div class="sb-actions" style="justify-content:center">
-            ${q.right ? '<button class="btn small primary" data-quiz-next>➡️ Next picture</button>' : ''}
+            ${q.right ? '<button class="btn small primary" data-quiz-next>➡️ Next sound</button>' : ''}
             <button class="btn small" data-quiz-stop>✖️ Stop the quiz</button>
           </div>
         </div>`;
@@ -3425,7 +3426,7 @@
     $$('[data-burst]', el).forEach((b) => { b.onclick = () => {
       drawBursts(year, unit, key, b.dataset.burst);
       pop($(`[data-burst="${b.dataset.burst}"]`, el));
-      const it = find(b.dataset.burst); speak(it[3]);
+      playSound(b.dataset.burst);
       const i = $('.mat-info', el); if (i && i.getBoundingClientRect().top > innerHeight - 160) i.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }; });
     const newQuestion = () => {
@@ -3433,16 +3434,18 @@
       const others = all.filter((it) => it[4] !== answer[4]).sort(() => Math.random() - 0.5).slice(0, 2);
       sb.soundQuiz = { answer: answer[0], options: [answer, ...others].map((it) => it[0]).sort(() => Math.random() - 0.5), wrong: null, right: false };
       drawBursts(year, unit, key, null);
+      setTimeout(() => playSound(answer[0]), 250);
     };
     const start = $('[data-quiz-start]', el); if (start) start.onclick = newQuestion;
     const next = $('[data-quiz-next]', el); if (next) next.onclick = newQuestion;
     const stopQ = $('[data-quiz-stop]', el); if (stopQ) stopQ.onclick = () => { sb.soundQuiz = null; drawBursts(year, unit, key, null); };
     $$('[data-quiz]', el).forEach((b) => { b.onclick = () => {
       const w = b.dataset.quiz;
-      if (w === quiz.answer) { quiz.right = true; quiz.wrong = null; drawBursts(year, unit, key, null); pop($(`[data-quiz="${w}"]`, el)); celebrate(); speak(find(w)[3]); }
+      if (w === quiz.answer) { quiz.right = true; quiz.wrong = null; drawBursts(year, unit, key, null); pop($(`[data-quiz="${w}"]`, el)); celebrate(); playSound(w); }
       else { quiz.wrong = w; drawBursts(year, unit, key, null); const nb = $(`[data-quiz="${w}"]`, el); if (nb && nb.animate) nb.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
     }; });
     const say = $('[data-mat-say]', el); if (say) say.onclick = () => speak(find(word)[3]);
+    $$('[data-sfx]', el).forEach((b) => { b.onclick = () => { playSound(b.dataset.sfx); pop(b); }; });
     const go = $('[data-mat-build]', el);
     if (go) go.onclick = () => {
       sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;

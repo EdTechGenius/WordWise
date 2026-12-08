@@ -3607,7 +3607,7 @@
       order: Object.keys(SYN3), example: SYN3_EXAMPLE, patternId: () => 'syn', what: () => 'a synonym', buildWith: () => 'synonyms',
     },
     sounds3: {
-      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap a sound to see what makes it – or try the sound quiz!', bursts: true, build: 'sound',
+      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap a burst to hear the sound and see what makes it – or try the listening quiz! (Turn the sound up.)', bursts: true, build: 'sound',
       // group → [label, burst colour, darker edge, [[word, picture, what makes it, sentence], …]]
       groups: [
         ['🦸 Superhero sounds', '#7048E8', '#4C2FB0', [
