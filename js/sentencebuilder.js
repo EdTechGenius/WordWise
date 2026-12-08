@@ -4017,6 +4017,30 @@
   Y4.push(homoUnit('y4', HOMO_BOOK4, HB_PRACTICE.y4));
   Y5.push(homoUnit('y5', HOMO_BOOK5, HB_PRACTICE.y5));
   Y6.push(homoUnit('y6', HOMO_BOOK6, HB_PRACTICE.y6));
+
+  // ---- Year 2: the simplest sets (Year 2 spelling list), shared with the Year 3 notebook, plus quite/quiet
+  const hb3 = (first) => HOMO_BOOK.find(([ws]) => ws[0][0] === first);
+  const HOMO_BOOK2 = ['to', 'there', 'hear', 'see', 'be', 'one', 'sun', 'blue', 'knight', 'no', 'for', 'I', 'ate', 'pair'].map(hb3)
+    .concat([
+      [[['bear', '🐻', 'A big brown bear lives in the woods.'], ['bare', '🦶', 'I ran on the grass in bare feet.']], ''],
+      [[['quite', '👍', 'The test was quite easy.'], ['quiet', '🤫', 'Please be quiet in the library.']], 'quiet ends in ‘et’, like a quiet pet asleep. Near-homophones: these sound almost the same, so they are easy to mix up.'],
+    ]);
+  const SEE2 = [[['see', '👀', '', 'to look with your eyes', 'verb'], ['sea', '🌊', '', 'the salty water by the beach', 'noun']], ''];
+  const HEAR2 = [[['hear', '👂', '', 'to listen with your ears', 'verb'], ['here', '📍', '', 'in this place', 'adverb']], ''];
+  MATS.homobook2 = { title: '📒 Homophone notebook', intro: 'Turn the page to meet a new set of homophones. They sound the same but are spelled differently and mean different things.', book: HOMO_BOOK2 };
+  Y2.push({
+    id: 'homophones2', title: 'Homophones', short: 'Homophones', icon: '👂', mats: ['homobook2'],
+    teach: [
+      '<strong>Homophones</strong> are words that <strong>sound the same</strong> but are <strong>spelled differently</strong> and <strong>mean different things</strong>: <em>see</em> and <em>sea</em>.',
+      'Look at the picture and read the sentence. What does the word mean?',
+      'Tip: you <strong>hear</strong> with your <strong>ear</strong>. <strong>two</strong> has a <strong>w</strong>, like <strong>tw</strong>ins.',
+    ],
+    patterns: [
+      homoPattern('tototoo', 'to, two or too?', 'Read the sentence. Which spelling makes sense?', TO3, ['to', 'two', 'too'], { to: 'preposition', two: 'determiner', too: 'adverb' }),
+      bookPattern('seesea', SEE2, [['I can', 'see', 'a big ship'], ['Open your eyes and', 'see', 'the rainbow'], ['We swam in the', 'sea', 'on holiday'], ['The fish live in the', 'sea', 'near the rocks']]),
+      bookPattern('hearhere', HEAR2, [['Can you', 'hear', 'the birds'], ['I', 'hear', 'the school bell'], ['Come and sit', 'here', 'next to me'], ['Put your bag', 'here', 'by the door']]),
+    ],
+  });
   Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));
   Y6.push(Object.assign({}, ADVNP_UNIT, { codes: '6Wv.04' }));
 

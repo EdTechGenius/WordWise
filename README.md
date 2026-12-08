@@ -234,6 +234,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * character profiles: appearance, and personality with evidence (4Wc.03)
 
   Year 4 adds **stage direction** to the key, and has Change it.
+* **Homophones for Year 2:** a **Homophones** unit with a 16-page **📒 homophone notebook** of the simplest sets from the Year 2 spelling list (to/two/too, there/their/they’re, hear/here, see/sea, be/bee, one/won, sun/son, blue/blew, knight/night, no/know, for/four, I/eye, ate/eight, pair/pear, bear/bare, quite/quiet), shared with the Year 3 notebook. Build it has *to, two or too?*, *see or sea?* and *hear or here?*.
 * **Homophones for Years 4, 5 and 6:** each year has its own **Homophones** unit (no objective code yet) with a **📒 homophone notebook** like Year 3's, with 24 new sets per year that get harder each year:
   * **Year 4:** accept/except, weather/whether, rain/rein/reign, heel/heal/he’ll, wood/would, by/buy/bye, allowed/aloud…
   * **Year 5:** affect/effect, past/passed, guessed/guest, led/lead, aisle/isle/I’ll, desert/dessert, check/cheque…
