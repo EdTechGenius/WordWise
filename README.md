@@ -188,7 +188,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * **speech marks** (2Wg.03 · 2Rg.01): spoken words inside “ ”, the right end punctuation, and *said / asked / shouted*; Teach me reminds children to start a new line for each speaker
   * **beginning, middle and end** (2Ws.01 · 2Rs.01): three sentences in order with *First, Next, Then, Finally*
   * a **Prepositions** unit with the **Where is the cat?** scene
-  * spelling: **homophones** (2Ww.07, the notebook below), **irregular plurals** (2Ww.04: mice, sheep, children, teeth, feet, men, women, people, with picture cards) and **prefixes and suffixes** (2Ww.06 · 2Rw.03: un-, dis-, -er, -est, -ful, -ly)
+  * spelling: **homophones** (2Ww.07, the notebook below), **irregular plurals** (2Ww.04: mice, sheep, children, teeth, feet, men, women, people, with picture cards, and **🧩 plural jigsaws**: *🐭 Irregular plurals* (plus geese and fish), *➕ Add -s or -es* (cats, boxes, buses) and *🕵️ Spot the tricksters* with made-up plurals such as *mouses*, *childs* or *boxs*) and **prefixes and suffixes** (2Ww.06 · 2Rw.03: un-, dis-, -er, -est, -ful, -ly)
 
   Each skill has a **Teach me** panel with the key points.
 * **🧱 Build it:** the sentence frame shows a shaped, striped slot for each part, and an arrow marks the next one.

@@ -4558,6 +4558,34 @@
     patternId: () => 'affix', what: (l, w) => (w.startsWith('-') ? 'a suffix' : 'a prefix'), wordDoes: (w) => AFFIX2[w][0], buildWith: () => 'prefixes and suffixes',
   };
 
+  // plurals jigsaw: [one, more than one, picture, sentence, rule, made-up plural ('' = none)]
+  const PLURJ_IRR = PLUR2.map((r) => [r[4], r[1], r[5], `${r[0]} ${r[1]} ${r[3]}.`, r[4] === r[1] ? 'It stays the same!' : 'The word changes!', r[2]])
+    .concat([['goose', 'geese', '🪿', 'Five geese flew over the lake.', 'The word changes!', 'gooses'], ['fish', 'fish', '🐟', 'We saw lots of fish in the pond.', 'It stays the same!', '']]);
+  const S2 = 'Just add -s.', ES2 = 'It ends in s, x, sh or ch, so add -es.';
+  const PLURJ_REG = [
+    ['cat', 'cats', '🐱', 'Two cats sat on the wall.', S2, 'cates'], ['dog', 'dogs', '🐶', 'The dogs barked at the postman.', S2, 'doges'],
+    ['book', 'books', '📚', 'I read three books on holiday.', S2, 'bookes'], ['tree', 'trees', '🌳', 'The trees grew tall.', S2, 'treees'],
+    ['bird', 'birds', '🐦', 'The birds sang in the morning.', S2, 'birdes'], ['apple', 'apples', '🍎', 'Mum bought six apples.', S2, 'appleses'],
+    ['box', 'boxes', '📦', 'We packed our toys in boxes.', ES2, 'boxs'], ['bus', 'buses', '🚌', 'Two buses stopped outside school.', ES2, 'buss'],
+    ['fox', 'foxes', '🦊', 'Three foxes ran across the field.', ES2, 'foxs'], ['dish', 'dishes', '🍽️', 'I helped wash the dishes.', ES2, 'dishs'],
+    ['brush', 'brushes', '🖌️', 'We cleaned the paint brushes.', ES2, 'brushs'], ['watch', 'watches', '⌚', 'The shop sells watches.', ES2, 'watchs'],
+  ];
+  MATS.jigsawplur2 = {
+    title: '🧩 Plural jigsaws', intro: 'One or more than one? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'plural', buildLabel: '🧱 Build a sentence with a plural', slotWord: 'plural', trayLabel: 'More than one:',
+    sets: {
+      irr: { label: '🐭 Irregular plurals', tip: 'These don’t just add -s. Some change (mouse → mice) and some stay the same (sheep → sheep)!',
+        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}. Try again!`, pairs: PLURJ_IRR },
+      reg: { label: '➕ Add -s or -es', tip: 'Most nouns just add -s (cat → cats). If it ends in s, x, sh or ch, add -es (box → boxes).',
+        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}. Look at the start of the word.`, pairs: PLURJ_REG },
+      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up plurals like ‘mouses’ or ‘boxs’. Match the real ones and keep the tricksters in the tray!', decoys: true,
+        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}. Try again!`,
+        trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! More than one ${real[0]} is ‘${real[1]}’. Keep the tricksters in the tray.`,
+        mix: ['irr', 'reg'] },
+    },
+  };
+  PLURALS2.mats = PLURALS2.mats.concat('jigsawplur2');
+
   Y2.push(PRONOUNS2, QUANTIFIERS2, COMPARE2, TIMEOPENERS2, SPEECH2_UNIT, SEQUENCE2, PLURALS2, AFFIXES2);
 
   Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));
