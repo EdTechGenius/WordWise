@@ -5676,6 +5676,33 @@
   };
   MATS.jigsawcap1b.sets.common = { label: '', hidden: true, pairs: CAPJ1_COMMON };
   CAPITALS1.mats = (CAPITALS1.mats || []).concat('jigsawcap1b');
+  // 'and' jigsaw: things that go together, and two short sentences joined into one
+  const ANDW1 = [
+    ['fish', 'chips', '🐟', 'We had fish and chips for tea.'], ['salt', 'pepper', '🧂', 'Pass the salt and pepper, please.'],
+    ['bucket', 'spade', '🪣', 'I took my bucket and spade to the beach.'], ['knife', 'fork', '🍴', 'Use your knife and fork.'],
+    ['socks', 'shoes', '🧦', 'Put on your socks and shoes.'], ['bat', 'ball', '🏏', 'We played with a bat and ball.'],
+    ['cup', 'saucer', '☕', 'Grandma has a cup and saucer.'], ['mum', 'dad', '👨‍👩‍👧', 'My mum and dad came to watch.'],
+    ['bread', 'butter', '🍞', 'I like bread and butter.'], ['boys', 'girls', '👦👧', 'Good morning, boys and girls!'],
+    ['pen', 'paper', '✏️', 'Get a pen and paper.'], ['toothbrush', 'toothpaste', '🪥', 'I need my toothbrush and toothpaste.'],
+  ].map(([a, b, pic, sent]) => [`${a} and ___`, b, pic, sent, '‘and’ joins the two words.']);
+  const ANDC1 = [
+    ['The dog barked', 'the cat ran away', '🐱💨'], ['I ate my lunch', 'I played outside', '⚽'],
+    ['Mum read a story', 'we went to sleep', '😴'], ['The sun came out', 'the birds sang', '🐦'],
+    ['It started to rain', 'we got wet', '☔'], ['Sam fell over', 'he hurt his knee', '🩹'],
+    ['We went to the beach', 'we built a sandcastle', '🏰'], ['The bell rang', 'we went inside', '🏫'],
+    ['Mia found a shell', 'she kept it', '🐚'], ['The baby cried', 'Dad picked her up', '🍼'],
+  ].map(([a, b, pic]) => [`${a} and ___`, b, pic, `${a} and ${b}.`, '‘and’ joins two sentences into one.']);
+  MATS.jigsawand1 = {
+    title: '🧩 Joining with and jigsaws', intro: 'What comes after and? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'clauses', buildLabel: '🧱 Build a sentence with and', slotWord: 'words', trayLabel: 'What comes after and?',
+    sets: {
+      words: { label: '🍟 Join two words', tip: 'Which two things go together? fish and chips, bucket and spade…', clue: true,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ goes with another word. Say it out loud: does it sound right?`, pairs: ANDW1 },
+      clauses: { label: '🔗 Join two sentences', tip: 'Look at the picture. What happened next? and joins the two parts into one sentence.', clue: true,
+        wrongMsg: (clue, word) => `Not quite! Look at the pictures – ‘${word}’ goes with another sentence.`, pairs: ANDC1 },
+    },
+  };
+  AND1.mats = (AND1.mats || []).concat('jigsawand1');
   Y1.unshift(SENTENCES1, CAPITALS1, AND1, ARTICLES1);
   Y1.push(PLURALS1, RHYMING1, ENDINGS1, SEQUENCE1, STORYLANG1, CAPTIONS1_UNIT);
 

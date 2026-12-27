@@ -175,7 +175,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * **Year 1 skills** (from the Cambridge Primary English Stage 1 objectives; short words, big pictures and Hear it buttons for early readers):
   * simple sentences with a capital letter and a full stop (1Wg.01 · 1Wg.02 · 1Wg.04)
   * capital letters for I, names and places (1Wg.03): *sam → Sam*, *i → I*, *london → London*, with **🧩 capital letter jigsaws**: fix each word written in small letters (*sam – a boy’s name → Sam*), in two sets – Names and I, and Capital or not? (which mixes in ordinary words like *dog* that don’t need a capital) – with three trickster pieces (*sam*, *Dog*, *i*) to keep in the tray
-  * joining words and short sentences with *and* (1Wg.05)
+  * joining words and short sentences with *and* (1Wg.05), with **🧩 joining with and jigsaws**: things that go together (*fish and ___ → chips*, *bucket and ___ → spade*) and two short sentences joined into one (*The dog barked and ___ → the cat ran away*, with a picture of the second part)
   * *a, an* and *the* (1Wg.06), with a picture mat (*a cat, an apple, the sun*) and the a/an check in Build it, and **🧩 a or an? jigsaws**: match each picture (*🍎 apple*) to the right phrase (*an apple*), keeping three trickster pieces with the wrong word (*a apple*, *an cat*) in the tray
   * prepositions, with the animated **Where is the cat?** scene (place prepositions only)
   * plurals with -s and -es (1Ww.04), with **🧩 plural jigsaws** (add -s, add -es, spot the tricksters)
