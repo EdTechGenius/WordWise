@@ -3754,7 +3754,8 @@
       const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
       const pool = M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, 3))) : shuffle(M.sets[set].pairs).slice(0, 6);
       // 'trickster' pieces: made-up past tenses (goed, runned) that fit nowhere
-      const decoys = M.sets[set].decoys ? shuffle(pool).slice(0, 2).map((p) => '~' + p[5]) : [];
+      // never a trickster spelled like a real piece in this round (hoping is real for 'hope' but a trickster for 'hop')
+      const decoys = M.sets[set].decoys ? shuffle(pool).map((p) => p[5]).filter((w, i, a) => !pool.some((q) => q[1] === w) && a.indexOf(w) === i).slice(0, 2).map((w) => '~' + w) : [];
       sb.jig[key] = st = { set, round: pool.map((p) => p[0]), tray: shuffle(pool.map((p) => p[0]).concat(decoys)), placed: {}, selected: null, last: null, wrong: null };
     };
     if (!st || !M.sets[st.set]) newRound(Object.keys(M.sets)[0]);
@@ -3763,12 +3764,12 @@
     const pair = (id) => (id[0] === '~' ? [trickOf(id)[0], id.slice(1), '', '', '', id.slice(1)] : pairsOf(st.set).find((p) => p[0] === id));
     const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
     const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
-    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${pair(id)[1].length > 9 ? 'long' : ''}">${pair(id)[1]}</span></button>`;
+    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${pair(id)[1].length > 9 ? 'long' : pair(id)[1].length > 7 ? 'mid' : ''}">${pair(id)[1]}</span></button>`;
     const rows = st.round.map((id) => {
       const [now, , pic] = pair(id);
       const done = st.placed[id];
       return `<div class="jz-row ${done ? 'done' : ''}" style="--c:${colourOf(id)}">
-          <div class="jz-piece jz-now ${done ? 'done' : ''}" data-jz-now="${id}">${svg(jigKnob, 'jz-path')}<span class="jz-pic" aria-hidden="true">${pic}</span><span class="jz-word ${now.length > 9 ? 'long' : ''}">${now}</span></div>
+          <div class="jz-piece jz-now ${done ? 'done' : ''}" data-jz-now="${id}">${svg(jigKnob, 'jz-path')}<span class="jz-pic" aria-hidden="true">${pic}</span><span class="jz-word ${now.length > 9 ? 'long' : now.length > 7 ? 'mid' : ''}">${now}</span></div>
           ${done ? pastPiece(id, 'disabled') : `<button class="jz-slot ${st.selected ? 'ready' : ''}" data-jz-slot="${id}" aria-label="Put the ${S.slotWord || M.slotWord || 'past tense'} of ${now} here">${svg(jigSocket, 'jz-slot-path')}<span class="jz-q">?</span></button>`}
         </div>`;
     }).join('');

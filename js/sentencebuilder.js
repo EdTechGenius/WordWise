@@ -1478,6 +1478,26 @@
     [vline3('walk', [['walk', 's'], ['walk', 'ed'], ['walk', 'ing']]), vline3('dance', [['dance', 's'], ['dance', 'd'], ['danc', 'ing']]), vline3('clap', [['clap', 's'], ['clap', 'ped'], ['clap', 'ping']])],
   ];
 
+  // Year 3 verb ending jigsaw: [verb, with ending, picture, sentence, spelling rule, misspelt trickster]
+  const R3 = { add: 'Just add the ending.', ing_e: 'It ends in e – drop the e, then add -ing.', ed_e: 'It ends in e – just add -d.', dbl: 'Short vowel and one consonant – double the last letter.' };
+  const END3_ING = [
+    ['jump', 'jumping', '🤸', 'The frogs are jumping into the pond.', R3.add, 'jumpping'], ['play', 'playing', '⚽', 'We are playing in the snow.', R3.add, 'plaing'],
+    ['walk', 'walking', '🚶', 'They are walking to school.', R3.add, 'walkking'], ['make', 'making', '🎂', 'Mia is making a birthday card.', R3.ing_e, 'makeing'],
+    ['smile', 'smiling', '😊', 'The baby is smiling at me.', R3.ing_e, 'smileing'], ['dance', 'dancing', '💃', 'Leo is dancing at the party.', R3.ing_e, 'danceing'],
+    ['ride', 'riding', '🚲', 'I am riding my bike.', R3.ing_e, 'rideing'], ['hope', 'hoping', '🤞', 'I am hoping it will snow.', R3.ing_e, 'hopeing'],
+    ['hop', 'hopping', '🐸', 'The frog is hopping onto a lily pad.', R3.dbl, 'hoping'], ['swim', 'swimming', '🏊', 'We are swimming in the sea.', R3.dbl, 'swiming'],
+    ['run', 'running', '🏃', 'Amir is running in the race.', R3.dbl, 'runing'], ['clap', 'clapping', '👏', 'The audience is clapping loudly.', R3.dbl, 'claping'],
+    ['dig', 'digging', '🐕', 'The dog is digging in the garden.', R3.dbl, 'diging'],
+  ];
+  const END3_ED = [
+    ['jump', 'jumped', '🤸', 'I jumped over a puddle.', R3.add, 'jumpped'], ['play', 'played', '⚽', 'We played football after school.', R3.add, 'plaied'],
+    ['walk', 'walked', '🚶', 'Ben walked to the park.', R3.add, 'walkked'], ['bake', 'baked', '🧁', 'Grandma baked some biscuits.', R3.ed_e, 'bakeed'],
+    ['smile', 'smiled', '😊', 'The baby smiled at me.', R3.ed_e, 'smileed'], ['dance', 'danced', '💃', 'Mia danced at the party.', R3.ed_e, 'danceed'],
+    ['hope', 'hoped', '🤞', 'We hoped it would be sunny.', R3.ed_e, 'hopeed'], ['hop', 'hopped', '🐸', 'The frog hopped onto a lily pad.', R3.dbl, 'hoped'],
+    ['stop', 'stopped', '🛑', 'The bus stopped outside school.', R3.dbl, 'stoped'], ['clap', 'clapped', '👏', 'The audience clapped loudly.', R3.dbl, 'claped'],
+    ['skip', 'skipped', '🪢', 'The girls skipped across the playground.', R3.dbl, 'skiped'], ['drop', 'dropped', '🍦', 'I dropped my ice cream.', R3.dbl, 'droped'],
+  ];
+
   // prefixes and suffixes
   const AFF3 = [['Please', 'rewrite', 'verb', 'your sentence neatly', 'unwrite', '‘un-’ means not. To write something again, use the prefix re-: rewrite.'],
     ['Sadly, my answer was', 'incorrect', 'adjective', 'this time', 'uncorrect', 'We don’t say uncorrect. The prefix in- means not: incorrect.'],
@@ -3986,6 +4006,22 @@
           trickEnd: ' have the wrong helping verb.', pairs: PROG2_PAIRS },
       },
     },
+    jigsawend3: {
+      title: '🧩 Verb ending jigsaws', intro: 'Match each verb to its new ending – spelled the right way! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      jigsaw: true, build: 'ing', buildLabel: '🧱 Build a sentence with -ing',
+      // [orange piece, purple piece, picture, sentence, spelling rule, misspelt trickster]
+      sets: {
+        ing: { label: '➕ Add -ing', tip: 'Just add -ing – but if it ends in e, drop the e (make → making), and after a short vowel, double the last letter (hop → hopping).', trayLabel: '-ing pieces:', slotWord: '-ing verb',
+          wrongMsg: (base, form) => `Not quite! ‘${form}’ comes from ‘${form === 'hoping' ? 'hope' : base}’. Look carefully at the start of the word.`, pairs: END3_ING },
+        ed: { label: '✅ Add -ed', tip: 'Just add -ed – but if it ends in e, just add -d (bake → baked), and after a short vowel, double the last letter (stop → stopped).', trayLabel: '-ed pieces:', slotWord: '-ed verb',
+          wrongMsg: (base, form) => `Not quite! ‘${form}’ comes from ‘${base}’. Look carefully at the start of the word.`, pairs: END3_ED },
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – they are spelled wrong, like ‘makeing’ or ‘stoped’. Match the real ones and keep the tricksters in the tray!', trayLabel: 'Spelling pieces:', slotWord: 'correct spelling', decoys: true,
+          wrongMsg: (base, form) => `Not quite! ‘${form}’ is ‘${base}’. Look at the verb and the ending.`,
+          trickMsg: (fake, real) => `‘${fake}’ is a trickster – it’s spelled wrong! The correct spelling is ‘${real[1]}’. ${real[4]}`,
+          trickEnd: ' are spelled wrong.',
+          pairs: END3_ING.map((p) => [`${p[0]} + ing`].concat(p.slice(1))).concat(END3_ED.map((p) => [`${p[0]} + ed`].concat(p.slice(1)))) },
+      },
+    },
     fanboys2: {
       title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',
       rainbow: [
@@ -4949,7 +4985,7 @@
       ],
     },
     {
-      id: 'endings3', codes: '3Ww.02', title: 'Adding -s, -ed and -ing to verbs', short: 'Verb endings', icon: '✏️', mats: ['endings3'],
+      id: 'endings3', codes: '3Ww.02', title: 'Adding -s, -ed and -ing to verbs', short: 'Verb endings', icon: '✏️', mats: ['endings3', 'jigsawend3'],
       teach: [
         'For most verbs, <strong>just add</strong> the ending: jump → jumps, jumped, jumping.',
         'If the verb ends in <strong>e</strong>, <strong>drop the e</strong> before adding -ing (make → making), and just add <strong>-d</strong> for the past (bake → baked).',

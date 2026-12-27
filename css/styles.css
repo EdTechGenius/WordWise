@@ -1485,3 +1485,4 @@ button.sb-tile:active { transform: translateY(1px); }
 @media (max-width: 640px) { .mat-grid.prog2 { grid-template-columns: 1fr; } }
 .jz-word.long { font-size: calc(18 * var(--u)); line-height: 1.15; text-align: center; padding: 0 calc(6 * var(--u)); }
 .jz-now .jz-word.long { font-size: calc(18 * var(--u)); }
+.jz-word.mid, .jz-past .jz-word.mid { font-size: calc(21 * var(--u)); }
