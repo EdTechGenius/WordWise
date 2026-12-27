@@ -3763,13 +3763,13 @@
     const pair = (id) => (id[0] === '~' ? [trickOf(id)[0], id.slice(1), '', '', '', id.slice(1)] : pairsOf(st.set).find((p) => p[0] === id));
     const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
     const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
-    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word">${pair(id)[1]}</span></button>`;
+    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${pair(id)[1].length > 9 ? 'long' : ''}">${pair(id)[1]}</span></button>`;
     const rows = st.round.map((id) => {
       const [now, , pic] = pair(id);
       const done = st.placed[id];
       return `<div class="jz-row ${done ? 'done' : ''}" style="--c:${colourOf(id)}">
-          <div class="jz-piece jz-now ${done ? 'done' : ''}" data-jz-now="${id}">${svg(jigKnob, 'jz-path')}<span class="jz-pic" aria-hidden="true">${pic}</span><span class="jz-word">${now}</span></div>
-          ${done ? pastPiece(id, 'disabled') : `<button class="jz-slot ${st.selected ? 'ready' : ''}" data-jz-slot="${id}" aria-label="Put the past tense of ${now} here">${svg(jigSocket, 'jz-slot-path')}<span class="jz-q">?</span></button>`}
+          <div class="jz-piece jz-now ${done ? 'done' : ''}" data-jz-now="${id}">${svg(jigKnob, 'jz-path')}<span class="jz-pic" aria-hidden="true">${pic}</span><span class="jz-word ${now.length > 9 ? 'long' : ''}">${now}</span></div>
+          ${done ? pastPiece(id, 'disabled') : `<button class="jz-slot ${st.selected ? 'ready' : ''}" data-jz-slot="${id}" aria-label="Put the ${S.slotWord || M.slotWord || 'past tense'} of ${now} here">${svg(jigSocket, 'jz-slot-path')}<span class="jz-q">?</span></button>`}
         </div>`;
     }).join('');
     const left = st.tray.filter((id) => !st.placed[id]);
@@ -3778,7 +3778,7 @@
     const last = st.last && pair(st.last);
     let msg;
     if (st.wrong) msg = `<p class="jz-msg bad">🤔 ${esc(st.wrong)}</p>`;
-    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!${tricks.length ? ` 🕵️ And you left out the tricksters: ${tricks.map((t) => `‘${t}’`).join(' and ')} aren’t real words.` : ''}</p>`;
+    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!${tricks.length ? ` 🕵️ And you left out the tricksters: ${tricks.map((t) => `‘${t}’`).join(' and ')}${S.trickEnd || ' aren’t real words.'}` : ''}</p>`;
     else if (last) msg = '';
     else msg = `<p class="jz-msg">💡 ${esc(S.tip)}</p>`;
     const lastHtml = last ? `<div class="jz-last" style="--c:${colourOf(last[0])}">
@@ -3793,8 +3793,8 @@
         <div class="jz-sets" role="group" aria-label="Choose a set">${Object.entries(M.sets).map(([k, v]) => `<button class="chip ${k === st.set ? 'on' : ''}" data-jz-set="${k}" aria-pressed="${k === st.set}">${esc(v.label)}</button>`).join('')}</div>
         <div class="jz-board">${rows}</div>
         ${msg}${lastHtml}
-        ${all ? `<div class="sb-actions" style="justify-content:center"><button class="btn primary" data-jz-new>🔀 New jigsaw</button>${pi >= 0 ? `<button class="btn" data-mat-build="${pi}">🧱 Build a past tense sentence</button>` : ''}</div>`
-          : `<p class="jz-tray-label">Past tense pieces:</p><div class="jz-tray">${left.map((id) => pastPiece(id)).join('')}</div>`}
+        ${all ? `<div class="sb-actions" style="justify-content:center"><button class="btn primary" data-jz-new>🔀 New jigsaw</button>${pi >= 0 ? `<button class="btn" data-mat-build="${pi}">${esc(M.buildLabel || '🧱 Build a past tense sentence')}</button>` : ''}</div>`
+          : `<p class="jz-tray-label">${esc(S.trayLabel || M.trayLabel || 'Past tense pieces:')}</p><div class="jz-tray">${left.map((id) => pastPiece(id)).join('')}</div>`}
       </div>`;
 
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3802,7 +3802,7 @@
       if (id[0] === '~') {
         const real = trickOf(id);
         st.selected = null;
-        st.wrong = `‘${id.slice(1)}’ is a trickster – it isn’t a real word! The past tense of ‘${real[0]}’ is ‘${real[1]}’. Keep the tricksters in the tray.`;
+        st.wrong = S.trickMsg ? S.trickMsg(id.slice(1), real) : `‘${id.slice(1)}’ is a trickster – it isn’t a real word! The past tense of ‘${real[0]}’ is ‘${real[1]}’. Keep the tricksters in the tray.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
         if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });
@@ -3820,7 +3820,7 @@
       } else {
         const [chosenNow, chosenPast] = pair(id);
         st.selected = null;
-        st.wrong = irregular(id) ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – it’s irregular, so it changes. Say it out loud: today I ${chosenNow}, yesterday I ${chosenPast}.`
+        st.wrong = S.wrongMsg ? S.wrongMsg(chosenNow, chosenPast) : irregular(id) ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – it’s irregular, so it changes. Say it out loud: today I ${chosenNow}, yesterday I ${chosenPast}.`
           : st.set === 'tricky' ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again!` : `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – look for the verb hiding at the start.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);

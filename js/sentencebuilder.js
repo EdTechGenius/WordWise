@@ -469,7 +469,7 @@
       ],
     },
     {
-      id: 'progressive', title: 'Progressive verb forms', short: 'Progressive verbs (-ing)', icon: '🔄', mats: ['progtable2'],
+      id: 'progressive', title: 'Progressive verb forms', short: 'Progressive verbs (-ing)', icon: '🔄', mats: ['progtable2', 'jigsawprog2'],
       teach: [
         '<strong>Tenses</strong> tell us <strong>when</strong> something happens: in the past, now (the present) or in the future.',
         'The <strong>progressive</strong> form shows an action that is going on (or was going on) for a while.',
@@ -1280,6 +1280,21 @@
 
   const IRREG3_PIC = { go: '🏖️', see: '🦊', run: '🏃', eat: '🥪', catch: '🥎', swim: '🏊', write: '✍️', take: '🐕', buy: '🛍️', come: '👋' };
 
+  // Year 2 progressive jigsaw: present progressive → past progressive, with an agreement mistake for the tricksters
+  const PROG2_PAIRS = [
+    ['I am reading', 'I was reading', '📖', 'I was reading when the phone rang.', '', 'I were reading'],
+    ['You are running', 'You were running', '🏃', 'You were running very fast at sports day.', '', 'You was running'],
+    ['He is cooking', 'He was cooking', '🍳', 'He was cooking when the smoke alarm went off.', '', 'He were cooking'],
+    ['She is singing', 'She was singing', '🎤', 'She was singing when the bell rang.', '', 'She were singing'],
+    ['It is raining', 'It was raining', '🌧️', 'It was raining all afternoon.', '', 'It were raining'],
+    ['We are swimming', 'We were swimming', '🏊', 'We were swimming in the sea.', '', 'We was swimming'],
+    ['They are playing', 'They were playing', '⚽', 'They were playing football in the park.', '', 'They was playing'],
+    ['Mum is painting', 'Mum was painting', '🎨', 'Mum was painting the fence.', '', 'Mum were painting'],
+    ['Dad is driving', 'Dad was driving', '🚗', 'Dad was driving us to school.', '', 'Dad were driving'],
+    ['Mia is dancing', 'Mia was dancing', '💃', 'Mia was dancing at the party.', '', 'Mia were dancing'],
+    ['Ben is digging', 'Ben was digging', '🪣', 'Ben was digging a hole in the sand.', '', 'Ben were digging'],
+    ['The baby is crying', 'The baby was crying', '👶', 'The baby was crying all night.', '', 'The baby were crying'],
+  ];
   // Year 2 progressive table: subject + 'to be' → [example, words to highlight]
   const PROG2_EX = {
     'I am': ['I am practising my spellings.', 'am practising'], 'you are': ['You are walking to school.', 'are walking'],
@@ -3947,6 +3962,29 @@
       example: (w) => PROG2_EX[w] ? PROG2_EX[w][0] : '', highlight: (w) => PROG2_EX[w] ? PROG2_EX[w][1] : w,
       patternId: () => 'pronoun', what: (l) => (l.startsWith('present') ? 'present progressive' : 'past progressive'), buildWith: () => 'pronouns', gridClass: 'prog2',
       note: 'Both tenses use the same -ing verb (the present participle): she is singing, she was singing. Only the form of ‘to be’ changes.',
+    },
+    jigsawprog2: {
+      title: '🧩 Progressive jigsaws', intro: 'Match the pieces! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      jigsaw: true, build: 'pronoun', buildLabel: '🧱 Build a progressive sentence', slotWord: 'match',
+      // [orange piece, purple piece, picture, sentence, (rule), trickster]
+      sets: {
+        ing: { label: '➕ Add -ing', tip: 'Add -ing to the verb: play → playing. The verb doesn’t change – just add -ing!', trayLabel: '-ing pieces:', slotWord: '-ing verb',
+          wrongMsg: (now, ing) => `Not quite! ‘${ing}’ is ‘${now}’ + -ing. Look for the verb hiding at the start.`, pairs: [
+          ['play', 'playing', '⚽', 'The children are playing in the snow.'], ['jump', 'jumping', '🤸', 'The frogs are jumping into the pond.'],
+          ['sing', 'singing', '🎤', 'The choir is singing a song.'], ['read', 'reading', '📖', 'I am reading a story.'],
+          ['eat', 'eating', '🍽️', 'We are eating our lunch.'], ['cook', 'cooking', '🍳', 'Dad is cooking pancakes.'],
+          ['walk', 'walking', '🚶', 'They are walking to the park.'], ['help', 'helping', '🤝', 'Amira is helping her grandma.'],
+          ['sleep', 'sleeping', '😴', 'The puppy is sleeping in its basket.'], ['climb', 'climbing', '🧗', 'The cat is climbing the tree.'],
+          ['paint', 'painting', '🎨', 'I am painting a rainbow.'], ['drink', 'drinking', '🥤', 'We are drinking some milk.'],
+        ] },
+        nowpast: { label: '⏪ Now → in the past', tip: 'Change the helping verb: am, is → was and are → were. The -ing verb stays the same!', trayLabel: 'Past progressive pieces:', slotWord: 'past progressive',
+          wrongMsg: (now, past) => `Not quite! ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`, pairs: PROG2_PAIRS },
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – their helping verb doesn’t match who is doing it, like ‘We was swimming’. Keep them in the tray!',
+          trayLabel: 'Past progressive pieces:', slotWord: 'past progressive', decoys: true,
+          wrongMsg: (now, past) => `Not quite! ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`,
+          trickMsg: (fake, real) => `‘${fake}’ is a trickster – the helping verb doesn’t match who is doing it! It should be ‘${real[1]}’. Keep the tricksters in the tray.`,
+          trickEnd: ' have the wrong helping verb.', pairs: PROG2_PAIRS },
+      },
     },
     fanboys2: {
       title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',

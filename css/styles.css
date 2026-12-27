@@ -1483,3 +1483,5 @@ button.sb-tile:active { transform: translateY(1px); }
 .jz-rule.reg { background: #EBFBEE; color: #237032; }
 .mat-grid.prog2 { grid-template-columns: 1fr 1fr; }
 @media (max-width: 640px) { .mat-grid.prog2 { grid-template-columns: 1fr; } }
+.jz-word.long { font-size: calc(18 * var(--u)); line-height: 1.15; text-align: center; padding: 0 calc(6 * var(--u)); }
+.jz-now .jz-word.long { font-size: calc(18 * var(--u)); }
