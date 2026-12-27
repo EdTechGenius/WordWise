@@ -241,6 +241,13 @@ console.log('Alan Peat sentence checks passed.');
   const tense = P('tense', 'pp');
   assert.match(SB.problem(tense, 3, tense.slots[3].opts.find((o) => o.w === 'walks'), pick(tense, ['Yesterday', ',', 'Ben'])), /past tense: ‘walked’/);
   assert.strictEqual(SB.text(pick(P('types', 'question'), ['Where', 'did', 'the', 'cat', 'hide', '?'])), 'Where did the cat hide?');
+  // Progression strands: every unit they point to exists, in year order
+  for (const st of SB.STRANDS) {
+    st.units.forEach(([y, u], i) => {
+      assert.ok(SB.unit(y, u), `strand ${st.name}: no unit ${y}/${u}`);
+      if (i) assert.ok(+y.slice(1) >= +st.units[i - 1][0].slice(1), `strand ${st.name}: ${y}/${u} is out of year order`);
+    });
+  }
   // Change it: every task has exactly one correct answer
   let tasks = 0;
   for (const y of SB.YEARS.filter((x) => x.units)) for (const u of y.units) for (const c of u.changes || []) {

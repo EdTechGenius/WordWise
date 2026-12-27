@@ -1548,3 +1548,22 @@ button.sb-tile:active { transform: translateY(1px); }
 .qc-fb.good { background: #EBFBEE; border: 2px dashed #40C057; }
 .qc-fb.bad { background: #FFF5F5; border: 2px dashed #FA5252; }
 @media (max-width: 640px) { .qc-card { width: 100%; max-width: 320px; } .qc-scene .qc-item { font-size: 28px; } .qc-sentence { font-size: 19px; } .qc-choice { min-width: 88px; font-size: 20px; } }
+
+/* ---- progression strip: this skill in other year groups */
+.sb-prog { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 4px; }
+.sb-prog-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sb-prog-name { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-right: 2px; }
+.sb-prog-step { display: inline-flex; flex-direction: column; align-items: flex-start; min-height: 44px; justify-content: center; padding: 3px 10px; border-radius: 12px;
+  border: 2px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; line-height: 1.15; }
+a.sb-prog-step:hover { border-color: var(--ink-soft); }
+.sb-prog-year { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.sb-prog-unit { font-size: 14px; font-weight: 600; }
+.sb-prog-tag { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+.sb-prog-step.before { background: #F8F9FA; }
+.sb-prog-step.after { border-color: #7048E8; background: #F3F0FF; }
+.sb-prog-step.after .sb-prog-tag { color: #5F3DC4; }
+.sb-prog-step.same { border-color: #1971C2; background: #E7F5FF; }
+.sb-prog-step.same .sb-prog-tag { color: #1864AB; }
+.sb-prog-step.here { border-color: #C2410C; background: #FFF4E6; border-width: 3px; }
+.sb-prog-step.here .sb-prog-tag { color: #B3470B; }
+.sb-prog-arrow { color: #ADB5BD; font-weight: 800; }

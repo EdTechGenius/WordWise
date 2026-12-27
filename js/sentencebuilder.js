@@ -5532,5 +5532,29 @@
     return { ok: true, msg: `Great – ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
   }
 
-  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample, MATS };
+  // ---- skills that appear in more than one year group: each strand lists its units in year order
+  const STRANDS = [
+    { name: 'Sentence types', icon: '❓', units: [['y2', 'types'], ['y3', 'types3']] },
+    { name: 'Noun phrases and description', icon: '🔍', units: [['y2', 'enp'], ['y3', 'nounphrases3'], ['y4', 'profiles'], ['y5', 'advnp'], ['y6', 'advnp']] },
+    { name: 'Joining clauses', icon: '🔗', units: [['y2', 'coord'], ['y2', 'subord'], ['y3', 'joining3'], ['y4', 'effect'], ['y5', 'effect'], ['y6', 'effect'], ['y6', 'relative']] },
+    { name: 'Verb tenses', icon: '⏰', units: [['y2', 'tense'], ['y2', 'progressive'], ['y3', 'tense3'], ['y3', 'irregular3'], ['y4', 'verbforms'], ['y4', 'tobe'], ['y6', 'flashback']] },
+    { name: 'Adding -ed and -ing', icon: '✏️', units: [['y2', 'tense'], ['y2', 'progressive'], ['y3', 'endings3']] },
+    { name: 'Lists', icon: '📝', units: [['y2', 'list'], ['y3', 'lists4'], ['y4', 'lists4'], ['y5', 'lists5'], ['y6', 'lists']] },
+    { name: 'Pronouns', icon: '👥', units: [['y2', 'pronouns2'], ['y5', 'pronouns'], ['y5', 'viewpoint']] },
+    { name: 'Quantifiers', icon: '🔢', units: [['y2', 'quantifiers2'], ['y4', 'quantifiers'], ['y6', 'lessfewer']] },
+    { name: 'Comparing', icon: '📏', units: [['y2', 'compare2'], ['y5', 'compare']] },
+    { name: 'Sentence openers and adverbials', icon: '🚪', units: [['y2', 'timeopeners2'], ['y3', 'openers3'], ['y4', 'openings'], ['y5', 'cohesion'], ['y6', 'connectives']] },
+    { name: 'Speech', icon: '💬', units: [['y2', 'speech2'], ['y3', 'speech3'], ['y4', 'speech'], ['y5', 'speech'], ['y6', 'direct'], ['y6', 'reported']] },
+    { name: 'Story structure and sequencing', icon: '🔢', units: [['y2', 'sequence2'], ['y3', 'sequence3'], ['y4', 'openings'], ['y5', 'cohesion']] },
+    { name: 'Prepositions', icon: '📍', units: [['y1', 'prepositions'], ['y2', 'prepositions'], ['y3', 'prepositions3']] },
+    { name: 'Homophones', icon: '👂', units: [['y2', 'homophones2'], ['y3', 'homophones3'], ['y4', 'homophones4'], ['y5', 'homophones5'], ['y6', 'homophones6']] },
+    { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y3', 'affixes3']] },
+    { name: 'Apostrophes', icon: '❜', units: [['y3', 'contractions3'], ['y5', 'apostrophes']] },
+    { name: 'Playscripts', icon: '🎭', units: [['y3', 'playscript'], ['y4', 'playscript']] },
+    { name: 'Colons', icon: '⏸️', units: [['y6', 'colons'], ['y6', 'lists']] },
+    { name: 'Dashes', icon: '➖', units: [['y6', 'parenthesis'], ['y6', 'ellipsis']] },
+  ];
+  const strandsFor = (yearId, unitId) => STRANDS.filter((s) => s.units.some(([y, u]) => y === yearId && u === unitId));
+
+  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample, MATS, STRANDS, strandsFor };
 });

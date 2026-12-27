@@ -2767,6 +2767,7 @@
           <p class="eyebrow"><a href="#/builder">🧩 Sentence Builder</a> · <a href="#/builder/${year.id}">${esc(year.name)}</a></p>
           <h1>${esc(unit.title)}</h1>
           ${unit.codes ? `<p class="sb-codes">Curriculum objective: <strong>${esc(unit.codes)}</strong></p>` : ''}
+          ${progressionHtml(year, unit)}
         </div>
         <button class="btn small" id="sb-key">🔑 Key</button>
       </div>
@@ -3514,6 +3515,30 @@
 
   // ---- homophone notebook: one set of homophones per page, turned like a spiral notebook
   const HB_COLOURS = [['#1864AB', '#E7F5FF'], ['#C2255C', '#FFF0F6'], ['#237032', '#EBFBEE']];
+  // ---- where this skill comes up in other year groups: a strip per strand, in year order
+  function progressionHtml(year, unit) {
+    const strands = SB.strandsFor ? SB.strandsFor(year.id, unit.id) : [];
+    if (!strands.length) return '';
+    const yearNum = (id) => +id.slice(1);
+    const here = yearNum(year.id);
+    return `<div class="sb-prog" aria-label="This skill in other year groups">${strands.map((st) => `
+        <div class="sb-prog-row">
+          <span class="sb-prog-name">${st.icon} ${esc(st.name)}:</span>
+          ${st.units.map(([y, u], i) => {
+            const other = SB.unit(y, u);
+            if (!other) return '';
+            const isHere = y === year.id && u === unit.id;
+            const when = isHere ? 'here' : yearNum(y) < here ? 'before' : yearNum(y) > here ? 'after' : 'same';
+            const tag = { here: '📍 you are here', before: '⏪ earlier', after: '⏩ coming up', same: '➕ also this year' }[when];
+            const inner = `<span class="sb-prog-year">Year ${yearNum(y)}</span><span class="sb-prog-unit">${esc(other.short || other.title)}</span><span class="sb-prog-tag">${tag}</span>`;
+            return (i ? '<span class="sb-prog-arrow" aria-hidden="true">→</span>' : '') + (isHere
+              ? `<span class="sb-prog-step here" aria-current="page">${inner}</span>`
+              : `<a class="sb-prog-step ${when}" href="#/builder/${y}/${u}">${inner}</a>`);
+          }).join('')}
+        </div>`).join('')}
+      </div>`;
+  }
+
   function drawHomoBook(year, unit, key, dir) {
     const el = $('#sb-mat-' + key);
     const M = SB.MATS[key];
