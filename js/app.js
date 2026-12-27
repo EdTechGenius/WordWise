@@ -3874,6 +3874,55 @@
     };
   }
 
+  // ---- Year 2 pronoun picture cards: tap a card to see the pronoun take the place of a noun
+  function drawPronounCards(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const C = M.pcards;
+    if (word && !C.some((c) => c[0] === word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const groups = [...new Set(C.map((c) => c[4]))];
+    const cards = groups.map((g) => `<div class="pc-group"><p class="pc-group-label">${esc(g)}</p><div class="pc-row">${C.filter((c) => c[4] === g).map(([w, pic, who, colour]) => `
+        <button class="pc-card ${w === word ? 'on' : ''}" data-pc="${esc(w)}" aria-pressed="${w === word}" style="--c:${colour}" aria-label="${esc(w)}: ${esc(who)}">
+          <span class="pc-pic ${pic.length > 2 ? 'two' : ''}" aria-hidden="true">${pic}</span><span class="pc-word">${esc(w)}</span><span class="pc-who">${esc(who)}</span>
+        </button>`).join('')}</div></div>`).join('');
+    const it = word && C.find((c) => c[0] === word);
+    const mark = (text, w, colour) => esc(text).replace(new RegExp(`(^|[^A-Za-z])(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![A-Za-z])`, w === 'I' ? '' : 'i'), `$1<mark style="--mc:${colour}">$2</mark>`);
+    let info = '<p class="mat-info-empty">👆 Tap a picture card.</p>';
+    if (it) {
+      const [w, pic, who, colour, , noun, first, second, build] = it;
+      const pi = unit.patterns.findIndex((q) => q.id === build);
+      const swap = noun ? `
+          <div class="pc-story">
+            <p class="pc-line"><span class="pc-line-pic" aria-hidden="true">${pic}</span> ${mark(first, noun, colour)}</p>
+            <p class="pc-arrow" aria-hidden="true">⬇️</p>
+            <p class="pc-line">${mark(second, w, colour)}</p>
+          </div>
+          <p class="pc-why">‘<strong>${esc(w[0].toUpperCase() + w.slice(1))}</strong>’ takes the place of ‘<strong>${esc(noun)}</strong>’, so we don’t repeat it.</p>`
+        : `<div class="pc-story"><p class="pc-line"><span class="pc-line-pic" aria-hidden="true">${pic}</span> ${mark(second, w, colour)}</p></div>
+          <p class="pc-why">${w === 'I' ? '‘<strong>I</strong>’ is about me, the person talking – and it is <strong>always a capital letter</strong>!' : '‘<strong>you</strong>’ is about the person I am talking to.'}</p>`;
+      info = `<p class="mat-info-type" style="--mc:${colour}"><strong>${esc(w)}</strong> – ${esc(who)}</p>${swap}
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-pc-say>🔊 Hear it</button>
+          ${pi >= 0 ? '<button class="btn small" data-mat-build="' + pi + '">🧱 Build with pronouns</button>' : ''}
+        </div>`;
+    }
+    el.innerHTML = `<div class="pc-cards">${cards}</div><div class="mat-info pc-info">${info}</div>`;
+    $$('[data-pc]', el).forEach((b) => { b.onclick = () => {
+      drawPronounCards(year, unit, key, b.dataset.pc === word ? null : b.dataset.pc);
+      const nb = $(`[data-pc="${b.dataset.pc}"]`, el);
+      if (nb) { nb.focus({ preventScroll: true }); if (nb.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) nb.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08) rotate(-2deg)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'ease-out' }); }
+    }; });
+    const say = $('[data-pc-say]', el); if (say) say.onclick = () => speak(it[6] ? `${it[6]} ${it[7]}` : it[7]);
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
@@ -3882,6 +3931,7 @@
     if (M.rainbow) return drawRainbow(year, unit, key, word);
     if (M.bus) return drawBus(year, unit, key, word);
     if (M.jigsaw) return drawJigsaw(year, unit, key);
+    if (M.pcards) return drawPronounCards(year, unit, key, word);
     if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);

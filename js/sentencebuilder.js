@@ -4575,15 +4575,17 @@
 
   // ---- Year 2 word mats
   MATS.pronouns2 = {
-    title: '👥 Pronouns', intro: 'Pronouns take the place of nouns. Tap one to see it in a sentence.',
-    types: {
-      me: { label: 'Me and my group', does: 'is about me, or me and others', colour: '#5F3DC4', soft: '#F3F0FF', words: ['I', 'we'] },
-      you: { label: 'The person I’m talking to', does: 'is about the person you are talking to', colour: '#1971C2', soft: '#E7F5FF', words: ['you'] },
-      others: { label: 'Other people and things', does: 'takes the place of a noun', colour: '#237032', soft: '#EBFBEE', words: ['he', 'she', 'it', 'they'] },
-    },
-    order: ['me', 'you', 'others'],
-    example: (w) => ({ I: 'I am reading a book.', we: 'We are playing in the garden.', you: 'You are my best friend.', he: 'Grandpa planted some seeds. He watered them every day.', she: 'Mia found a shell. She put it in her bucket.', it: 'The dog was hungry. It ate all of its dinner.', they: 'Ben and Leo built a den. They played in it all day.' })[w] || '',
-    patternId: (k) => (k === 'others' ? 'replace' : 'agree'), what: () => 'a pronoun', buildWith: () => 'pronouns',
+    title: '👥 Pronouns', intro: 'Pronouns take the place of nouns, so we don’t keep repeating them. Tap a picture card to see how it works.',
+    // [pronoun, picture, who it is about, colour, group, the noun it replaces (or ''), first sentence (or ''), pronoun sentence, build pattern]
+    pcards: [
+      ['I', '🙋', 'me – the person talking', '#7048E8', 'Talking about me', '', '', 'I am reading a book.', 'agree'],
+      ['we', '🙋‍♀️🙋‍♂️', 'me and other people', '#5F3DC4', 'Talking about me', 'My sister and I', 'My sister and I baked a cake.', 'We shared it with our friends.', 'replace'],
+      ['you', '👉🧒', 'the person I’m talking to', '#1971C2', 'Talking to someone', '', '', 'You are my best friend.', 'agree'],
+      ['he', '👴', 'a boy or a man', '#E8590C', 'Talking about others', 'Grandpa', 'Grandpa planted some seeds.', 'He watered them every day.', 'replace'],
+      ['she', '👧', 'a girl or a woman', '#C2255C', 'Talking about others', 'Mia', 'Mia found a shell.', 'She put it in her bucket.', 'replace'],
+      ['it', '🐶', 'a thing or an animal', '#2B8A3E', 'Talking about others', 'The dog', 'The dog was hungry.', 'It ate all of its dinner.', 'replace'],
+      ['they', '👦👦', 'more than one', '#B35C00', 'Talking about others', 'Ben and Leo', 'Ben and Leo built a den.', 'They played in it all day.', 'replace'],
+    ],
   };
   MATS.quant2 = {
     title: '🔢 some, most, all', intro: 'Quantifiers tell us how many. Tap one to see it in a sentence.',
