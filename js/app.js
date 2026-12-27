@@ -192,6 +192,8 @@
     applyFont();
     app.focus({ preventScroll: true });
   }
+  $$('svg[data-icon]').forEach((s) => { s.outerHTML = Icons.svg(s.dataset.icon); });
+  ['app', 'section-tabs', 'modal-root', 'toast'].forEach((id) => Icons.watch(document.getElementById(id)));
   window.addEventListener('hashchange', route);
 
   // ------------------------------------------------------------ main menu (3 areas)
@@ -243,13 +245,14 @@
       `<a href="#/${p}" class="${p === page ? 'on' : ''}" ${p === page ? 'aria-current="page"' : ''}>${label}</a>`).join('') : '';
   }
 
+  const FIG_ICON = { simile: 'equal', metaphor: 'drama', personification: 'wind', alliteration: 'case-sensitive', onomatopoeia: 'megaphone', hyperbole: 'rocket', idiom: 'message-square-quote', pathetic: 'cloud-rain', oxymoron: 'contrast', assonance: 'music', imagery: 'eye' };
+
   // ================================================================ HOME
   function renderHome() {
     document.title = 'WordWise';
     const sample = [['Marcus', 'propernoun'], ['woke', 'verb'], ['before', 'preposition'], ['the', 'determiner'], ['golden', 'adjective'], ['sun', 'noun']];
     app.innerHTML = `
       <section class="hero">
-        <p class="eyebrow">Every student · every text</p>
         <h1 class="hero-title"><img class="hero-owl" src="icons/owl.svg" alt="" width="96" height="96"><span>Word<em>Wise</em></span></h1>
         <p class="lead">Explore any text word by word. See every word class in colour, find out what words mean, and collect brilliant words and sentences in your own notebook.</p>
       </section>
@@ -268,41 +271,41 @@
       </section>
       <section class="corners" aria-label="Choose an area">
         <a class="corner grammar" href="#/grammar">
-          <span class="corner-icon" aria-hidden="true">✏️</span>
+          <span class="corner-icon">${Icons.svg('pencil')}</span>
           <h2>Glorious Grammar</h2>
           <div class="sample" aria-hidden="true">${sample.map(([w, c]) => `<span class="c-${c}">${w}</span>`).join('')}</div>
           <p>Paste any text and explore its <strong>language</strong> (punctuation), <strong>grammar</strong> (word classes and tenses) and <strong>structure</strong> (paragraphs and links).</p>
           <span class="go">Start exploring →</span>
         </a>
         <a class="corner vocab" href="#/vocab">
-          <span class="corner-icon" aria-hidden="true">📖</span>
+          <span class="corner-icon">${Icons.svg('book-open')}</span>
           <h2>Vivid Vocabulary</h2>
           <p>Look up any word. Get its meaning, its word class and lots of synonyms to make your writing sparkle – a dictionary and thesaurus in one.</p>
           <span class="go">Look up a word →</span>
         </a>
         <a class="corner levelup" href="#/levelup">
-          <span class="corner-icon" aria-hidden="true">⚡</span>
+          <span class="corner-icon">${Icons.svg('zap')}</span>
           <h2>Level Up!</h2>
           <div class="sample" aria-hidden="true"><span class="lu-demo-old">said</span> → <span class="lu-demo-new">bellowed</span></div>
           <p>Type your writing and swap plain words for ambitious and challenge words. Watch your writing level up!</p>
           <span class="go">Level up my writing →</span>
         </a>
         <a class="corner figurative" href="#/figurative">
-          <span class="corner-icon" aria-hidden="true">🎨</span>
+          <span class="corner-icon">${Icons.svg('palette')}</span>
           <h2>Figurative Language</h2>
           <div class="sample" aria-hidden="true"><span class="fig-demo">as quiet as a mouse</span><span class="fig-demo">Crash!</span></div>
           <p>Similes, metaphors, personification and more, each with examples, what they mean and when to use them.</p>
           <span class="go">Explore techniques →</span>
         </a>
         <a class="corner peat" href="#/peat">
-          <span class="corner-icon" aria-hidden="true">🧱</span>
+          <span class="corner-icon">${Icons.svg('blocks')}</span>
           <h2>Alan Peat Sentences</h2>
           <div class="sample" aria-hidden="true"><span class="peat-demo">2A</span><span class="peat-demo">, BOYS</span><span class="peat-demo">3 ___ed,</span></div>
           <p>All the sentence types in one place: how each one works, examples, and your own sentences with a checklist.</p>
           <span class="go">Build sentences →</span>
         </a>
         <a class="corner builder" href="#/builder">
-          <span class="corner-icon" aria-hidden="true">🧩</span>
+          <span class="corner-icon">${Icons.svg('puzzle')}</span>
           <h2>Sentence Builder</h2>
           <div class="sample" aria-hidden="true"><span class="sb-demo c-determiner">The</span><span class="sb-demo c-adjective">friendly</span><span class="sb-demo c-noun">pilot</span><span class="sb-demo c-verb">waved</span></div>
           <p>Build sentences part by part with colour-coded, shaped pieces, then spot the parts in a sentence. From Early Years to Year 6.</p>
@@ -350,8 +353,7 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">✏️ Language · grammar · structure</p>
-          <h1>Glorious <em>Grammar</em></h1>
+          <h1>Glorious Grammar</h1>
         </div>
       </div>
       <p class="lead">What would you like to explore? Choose one, then write or paste a sentence, a paragraph or a whole piece of writing.</p>
@@ -419,7 +421,6 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">✏️ Glorious Grammar</p>
           <h1>${head}</h1>
         </div>
       </div>
@@ -947,8 +948,8 @@
 
   // ================================================================ VOCAB
   const LEVELS = {
-    lower: { label: 'Lower primary', emoji: '🌱', blurb: 'Clear meanings, examples and everyday synonyms.', luBlurb: 'Swap plain words like said, nice, went and big for more exciting words.' },
-    upper: { label: 'Upper primary', emoji: '🚀', blurb: 'Deeper explanations, challenging synonyms sorted by level, word parts, word families, example sentences and a sentence challenge.', luBlurb: 'Ambitious and challenge words, one powerful word instead of “very…”, and fronted adverbials instead of “Then”.' },
+    lower: { label: 'Lower primary', emoji: '🌱', icon: 'sprout', blurb: 'Clear meanings, examples and everyday synonyms.', luBlurb: 'Swap plain words like said, nice, went and big for more exciting words.' },
+    upper: { label: 'Upper primary', emoji: '🚀', icon: 'graduation-cap', blurb: 'Deeper explanations, challenging synonyms sorted by level, word parts, word families, example sentences and a sentence challenge.', luBlurb: 'Ambitious and challenge words, one powerful word instead of “very…”, and fronted adverbials instead of “Then”.' },
   };
   const TIERS = [
     ['challenge', '🚀 Challenge words', 'rare and impressive'],
@@ -963,8 +964,7 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">📖 Dictionary and thesaurus</p>
-          <h1>Vivid <em>Vocabulary</em></h1>
+          <h1>Vivid Vocabulary</h1>
         </div>
         <div class="seg level-switch" role="group" aria-label="Level">
           ${Object.keys(LEVELS).map((l) => `<button data-level="${l}" aria-pressed="${l === level}">${LEVELS[l].emoji} ${LEVELS[l].label}</button>`).join('')}
@@ -994,15 +994,14 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">${isLU ? '⚡ Improve your writing' : '📖 Dictionary and thesaurus'}</p>
-          <h1>${isLU ? 'Level <em>Up!</em>' : 'Vivid <em>Vocabulary</em>'}</h1>
+          <h1>${isLU ? 'Level Up!' : 'Vivid Vocabulary'}</h1>
         </div>
       </div>
       <p class="lead">Who is exploring words today? Choose your level. You can change it at any time.</p>
       <div class="corners levels">
         ${Object.keys(LEVELS).map((l) => `
           <button class="corner level-card ${l}" data-pick="${l}">
-            <span class="corner-icon" aria-hidden="true">${LEVELS[l].emoji}</span>
+            <span class="corner-icon">${Icons.svg(LEVELS[l].icon)}</span>
             <h2>${LEVELS[l].label}</h2>
             <p>${esc(isLU ? LEVELS[l].luBlurb : LEVELS[l].blurb)}</p>
             <span class="go">Choose ${LEVELS[l].label.toLowerCase()} →</span>
@@ -1650,8 +1649,7 @@
   function luHead(level) {
     return `<div class="page-head">
         <div>
-          <p class="eyebrow">⚡ Improve your writing</p>
-          <h1>Level <em>Up!</em></h1>
+          <h1>Level Up!</h1>
         </div>
         ${levelSwitch(level)}
       </div>`;
@@ -2297,8 +2295,7 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">🎨 Creative writing techniques</p>
-          <h1>Figurative <em>Language</em></h1>
+          <h1>Figurative Language</h1>
         </div>
       </div>
       <p class="lead">Figurative language means using words in a creative, imaginative way, not just for their everyday meaning. Explore 11 techniques, each with examples you can use in your own writing.</p>
@@ -2312,7 +2309,7 @@
         <div class="fig-devices">
           ${F.DEVICES.map((d) => `
             <a class="fig-device" href="#/figurative/${d.id}" style="${figStyle(d)}">
-              <span class="fig-emoji" aria-hidden="true">${d.emoji}</span>
+              <span class="fig-emoji">${Icons.svg(FIG_ICON[d.id] || 'pen-tool')}</span>
               <strong>${esc(d.name)}</strong>
               <span class="fig-short">${esc(d.short)}</span>
               <span class="fig-eg">“${esc(F.plain(d.examples[0].t))}”</span>
@@ -2350,9 +2347,9 @@
         <div class="fig-pills">${F.DEVICES.map((x) => `<a class="fig-pill ${x === d ? 'on' : ''}" href="#/figurative/${x.id}" style="${figStyle(x)}">${x.emoji} ${esc(x.name)}</a>`).join('')}</div>
       </nav>
       <div class="fig-hero" style="${figStyle(d)}">
-        <span class="fig-emoji big" aria-hidden="true">${d.emoji}</span>
+        <span class="fig-emoji big">${Icons.svg(FIG_ICON[d.id] || 'pen-tool')}</span>
         <div>
-          <p class="eyebrow" style="color:${d.colour}">🎨 Figurative Language</p>
+          <p class="crumbs"><a href="#/figurative">Figurative Language</a></p>
           <h1>${esc(d.name)}</h1>
           <p class="fig-short">${esc(d.short)}</p>
         </div>
@@ -2469,8 +2466,7 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">🧱 Sentence types</p>
-          <h1>Alan Peat <em>Sentences</em></h1>
+          <h1>Alan Peat Sentences</h1>
         </div>
         <a class="btn" href="#/peat/mine">📒 My sentence collection${total ? ` (${total})` : ''}</a>
       </div>
@@ -2589,8 +2585,8 @@
       <nav class="fig-nav"><a class="fig-back" href="#/peat">← All sentence types</a></nav>
       <div class="page-head">
         <div>
-          <p class="eyebrow">🧱 Alan Peat Sentences</p>
-          <h1>My sentence <em>collection</em></h1>
+          <p class="crumbs"><a href="#/peat">Alan Peat Sentences</a></p>
+          <h1>My sentence collection</h1>
         </div>
         ${total ? `<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn small" id="peat-copy">📋 Copy all</button>
@@ -2710,16 +2706,15 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">✍️ Improve my writing</p>
-          <h1>Sentence <em>Builder</em></h1>
+          <h1>Sentence Builder</h1>
         </div>
       </div>
       <p class="lead">Build sentences one part at a time, then spot the parts in a sentence. Every part of a sentence has its own colour, shape and label.</p>
       <h2 class="sb-h2">Choose a year group</h2>
       <div class="sb-years">
         ${SB.YEARS.map((y) => y.units
-          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skill${y.units.length === 1 ? '' : 's'}</span></a>`
-          : `<button class="sb-year" data-soon="${esc(y.name)}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">Coming soon</span></button>`).join('')}
+          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${/\d/.test(y.name) ? y.name.replace(/\D/g, '') : Icons.svg('sprout')}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skill${y.units.length === 1 ? '' : 's'}</span></a>`
+          : `<button class="sb-year" data-soon="${esc(y.name)}"><span class="sb-year-ico" aria-hidden="true">${/\d/.test(y.name) ? y.name.replace(/\D/g, '') : Icons.svg('sprout')}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">Coming soon</span></button>`).join('')}
       </div>
       <section class="card sb-key" aria-labelledby="key-h">
         <h2 id="key-h">🔑 Colour, shape and label key</h2>
@@ -2736,7 +2731,7 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow"><a href="#/builder">🧩 Sentence Builder</a></p>
+          <p class="crumbs"><a href="#/builder">Sentence Builder</a></p>
           <h1>${esc(year.name)}</h1>
         </div>
         <button class="btn small" id="sb-key">🔑 Key</button>
@@ -2747,7 +2742,7 @@
           const ex = SB.randomBuild(u.patterns[0], () => 0) || [];
           const p = u.patterns[0];
           return `<a class="card sb-unit" href="#/builder/${year.id}/${u.id}">
-            <span class="sb-unit-ico" aria-hidden="true">${u.icon}</span>${u.codes ? `<span class="sb-code">${esc(u.codes)}</span>` : ''}
+            ${u.codes ? `<span class="sb-code">${esc(u.codes)}</span>` : ''}
             <h2>${esc(u.title)}</h2>
             <div class="sb-unit-ex" aria-hidden="true">${ex.map((c, i) => sbTile(SB.partOf(p.slots[i], c), c.w, { cls: 'sb-small' })).join('')}</div>
             <span class="go">${u.changes ? 'Build, spot and change →' : 'Build and spot →'}</span>
@@ -2764,7 +2759,7 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow"><a href="#/builder">🧩 Sentence Builder</a> · <a href="#/builder/${year.id}">${esc(year.name)}</a></p>
+          <p class="crumbs"><a href="#/builder">Sentence Builder</a><span aria-hidden="true">›</span><a href="#/builder/${year.id}">${esc(year.name)}</a></p>
           <h1>${esc(unit.title)}</h1>
           ${unit.codes ? `<p class="sb-codes">Curriculum objective: <strong>${esc(unit.codes)}</strong></p>` : ''}
           ${progressionHtml(year, unit)}
@@ -4325,8 +4320,7 @@
     app.innerHTML = `
       <div class="page-head">
         <div>
-          <p class="eyebrow">📓 Words and sentences to use in your writing</p>
-          <h1>My <em>Notebook</em></h1>
+          <h1>My Notebook</h1>
         </div>
         ${items.length ? `<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn small" id="nb-copy">📋 Copy</button>
