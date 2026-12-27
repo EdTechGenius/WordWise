@@ -2713,8 +2713,8 @@
       <h2 class="sb-h2">Choose a year group</h2>
       <div class="sb-years">
         ${SB.YEARS.map((y) => y.units
-          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${/\d/.test(y.name) ? y.name.replace(/\D/g, '') : Icons.svg('sprout')}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skill${y.units.length === 1 ? '' : 's'}</span></a>`
-          : `<button class="sb-year" data-soon="${esc(y.name)}"><span class="sb-year-ico" aria-hidden="true">${/\d/.test(y.name) ? y.name.replace(/\D/g, '') : Icons.svg('sprout')}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">Coming soon</span></button>`).join('')}
+          ? `<a class="sb-year ready" href="#/builder/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${y.units.length} sentence skill${y.units.length === 1 ? '' : 's'}</span></a>`
+          : `<button class="sb-year" data-soon="${esc(y.name)}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">Coming soon</span></button>`).join('')}
       </div>
       <section class="card sb-key" aria-labelledby="key-h">
         <h2 id="key-h">🔑 Colour, shape and label key</h2>

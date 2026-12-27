@@ -928,9 +928,7 @@ button.sb-tile:active { transform: translateY(1px); }
 }
 .sb-year.ready { border: 3px solid var(--ink); background: #FFF9DB; color: var(--ink); box-shadow: 0 5px 0 var(--ink); }
 .sb-year.ready:hover { transform: translateY(-2px); }
-.sb-year-ico { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 24px; font-weight: 800; line-height: 1; }
-.sb-year-ico .ico { width: 24px; height: 24px; }
-.sb-year:not(.ready) .sb-year-ico { background: transparent; color: var(--muted); border: 2px dashed currentColor; }
+.sb-year-ico { font-size: 34px; line-height: 1.1; }
 .sb-year strong { font-size: 19px; }
 .sb-year-n { font-size: 13px; font-weight: 600; }
 .sb-key h2 { font-size: 22px; font-weight: 800; }
@@ -1572,3 +1570,4 @@ button.sb-tile:active { transform: translateY(1px); }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .crumbs a:hover, .crumbs a:focus-visible { color: var(--ink); text-decoration: underline; }
 .st-label .ico { color: var(--muted); }
+.ico.solo { margin: 0; width: 1.25em; height: 1.25em; }

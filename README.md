@@ -375,3 +375,7 @@ node tests/dictionary-check.mjs
 * The 🔊 buttons on the Figurative Language and Alan Peat example sentences play **pre-recorded audio** made with the free [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice (Apache-2.0 licence, British voice *bf_emma*). The recordings are small MP3 files in `audio/`, so nothing extra is downloaded on students' devices.
 * Everything else (looked-up words, students' own writing) is read by the device's own voice, choosing a British voice when one is available.
 * After adding or changing example sentences, record the new ones with `tools/make-audio.mjs` (instructions at the top of that file). Sentences without a recording simply use the device's voice.
+
+## Interface icons
+
+Menus, tabs, buttons and headings use line icons from [Lucide](https://lucide.dev) (ISC licence). Only the 75 icons WordWise uses are included, in `js/icons.js` (about 21 KB, 6 KB compressed); they work offline. Labels in the code still start with an emoji (e.g. `🔊 Hear it`), and `Icons.watch()` swaps that emoji for its icon, or removes it if it is only decoration. Emoji that are pictures for children – jigsaw pieces, picture cards, word mats, the year-group pictures – are left as they are.
