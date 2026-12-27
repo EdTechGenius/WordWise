@@ -469,13 +469,15 @@
       ],
     },
     {
-      id: 'progressive', title: 'Progressive verb forms', short: 'Progressive verbs (-ing)', icon: '🔄',
+      id: 'progressive', title: 'Progressive verb forms', short: 'Progressive verbs (-ing)', icon: '🔄', mats: ['progtable2'],
       teach: [
-        'The <strong>progressive</strong> form shows an action that is (or was) going on for a while.',
-        'It uses a <strong>helping verb</strong> + a verb ending in <strong>-ing</strong>.',
-        '<strong>Present progressive:</strong> is / are + -ing – <em>The dog is barking.</em> (happening now)',
-        '<strong>Past progressive:</strong> was / were + -ing – <em>The birds were singing.</em> (was happening in the past)',
-        'Use <em>is</em> and <em>was</em> for one; <em>are</em> and <em>were</em> for more than one.',
+        '<strong>Tenses</strong> tell us <strong>when</strong> something happens: in the past, now (the present) or in the future.',
+        'The <strong>progressive</strong> form shows an action that is going on (or was going on) for a while.',
+        'It has three parts: <strong>who</strong> is doing it (the subject) + a form of the verb <strong>‘to be’</strong> (the helping verb) + a verb ending in <strong>-ing</strong>.',
+        '<strong>Present progressive</strong> – happening <strong>now</strong>: <em>am, is</em> or <em>are</em> + -ing. <em>I <strong>am</strong> practising my spellings. She <strong>is</strong> feeding the lambs. We <strong>are</strong> going on holiday.</em>',
+        '<strong>Past progressive</strong> – was happening in the <strong>past</strong>: <em>was</em> or <em>were</em> + -ing. <em>He <strong>was</strong> talking to the teacher. They <strong>were</strong> playing in the tree house.</em>',
+        'Match the helping verb to who is doing it: <em>I am / I was</em> · <em>he, she, it is / was</em> · <em>you, we, they are / were</em>. Use <em>is</em> and <em>was</em> for one thing; <em>are</em> and <em>were</em> for more than one.',
+        'The <strong>-ing verb stays the same</strong> in both tenses – only the helping verb changes: <em>She is singing → She was singing.</em>',
       ],
       patterns: [
         {
@@ -490,6 +492,21 @@
               o('were', { num: 2, note: '‘were’ + -ing = past progressive. It was happening for a while in the past.' })] },
             { part: 'verb', label: '-ing verb', opts: [o('barking', { need: ['dog'] }), o('playing', { need: ['children', 'dog'] }), o('singing', { need: ['birds', 'children', 'farmer'] }), o('crying', { need: ['baby', 'children'] }), o('sleeping'), o('chirping', { need: ['birds'] }), o('digging', { need: ['farmer', 'dog', 'children'] })] },
             { part: 'adverb', label: 'more detail', opts: [o('happily'), o('loudly'), o('in the garden', { part: 'prepphrase' }), o('all afternoon', { part: 'time' })] },
+            { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
+          ],
+        },
+        {
+          id: 'pronoun', name: 'I, you, he, she, it, we, they', blurb: 'Choose who is doing it, then the form of ‘to be’ that goes with them.',
+          slots: [
+            { part: 'pronoun', label: 'subject', opts: each(['I', 'You', 'He', 'She', 'It', 'We', 'They']) },
+            { part: 'aux', label: 'verb ‘to be’', opts: [
+              o('am', { note: '‘am’ + -ing = present progressive: happening now.', wrong: [{ if: ['You', 'He', 'She', 'It', 'We', 'They'], msg: 'We only use ‘am’ with ‘I’: I am.' }] }),
+              o('is', { note: '‘is’ + -ing = present progressive: happening now.', wrong: [{ if: ['I'], msg: 'With ‘I’, we say ‘I am’ (now) or ‘I was’ (in the past).' }, { if: ['You', 'We', 'They'], msg: '‘You’, ‘we’ and ‘they’ go with ‘are’ (now) or ‘were’ (in the past).' }] }),
+              o('are', { note: '‘are’ + -ing = present progressive: happening now.', wrong: [{ if: ['I'], msg: 'With ‘I’, we say ‘I am’ (now) or ‘I was’ (in the past).' }, { if: ['He', 'She', 'It'], msg: '‘He’, ‘she’ and ‘it’ go with ‘is’ (now) or ‘was’ (in the past).' }] }),
+              o('was', { note: '‘was’ + -ing = past progressive: it was happening in the past.', wrong: [{ if: ['You', 'We', 'They'], msg: '‘You’, ‘we’ and ‘they’ go with ‘were’ in the past.' }] }),
+              o('were', { note: '‘were’ + -ing = past progressive: it was happening in the past.', wrong: [{ if: ['I', 'He', 'She', 'It'], msg: '‘I’, ‘he’, ‘she’ and ‘it’ go with ‘was’ in the past.' }] })] },
+            { part: 'verb', label: '-ing verb', opts: [o('practising', { need: ['I', 'You', 'He', 'She', 'We', 'They'] }), o('feeding', { need: ['I', 'You', 'He', 'She', 'We', 'They'] }), o('kicking', { need: ['I', 'You', 'He', 'She', 'We', 'They'] }), o('drawing', { need: ['I', 'You', 'He', 'She', 'We', 'They'] }), o('eating')] },
+            { part: 'prepphrase', label: 'rest of the sentence', opts: [o('for the spelling test', { need: ['practising'] }), o('the lambs', { part: 'nounphrase', need: ['feeding'] }), o('a football', { part: 'nounphrase', need: ['kicking'] }), o('a butterfly', { part: 'nounphrase', need: ['drawing'] }), o('a red apple', { part: 'nounphrase', need: ['eating'] })] },
             { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
           ],
         },
@@ -1262,6 +1279,16 @@
     ['Last week, our class', 'write', 'wrote', 'writed', 'poems about winter'], ['This morning, Dad', 'take', 'took', 'taked', 'the dog for a walk'], ['At the fair, I', 'buy', 'bought', 'buyed', 'a toffee apple'], ['After school, Nana', 'come', 'came', 'comed', 'to visit us']];
 
   const IRREG3_PIC = { go: '🏖️', see: '🦊', run: '🏃', eat: '🥪', catch: '🥎', swim: '🏊', write: '✍️', take: '🐕', buy: '🛍️', come: '👋' };
+
+  // Year 2 progressive table: subject + 'to be' → [example, words to highlight]
+  const PROG2_EX = {
+    'I am': ['I am practising my spellings.', 'am practising'], 'you are': ['You are walking to school.', 'are walking'],
+    'he is': ['He is riding a horse.', 'is riding'], 'she is': ['She is feeding the lambs.', 'is feeding'],
+    'it is': ['It is raining.', 'is raining'], 'we are': ['We are going on holiday.', 'are going'], 'they are': ['They are playing hockey.', 'are playing'],
+    'I was': ['I was drawing a butterfly.', 'was drawing'], 'you were': ['You were kicking a football.', 'were kicking'],
+    'he was': ['He was talking to the teacher.', 'was talking'], 'she was': ['She was singing a song.', 'was singing'],
+    'it was': ['It was snowing.', 'was snowing'], 'we were': ['We were eating ice cream.', 'were eating'], 'they were': ['They were playing in the tree house.', 'were playing'],
+  };
 
   // prepositions
   const PREP3 = [['The cat hid', ['under', 'behind'], 'the sofa', 'place'], ['The rabbit hopped', ['across', 'through'], 'the field', 'place'], ['The children walked', ['over', 'across'], 'the bridge', 'place'],
@@ -3909,6 +3936,17 @@
         tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘goed’. Match the real ones and keep the tricksters in the tray!', irregular: true, decoys: true,
           mix: ['unit', 'more'] },
       },
+    },
+    progtable2: {
+      title: '🔄 am, is, are / was, were', intro: 'Who is doing it? Tap a pair to see it in a sentence. The -ing verb stays the same – only the helping verb changes.',
+      types: {
+        now: { label: 'Present progressive – happening now', does: 'uses am, is or are + -ing, so it is happening now', colour: '#1971C2', soft: '#E7F5FF', words: ['I am', 'you are', 'he is', 'she is', 'it is', 'we are', 'they are'] },
+        past: { label: 'Past progressive – in the past', does: 'uses was or were + -ing, so it was happening in the past', colour: '#C2255C', soft: '#FFF0F6', words: ['I was', 'you were', 'he was', 'she was', 'it was', 'we were', 'they were'] },
+      },
+      order: ['now', 'past'],
+      example: (w) => PROG2_EX[w] ? PROG2_EX[w][0] : '', highlight: (w) => PROG2_EX[w] ? PROG2_EX[w][1] : w,
+      patternId: () => 'pronoun', what: (l) => (l.startsWith('present') ? 'present progressive' : 'past progressive'), buildWith: () => 'pronouns', gridClass: 'prog2',
+      note: 'Both tenses use the same -ing verb (the present participle): she is singing, she was singing. Only the form of ‘to be’ changes.',
     },
     fanboys2: {
       title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',
