@@ -4279,6 +4279,31 @@
   // the homophone examples in 2Ww.07 (tail/tale, stair/stare, blew/blue)
   HOMO_BOOK2.splice(8, 0, hb3('tail'), [[['stair', '🪜', 'The cat sat on the bottom stair.'], ['stare', '😳', 'It is rude to stare at people.']], '']);
 
+  // homophone jigsaw: [sentence with a gap, word, picture, sentence, tip, (no trickster), family]
+  const gap = (sentence, w) => sentence.replace(new RegExp(`(^|[^A-Za-z’'])${w}(?![A-Za-z’'])`, w === 'I' ? '' : 'i'), '$1___');
+  const homoPairs = (book) => book.flatMap(([ws, tip], g) => ws.map(([w, pic, sentence]) => [gap(sentence, w), w, pic, sentence, tip.replace(/\s*Near-homophones:.*$/, ''), '', g]));
+  const TRIOS2 = [
+    [['to', '➡️', 'We walked to the park after lunch.'], ['two', '✌️', 'I have two pet rabbits.'], ['too', '🥵', 'This soup is too hot to eat.']],
+    [['there', '👉', 'Put the box over there.'], ['their', '🏠', 'The birds built their nest.'], ['they’re', '🏃', 'They’re running in a race.']],
+    [['to', '🎁', 'I gave a present to my friend.'], ['two', '🚲', 'A bike has two wheels.'], ['too', '🙋', 'Can I come too?']],
+    [['there', '🐱', 'There is a cat on the wall.'], ['their', '🎒', 'The children packed their bags.'], ['they’re', '🤝', 'They’re my best friends.']],
+  ];
+  const TRIO_TIP = { to: '‘to’ shows where something is going, or comes before a verb.', two: '‘two’ is the number 2 – it has a w, like twin.', too: '‘too’ means as well, or more than enough – it has too many o’s!',
+    there: '‘there’ is about a place – it has ‘here’ inside it.', their: '‘their’ means belonging to them.', 'they’re': '‘they’re’ is short for ‘they are’.' };
+  MATS.jigsawhomo2 = {
+    title: '🧩 Homophone jigsaws', intro: 'Which spelling makes sense? Read the sentence, then drag the right word into the gap – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'tototoo', buildLabel: '🧱 Build a sentence', slotWord: 'missing word', trayLabel: 'Which spelling?',
+    sets: {
+      pairs: { label: '👂 Homophone pairs', tip: 'Homophones sound the same but are spelled differently. Read the whole sentence and look at the picture!', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} Read the sentence again – which spelling makes sense?`,
+        pairs: homoPairs(HOMO_BOOK2.filter(([ws]) => ws.length === 2)) },
+      trios: { label: '⭐ Tricky trios', tip: 'to, two or too? there, their or they’re? Read the whole sentence before you choose!', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word]}`,
+        pairs: TRIOS2.flatMap((ws, g) => ws.map(([w, pic, sentence]) => [gap(sentence, w), w, pic, sentence, TRIO_TIP[w], '', g])) },
+    },
+  };
+  Y2.find((u) => u.id === 'homophones2').mats.push('jigsawhomo2');
+
   // ---- pronouns (2Wg.09)
   const PRON2 = [
     ['Mia found a shell', 'She', 'put it in her bucket', '‘Mia’ is a girl, so we use ‘She’.'],

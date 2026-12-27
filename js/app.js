@@ -3752,7 +3752,13 @@
     const irregular = (id) => Object.values(M.sets).some((v) => v.irregular && v.pairs.some((p) => p[0] === id));
     const newRound = (set) => {
       const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
-      const pool = M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, Math.ceil(6 / M.sets[set].mix.length)))).slice(0, 6) : shuffle(M.sets[set].pairs).slice(0, 6);
+      const grouped = () => {
+        const groups = {}; M.sets[set].pairs.forEach((p) => { (groups[p[6]] = groups[p[6]] || []).push(p); });
+        const pool = [], used = new Set();
+        shuffle(Object.values(groups)).forEach((g) => { if (pool.length + g.length <= 6 && !g.some((p) => used.has(p[1]))) { pool.push(...g); g.forEach((p) => used.add(p[1])); } });
+        return shuffle(pool);
+      };
+      const pool = M.sets[set].grouped ? grouped() : M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, Math.ceil(6 / M.sets[set].mix.length)))).slice(0, 6) : shuffle(M.sets[set].pairs).slice(0, 6);
       // 'trickster' pieces: made-up past tenses (goed, runned) that fit nowhere
       // never a trickster spelled like a real piece in this round (hoping is real for 'hope' but a trickster for 'hop')
       const decoys = M.sets[set].decoys ? shuffle(pool).map((p) => p[5]).filter((w, i, a) => w && !pool.some((q) => q[1] === w) && a.indexOf(w) === i).slice(0, 2).map((w) => '~' + w) : [];
@@ -3769,7 +3775,7 @@
       const [now, , pic] = pair(id);
       const done = st.placed[id];
       return `<div class="jz-row ${done ? 'done' : ''}" style="--c:${colourOf(id)}">
-          <div class="jz-piece jz-now ${done ? 'done' : ''}" data-jz-now="${id}">${svg(jigKnob, 'jz-path')}<span class="jz-pic" aria-hidden="true">${pic}</span><span class="jz-word ${now.length > 9 ? 'long' : now.length > 6 ? 'mid' : ''}">${now}</span></div>
+          <div class="jz-piece jz-now ${done ? 'done' : ''} ${S.clue ? 'jz-clue' : ''}" data-jz-now="${id}">${svg(jigKnob, 'jz-path')}<span class="jz-pic" aria-hidden="true">${pic}</span><span class="jz-word ${now.length > 9 ? 'long' : now.length > 6 ? 'mid' : ''}">${now}</span></div>
           ${done ? pastPiece(id, 'disabled') : `<button class="jz-slot ${st.selected ? 'ready' : ''}" data-jz-slot="${id}" aria-label="Put the ${S.slotWord || M.slotWord || 'past tense'} of ${now} here">${svg(jigSocket, 'jz-slot-path')}<span class="jz-q">?</span></button>`}
         </div>`;
     }).join('');
@@ -3783,8 +3789,8 @@
     else if (last) msg = '';
     else msg = `<p class="jz-msg">💡 ${esc(S.tip)}</p>`;
     const lastHtml = last ? `<div class="jz-last" style="--c:${colourOf(last[0])}">
-        <span class="jz-last-pair"><b>${last[0]}</b> → <b>${last[1]}</b></span>
-        <span class="jz-last-sent">${esc(last[3]).replace(new RegExp(`\\b${last[1]}\\b`), `<mark>${last[1]}</mark>`)}</span>
+        ${S.clue ? `<span class="jz-last-pair"><b>${last[1]}</b></span>` : `<span class="jz-last-pair"><b>${last[0]}</b> → <b>${last[1]}</b></span>`}
+        <span class="jz-last-sent">${esc(last[3]).replace(new RegExp(`(^|[^A-Za-z’'])(${last[1]})(?![A-Za-z’'])`, last[1] === 'I' ? '' : 'i'), '$1<mark>$2</mark>')}</span>
         ${last[4] ? `<span class="jz-rule">${esc(last[4])}</span>` : irregular(last[0]) ? '<span class="jz-rule irr">🔀 irregular – it changes!</span>' : st.set === 'mixed' ? '<span class="jz-rule reg">✅ regular – just add -ed</span>' : ''}
         <button class="btn small" data-jz-say aria-label="Hear the sentence">🔊</button>
       </div>` : '';
