@@ -3748,13 +3748,16 @@
     const M = SB.MATS[key];
     sb.jig = sb.jig || {};
     let st = sb.jig[key];
+    const pairsOf = (set) => (M.sets[set].mix ? M.sets[set].mix.flatMap((k) => M.sets[k].pairs) : M.sets[set].pairs);
+    const irregular = (id) => Object.values(M.sets).some((v) => v.irregular && v.pairs.some((p) => p[0] === id));
     const newRound = (set) => {
-      const pool = M.sets[set].pairs.slice().sort(() => Math.random() - 0.5).slice(0, 6);
+      const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
+      const pool = M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, 3))) : shuffle(M.sets[set].pairs).slice(0, 6);
       sb.jig[key] = st = { set, round: pool.map((p) => p[0]), tray: pool.map((p) => p[0]).sort(() => Math.random() - 0.5), placed: {}, selected: null, last: null, wrong: null };
     };
     if (!st) newRound('add');
     const S = M.sets[st.set];
-    const pair = (id) => S.pairs.find((p) => p[0] === id);
+    const pair = (id) => pairsOf(st.set).find((p) => p[0] === id);
     const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
     const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
     const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word">${pair(id)[1]}</span></button>`;
@@ -3777,7 +3780,7 @@
     const lastHtml = last ? `<div class="jz-last" style="--c:${colourOf(last[0])}">
         <span class="jz-last-pair"><b>${last[0]}</b> → <b>${last[1]}</b></span>
         <span class="jz-last-sent">${esc(last[3]).replace(new RegExp(`\\b${last[1]}\\b`), `<mark>${last[1]}</mark>`)}</span>
-        ${last[4] ? `<span class="jz-rule">${esc(last[4])}</span>` : ''}
+        ${last[4] ? `<span class="jz-rule">${esc(last[4])}</span>` : irregular(last[0]) ? '<span class="jz-rule irr">🔀 irregular – it changes!</span>' : st.set === 'mixed' ? '<span class="jz-rule reg">✅ regular – just add -ed</span>' : ''}
         <button class="btn small" data-jz-say aria-label="Hear the sentence">🔊</button>
       </div>` : '';
     const pi = unit.patterns.findIndex((q) => q.id === M.build);
@@ -3804,7 +3807,8 @@
       } else {
         const [chosenNow, chosenPast] = pair(id);
         st.selected = null;
-        st.wrong = st.set === 'add' ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – look for the verb hiding at the start.` : `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again!`;
+        st.wrong = irregular(id) ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – it’s irregular, so it changes. Say it out loud: today I ${chosenNow}, yesterday I ${chosenPast}.`
+          : st.set === 'tricky' ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again!` : `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – look for the verb hiding at the start.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
         if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });

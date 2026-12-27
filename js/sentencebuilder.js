@@ -3871,12 +3871,18 @@
           ['carry', 'carried', '🧺', 'Dad carried the shopping.', 'Change the y to i, then add ed.'], ['hop', 'hopped', '🐸', 'The frog hopped onto a lily pad.', 'Double the last letter, then add ed.'],
           ['clap', 'clapped', '👏', 'The audience clapped loudly.', 'Double the last letter, then add ed.'], ['stop', 'stopped', '🛑', 'The bus stopped outside school.', 'Double the last letter, then add ed.'],
         ] },
-        change: { label: '🔀 Change completely', tip: 'Some verbs don’t use -ed at all – they change: run → ran.', pairs: [
+        change: { label: '🔀 Irregular verbs', tip: 'Irregular verbs don’t use -ed – they change! Say it out loud: today I run, yesterday I ran.', irregular: true, pairs: [
           ['run', 'ran', '🏃', 'Leo ran all the way home.'], ['eat', 'ate', '🍽️', 'We ate pizza for tea.'], ['swim', 'swam', '🏊', 'I swam in the sea.'],
           ['sing', 'sang', '🎤', 'The choir sang a song.'], ['see', 'saw', '🔭', 'We saw the moon last night.'], ['go', 'went', '🚌', 'We went to the zoo.'],
           ['sleep', 'slept', '😴', 'The puppy slept in its basket.'], ['drink', 'drank', '🥤', 'I drank some milk.'], ['sit', 'sat', '🪑', 'The cat sat on the mat.'],
-          ['write', 'wrote', '✍️', 'I wrote a letter to Grandma.'],
+          ['write', 'wrote', '✍️', 'I wrote a letter to Grandma.'], ['come', 'came', '👋', 'Grandma came to visit.'], ['get', 'got', '📬', 'I got a letter from my friend.'],
+          ['have', 'had', '🧺', 'We had a picnic in the park.'], ['make', 'made', '🏰', 'We made a sandcastle.'], ['take', 'took', '📸', 'Dad took a photo of us.'],
+          ['give', 'gave', '🎁', 'I gave Mum a present.'], ['fly', 'flew', '🦅', 'The eagle flew over the hill.'], ['draw', 'drew', '🖍️', 'I drew a dinosaur.'],
+          ['fall', 'fell', '🍂', 'The leaves fell from the tree.'], ['find', 'found', '🔍', 'I found my lost shoe.'], ['ride', 'rode', '🚲', 'I rode my bike to school.'],
+          ['throw', 'threw', '🥏', 'Sam threw the frisbee.'], ['wake', 'woke', '⏰', 'I woke up early.'], ['say', 'said', '💬', 'Mum said goodnight.'],
+          ['buy', 'bought', '🛒', 'We bought some apples.'], ['think', 'thought', '💭', 'I thought about my holiday.'],
         ] },
+        mixed: { label: '🎲 Mixed', tip: 'Some of these add -ed and some are irregular. Which is which?', mix: ['add', 'change'] },
       },
     },
     fanboys2: {
