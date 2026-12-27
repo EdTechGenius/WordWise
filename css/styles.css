@@ -1553,3 +1553,5 @@ button.sb-tile:active { transform: translateY(1px); }
 .sb-also { margin: 2px 0 0; font-size: 14px; color: var(--ink-soft); }
 .sb-also a { color: var(--ink-soft); font-weight: 600; display: inline-block; padding: 6px 2px; }
 .sb-also a:hover { color: var(--ink); }
+.jz-past .jz-word.emo { font-size: calc(40 * var(--u)); letter-spacing: -.06em; }
+.jz-past .jz-word.emo3 { font-size: calc(28 * var(--u)); }

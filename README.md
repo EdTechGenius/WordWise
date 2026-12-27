@@ -172,8 +172,18 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 | subordinate clause | dotted box |
 | punctuation | circle |
 
-* **Year 1 skills:**
-  * prepositions, with the same animated **Where is the cat?** scene as Year 3 (place prepositions only). More Year 1 units will come when the objectives are added.
+* **Year 1 skills** (from the Cambridge Primary English Stage 1 objectives; short words, big pictures and Hear it buttons for early readers):
+  * simple sentences with a capital letter and a full stop (1Wg.01 · 1Wg.02 · 1Wg.04)
+  * capital letters for I, names and places (1Wg.03): *sam → Sam*, *i → I*, *london → London*
+  * joining words and short sentences with *and* (1Wg.05)
+  * *a, an* and *the* (1Wg.06), with a picture mat (*a cat, an apple, the sun*) and the a/an check in Build it
+  * prepositions, with the animated **Where is the cat?** scene (place prepositions only)
+  * plurals with -s and -es (1Ww.04), with **🧩 plural jigsaws** (add -s, add -es, spot the tricksters)
+  * rhyming words (1Ww.03 · 1Rv.05), with a **🧩 rhyming jigsaw** of 15 picture pairs (*cat → hat: The cat sat on a hat.*)
+  * verb endings -s, -ed and -ing (1Rw.04), with a **🧩 jigsaw** that deals whole verb families (*jump + s, jump + ed, jump + ing*)
+  * putting events in order with First, Then and Last (1Ws.01 · 1Rs.01), with a **🧩 three-part story jigsaw**
+  * story language: *Once upon a time… happily ever after* (1Wv.02), with a story language mat
+  * retelling a familiar story with picture captions (1Wc.03 · 1Wc.02), with a **🧩 caption jigsaw**: read each caption and drag in the matching picture (The Three Little Pigs, Goldilocks, The Gingerbread Man)
 * **Year 2 skills** (from the Cambridge Primary English Stage 2 objectives; each unit shows its objective code):
   * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04)
   * expanded noun phrases (2Wv.02 · 2Wv.04)

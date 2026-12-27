@@ -3789,7 +3789,7 @@
     const pair = (id) => (id[0] === '~' ? [trickOf(id)[0], id.slice(1), '', '', '', id.slice(1)] : pairsOf(st.set).find((p) => p[0] === id));
     const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
     const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
-    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${pair(id)[1].length > 9 ? 'long' : pair(id)[1].length > 6 ? 'mid' : ''}">${pair(id)[1]}</span></button>`;
+    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${S.picPieces ? (pair(id)[1].length >= 6 ? 'emo emo3' : 'emo') : pair(id)[1].length > 9 ? 'long' : pair(id)[1].length > 6 ? 'mid' : ''}">${pair(id)[1]}</span></button>`;
     const rows = st.round.map((id) => {
       const [now, , pic] = pair(id);
       const done = st.placed[id];

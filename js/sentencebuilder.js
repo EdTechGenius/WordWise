@@ -5280,6 +5280,349 @@
   Y2.sort((a, b) => Y2_ORDER.indexOf(a.id) - Y2_ORDER.indexOf(b.id));
   const Y1 = [prepUnit('Year 1')];
 
+  // ------------------------------------------------------------------ Year 1: Stage 1 writing objectives
+  const pairRows = (rows, why) => ({   // [start, right word, wrong word, rest, explanation]
+    start: { part: 'mainclause', label: 'start', opts: rows.map(([s]) => o(s)) },
+    word: (part, label) => ({ part, label, opts: rows.flatMap(([s, right, wrongW, , msg]) => [o(right, { need: [s], note: why }), o(wrongW, { need: [s], ...bad(msg) })]) }),
+    rest: { part: 'prepphrase', label: 'rest of the sentence', opts: rows.map(([s, , , r]) => o(r, { need: [s] })) },
+  });
+
+  // ---- simple sentences (1Wg.01 · 1Wg.02 · 1Wg.04)
+  const SENTENCES1 = {
+    id: 'sentences1', codes: '1Wg.01 · 1Wg.02 · 1Wg.04', title: 'Simple sentences: capital letter and full stop', short: 'Simple sentences', icon: '✏️',
+    teach: [
+      'A <strong>sentence</strong> tells us something. It makes sense on its own: <em>The cat sat on the mat.</em>',
+      'A sentence starts with a <strong>capital letter</strong>: <em><strong>T</strong>he cat…</em>',
+      'A sentence ends with a <strong>full stop</strong>: <em>…on the mat<strong>.</strong></em>',
+      'Leave a <strong>finger space</strong> between each word.',
+    ],
+    patterns: [{
+      id: 'simple', name: 'Build a sentence', blurb: 'Start with a capital letter and end with a full stop.',
+      slots: [
+        { part: 'determiner', label: 'capital letter', opts: [o('The', { note: 'A sentence starts with a capital letter.' }), o('the', bad('A sentence starts with a capital letter: The.'))] },
+        { part: 'noun', opts: [o('cat', { emoji: '🐱' }), o('dog', { emoji: '🐶' }), o('frog', { emoji: '🐸' }), o('duck', { emoji: '🦆' })] },
+        { part: 'verb', opts: [o('sat'), o('ran'), o('jumped'), o('swam', { need: ['frog', 'duck'] })] },
+        { part: 'prepphrase', opts: [o('on the mat', { need: ['sat', 'jumped'] }), o('in the park', { need: ['ran', 'jumped', 'sat'] }), o('in the pond', { need: ['swam', 'jumped'] })] },
+        { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
+      ],
+    }],
+  };
+
+  // ---- capital letters for I and names (1Wg.03)
+  const CAPITALS1 = {
+    id: 'capitals1', codes: '1Wg.03', title: 'Capital letters for I and names', short: 'Capitals for I and names', icon: '🔠',
+    teach: [
+      'We always write <strong>I</strong> as a capital letter: <em><strong>I</strong> like apples.</em>',
+      '<strong>Names</strong> of people start with a capital letter: <em><strong>S</strong>am, <strong>M</strong>ia</em>.',
+      'Names of <strong>places</strong> start with a capital letter too: <em><strong>L</strong>ondon, <strong>S</strong>pain</em>.',
+    ],
+    patterns: [{
+      id: 'names', name: 'Names and I', blurb: 'Who went where? Names and I need capital letters.',
+      slots: [
+        { part: 'propernoun', label: 'a name', opts: [o('Sam'), o('Mia'), o('sam', bad('Names start with a capital letter: Sam.')), o('mia', bad('Names start with a capital letter: Mia.'))] },
+        { part: 'conjc', opts: [o('and')] },
+        { part: 'pronoun', opts: [o('I', { note: '‘I’ is always a capital letter.' }), o('i', bad('We always write ‘I’ as a capital letter.'))] },
+        { part: 'verb', opts: [o('went')] },
+        { part: 'prepphrase', label: 'where?', opts: [o('to London'), o('to Spain'), o('to the park'), o('to london', bad('London is the name of a place, so it needs a capital letter.')), o('to spain', bad('Spain is the name of a place, so it needs a capital letter.'))] },
+        { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
+      ],
+    }],
+  };
+
+  // ---- joining with 'and' (1Wg.05)
+  const AND_CLAUSES1 = [['The dog barked', 'the cat ran away'], ['I ate my lunch', 'I played outside'], ['Mum read a story', 'we went to sleep'], ['The sun came out', 'the birds sang']];
+  const AND1 = {
+    id: 'and1', codes: '1Wg.05', title: 'Joining with and', short: 'Joining with and', icon: '🔗',
+    teach: [
+      '<strong>and</strong> joins words together: <em>apples <strong>and</strong> bananas</em>.',
+      '<strong>and</strong> can join two sentences to make one longer sentence: <em>The dog barked <strong>and</strong> the cat ran away.</em>',
+    ],
+    patterns: [
+      {
+        id: 'words', name: 'Join two words', blurb: 'Use and to join two things.',
+        slots: [
+          { part: 'pronoun', opts: [o('I')] },
+          { part: 'verb', opts: [o('like')] },
+          { part: 'noun', label: 'first thing', unique: true, opts: [o('apples', { emoji: '🍎' }), o('bananas', { emoji: '🍌' }), o('cats', { emoji: '🐱' }), o('dogs', { emoji: '🐶' })] },
+          { part: 'conjc', opts: [o('and', { note: '‘and’ joins the two things.' })] },
+          { part: 'noun', label: 'second thing', unique: true, opts: [o('apples', { emoji: '🍎', need: ['bananas'] }), o('bananas', { emoji: '🍌', need: ['apples'] }), o('cats', { emoji: '🐱', need: ['dogs'] }), o('dogs', { emoji: '🐶', need: ['cats'] })] },
+          { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
+        ],
+      },
+      {
+        id: 'clauses', name: 'Join two sentences', blurb: 'Use and to join two short sentences into one.',
+        slots: [
+          { part: 'mainclause', label: 'first part', opts: AND_CLAUSES1.map(([a]) => o(a)) },
+          { part: 'conjc', opts: [o('and', { note: '‘and’ joins the two parts into one sentence.' })] },
+          { part: 'mainclause', label: 'second part', opts: AND_CLAUSES1.map(([a, b]) => o(b, { need: [a] })) },
+          { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
+        ],
+      },
+    ],
+  };
+
+  // ---- a, an, the (1Wg.06)
+  const ART1_EMOJI = { 'a cat': '🐱', 'a dog': '🐶', 'a ball': '⚽', 'a hat': '🎩', 'an apple': '🍎', 'an egg': '🥚', 'an owl': '🦉', 'an umbrella': '☂️', 'the sun': '☀️', 'the moon': '🌙', 'the sea': '🌊' };
+  const ART1_EX = { 'a cat': 'I have a cat.', 'a dog': 'We saw a dog in the park.', 'a ball': 'Sam kicked a ball.', 'a hat': 'Mia has a red hat.', 'an apple': 'I ate an apple.', 'an egg': 'The hen laid an egg.', 'an owl': 'An owl hooted in the tree.', 'an umbrella': 'Take an umbrella!', 'the sun': 'The sun is hot.', 'the moon': 'The moon is shining.', 'the sea': 'We swam in the sea.' };
+  MATS.articles1 = {
+    title: '🍎 a, an, the', intro: 'Tap a picture to see it in a sentence.',
+    types: {
+      a: { label: 'a – before most words', does: 'goes before words that start with a consonant sound', colour: '#1971C2', soft: '#E7F5FF', words: ['a cat', 'a dog', 'a ball', 'a hat'] },
+      an: { label: 'an – before a, e, i, o, u', does: 'goes before words that start with a vowel sound', colour: '#C2255C', soft: '#FFF0F6', words: ['an apple', 'an egg', 'an owl', 'an umbrella'] },
+      the: { label: 'the – a special one', does: 'is for one special thing that we both know about', colour: '#2B8A3E', soft: '#EBFBEE', words: ['the sun', 'the moon', 'the sea'] },
+    },
+    order: ['a', 'an', 'the'], emoji: ART1_EMOJI,
+    example: (w) => ART1_EX[w] || '', highlight: (w) => { const ex = ART1_EX[w] || ''; return ex.includes(w) ? w : w[0].toUpperCase() + w.slice(1); },
+    patternId: () => 'aan', what: () => 'an article', buildWith: () => 'a, an and the',
+  };
+  const ARTICLES1 = {
+    id: 'articles1', codes: '1Wg.06', title: 'a, an and the', short: 'a, an, the', icon: '🍎', mats: ['articles1'],
+    teach: [
+      'Use <strong>a</strong> before most words: <em>a cat, a dog, a ball</em>.',
+      'Use <strong>an</strong> before words that start with <strong>a, e, i, o, u</strong>: <em>an apple, an egg, an owl</em>.',
+      'Use <strong>the</strong> for one special thing that we both know about: <em>the sun, the moon</em>.',
+    ],
+    patterns: [{
+      id: 'aan', name: 'a or an?', blurb: 'Choose a or an, then what you saw.',
+      slots: [
+        { part: 'pronoun', opts: [o('I')] },
+        { part: 'verb', opts: [o('saw')] },
+        { part: 'determiner', opts: [o('a', { note: '‘a’ goes before a consonant sound.' }), o('an', { note: '‘an’ goes before a vowel sound: a, e, i, o, u.' })] },
+        { part: 'noun', opts: [o('cat', { emoji: '🐱' }), o('dog', { emoji: '🐶' }), o('ball', { emoji: '⚽' }), o('apple', { emoji: '🍎' }), o('egg', { emoji: '🥚' }), o('owl', { emoji: '🦉' })] },
+        { part: 'prepphrase', opts: [o('in the garden'), o('in the park')] },
+        { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
+      ],
+    }],
+  };
+
+  // ---- plurals -s and -es (1Ww.04)
+  const PLUR1 = [
+    ['My aunt has two', 'cats', 'cates', 'and a dog', 'Just add -s: cat → cats.'],
+    ['There are three', 'boxes', 'boxs', 'on the table', 'It ends in x, so add -es: box → boxes.'],
+    ['We saw four', 'foxes', 'foxs', 'in the field', 'It ends in x, so add -es: fox → foxes.'],
+    ['I have five', 'books', 'bookes', 'in my bag', 'Just add -s: book → books.'],
+    ['Two', 'buses', 'buss', 'stopped at the school', 'It ends in s, so add -es: bus → buses.'],
+    ['Mum washed the', 'dishes', 'dishs', 'after tea', 'It ends in sh, so add -es: dish → dishes.'],
+  ];
+  const P1 = pairRows(PLUR1, 'That’s the right ending for more than one!');
+  const PLURALS1 = {
+    id: 'plurals1', codes: '1Ww.04', title: 'More than one: -s and -es', short: 'Plurals -s, -es', icon: '🐱',
+    teach: [
+      'A <strong>noun</strong> is a naming word: <em>cat, box, book</em>.',
+      'For <strong>more than one</strong>, most nouns just add <strong>-s</strong>: <em>one cat → two cat<strong>s</strong></em>.',
+      'If the word ends in <strong>s, x, sh</strong> or <strong>ch</strong>, add <strong>-es</strong>: <em>one box → two box<strong>es</strong></em>.',
+    ],
+    patterns: [{ id: 'plural1', name: '-s or -es?', blurb: 'Choose the right word for more than one.', slots: [P1.start, P1.word('noun', 'more than one'), P1.rest, stop('Add -s, or -es after s, x, sh and ch.')] }],
+  };
+  const PLURJ1_S = PLURJ_REG.filter((p) => p[4] === S2).concat([['hat', 'hats', '🎩', 'Mum has two hats.', S2, 'hates'], ['pig', 'pigs', '🐷', 'The farmer has three pigs.', S2, 'piges']]);
+  const PLURJ1_ES = PLURJ_REG.filter((p) => p[4] === ES2).concat([['glass', 'glasses', '🥛', 'We filled the glasses with milk.', ES2, 'glasss']]);
+  MATS.jigsawplur1 = {
+    title: '🧩 Plural jigsaws', intro: 'One or more than one? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'plural1', buildLabel: '🧱 Build a sentence', slotWord: 'plural', trayLabel: 'More than one:',
+    sets: {
+      s: { label: '➕ Add -s', tip: 'Most words just add -s: cat → cats.', wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}.`, pairs: PLURJ1_S },
+      es: { label: '➕ Add -es', tip: 'Words that end in s, x, sh or ch add -es: box → boxes.', wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}.`, pairs: PLURJ1_ES },
+      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘boxs’. Keep them in the tray!', decoys: true,
+        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}.`,
+        trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! More than one ${real[0]} is ‘${real[1]}’. ${real[4]}`, mix: ['s', 'es'] },
+    },
+  };
+  PLURALS1.mats = ['jigsawplur1'];
+
+  // ---- rhyming families (1Ww.03)
+  const RHYME1 = [
+    ['The cat sat on a', 'hat', 'box', '', '‘box’ doesn’t rhyme with cat. Which word ends in -at?'],
+    ['The frog sat on a', 'log', 'chair', '', '‘chair’ doesn’t rhyme with frog. Which word ends in -og?'],
+    ['The goat sailed in a', 'boat', 'car', '', '‘car’ doesn’t rhyme with goat. Which word ends in -oat?'],
+    ['The bee climbed up a', 'tree', 'hill', '', '‘hill’ doesn’t rhyme with bee. Which word ends in -ee?'],
+    ['The mouse ran into a', 'house', 'shed', '', '‘shed’ doesn’t rhyme with mouse. Which word ends in -ouse?'],
+    ['The bug fell into a', 'mug', 'cup', '', '‘cup’ doesn’t rhyme with bug. Which word ends in -ug?'],
+  ];
+  const RHYMEJ1 = [
+    ['cat', 'hat', '🐱', 'The cat sat on a hat.'], ['frog', 'log', '🐸', 'The frog sat on a log.'], ['goat', 'boat', '🐐', 'The goat sailed in a boat.'],
+    ['bee', 'tree', '🐝', 'The bee buzzed round the tree.'], ['mouse', 'house', '🐭', 'The mouse ran into its house.'], ['bug', 'mug', '🐞', 'The bug fell into a mug.'],
+    ['star', 'car', '⭐', 'I wished on a star from the car.'], ['bed', 'red', '🛏️', 'My bed is red.'], ['snake', 'cake', '🐍', 'The snake ate the cake!'],
+    ['moon', 'spoon', '🌙', 'The cow jumped over the moon with a spoon.'], ['fish', 'dish', '🐟', 'The fish swam round the dish.'], ['pig', 'wig', '🐷', 'The pig wore a wig.'],
+    ['sun', 'bun', '☀️', 'I ate a bun in the sun.'], ['king', 'ring', '👑', 'The king lost his ring.'], ['rock', 'sock', '🪨', 'I found a sock on a rock.'],
+  ].map((p) => p.concat([`‘${p[0]}’ and ‘${p[1]}’ rhyme – they end with the same sound.`]));
+  MATS.jigsawrhyme1 = {
+    title: '🧩 Rhyming jigsaws', intro: 'Find the word that rhymes! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'rhyme', buildLabel: '🧱 Build a rhyming sentence', slotWord: 'rhyming word', trayLabel: 'Rhyming words:',
+    sets: { rhymes: { label: '🎵 Rhymes', tip: 'Rhyming words end with the same sound: cat, hat. Say them out loud!',
+      wrongMsg: (word, rhyme) => `Not quite! ‘${rhyme}’ rhymes with ‘${word}’. Say them out loud!`, pairs: RHYMEJ1 } },
+  };
+  const R1 = pairRows(RHYME1, 'They rhyme – they end with the same sound!');
+  const RHYMING1 = {
+    id: 'rhyme1', codes: '1Ww.03 · 1Rv.05', title: 'Rhyming words: cat, hat, mat', short: 'Rhyming words', icon: '🎵', mats: ['jigsawrhyme1'],
+    teach: [
+      '<strong>Rhyming words</strong> end with the same sound: <em>cat, hat, mat</em>.',
+      'Rhyming words often share the same <strong>spelling pattern</strong>: <em>r<strong>ock</strong>, cl<strong>ock</strong>, s<strong>ock</strong></em>.',
+      'Say the words out loud to hear if they rhyme.',
+    ],
+    patterns: [{ id: 'rhyme', name: 'Make it rhyme', blurb: 'Choose the word that rhymes.', slots: [R1.start, R1.word('noun', 'rhyming word'), stop('The words rhyme!')] }],
+  };
+
+  // ---- verb endings -s, -ed, -ing (1Rw.04)
+  const END1 = [
+    ['Every day, Mia', 'kicks', 'kicked', 'a ball', '‘Every day’ means it happens again and again, so add -s: kicks.'],
+    ['Yesterday, Sam', 'jumped', 'jumps', 'over a puddle', '‘Yesterday’ means it has already happened, so add -ed: jumped.'],
+    ['Look! The dog is', 'playing', 'played', 'in the garden', 'After ‘is’, the verb ends in -ing: playing.'],
+    ['Last night, Dad', 'cooked', 'cooks', 'our tea', '‘Last night’ means it has already happened, so add -ed: cooked.'],
+    ['Right now, I am', 'helping', 'helped', 'Mum', 'After ‘am’, the verb ends in -ing: helping.'],
+    ['Every morning, Ben', 'walks', 'walking', 'to school', '‘Every morning’ means it happens again and again, so add -s: walks.'],
+  ];
+  const E1 = pairRows(END1, 'That’s the right ending!');
+  const VERBEND1 = [['jump', '🤸', 'The frog', 'over the log'], ['kick', '⚽', 'Mia', 'the ball'], ['play', '🧸', 'The baby', 'with a teddy'], ['help', '🤝', 'Sam', 'his dad'],
+    ['look', '👀', 'The cat', 'at the bird'], ['walk', '🚶', 'Ben', 'to school'], ['cook', '🍳', 'Grandma', 'some eggs'], ['pull', '🪢', 'We', 'the rope']];
+  const ENDJ1 = VERBEND1.flatMap(([v, pic, who, rest], g) => [
+    [`${v} + s`, `${v}s`, pic, `${who === 'We' ? 'He' : who} ${v}s ${rest}.`, '-s: it happens again and again.', '', g],
+    [`${v} + ed`, `${v}ed`, pic, `${who} ${v}ed ${rest}.`, '-ed: it has already happened.', '', g],
+    [`${v} + ing`, `${v}ing`, pic, `${who} ${who === 'We' ? 'are' : 'is'} ${v}ing ${rest}.`, '-ing: it is happening now.', '', g],
+  ]);
+  MATS.jigsawend1 = {
+    title: '🧩 Verb ending jigsaws', intro: 'Add the ending! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'end1', buildLabel: '🧱 Build a sentence', slotWord: 'word with its ending', trayLabel: 'Words:',
+    sets: { endings: { label: '➕ -s, -ed, -ing', tip: 'Just add the ending: jump + s = jumps, jump + ed = jumped, jump + ing = jumping.', grouped: true,
+      wrongMsg: (job, word) => `Not quite! ‘${word}’ is ${job}. Look at the ending.`, pairs: ENDJ1 } },
+  };
+  const ENDINGS1 = {
+    id: 'endings1', codes: '1Rw.04', title: 'Verb endings: -s, -ed, -ing', short: 'Verb endings', icon: '🏃', mats: ['jigsawend1'],
+    teach: [
+      'A <strong>verb</strong> is a doing word: <em>jump, kick, play</em>.',
+      'Add <strong>-s</strong> when it happens again and again: <em>Every day, Mia kick<strong>s</strong> a ball.</em>',
+      'Add <strong>-ed</strong> when it has already happened: <em>Yesterday, Sam jump<strong>ed</strong>.</em>',
+      'Add <strong>-ing</strong> when it is happening now: <em>The dog is play<strong>ing</strong>.</em>',
+    ],
+    patterns: [{ id: 'end1', name: '-s, -ed or -ing?', blurb: 'Read the start. Which ending fits?', slots: [E1.start, E1.word('verb', 'verb'), E1.rest, stop('The ending fits the sentence.')] }],
+  };
+
+  // ---- ordering events (1Ws.01)
+  const STORIES1 = [
+    [['I got out of bed.', '🛏️'], ['I brushed my teeth.', '🪥'], ['I ate my breakfast.', '🥣']],
+    [['we planted a seed.', '🌱'], ['we watered it.', '💧'], ['a flower grew.', '🌷']],
+    [['the caterpillar ate lots of leaves.', '🐛'], ['it made a cocoon.', '🥚'], ['it turned into a butterfly.', '🦋']],
+    [['Mum put on her coat.', '🧥'], ['she walked to the shop.', '🚶‍♀️'], ['she bought some bread.', '🍞']],
+    [['we built a snowman.', '⛄'], ['the sun came out.', '☀️'], ['the snowman melted.', '💧']],
+    [['the hen laid an egg.', '🐔'], ['the egg cracked.', '🥚'], ['a chick hatched.', '🐣']],
+  ];
+  const ORDER_WORDS1 = ['First', 'Then', 'Last'];
+  const ORDER_WHY1 = { First: 'is for the first thing that happens.', Then: 'is for what happens next.', Last: 'is for the last thing that happens.' };
+  MATS.jigsaworder1 = {
+    title: '🧩 First, then, last', intro: 'Put the words First, Then and Last in the right places. Drag a purple piece into the gap – or tap a purple piece, then tap the space.',
+    jigsaw: true, build: 'order1', buildLabel: '🧱 Build a story', slotWord: 'order word', trayLabel: 'Order words:',
+    sets: { order: { label: '🔢 First, then, last', tip: 'Read from the top. What happens first? What happens then? What happens last?', grouped: true, ordered: true, clue: true,
+      wrongMsg: (clue, word, gapPair) => `Not quite! ‘${word}’ ${ORDER_WHY1[word]} This part of the story needs ‘${gapPair[1]}’.`,
+      pairs: STORIES1.flatMap((story, g) => story.map(([s, pic], i) => {
+        const text = s[0] === 'I' && s[1] === ' ' ? s : s;
+        return [`___, ${text}`, ORDER_WORDS1[i], pic, `${ORDER_WORDS1[i]}, ${text}`, `‘${ORDER_WORDS1[i]}’ ${ORDER_WHY1[ORDER_WORDS1[i]]}`, '', g];
+      })) } },
+  };
+  const SEQUENCE1 = {
+    id: 'sequence1', codes: '1Ws.01 · 1Rs.01', title: 'First, then, last: putting events in order', short: 'Ordering events', icon: '🔢', mats: ['jigsaworder1'],
+    teach: [
+      'Things happen in an <strong>order</strong>: first, then, last.',
+      'Use <strong>First</strong>, <strong>Then</strong> and <strong>Last</strong> to show the order.',
+      'Put a <strong>comma</strong> after the order word.',
+    ],
+    patterns: [{
+      id: 'order1', name: 'First, then, last', blurb: 'Three sentences in the right order.',
+      slots: [
+        { part: 'linker', label: 'first', opts: [o('First'), o('Last', bad('‘Last’ is for the end. What do we say at the start?'))] },
+        { part: 'punct', label: 'comma', opts: [o(',')] },
+        { part: 'mainclause', label: 'first', opts: STORIES1.slice(0, 3).map(([[a]]) => o(a.replace(/\.$/, ''))) },
+        { part: 'punct', opts: [o('.')] },
+        { part: 'linker', label: 'then', opts: [o('Then'), o('First', bad('We have already started! Use Then.'))] },
+        { part: 'punct', label: 'comma', opts: [o(',')] },
+        { part: 'mainclause', label: 'then', opts: STORIES1.slice(0, 3).flatMap(([[a], [b], [c]]) => [o(b.replace(/\.$/, ''), { need: [a.replace(/\.$/, '')] }), o(c.replace(/\.$/, ''), { need: [a.replace(/\.$/, '')], ...bad('That happens last! What happens next?') })]) },
+        { part: 'punct', opts: [o('.')] },
+        { part: 'linker', label: 'last', opts: [o('Last'), o('First', bad('This is the end – use Last.'))] },
+        { part: 'punct', label: 'comma', opts: [o(',')] },
+        { part: 'mainclause', label: 'last', opts: STORIES1.slice(0, 3).map(([, [b], [c]]) => o(c.replace(/\.$/, ''), { need: [b.replace(/\.$/, '')] })) },
+        stop('The events are in order.'),
+      ],
+    }],
+  };
+
+  // ---- Once upon a time… (1Wv.02)
+  const STORYLANG1_EX = { 'Once upon a time': 'Once upon a time, there was a little red hen.', 'Long ago': 'Long ago, a giant lived in a castle.', 'One day': 'One day, the hen found some wheat.', 'Early one morning': 'Early one morning, the farmer fed the pigs.',
+    Suddenly: 'Suddenly, a wolf jumped out!', Then: 'Then, the pig built a house.', Next: 'Next, the bears went for a walk.',
+    'In the end': 'In the end, everyone was happy.', 'happily ever after': 'They all lived happily ever after.', 'The end': 'And they never saw the wolf again. The end.' };
+  MATS.storylang1 = {
+    title: '📖 Story language', intro: 'Words that stories use. Tap one to see it in a sentence.',
+    types: {
+      start: { label: 'Starting a story', does: 'starts a story', colour: '#2B8A3E', soft: '#EBFBEE', words: ['Once upon a time', 'Long ago', 'One day', 'Early one morning'] },
+      middle: { label: 'In the middle', does: 'moves the story on', colour: '#1971C2', soft: '#E7F5FF', words: ['Then', 'Next', 'Suddenly'] },
+      end: { label: 'Ending a story', does: 'ends a story', colour: '#6741D9', soft: '#F3F0FF', words: ['In the end', 'happily ever after', 'The end'] },
+    },
+    order: ['start', 'middle', 'end'],
+    example: (w) => STORYLANG1_EX[w] || '', patternId: (k) => (k === 'end' ? 'end1' : 'begin1'), what: () => 'story language', buildWith: () => 'story language',
+  };
+  const STORYLANG1 = {
+    id: 'storylang1', codes: '1Wv.02', title: 'Story language: Once upon a time…', short: 'Once upon a time', icon: '📖', mats: ['storylang1'],
+    teach: [
+      'Many stories start with special words: <em><strong>Once upon a time</strong>, … <strong>Long ago</strong>, … <strong>One day</strong>, …</em>',
+      'Stories often end with: <em>…they all lived <strong>happily ever after</strong>. <strong>The end.</strong></em>',
+      'Put a <strong>comma</strong> after the opening words.',
+    ],
+    patterns: [
+      {
+        id: 'begin1', name: 'Start a story', blurb: 'Choose story words to start, then who the story is about.',
+        slots: [
+          { part: 'fronted', label: 'story start', opts: [o('Once upon a time'), o('Long ago'), o('One day'), o('The end', bad('‘The end’ finishes a story! Choose words that start a story.'))] },
+          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma goes after the story words.' })] },
+          { part: 'mainclause', opts: each(['there was a little red hen', 'a giant lived in a castle', 'a princess found a frog', 'three bears lived in the woods']) },
+          stop('That’s a great start to a story!'),
+        ],
+      },
+      {
+        id: 'end1', name: 'End a story', blurb: 'Finish the story with story words.',
+        slots: [
+          { part: 'fronted', label: 'story ending', opts: [o('In the end'), o('Finally'), o('Once upon a time', bad('‘Once upon a time’ starts a story! Choose words that end it.'))] },
+          { part: 'punct', label: 'comma', opts: [o(',')] },
+          { part: 'mainclause', opts: each(['they all lived happily ever after', 'the giant was never seen again', 'everyone had a big party']) },
+          stop('The end!'),
+        ],
+      },
+    ],
+  };
+
+  // ---- picture captions (1Wc.03)
+  const CAPTIONS1 = [
+    [['Three little pigs left home.', '🐷🐷🐷'], ['The first pig built a house of straw.', '🐷🌾'], ['The second pig built a house of sticks.', '🐷🪵'],
+      ['The third pig built a house of bricks.', '🐷🧱'], ['The wolf blew down the straw house.', '🐺💨'], ['The wolf could not blow down the brick house!', '🐺❌']],
+    [['Goldilocks went into the bears’ house.', '👧🏠'], ['She ate Baby Bear’s porridge.', '🥣'], ['She broke Baby Bear’s chair.', '🪑💥'],
+      ['She fell asleep in Baby Bear’s bed.', '🛏️😴'], ['The three bears came home.', '🐻🐻🐻'], ['Goldilocks ran away!', '👧💨']],
+    [['An old woman baked a gingerbread man.', '👵🍪'], ['He jumped up and ran away.', '🍪🏃'], ['The old woman chased him.', '👵🏃'],
+      ['A cow and a horse chased him too.', '🐄🐴'], ['A fox said he would help him cross the river.', '🦊🌊'], ['Snap! The fox ate him up.', '🦊😋']],
+  ];
+  MATS.jigsawcap1 = {
+    title: '🧩 Picture caption jigsaws', intro: 'Retell the story! Read each caption, then drag the picture that matches it – or tap a picture, then tap the space where it goes.',
+    jigsaw: true, build: 'caption1', buildLabel: '🧱 Build a caption', slotWord: 'picture', trayLabel: 'Pictures:',
+    sets: { stories: { label: '📚 Story captions', tip: 'Read each caption from the top. Which picture shows it?', grouped: true, ordered: true, clue: true, picPieces: true,
+      wrongMsg: (caption, pic) => `Not quite! That picture shows: ${caption}`,
+      pairs: CAPTIONS1.flatMap((story, g) => story.map(([cap, pic]) => [cap, pic, '', cap, '', '', g])) } },
+  };
+  const CAP1 = [['The first pig', 'built a house of straw'], ['The big bad wolf', 'blew the house down'], ['Goldilocks', 'ate the porridge'], ['The three bears', 'came home'], ['The fox', 'ate the gingerbread man']];
+  const CAPTIONS1_UNIT = {
+    id: 'captions1', codes: '1Wc.03 · 1Wc.02', title: 'Retelling a story with picture captions', short: 'Picture captions', icon: '🖼️', mats: ['jigsawcap1'],
+    teach: [
+      'A <strong>caption</strong> is a sentence that tells us what is happening in a picture.',
+      'We can <strong>retell</strong> a story we know by writing a caption for each picture.',
+      'Say your caption out loud first, then write it with a capital letter and a full stop.',
+    ],
+    patterns: [{
+      id: 'caption1', name: 'Write a caption', blurb: 'Who is in the picture, and what are they doing?',
+      slots: [
+        { part: 'subject', label: 'who?', opts: CAP1.map(([s]) => o(s)) },
+        { part: 'prepphrase', label: 'what are they doing?', opts: CAP1.map(([s, r]) => o(r, { need: [s] })) },
+        stop('That’s a great caption!'),
+      ],
+    }],
+  };
+
+  Y1.unshift(SENTENCES1, CAPITALS1, AND1, ARTICLES1);
+  Y1.push(PLURALS1, RHYMING1, ENDINGS1, SEQUENCE1, STORYLANG1, CAPTIONS1_UNIT);
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
     { id: 'y1', name: 'Year 1', icon: '🐣', units: Y1 },
@@ -5558,21 +5901,22 @@
 
   // ---- skills that appear in more than one year group: each strand lists its units in year order
   const STRANDS = [
-    { name: 'Sentence types', icon: '❓', units: [['y2', 'types'], ['y3', 'types3']] },
-    { name: 'Noun phrases and description', icon: '🔍', units: [['y2', 'enp'], ['y3', 'nounphrases3'], ['y4', 'profiles'], ['y5', 'advnp'], ['y6', 'advnp']] },
-    { name: 'Joining clauses', icon: '🔗', units: [['y2', 'coord'], ['y2', 'subord'], ['y3', 'joining3'], ['y4', 'effect'], ['y5', 'effect'], ['y6', 'effect'], ['y6', 'relative']] },
+    { name: 'Sentences and capital letters', icon: '✏️', units: [['y1', 'sentences1'], ['y1', 'capitals1'], ['y2', 'types'], ['y3', 'types3']] },
+    { name: 'Noun phrases and description', icon: '🔍', units: [['y1', 'articles1'], ['y2', 'enp'], ['y3', 'nounphrases3'], ['y4', 'profiles'], ['y5', 'advnp'], ['y6', 'advnp']] },
+    { name: 'Joining clauses', icon: '🔗', units: [['y1', 'and1'], ['y2', 'coord'], ['y2', 'subord'], ['y3', 'joining3'], ['y4', 'effect'], ['y5', 'effect'], ['y6', 'effect'], ['y6', 'relative']] },
     { name: 'Verb tenses', icon: '⏰', units: [['y2', 'tense'], ['y2', 'progressive'], ['y3', 'tense3'], ['y3', 'irregular3'], ['y4', 'verbforms'], ['y4', 'tobe'], ['y6', 'flashback']] },
-    { name: 'Adding -ed and -ing', icon: '✏️', units: [['y2', 'tense'], ['y2', 'progressive'], ['y3', 'endings3']] },
+    { name: 'Adding -ed and -ing', icon: '✏️', units: [['y1', 'endings1'], ['y2', 'tense'], ['y2', 'progressive'], ['y3', 'endings3']] },
     { name: 'Lists', icon: '📝', units: [['y2', 'list'], ['y3', 'lists4'], ['y4', 'lists4'], ['y5', 'lists5'], ['y6', 'lists']] },
     { name: 'Pronouns', icon: '👥', units: [['y2', 'pronouns2'], ['y5', 'pronouns'], ['y5', 'viewpoint']] },
     { name: 'Quantifiers', icon: '🔢', units: [['y2', 'quantifiers2'], ['y4', 'quantifiers'], ['y6', 'lessfewer']] },
     { name: 'Comparing', icon: '📏', units: [['y2', 'compare2'], ['y5', 'compare']] },
-    { name: 'Sentence openers and adverbials', icon: '🚪', units: [['y2', 'timeopeners2'], ['y3', 'openers3'], ['y4', 'openings'], ['y5', 'cohesion'], ['y6', 'connectives']] },
+    { name: 'Sentence openers and adverbials', icon: '🚪', units: [['y1', 'storylang1'], ['y2', 'timeopeners2'], ['y3', 'openers3'], ['y4', 'openings'], ['y5', 'cohesion'], ['y6', 'connectives']] },
     { name: 'Speech', icon: '💬', units: [['y2', 'speech2'], ['y3', 'speech3'], ['y4', 'speech'], ['y5', 'speech'], ['y6', 'direct'], ['y6', 'reported']] },
-    { name: 'Story structure and sequencing', icon: '🔢', units: [['y2', 'sequence2'], ['y3', 'sequence3'], ['y4', 'openings'], ['y5', 'cohesion']] },
+    { name: 'Story structure and sequencing', icon: '🔢', units: [['y1', 'sequence1'], ['y1', 'captions1'], ['y2', 'sequence2'], ['y3', 'sequence3'], ['y4', 'openings'], ['y5', 'cohesion']] },
     { name: 'Prepositions', icon: '📍', units: [['y1', 'prepositions'], ['y2', 'prepositions'], ['y3', 'prepositions3']] },
     { name: 'Homophones', icon: '👂', units: [['y2', 'homophones2'], ['y3', 'homophones3'], ['y4', 'homophones4'], ['y5', 'homophones5'], ['y6', 'homophones6']] },
     { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y3', 'affixes3']] },
+    { name: 'Plurals', icon: '🐱', units: [['y1', 'plurals1'], ['y2', 'plurals2']] },
     { name: 'Apostrophes', icon: '❜', units: [['y3', 'contractions3'], ['y5', 'apostrophes']] },
     { name: 'Playscripts', icon: '🎭', units: [['y3', 'playscript'], ['y4', 'playscript']] },
   ];
