@@ -5197,6 +5197,32 @@
     Object.assign({}, Y4_SCRIPT, { codes: '3Wc.04', title: 'Writing a simple playscript' }),
   ];
 
+  // Year 3 homophone jigsaw: the unit's own to/two/too and right/write sentences, the notebook's pairs, and trios
+  const OURPIC3 = { 'We walked to': '➡️', 'I ate two': '🍎', 'This soup is too': '🥵', 'She gave the book to': '📕', 'There were two': '🐈', 'These shoes are too': '👟',
+    'Please write': '✍️', 'Turn right': '↪️', 'I like to write': '🐉', 'Hold the pencil in your right': '✏️' };
+  const RW_TIP = { right: '‘right’ means correct, or the opposite of left.', write: '‘write’ means to put words on paper – you write with your hand.' };
+  const ourRow = ([st, w, rest], g) => { const sentence = `${st} ${w} ${rest}.`; return [gap(sentence, w), w, OURPIC3[`${st} ${w}`] || '👂', sentence, TRIO_TIP[w] || RW_TIP[w], '', g]; };
+  const TRIOS3 = TRIOS2.concat([
+    [['to', '🦁', 'We are going to the zoo tomorrow.'], ['two', '🧤', 'I lost two gloves in the snow.'], ['too', '🍰', 'I ate too much cake!']],
+    [['there', '🏖️', 'We had a picnic there last summer.'], ['their', '🐶', 'The twins took their dog for a walk.'], ['they’re', '😴', 'They’re tired after the long walk.']],
+  ]);
+  MATS.jigsawhomo3 = {
+    title: '🧩 Homophone jigsaws', intro: 'Which spelling makes sense? Read the sentence, then drag the right word into the gap – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'tototoo', buildLabel: '🧱 Build a sentence', slotWord: 'missing word', trayLabel: 'Which spelling?',
+    sets: {
+      ours: { label: '🎯 to, two, too · right, write', tip: 'These are this unit’s homophones. Read the whole sentence: is it a direction, a number, ‘as well’, correct, or putting words on paper?', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word] || RW_TIP[word]}`,
+        pairs: [TO3.slice(0, 3), TO3.slice(3), [RW3[0], RW3[1]], [RW3[2], RW3[3]]].flatMap((rows, g) => rows.map((r) => ourRow(r, g))) },
+      pairs: { label: '👂 Homophone pairs', tip: 'Homophones sound the same but are spelled differently. Read the whole sentence and look at the picture!', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} Read the sentence again – which spelling makes sense?`,
+        pairs: homoPairs(HOMO_BOOK.filter(([ws]) => ws.length === 2)) },
+      trios: { label: '⭐ Tricky trios', tip: 'to, two or too? there, their or they’re? Read the whole sentence before you choose!', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word]}`,
+        pairs: TRIOS3.flatMap((ws, g) => ws.map(([w, pic, sentence]) => [gap(sentence, w), w, pic, sentence, TRIO_TIP[w], '', g])) },
+    },
+  };
+  Y3.find((u) => u.id === 'homophones3').mats.push('jigsawhomo3');
+
   // Years 1 and 2: the moving-cat prepositions scene, with place prepositions only
   const PREP_Y3 = Y3.find((u) => u.id === 'prepositions3');
   const PLACE_ROWS = PREP3.filter((r) => r[3] === 'place');
