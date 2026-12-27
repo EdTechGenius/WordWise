@@ -4586,6 +4586,46 @@
   };
   PLURALS2.mats = PLURALS2.mats.concat('jigsawplur2');
 
+  // prefixes and suffixes jigsaw: [meaning, word, picture, sentence, rule, made-up trickster ('' = none)]
+  const UN = 'un- means not.', DIS = 'dis- means not, or the opposite.', FUL = '-ful means full of – and it has only one l!', LY = '-ly tells us how something is done.',
+    ER_P = '-er can mean someone who does it.', ER_M = '-er means more.', EST = '-est means the most.';
+  const AFFJ_PRE = [
+    ['not happy', 'unhappy', '😞', 'I was unhappy when it rained.', UN, 'dishappy'], ['not kind', 'unkind', '😠', 'It is unkind to leave people out.', UN, 'diskind'],
+    ['not well', 'unwell', '🤒', 'Sam stayed at home because he was unwell.', UN, 'diswell'], ['not tidy', 'untidy', '🧦', 'My bedroom is very untidy.', UN, 'distidy'],
+    ['the opposite of lock', 'unlock', '🔓', 'Use the key to unlock the door.', UN, 'dislock'], ['the opposite of like', 'dislike', '🥦', 'I dislike broccoli.', DIS, ''],
+    ['the opposite of agree', 'disagree', '🙅', 'We disagree about which game to play.', DIS, 'unagree'], ['the opposite of appear', 'disappear', '🎩', 'The magician made the rabbit disappear.', DIS, 'unappear'],
+    ['not honest', 'dishonest', '🤥', 'It is dishonest to tell lies.', DIS, 'unhonest'], ['the opposite of obey', 'disobey', '🚫', 'The puppy likes to disobey the rules.', DIS, 'unobey'],
+  ];
+  const AFFJ_SUF = [
+    ['full of help', 'helpful', '🤝', 'Thank you for being so helpful.', FUL, 'helpfull'], ['full of colour', 'colourful', '🌈', 'We painted a colourful rainbow.', FUL, 'colourfull'],
+    ['full of care', 'careful', '⚠️', 'Be careful when you cross the road.', FUL, 'carefull'], ['full of joy', 'joyful', '😄', 'Everyone sang a joyful song.', FUL, 'joyfull'],
+    ['in a slow way', 'slowly', '🐢', 'The tortoise walked slowly to the finish line.', LY, 'slowley'], ['in a quick way', 'quickly', '🐇', 'The rabbit ran quickly into its burrow.', LY, 'quickley'],
+    ['in a loud way', 'loudly', '📢', 'The crowd cheered loudly.', LY, 'loudley'], ['in a sad way', 'sadly', '😢', 'The puppy looked sadly at its empty bowl.', LY, 'sadley'],
+  ];
+  const AFFJ_ER = [
+    ['someone who teaches', 'teacher', '🧑‍🏫', 'Our teacher read us a story.', ER_P, 'teachor'], ['someone who paints', 'painter', '🎨', 'The painter painted the fence.', ER_P, 'paintor'],
+    ['someone who farms', 'farmer', '🧑‍🌾', 'The farmer fed the sheep.', ER_P, 'farmor'], ['someone who bakes', 'baker', '🧁', 'The baker made fresh bread.', ER_P, 'bakeer'],
+    ['more fast', 'faster', '🐇', 'A rabbit is faster than a tortoise.', ER_M, 'fastor'], ['most fast', 'fastest', '🐆', 'The cheetah is the fastest animal.', EST, 'fastist'],
+    ['more tall', 'taller', '📏', 'My brother is taller than me.', ER_M, 'tallor'], ['most tall', 'tallest', '🦒', 'The giraffe is the tallest animal at the zoo.', EST, 'tallist'],
+  ];
+  MATS.jigsawaff2 = {
+    title: '🧩 Prefix and suffix jigsaws', intro: 'What does it mean? Match each meaning to the word with the right prefix or suffix. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'affix', buildLabel: '🧱 Build a sentence', slotWord: 'word', trayLabel: 'Words:',
+    sets: {
+      pre: { label: '⬅️ un- and dis-', tip: 'A prefix goes at the start. un- means not (unhappy). dis- means not, or the opposite (disagree).',
+        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the prefix at the start.`, pairs: AFFJ_PRE },
+      suf: { label: '➡️ -ful and -ly', tip: 'A suffix goes at the end. -ful means full of (helpful). -ly tells us how (slowly).',
+        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the suffix at the end.`, pairs: AFFJ_SUF },
+      er: { label: '📏 -er and -est', tip: '-er can mean someone who does it (teacher) or more (faster). -est means the most (fastest).',
+        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the suffix at the end.`, pairs: AFFJ_ER },
+      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘unagree’ or ‘helpfull’. Match the real ones and keep the tricksters in the tray!', decoys: true,
+        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Try again!`,
+        trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! The word for ‘${real[0]}’ is ‘${real[1]}’. ${real[4]}`,
+        mix: ['pre', 'suf', 'er'] },
+    },
+  };
+  AFFIXES2.mats = AFFIXES2.mats.concat('jigsawaff2');
+
   Y2.push(PRONOUNS2, QUANTIFIERS2, COMPARE2, TIMEOPENERS2, SPEECH2_UNIT, SEQUENCE2, PLURALS2, AFFIXES2);
 
   Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));

@@ -3752,7 +3752,7 @@
     const irregular = (id) => Object.values(M.sets).some((v) => v.irregular && v.pairs.some((p) => p[0] === id));
     const newRound = (set) => {
       const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
-      const pool = M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, 3))) : shuffle(M.sets[set].pairs).slice(0, 6);
+      const pool = M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, Math.ceil(6 / M.sets[set].mix.length)))).slice(0, 6) : shuffle(M.sets[set].pairs).slice(0, 6);
       // 'trickster' pieces: made-up past tenses (goed, runned) that fit nowhere
       // never a trickster spelled like a real piece in this round (hoping is real for 'hope' but a trickster for 'hop')
       const decoys = M.sets[set].decoys ? shuffle(pool).map((p) => p[5]).filter((w, i, a) => w && !pool.some((q) => q[1] === w) && a.indexOf(w) === i).slice(0, 2).map((w) => '~' + w) : [];
