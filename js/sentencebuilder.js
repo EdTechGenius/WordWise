@@ -1261,6 +1261,8 @@
     ['At lunchtime, the twins', 'eat', 'ate', 'eated', 'all their sandwiches'], ['In the park, Lily', 'catch', 'caught', 'catched', 'the ball with one hand'], ['On holiday, my family', 'swim', 'swam', 'swimmed', 'in the sea'],
     ['Last week, our class', 'write', 'wrote', 'writed', 'poems about winter'], ['This morning, Dad', 'take', 'took', 'taked', 'the dog for a walk'], ['At the fair, I', 'buy', 'bought', 'buyed', 'a toffee apple'], ['After school, Nana', 'come', 'came', 'comed', 'to visit us']];
 
+  const IRREG3_PIC = { go: '🏖️', see: '🦊', run: '🏃', eat: '🥪', catch: '🥎', swim: '🏊', write: '✍️', take: '🐕', buy: '🛍️', come: '👋' };
+
   // prepositions
   const PREP3 = [['The cat hid', ['under', 'behind'], 'the sofa', 'place'], ['The rabbit hopped', ['across', 'through'], 'the field', 'place'], ['The children walked', ['over', 'across'], 'the bridge', 'place'],
     ['The boat sailed', ['towards', 'under'], 'the lighthouse', 'place'], ['We played football', ['after', 'before'], 'school', 'time'], ['I read my book', ['during', 'after'], 'the long journey', 'time']];
@@ -3885,6 +3887,29 @@
         mixed: { label: '🎲 Mixed', tip: 'Some of these add -ed and some are irregular. Which is which?', mix: ['add', 'change'] },
       },
     },
+    jigsaw3: {
+      title: '🧩 Irregular verb jigsaws', intro: 'Match each verb to its irregular past tense. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      jigsaw: true, build: 'irregular',
+      // [present, past, picture, sentence, (rule), made-up wrong form]
+      sets: {
+        unit: { label: '🔀 Our verbs', tip: 'These are the irregular verbs from this unit. They don’t add -ed – they change!', irregular: true,
+          pairs: IRREG3.map(([st, base, past, wrongP, rest]) => [base, past, IRREG3_PIC[base] || '🔀', `${st} ${past} ${rest}.`, '', wrongP]) },
+        more: { label: '🚀 More irregular verbs', tip: 'Even more verbs that change in their own way. Say them aloud: today I begin, yesterday I began.', irregular: true, pairs: [
+          ['begin', 'began', '🏁', 'The race began at ten o’clock.', '', 'beginned'], ['bring', 'brought', '🎒', 'I brought my lunch to school.', '', 'bringed'],
+          ['teach', 'taught', '🧑‍🏫', 'Miss Khan taught us a new song.', '', 'teached'], ['feel', 'felt', '🤒', 'I felt poorly yesterday.', '', 'feeled'],
+          ['keep', 'kept', '🗝️', 'Grandad kept the key safe.', '', 'keeped'], ['leave', 'left', '🚪', 'We left the house at eight.', '', 'leaved'],
+          ['lose', 'lost', '🧦', 'I lost a sock in the wash.', '', 'losed'], ['meet', 'met', '🤝', 'We met our new teacher.', '', 'meeted'],
+          ['hear', 'heard', '👂', 'We heard an owl at night.', '', 'heared'], ['hide', 'hid', '🙈', 'The children hid behind a tree.', '', 'hided'],
+          ['blow', 'blew', '🌬️', 'The wind blew the leaves away.', '', 'blowed'], ['grow', 'grew', '🌻', 'The sunflower grew taller than me.', '', 'growed'],
+          ['know', 'knew', '💡', 'Sam knew the answer.', '', 'knowed'], ['shake', 'shook', '🐕', 'The wet dog shook itself dry.', '', 'shaked'],
+          ['speak', 'spoke', '🗣️', 'The head teacher spoke in assembly.', '', 'speaked'], ['choose', 'chose', '🍦', 'I chose a strawberry ice cream.', '', 'choosed'],
+          ['freeze', 'froze', '🧊', 'The pond froze in the night.', '', 'freezed'], ['wear', 'wore', '🧥', 'I wore my new coat.', '', 'weared'],
+          ['build', 'built', '🏗️', 'We built a den in the garden.', '', 'builded'], ['stand', 'stood', '🧍', 'We stood in a straight line.', '', 'standed'],
+        ] },
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘goed’. Match the real ones and keep the tricksters in the tray!', irregular: true, decoys: true,
+          mix: ['unit', 'more'] },
+      },
+    },
     fanboys2: {
       title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',
       rainbow: [
@@ -4668,7 +4693,7 @@
       ],
     },
     {
-      id: 'irregular3', codes: '3Wg.07', title: 'Irregular past tense verbs', short: 'Irregular verbs', icon: '🔀', mats: ['irregular3'],
+      id: 'irregular3', codes: '3Wg.07', title: 'Irregular past tense verbs', short: 'Irregular verbs', icon: '🔀', mats: ['irregular3', 'jigsaw3'],
       teach: [
         'Most verbs add <strong>-ed</strong> for the past tense: walk → walked.',
         '<strong>Irregular verbs</strong> don’t follow the rule – they change in their own way: go → <strong>went</strong>, see → <strong>saw</strong>, run → <strong>ran</strong>.',

@@ -3753,11 +3753,14 @@
     const newRound = (set) => {
       const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
       const pool = M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, 3))) : shuffle(M.sets[set].pairs).slice(0, 6);
-      sb.jig[key] = st = { set, round: pool.map((p) => p[0]), tray: pool.map((p) => p[0]).sort(() => Math.random() - 0.5), placed: {}, selected: null, last: null, wrong: null };
+      // 'trickster' pieces: made-up past tenses (goed, runned) that fit nowhere
+      const decoys = M.sets[set].decoys ? shuffle(pool).slice(0, 2).map((p) => '~' + p[5]) : [];
+      sb.jig[key] = st = { set, round: pool.map((p) => p[0]), tray: shuffle(pool.map((p) => p[0]).concat(decoys)), placed: {}, selected: null, last: null, wrong: null };
     };
-    if (!st) newRound('add');
+    if (!st || !M.sets[st.set]) newRound(Object.keys(M.sets)[0]);
+    const trickOf = (id) => pairsOf(st.set).find((p) => p[5] === id.slice(1));
     const S = M.sets[st.set];
-    const pair = (id) => pairsOf(st.set).find((p) => p[0] === id);
+    const pair = (id) => (id[0] === '~' ? [trickOf(id)[0], id.slice(1), '', '', '', id.slice(1)] : pairsOf(st.set).find((p) => p[0] === id));
     const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
     const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
     const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word">${pair(id)[1]}</span></button>`;
@@ -3770,11 +3773,12 @@
         </div>`;
     }).join('');
     const left = st.tray.filter((id) => !st.placed[id]);
-    const all = left.length === 0;
+    const all = st.round.every((id) => st.placed[id]);
+    const tricks = st.tray.filter((id) => id[0] === '~').map((id) => id.slice(1));
     const last = st.last && pair(st.last);
     let msg;
     if (st.wrong) msg = `<p class="jz-msg bad">🤔 ${esc(st.wrong)}</p>`;
-    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!</p>`;
+    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!${tricks.length ? ` 🕵️ And you left out the tricksters: ${tricks.map((t) => `‘${t}’`).join(' and ')} aren’t real words.` : ''}</p>`;
     else if (last) msg = '';
     else msg = `<p class="jz-msg">💡 ${esc(S.tip)}</p>`;
     const lastHtml = last ? `<div class="jz-last" style="--c:${colourOf(last[0])}">
@@ -3795,6 +3799,15 @@
 
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tryMatch = (id, target, fromRect) => {
+      if (id[0] === '~') {
+        const real = trickOf(id);
+        st.selected = null;
+        st.wrong = `‘${id.slice(1)}’ is a trickster – it isn’t a real word! The past tense of ‘${real[0]}’ is ‘${real[1]}’. Keep the tricksters in the tray.`;
+        drawJigsaw(year, unit, key);
+        const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
+        if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });
+        return;
+      }
       if (id === target) {
         st.placed[id] = true; st.selected = null; st.last = id; st.wrong = null;
         drawJigsaw(year, unit, key);
