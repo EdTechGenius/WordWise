@@ -3775,7 +3775,7 @@
         const groups = {}; M.sets[set].pairs.forEach((p) => { (groups[p[6]] = groups[p[6]] || []).push(p); });
         const pool = [], used = new Set();
         shuffle(Object.values(groups)).forEach((g) => { if (pool.length + g.length <= 6 && !g.some((p) => used.has(p[1]))) { pool.push(...g); g.forEach((p) => used.add(p[1])); } });
-        return shuffle(pool);
+        return M.sets[set].ordered ? pool : shuffle(pool);
       };
       const pool = M.sets[set].grouped ? grouped() : M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, Math.ceil(6 / M.sets[set].mix.length)))).slice(0, 6) : shuffle(M.sets[set].pairs).slice(0, 6);
       // 'trickster' pieces: made-up past tenses (goed, runned) that fit nowhere
@@ -3816,7 +3816,7 @@
     const pi = unit.patterns.findIndex((q) => q.id === M.build);
     el.innerHTML = `
       <div class="jz">
-        <div class="jz-sets" role="group" aria-label="Choose a set">${Object.entries(M.sets).map(([k, v]) => `<button class="chip ${k === st.set ? 'on' : ''}" data-jz-set="${k}" aria-pressed="${k === st.set}">${esc(v.label)}</button>`).join('')}</div>
+        ${Object.keys(M.sets).length < 2 ? '' : `<div class="jz-sets" role="group" aria-label="Choose a set">${Object.entries(M.sets).map(([k, v]) => `<button class="chip ${k === st.set ? 'on' : ''}" data-jz-set="${k}" aria-pressed="${k === st.set}">${esc(v.label)}</button>`).join('')}</div>`}
         <div class="jz-board">${rows}</div>
         ${msg}${lastHtml}
         ${all ? `<div class="sb-actions" style="justify-content:center"><button class="btn primary" data-jz-new>🔀 New jigsaw</button>${pi >= 0 ? `<button class="btn" data-mat-build="${pi}">${esc(M.buildLabel || '🧱 Build a past tense sentence')}</button>` : ''}</div>`
@@ -3846,7 +3846,7 @@
       } else {
         const [chosenNow, chosenPast] = pair(id);
         st.selected = null;
-        st.wrong = S.wrongMsg ? S.wrongMsg(chosenNow, chosenPast) : irregular(id) ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – it’s irregular, so it changes. Say it out loud: today I ${chosenNow}, yesterday I ${chosenPast}.`
+        st.wrong = S.wrongMsg ? S.wrongMsg(chosenNow, chosenPast, pair(target)) : irregular(id) ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – it’s irregular, so it changes. Say it out loud: today I ${chosenNow}, yesterday I ${chosenPast}.`
           : st.set === 'tricky' ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again!` : `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – look for the verb hiding at the start.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);

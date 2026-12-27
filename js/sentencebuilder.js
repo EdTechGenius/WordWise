@@ -4696,6 +4696,30 @@
   };
   AFFIXES2.mats = AFFIXES2.mats.concat('jigsawaff2');
 
+  // time opener jigsaw: four-part mini stories, one opener of each kind, kept in story order
+  const TO_RULE = { start: 'starts a story.', next: 'tells us what happened next.', surprise: 'shows a surprise!', end: 'shows the story is ending.' };
+  const TO_KIND = { start: 'the beginning', next: 'what happens next', surprise: 'a surprise', end: 'the end' };
+  const TIME_STORIES = [
+    [['Once upon a time', 'start', 'there was a little fox who lived in the woods.', '🦊'], ['Then', 'next', 'he went to look for some berries.', '🫐'], ['Suddenly', 'surprise', 'a big brown bear jumped out!', '🐻'], ['At last', 'end', 'the fox got home safely.', '🏡']],
+    [['One sunny morning', 'start', 'we packed a picnic.', '🧺'], ['Next', 'next', 'we walked to the park.', '🌳'], ['All of a sudden', 'surprise', 'it started to pour with rain!', '🌧️'], ['In the end', 'end', 'we had our picnic indoors.', '🏠']],
+    [['Long ago', 'start', 'a dragon lived in a dark cave.', '🐉'], ['Later', 'next', 'he flew over the sleepy village.', '🏘️'], ['Suddenly', 'surprise', 'a brave knight rode up the hill!', '🛡️'], ['Finally', 'end', 'the dragon and the knight became friends.', '🤝']],
+    [['One day', 'start', 'Ella planted a tiny seed.', '🌱'], ['Then', 'next', 'she watered it every day.', '💧'], ['Suddenly', 'surprise', 'a big green shoot popped up!', '🌿'], ['At last', 'end', 'a beautiful sunflower grew.', '🌻']],
+    [['Early one morning', 'start', 'Sam could not find his teddy.', '🧸'], ['Next', 'next', 'he looked under his bed.', '🛏️'], ['All of a sudden', 'surprise', 'he heard a funny squeak!', '🐭'], ['In the end', 'end', 'he found Teddy in the toy box.', '📦']],
+    [['One windy day', 'start', 'Mia flew her new kite.', '🪁'], ['After that', 'next', 'she ran to the top of the hill.', '⛰️'], ['Suddenly', 'surprise', 'the string snapped!', '✂️'], ['Finally', 'end', 'Dad found the kite in a tree.', '🌳']],
+  ];
+  const TIME_KIND = {};
+  TIME_STORIES.flat().forEach(([w, k]) => { TIME_KIND[w] = k; });
+  MATS.jigsawtime2 = {
+    title: '🧩 Story opener jigsaws', intro: 'Put the right time opener at the start of each part of the story. Drag a purple piece into the gap – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'fit', buildLabel: '🧱 Build a sentence with a time opener', slotWord: 'time opener', trayLabel: 'Time openers:',
+    sets: {
+      stories: { label: '📖 Story jigsaws', tip: 'Read the story from the top. Which opener starts a story? Which one shows a surprise? Which one ends it?', grouped: true, ordered: true, clue: true,
+        wrongMsg: (clue, word, gapPair) => `Not quite! ‘${word}’ ${TO_RULE[TIME_KIND[word]]} This part of the story is ${TO_KIND[TIME_KIND[gapPair[1]]]}.`,
+        pairs: TIME_STORIES.flatMap((story, g) => story.map(([w, kind, rest, pic]) => [`___, ${rest}`, w, pic, `${w}, ${rest}`, `‘${w}’ ${TO_RULE[kind]}`, '', g])) },
+    },
+  };
+  TIMEOPENERS2.mats = TIMEOPENERS2.mats.concat('jigsawtime2');
+
   Y2.push(PRONOUNS2, QUANTIFIERS2, COMPARE2, TIMEOPENERS2, SPEECH2_UNIT, SEQUENCE2, PLURALS2, AFFIXES2);
 
   Y5.push(Object.assign({}, ADVNP_UNIT, { codes: '5Wv.03' }));
