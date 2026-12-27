@@ -5551,8 +5551,6 @@
     { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y3', 'affixes3']] },
     { name: 'Apostrophes', icon: '❜', units: [['y3', 'contractions3'], ['y5', 'apostrophes']] },
     { name: 'Playscripts', icon: '🎭', units: [['y3', 'playscript'], ['y4', 'playscript']] },
-    { name: 'Colons', icon: '⏸️', units: [['y6', 'colons'], ['y6', 'lists']] },
-    { name: 'Dashes', icon: '➖', units: [['y6', 'parenthesis'], ['y6', 'ellipsis']] },
   ];
   const strandsFor = (yearId, unitId) => STRANDS.filter((s) => s.units.some(([y, u]) => y === yearId && u === unitId));
 

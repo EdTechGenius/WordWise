@@ -3515,28 +3515,22 @@
 
   // ---- homophone notebook: one set of homophones per page, turned like a spiral notebook
   const HB_COLOURS = [['#1864AB', '#E7F5FF'], ['#C2255C', '#FFF0F6'], ['#237032', '#EBFBEE']];
-  // ---- where this skill comes up in other year groups: a strip per strand, in year order
+  // ---- where this skill comes up in other year groups: one quiet line of year links
   function progressionHtml(year, unit) {
     const strands = SB.strandsFor ? SB.strandsFor(year.id, unit.id) : [];
-    if (!strands.length) return '';
-    const yearNum = (id) => +id.slice(1);
-    const here = yearNum(year.id);
-    return `<div class="sb-prog" aria-label="This skill in other year groups">${strands.map((st) => `
-        <div class="sb-prog-row">
-          <span class="sb-prog-name">${st.icon} ${esc(st.name)}:</span>
-          ${st.units.map(([y, u], i) => {
-            const other = SB.unit(y, u);
-            if (!other) return '';
-            const isHere = y === year.id && u === unit.id;
-            const when = isHere ? 'here' : yearNum(y) < here ? 'before' : yearNum(y) > here ? 'after' : 'same';
-            const tag = { here: '📍 you are here', before: '⏪ earlier', after: '⏩ coming up', same: '➕ also this year' }[when];
-            const inner = `<span class="sb-prog-year">Year ${yearNum(y)}</span><span class="sb-prog-unit">${esc(other.short || other.title)}</span><span class="sb-prog-tag">${tag}</span>`;
-            return (i ? '<span class="sb-prog-arrow" aria-hidden="true">→</span>' : '') + (isHere
-              ? `<span class="sb-prog-step here" aria-current="page">${inner}</span>`
-              : `<a class="sb-prog-step ${when}" href="#/builder/${y}/${u}">${inner}</a>`);
-          }).join('')}
-        </div>`).join('')}
-      </div>`;
+    const byYear = new Map();   // other year → its units in these strands
+    strands.forEach((st) => st.units.forEach(([y, u]) => {
+      if (y === year.id || !SB.unit(y, u)) return;
+      if (!byYear.has(y)) byYear.set(y, []);
+      if (!byYear.get(y).some((x) => x[1] === u)) byYear.get(y).push([y, u]);
+    }));
+    if (!byYear.size) return '';
+    const years = [...byYear.keys()].sort((p, q) => +p.slice(1) - +q.slice(1));
+    return `<p class="sb-also">🔁 Also in: ${years.map((y) => {
+      const units = byYear.get(y);
+      const names = units.map(([yy, u]) => SB.unit(yy, u).title).join(' · ');
+      return `<a href="#/builder/${y}/${units[0][1]}" title="${esc(names)}" aria-label="Year ${y.slice(1)}: ${esc(names)}">Year ${y.slice(1)}</a>`;
+    }).join(' · ')}</p>`;
   }
 
   function drawHomoBook(year, unit, key, dir) {
