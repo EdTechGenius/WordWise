@@ -5641,6 +5641,41 @@
       trickEnd: ' have the wrong word.', pairs: ARTJ1 } },
   };
   ARTICLES1.mats = ARTICLES1.mats.concat('jigsawart1');
+  // capitals jigsaw: fix the word – names, places, days and I need a capital; ordinary words don't
+  const NAME1 = 'Names start with a capital letter.', PLACE1 = 'Names of places start with a capital letter.', DAY1 = 'Days of the week start with a capital letter.';
+  const CAPJ1_NAMES = [
+    ['sam – a boy’s name', 'Sam', '👦', 'Sam is my best friend.', NAME1, 'sam'],
+    ['mia – a girl’s name', 'Mia', '👧', 'Mia likes to paint.', NAME1, 'mia'],
+    ['ben – a boy’s name', 'Ben', '🚲', 'Ben rode his bike to the park.', NAME1, 'ben'],
+    ['ella – a girl’s name', 'Ella', '🎤', 'Ella sang a song.', NAME1, 'ella'],
+    ['rex – a dog’s name', 'Rex', '🐕', 'Rex wagged his tail.', 'Pets’ names start with a capital letter too.', 'rex'],
+    ['i – me!', 'I', '🙋', 'I like ice cream.', 'We always write I as a capital letter.', 'i'],
+    ['london – a city', 'London', '🏙️', 'We went to London on the train.', PLACE1, 'london'],
+    ['spain – a country', 'Spain', '🏖️', 'Grandma lives in Spain.', PLACE1, 'spain'],
+    ['wales – a country', 'Wales', '⛰️', 'Wales has lots of mountains.', PLACE1, 'wales'],
+    ['monday – a day', 'Monday', '🏊', 'On Monday we go swimming.', DAY1, 'monday'],
+    ['friday – a day', 'Friday', '🎉', 'On Friday we have a party.', DAY1, 'friday'],
+  ];
+  const NOCAP1 = (w) => `‘${w}’ is not a name, so it doesn’t need a capital letter.`;
+  const CAPJ1_COMMON = [
+    ['dog – an animal', 'dog', '🐶', 'The dog barked at the postman.'], ['cat – an animal', 'cat', '🐱', 'The cat sat on the wall.'],
+    ['ball – a toy', 'ball', '⚽', 'We kicked the ball.'], ['park – a place to play', 'park', '🛝', 'We played in the park.'],
+    ['girl – a child', 'girl', '👧', 'The girl waved to her mum.'], ['apple – a fruit', 'apple', '🍎', 'I ate a red apple.'],
+    ['town – a place', 'town', '🏘️', 'We walked into town.'], ['day – a time', 'day', '☀️', 'It was a sunny day.'],
+  ].map(([c, w, pic, sent]) => [c, w, pic, sent, NOCAP1(w), w[0].toUpperCase() + w.slice(1)]);
+  const capTrick1 = (fake, real) => `‘${fake}’ is a trickster! ${real[4]} It should be ‘${real[1]}’.`;
+  MATS.jigsawcap1b = {
+    title: '🧩 Capital letter jigsaws', intro: 'Each orange piece shows a word in small letters. How should it be written – does it need a capital letter? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'names', buildLabel: '🧱 Build a sentence with names', slotWord: 'word', trayLabel: 'How do we write it?',
+    sets: {
+      names: { label: '🔠 Names and I', tip: 'Names of people, pets, places and days – and the word I – always start with a capital letter.', clue: true, decoys: 3,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ goes with another piece.`, trickMsg: capTrick1, trickEnd: ' are written the wrong way.', pairs: CAPJ1_NAMES },
+      mixed: { label: '🤔 Capital or not?', tip: 'Only names, places, days and I need a capital letter. Ordinary words like dog and park don’t!', clue: true, decoys: 3,
+        wrongMsg: (clue, word) => `Not quite! ‘${word}’ goes with another piece.`, trickMsg: capTrick1, trickEnd: ' are written the wrong way.', mix: ['names', 'common'] },
+    },
+  };
+  MATS.jigsawcap1b.sets.common = { label: '', hidden: true, pairs: CAPJ1_COMMON };
+  CAPITALS1.mats = (CAPITALS1.mats || []).concat('jigsawcap1b');
   Y1.unshift(SENTENCES1, CAPITALS1, AND1, ARTICLES1);
   Y1.push(PLURALS1, RHYMING1, ENDINGS1, SEQUENCE1, STORYLANG1, CAPTIONS1_UNIT);
 

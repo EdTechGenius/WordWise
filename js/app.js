@@ -3816,7 +3816,7 @@
     const pi = unit.patterns.findIndex((q) => q.id === M.build);
     el.innerHTML = `
       <div class="jz">
-        ${Object.keys(M.sets).length < 2 ? '' : `<div class="jz-sets" role="group" aria-label="Choose a set">${Object.entries(M.sets).map(([k, v]) => `<button class="chip ${k === st.set ? 'on' : ''}" data-jz-set="${k}" aria-pressed="${k === st.set}">${esc(v.label)}</button>`).join('')}</div>`}
+        ${Object.values(M.sets).filter((v) => !v.hidden).length < 2 ? '' : `<div class="jz-sets" role="group" aria-label="Choose a set">${Object.entries(M.sets).filter(([, v]) => !v.hidden).map(([k, v]) => `<button class="chip ${k === st.set ? 'on' : ''}" data-jz-set="${k}" aria-pressed="${k === st.set}">${esc(v.label)}</button>`).join('')}</div>`}
         <div class="jz-board">${rows}</div>
         ${msg}${lastHtml}
         ${all ? `<div class="sb-actions" style="justify-content:center"><button class="btn primary" data-jz-new>🔀 New jigsaw</button>${pi >= 0 ? `<button class="btn" data-mat-build="${pi}">${esc(M.buildLabel || '🧱 Build a past tense sentence')}</button>` : ''}</div>`
