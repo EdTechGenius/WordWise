@@ -1437,3 +1437,45 @@ button.sb-tile:active { transform: translateY(1px); }
 .bus-caption small { display: block; font-size: 16px; font-weight: 600; color: var(--ink-soft); }
 .bus-hit { fill: transparent; }
 @media (max-width: 640px) { .bus-caption { font-size: 20px; } .bus-caption small { font-size: 14px; } }
+
+/* ---- Year 2 past tense jigsaws */
+.jz { --u: 1px; }
+@media (max-width: 640px) { .jz { --u: .74px; } }
+.jz-sets { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
+.jz-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(300 * var(--u)), 1fr)); gap: 14px 22px; justify-items: center; }
+.jz-row { display: flex; align-items: center; }
+.jz-piece { position: relative; height: calc(112 * var(--u)); border: 0; padding: 0; background: none; font: inherit; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.jz-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.jz-now { width: calc(178 * var(--u)); padding-right: calc(28 * var(--u)); }
+.jz-now .jz-path { fill: #fff; stroke: #E8590C; stroke-width: 5; stroke-linejoin: round; }
+.jz-past { width: calc(150 * var(--u)); padding-left: calc(26 * var(--u)); cursor: grab; touch-action: none; }
+.jz-past .jz-path { fill: #fff; stroke: #7950F2; stroke-width: 5; stroke-linejoin: round; }
+.jz-row .jz-past, .jz-slot { margin-left: calc(-28 * var(--u)); }
+.jz-pic, .jz-word, .jz-q { position: relative; }
+.jz-pic { font-size: calc(40 * var(--u)); line-height: 1.1; }
+.jz-word { font-size: calc(26 * var(--u)); font-weight: 800; color: #5F3DC4; }
+.jz-past .jz-word { font-size: calc(25 * var(--u)); }
+.jz-slot { position: relative; width: calc(150 * var(--u)); height: calc(112 * var(--u)); border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.jz-slot-path { fill: rgba(255,255,255,.6); stroke: #ADB5BD; stroke-width: 4; stroke-dasharray: 10 8; stroke-linejoin: round; }
+.jz-q { font-size: calc(34 * var(--u)); font-weight: 800; color: #CED4DA; }
+.jz-slot.ready .jz-slot-path { stroke: #7950F2; animation: jz-pulse 1.2s ease-in-out infinite; }
+.jz-slot.over .jz-slot-path { fill: #F3F0FF; stroke: #7950F2; stroke-dasharray: none; }
+@keyframes jz-pulse { 50% { stroke-opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .jz-slot.ready .jz-slot-path { animation: none; } }
+.jz-past.sel { transform: translateY(-6px) rotate(-2deg); filter: drop-shadow(0 8px 10px rgba(0,0,0,.18)); }
+.jz-past.sel .jz-path { fill: #F3F0FF; stroke-width: 7; }
+.jz-past.lifted { opacity: .3; }
+.jz-ghost { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; filter: drop-shadow(0 12px 14px rgba(0,0,0,.25)); }
+.jz-row.done .jz-path { fill: var(--c); stroke: color-mix(in srgb, var(--c) 70%, #000); }
+.jz-row.done .jz-word { color: #fff; }
+.jz-past.done { cursor: default; }
+.jz-tray-label { margin: 18px 0 6px; text-align: center; font-weight: 700; color: var(--ink-soft); }
+.jz-tray { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; min-height: calc(112 * var(--u)); padding: 10px; border-radius: 16px; background: #F8F9FA; border: 2px dashed #DEE2E6; }
+.jz-msg { text-align: center; margin: 16px auto 0; max-width: 680px; font-size: 18px; font-weight: 600; padding: 8px 12px; border-radius: 12px; background: #FFF9DB; border: 2px dashed #FAB005; }
+.jz-msg.bad { background: #FFF5F5; border-color: #FA5252; }
+.jz-msg.good { background: #EBFBEE; border-color: #40C057; font-size: 20px; }
+.jz-last { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; margin: 14px auto 0; max-width: 760px; padding: 10px 14px; border-radius: 14px; background: #fff; border: 3px solid var(--c); }
+.jz-last-pair { font-size: 20px; color: var(--c); }
+.jz-last-sent { font-size: 20px; font-weight: 600; }
+.jz-last-sent mark { background: color-mix(in srgb, var(--c) 18%, #fff); box-shadow: inset 0 -4px 0 var(--c); color: var(--ink); border-radius: 4px; padding: 0 3px; }
+.jz-rule { font-size: 15px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #FFF4E6; color: #B3470B; }

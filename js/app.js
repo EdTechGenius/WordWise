@@ -3737,6 +3737,119 @@
     };
   }
 
+  // ---- Year 2 past tense jigsaws: drag (or tap) the past tense piece onto its present tense partner
+  const JIG_COLOURS = ['#E8590C', '#2B8A3E', '#1971C2', '#C2255C', '#6741D9', '#B35C00'];
+  const JIG_W = 150, JIG_H = 112;
+  // a present piece has a knob on the right; a past piece has a matching socket on the left
+  const jigKnob = `M3 3 H${JIG_W} V${JIG_H / 2 - 12} A16 16 0 1 1 ${JIG_W} ${JIG_H / 2 + 12} V${JIG_H - 3} H3 Z`;
+  const jigSocket = `M3 3 H${JIG_W - 3} V${JIG_H - 3} H3 V${JIG_H / 2 + 12} A16 16 0 1 0 3 ${JIG_H / 2 - 12} Z`;
+  function drawJigsaw(year, unit, key) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    sb.jig = sb.jig || {};
+    let st = sb.jig[key];
+    const newRound = (set) => {
+      const pool = M.sets[set].pairs.slice().sort(() => Math.random() - 0.5).slice(0, 6);
+      sb.jig[key] = st = { set, round: pool.map((p) => p[0]), tray: pool.map((p) => p[0]).sort(() => Math.random() - 0.5), placed: {}, selected: null, last: null, wrong: null };
+    };
+    if (!st) newRound('add');
+    const S = M.sets[st.set];
+    const pair = (id) => S.pairs.find((p) => p[0] === id);
+    const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
+    const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
+    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word">${pair(id)[1]}</span></button>`;
+    const rows = st.round.map((id) => {
+      const [now, , pic] = pair(id);
+      const done = st.placed[id];
+      return `<div class="jz-row ${done ? 'done' : ''}" style="--c:${colourOf(id)}">
+          <div class="jz-piece jz-now ${done ? 'done' : ''}" data-jz-now="${id}">${svg(jigKnob, 'jz-path')}<span class="jz-pic" aria-hidden="true">${pic}</span><span class="jz-word">${now}</span></div>
+          ${done ? pastPiece(id, 'disabled') : `<button class="jz-slot ${st.selected ? 'ready' : ''}" data-jz-slot="${id}" aria-label="Put the past tense of ${now} here">${svg(jigSocket, 'jz-slot-path')}<span class="jz-q">?</span></button>`}
+        </div>`;
+    }).join('');
+    const left = st.tray.filter((id) => !st.placed[id]);
+    const all = left.length === 0;
+    const last = st.last && pair(st.last);
+    let msg;
+    if (st.wrong) msg = `<p class="jz-msg bad">🤔 ${esc(st.wrong)}</p>`;
+    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!</p>`;
+    else if (last) msg = '';
+    else msg = `<p class="jz-msg">💡 ${esc(S.tip)}</p>`;
+    const lastHtml = last ? `<div class="jz-last" style="--c:${colourOf(last[0])}">
+        <span class="jz-last-pair"><b>${last[0]}</b> → <b>${last[1]}</b></span>
+        <span class="jz-last-sent">${esc(last[3]).replace(new RegExp(`\\b${last[1]}\\b`), `<mark>${last[1]}</mark>`)}</span>
+        ${last[4] ? `<span class="jz-rule">${esc(last[4])}</span>` : ''}
+        <button class="btn small" data-jz-say aria-label="Hear the sentence">🔊</button>
+      </div>` : '';
+    const pi = unit.patterns.findIndex((q) => q.id === M.build);
+    el.innerHTML = `
+      <div class="jz">
+        <div class="jz-sets" role="group" aria-label="Choose a set">${Object.entries(M.sets).map(([k, v]) => `<button class="chip ${k === st.set ? 'on' : ''}" data-jz-set="${k}" aria-pressed="${k === st.set}">${esc(v.label)}</button>`).join('')}</div>
+        <div class="jz-board">${rows}</div>
+        ${msg}${lastHtml}
+        ${all ? `<div class="sb-actions" style="justify-content:center"><button class="btn primary" data-jz-new>🔀 New jigsaw</button>${pi >= 0 ? `<button class="btn" data-mat-build="${pi}">🧱 Build a past tense sentence</button>` : ''}</div>`
+          : `<p class="jz-tray-label">Past tense pieces:</p><div class="jz-tray">${left.map((id) => pastPiece(id)).join('')}</div>`}
+      </div>`;
+
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tryMatch = (id, target, fromRect) => {
+      if (id === target) {
+        st.placed[id] = true; st.selected = null; st.last = id; st.wrong = null;
+        drawJigsaw(year, unit, key);
+        const placed = $(`.jz-row [data-jz-past="${id}"]`, el), now = $(`[data-jz-now="${id}"]`, el);
+        if (placed && placed.animate && !reduce) {
+          if (fromRect) { const r = placed.getBoundingClientRect(); placed.animate([{ transform: `translate(${fromRect.left - r.left}px, ${fromRect.top - r.top}px)` }, { transform: 'translate(0, 0)' }], { duration: 320, easing: 'cubic-bezier(.3,.7,.4,1)' }); }
+          [placed, now].forEach((p) => p && p.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, delay: fromRect ? 300 : 0, easing: 'ease-out' }));
+        }
+        if (st.round.every((x) => st.placed[x])) setTimeout(celebrate, 350);
+      } else {
+        const [chosenNow, chosenPast] = pair(id);
+        st.selected = null;
+        st.wrong = st.set === 'add' ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – look for the verb hiding at the start.` : `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again!`;
+        drawJigsaw(year, unit, key);
+        const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
+        if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });
+      }
+    };
+
+    $$('[data-jz-set]', el).forEach((b) => { b.onclick = () => { newRound(b.dataset.jzSet); drawJigsaw(year, unit, key); }; });
+    const nw = $('[data-jz-new]', el); if (nw) nw.onclick = () => { newRound(st.set); drawJigsaw(year, unit, key); };
+    const say = $('[data-jz-say]', el); if (say) say.onclick = () => speak(last[3]);
+    $$('[data-jz-slot]', el).forEach((s) => { s.onclick = () => { if (st.selected) { const r = $(`.jz-tray [data-jz-past="${st.selected}"]`, el).getBoundingClientRect(); tryMatch(st.selected, s.dataset.jzSlot, r); } }; });
+    $$('[data-jz-now]', el).forEach((n) => { n.onclick = () => { if (st.selected && !st.placed[n.dataset.jzNow]) { const r = $(`.jz-tray [data-jz-past="${st.selected}"]`, el).getBoundingClientRect(); tryMatch(st.selected, n.dataset.jzNow, r); } }; });
+    // tray pieces: tap to pick up, or drag onto a space
+    $$('.jz-tray [data-jz-past]', el).forEach((p) => {
+      let start = null, ghost = null, moved = false;
+      p.addEventListener('pointerdown', (e) => { start = { x: e.clientX, y: e.clientY, rect: p.getBoundingClientRect() }; moved = false; p.setPointerCapture(e.pointerId); });
+      p.addEventListener('pointermove', (e) => {
+        if (!start) return;
+        const dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!moved && Math.hypot(dx, dy) < 8) return;
+        if (!moved) { moved = true; ghost = p.cloneNode(true); ghost.classList.add('jz-ghost'); ghost.style.width = start.rect.width + 'px'; ghost.style.height = start.rect.height + 'px'; document.body.appendChild(ghost); p.classList.add('lifted'); }
+        ghost.style.transform = `translate(${start.rect.left + dx}px, ${start.rect.top + dy}px) rotate(-3deg)`;
+        if (e.clientY > innerHeight - 70) window.scrollBy(0, 14); else if (e.clientY < 90) window.scrollBy(0, -14);   // scroll while dragging near the edge
+        $$('.jz-slot', el).forEach((s) => { const r = s.getBoundingClientRect(); s.classList.toggle('over', e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom); });
+      });
+      const end = (e, cancel) => {
+        if (!start) return;
+        const wasMoved = moved; const g = ghost; start = null; ghost = null; moved = false;
+        if (!wasMoved) { st.selected = st.selected === p.dataset.jzPast ? null : p.dataset.jzPast; st.wrong = null; drawJigsaw(year, unit, key); const again = $(`.jz-tray [data-jz-past="${p.dataset.jzPast}"]`, el); if (again) again.focus({ preventScroll: true }); return; }
+        const gr = g.getBoundingClientRect(); g.remove(); p.classList.remove('lifted');
+        const slot = cancel ? null : $$('[data-jz-slot], [data-jz-now]', el).find((s) => { const r = s.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
+        $$('.jz-slot', el).forEach((s) => s.classList.remove('over'));
+        if (slot) { const target = slot.dataset.jzSlot || slot.dataset.jzNow; if (!st.placed[target]) return tryMatch(p.dataset.jzPast, target, gr); }
+      };
+      p.addEventListener('pointerup', (e) => end(e, false));
+      p.addEventListener('pointercancel', (e) => end(e, true));
+      p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); st.selected = st.selected === p.dataset.jzPast ? null : p.dataset.jzPast; st.wrong = null; drawJigsaw(year, unit, key); const s = st.selected && $('.jz-slot', el); if (s) s.focus(); } });
+    });
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
@@ -3744,6 +3857,7 @@
     if (M.book) return drawHomoBook(year, unit, key);
     if (M.rainbow) return drawRainbow(year, unit, key, word);
     if (M.bus) return drawBus(year, unit, key, word);
+    if (M.jigsaw) return drawJigsaw(year, unit, key);
     if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);

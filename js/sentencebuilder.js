@@ -443,7 +443,7 @@
       ],
     },
     {
-      id: 'tense', title: 'Past and present tense', short: 'Past and present tense', icon: '⏰',
+      id: 'tense', title: 'Past and present tense', short: 'Past and present tense', icon: '⏰', mats: ['jigsaw2'],
       teach: [
         'The <strong>present tense</strong> tells us what happens now, or again and again: <em>Every day, Ben walks to school.</em>',
         'The <strong>past tense</strong> tells us what has already happened: <em>Yesterday, Ben walked to school.</em>',
@@ -3851,6 +3851,33 @@
       example: (w) => (RELPRON_CARDS.find((x) => x[0] === w) || [])[2] || '',
       highlight: (w) => (RELPRON_CARDS.find((x) => x[0] === w) || [])[3] || '',
       patternId: (k) => (RELPRON_CARDS.find((x) => x[0] === k) || [])[4] || null, what: () => 'a relative pronoun',
+    },
+    jigsaw2: {
+      title: '🧩 Past tense jigsaws', intro: 'Match each verb to its past tense. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      jigsaw: true, build: 'pp',
+      // [present, past, picture, past tense sentence, (tricky rule)]
+      sets: {
+        add: { label: 'Just add -ed', tip: 'For most verbs, just add -ed: jump → jumped.', pairs: [
+          ['jump', 'jumped', '🤸', 'Yesterday, I jumped over a puddle.'], ['cook', 'cooked', '🍳', 'Dad cooked pancakes for breakfast.'],
+          ['look', 'looked', '👀', 'We looked for shells on the beach.'], ['talk', 'talked', '🗣️', 'The children talked about their holidays.'],
+          ['clean', 'cleaned', '🧽', 'We cleaned the tables after lunch.'], ['laugh', 'laughed', '😂', 'Everyone laughed at the funny clown.'],
+          ['play', 'played', '⚽', 'We played football after school.'], ['walk', 'walked', '🚶', 'Ben walked to the park.'],
+          ['help', 'helped', '🤝', 'Amira helped her grandma.'], ['paint', 'painted', '🎨', 'I painted a rainbow.'],
+          ['wash', 'washed', '🧼', 'I washed my hands before lunch.'], ['climb', 'climbed', '🧗', 'The cat climbed up the tree.'],
+        ] },
+        tricky: { label: '⭐ Tricky -ed', tip: 'Watch the spelling! Ends in e: add d. Ends in y: change y to i. Short vowel: double the last letter.', pairs: [
+          ['dance', 'danced', '💃', 'Mia danced at the party.', 'It ends in e, so just add d.'], ['bake', 'baked', '🧁', 'We baked cupcakes.', 'It ends in e, so just add d.'],
+          ['smile', 'smiled', '😊', 'The baby smiled at me.', 'It ends in e, so just add d.'], ['cry', 'cried', '😢', 'The baby cried all night.', 'Change the y to i, then add ed.'],
+          ['carry', 'carried', '🧺', 'Dad carried the shopping.', 'Change the y to i, then add ed.'], ['hop', 'hopped', '🐸', 'The frog hopped onto a lily pad.', 'Double the last letter, then add ed.'],
+          ['clap', 'clapped', '👏', 'The audience clapped loudly.', 'Double the last letter, then add ed.'], ['stop', 'stopped', '🛑', 'The bus stopped outside school.', 'Double the last letter, then add ed.'],
+        ] },
+        change: { label: '🔀 Change completely', tip: 'Some verbs don’t use -ed at all – they change: run → ran.', pairs: [
+          ['run', 'ran', '🏃', 'Leo ran all the way home.'], ['eat', 'ate', '🍽️', 'We ate pizza for tea.'], ['swim', 'swam', '🏊', 'I swam in the sea.'],
+          ['sing', 'sang', '🎤', 'The choir sang a song.'], ['see', 'saw', '🔭', 'We saw the moon last night.'], ['go', 'went', '🚌', 'We went to the zoo.'],
+          ['sleep', 'slept', '😴', 'The puppy slept in its basket.'], ['drink', 'drank', '🥤', 'I drank some milk.'], ['sit', 'sat', '🪑', 'The cat sat on the mat.'],
+          ['write', 'wrote', '✍️', 'I wrote a letter to Grandma.'],
+        ] },
+      },
     },
     fanboys2: {
       title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',
