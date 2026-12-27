@@ -376,6 +376,10 @@ node tests/dictionary-check.mjs
 * Everything else (looked-up words, students' own writing) is read by the device's own voice, choosing a British voice when one is available.
 * After adding or changing example sentences, record the new ones with `tools/make-audio.mjs` (instructions at the top of that file). Sentences without a recording simply use the device's voice.
 
+## Home page cards
+
+The six home cards are white with a soft shadow. Hovering with a mouse (or pressing with a finger on an iPad) brings up a soft spotlight in the area's colour that follows the pointer, and the card's icon does a little action: the pencil writes, the book opens, the lightning flashes, the palette spins, the bricks bounce and the puzzle piece clicks in. With the device's Reduce motion setting on, the icons stay still.
+
 ## Interface icons
 
 Menus, tabs, buttons and headings use line icons from [Lucide](https://lucide.dev) (ISC licence). Only the 75 icons WordWise uses are included, in `js/icons.js` (about 21 KB, 6 KB compressed); they work offline. Labels in the code still start with an emoji (e.g. `🔊 Hear it`), and `Icons.watch()` swaps that emoji for its icon, or removes it if it is only decoration. Emoji that are pictures for children – jigsaw pieces, picture cards, word mats, the year-group pictures – are left as they are.

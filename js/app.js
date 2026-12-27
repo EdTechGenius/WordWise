@@ -194,6 +194,18 @@
   }
   $$('svg[data-icon]').forEach((s) => { s.outerHTML = Icons.svg(s.dataset.icon); });
   ['app', 'section-tabs', 'modal-root', 'toast'].forEach((id) => Icons.watch(document.getElementById(id)));
+  // home cards: the spotlight follows the pointer (or finger, while pressing)
+  const spot = (e) => {
+    const c = e.target.closest && e.target.closest('.corner');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', `${e.clientX - r.left}px`);
+    c.style.setProperty('--y', `${e.clientY - r.top}px`);
+    return c;
+  };
+  document.addEventListener('pointermove', spot, { passive: true });
+  document.addEventListener('pointerdown', (e) => { const c = spot(e); if (c && e.pointerType !== 'mouse') c.classList.add('touch'); }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => $$('.corner.touch').forEach((c) => c.classList.remove('touch')), { passive: true }));
   window.addEventListener('hashchange', route);
 
   // ------------------------------------------------------------ main menu (3 areas)
