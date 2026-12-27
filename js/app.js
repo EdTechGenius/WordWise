@@ -3923,6 +3923,83 @@
     };
   }
 
+  // ---- Year 2 quantifier cards: see all / most / some as ten pictures, then play How many?
+  function drawQuantCards(year, unit, key, word) {
+    const el = $('#sb-mat-' + key);
+    const M = SB.MATS[key];
+    const Q = M.qcards;
+    sb.qz = sb.qz || {};
+    const qz = sb.qz[key];
+    if (word && !Q.some((c) => c[0] === word)) word = null;
+    sb.matWords = sb.matWords || {};
+    sb.matWords[key] = word;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ten = (pic, n, places) => `<span class="qc-ten" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<span class="qc-item ${(places ? places.includes(i) : i < n) ? 'on' : 'off'}">${pic}</span>`).join('')}</span>`;
+    const cards = Q.map(([w, colour, means, n]) => `
+        <button class="qc-card ${w === word ? 'on' : ''}" data-qc="${w}" aria-pressed="${w === word}" style="--c:${colour}" aria-label="${w.toLowerCase()}: ${esc(means)}">
+          <span class="qc-word">${w.toLowerCase()}</span>${ten('🍎', n)}<span class="qc-means">${esc(means)}</span>
+        </button>`).join('');
+    const it = word && Q.find((c) => c[0] === word);
+    let info = '<p class="mat-info-empty">👆 Tap a card – or play the <strong>How many?</strong> game.</p>';
+    if (qz) {
+      const [pic, noun, rest] = M.quiz[qz.item];
+      const answer = qz.n === 10 ? 'All' : qz.n >= 7 ? 'Most' : 'Some';
+      const colourOf = (w) => Q.find((c) => c[0] === w)[1];
+      const fb = qz.right ? `<p class="qc-fb good">🎉 Yes! <strong>${answer}</strong> of the ${noun} ${rest}. ${qz.n === 10 ? 'Every single one!' : `${qz.n} out of 10 – ${Q.find((c) => c[0] === answer)[2]}.`}</p>`
+        : qz.wrong ? `<p class="qc-fb bad">🤔 Not quite! Count the bright ones: <strong>${qz.n} out of 10</strong>. ${qz.n === 10 ? 'That’s every single one – so it’s All.' : qz.n >= 7 ? 'That’s nearly all of them – so it’s Most.' : 'That’s a few, but not all – so it’s Some.'}</p>` : '';
+      info = `<div class="qc-quiz" aria-live="polite">
+          <p class="qc-q">🎯 How many?</p>
+          <div class="qc-scene">${ten(pic, qz.n, qz.places)}</div>
+          <p class="qc-sentence"><span class="qc-gap ${qz.right ? 'filled' : ''}" style="--c:${qz.right ? colourOf(answer) : '#868E96'}">${qz.right ? answer : '?'}</span> of the ${noun} ${rest}.</p>
+          ${qz.right ? '' : `<div class="qc-choices">${Q.map(([w, colour]) => `<button class="qc-choice" data-qc-pick="${w}" style="--c:${colour}">${w}</button>`).join('')}</div>`}
+          ${fb}
+          <div class="sb-actions" style="justify-content:center">${qz.right ? '<button class="btn primary" data-qc-next>➡️ Next picture</button>' : ''}<button class="btn small" data-qc-stop>✖️ Stop the game</button></div>
+        </div>`;
+    } else if (it) {
+      const [w, colour, means, n, pic, sentence, caption] = it;
+      const pi = unit.patterns.findIndex((q) => q.id === M.build);
+      info = `<p class="mat-info-type" style="--mc:${colour}"><strong>${w.toLowerCase()}</strong> – ${esc(means)}</p>
+        <div class="qc-scene">${ten(pic, n)}</div>
+        <p class="qc-sentence">${esc(sentence).replace(w, `<mark style="--mc:${colour}">${w}</mark>`)}</p>
+        <p class="qc-caption">${esc(caption)}</p>
+        <div class="sb-actions" style="justify-content:center">
+          <button class="btn small" data-qc-say>🔊 Hear it</button>
+          ${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build with quantifiers</button>` : ''}
+        </div>`;
+    }
+    el.innerHTML = `
+      <div class="qc-cards">${cards}</div>
+      <div class="sb-actions" style="justify-content:center;margin:12px 0 0">${qz ? '' : '<button class="btn primary" data-qc-start>🎯 How many? game</button>'}</div>
+      <div class="mat-info qc-info">${info}</div>`;
+
+    const pop = (b) => { if (b && b.animate && !reduce) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' }); };
+    const bounce = () => { if (reduce) return; $$('.qc-scene .qc-item.on', el).forEach((x, i) => x.animate && x.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)' }, { transform: 'translateY(0)' }], { duration: 380, delay: i * 40, easing: 'ease-out' })); };
+    const newQ = () => {
+      const counts = [10, 10, 7, 8, 8, 9, 2, 3, 3, 4];   // never 5 or 6: half-ish is neither clearly most nor clearly some
+      const n = counts[Math.floor(Math.random() * counts.length)];
+      let item; do { item = Math.floor(Math.random() * M.quiz.length); } while (qz && item === qz.item && M.quiz.length > 1);
+      const places = Array.from({ length: 10 }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, n);
+      sb.qz[key] = { item, n, places, right: false, wrong: null };
+      drawQuantCards(year, unit, key, null);
+    };
+    $$('[data-qc]', el).forEach((b) => { b.onclick = () => { sb.qz[key] = null; drawQuantCards(year, unit, key, b.dataset.qc === word ? null : b.dataset.qc); pop($(`[data-qc="${b.dataset.qc}"]`, el)); bounce(); }; });
+    const st = $('[data-qc-start]', el); if (st) st.onclick = newQ;
+    const nx = $('[data-qc-next]', el); if (nx) nx.onclick = newQ;
+    const sp = $('[data-qc-stop]', el); if (sp) sp.onclick = () => { sb.qz[key] = null; drawQuantCards(year, unit, key, null); };
+    $$('[data-qc-pick]', el).forEach((b) => { b.onclick = () => {
+      const answer = qz.n === 10 ? 'All' : qz.n >= 7 ? 'Most' : 'Some';
+      if (b.dataset.qcPick === answer) { qz.right = true; qz.wrong = null; drawQuantCards(year, unit, key, null); bounce(); celebrate(); }
+      else { qz.wrong = b.dataset.qcPick; drawQuantCards(year, unit, key, null); const nb = $(`[data-qc-pick="${b.dataset.qcPick}"]`, el); if (nb && nb.animate && !reduce) nb.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 350 }); }
+    }; });
+    const say = $('[data-qc-say]', el); if (say) say.onclick = () => speak(it[5]);
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) { renderBuild(year, unit); } else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
@@ -3932,6 +4009,7 @@
     if (M.bus) return drawBus(year, unit, key, word);
     if (M.jigsaw) return drawJigsaw(year, unit, key);
     if (M.pcards) return drawPronounCards(year, unit, key, word);
+    if (M.qcards) return drawQuantCards(year, unit, key, word);
     if (M.bursts) return drawBursts(year, unit, key, word);
     if (M.scene) return drawPrepScene(year, unit, key, word);
     if (M.tenseGrid) return drawTenseGrid(year, unit, key, word);

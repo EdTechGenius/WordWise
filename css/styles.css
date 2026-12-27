@@ -1518,3 +1518,33 @@ button.sb-tile:active { transform: translateY(1px); }
 .pc-pic { white-space: nowrap; }
 .pc-pic.two { font-size: 34px; letter-spacing: -.08em; padding: 6px 0 4px; }
 @media (max-width: 640px) { .pc-pic.two { font-size: 28px; } }
+
+/* ---- Year 2 quantifier cards and How many? game */
+.qc-cards { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.qc-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 220px; padding: 12px 10px 14px; border-radius: 22px; border: 4px solid var(--c);
+  background: color-mix(in srgb, var(--c) 9%, #fff); color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 40%, #fff); }
+.qc-card:hover { transform: translateY(-2px); }
+.qc-card.on { background: var(--c); box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 60%, #000); }
+.qc-word { font-size: 40px; font-weight: 800; line-height: 1; color: var(--c); }
+.qc-card.on .qc-word, .qc-card.on .qc-means { color: #fff; }
+.qc-means { font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+.qc-ten { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px 4px; padding: 6px 8px; border-radius: 14px; background: #fff; }
+.qc-item { font-size: 24px; line-height: 1.15; text-align: center; transition: opacity .2s; }
+.qc-item.off { filter: grayscale(1); opacity: .18; }
+.qc-info { margin-top: 12px; text-align: center; }
+.qc-scene { display: flex; justify-content: center; margin: 6px 0; }
+.qc-scene .qc-ten { padding: 10px 14px; border: 3px solid var(--line); }
+.qc-scene .qc-item { font-size: 40px; }
+.qc-sentence { margin: 6px 0; font-size: 24px; font-weight: 700; }
+.qc-sentence mark { background: color-mix(in srgb, var(--mc) 16%, #fff); box-shadow: inset 0 -4px 0 var(--mc); color: var(--ink); border-radius: 4px; padding: 0 4px; }
+.qc-caption { margin: 0 0 10px; font-size: 16px; color: var(--ink-soft); }
+.qc-q { margin: 0; font-size: 22px; font-weight: 800; }
+.qc-gap { display: inline-block; min-width: 3.2em; padding: 0 8px; border-radius: 10px; border: 3px dashed var(--c); color: var(--c); }
+.qc-gap.filled { border-style: solid; background: var(--c); color: #fff; }
+.qc-choices { display: flex; gap: 12px; justify-content: center; margin: 10px 0; }
+.qc-choice { min-width: 110px; min-height: 56px; border-radius: 16px; border: 4px solid var(--c); background: #fff; color: var(--c); font: inherit; font-size: 24px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 40%, #fff); }
+.qc-choice:hover { background: color-mix(in srgb, var(--c) 10%, #fff); }
+.qc-fb { margin: 8px auto; max-width: 620px; font-size: 18px; font-weight: 600; padding: 8px 12px; border-radius: 12px; }
+.qc-fb.good { background: #EBFBEE; border: 2px dashed #40C057; }
+.qc-fb.bad { background: #FFF5F5; border: 2px dashed #FA5252; }
+@media (max-width: 640px) { .qc-card { width: 100%; max-width: 320px; } .qc-scene .qc-item { font-size: 28px; } .qc-sentence { font-size: 19px; } .qc-choice { min-width: 88px; font-size: 20px; } }

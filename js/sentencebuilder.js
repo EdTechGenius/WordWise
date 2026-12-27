@@ -4588,15 +4588,17 @@
     ],
   };
   MATS.quant2 = {
-    title: '🔢 some, most, all', intro: 'Quantifiers tell us how many. Tap one to see it in a sentence.',
-    types: {
-      All: { label: 'all', does: 'every single one 🍎🍎🍎🍎🍎', colour: '#237032', soft: '#EBFBEE', words: ['All'] },
-      Most: { label: 'most', does: 'nearly all of them 🍎🍎🍎🍎🍏', colour: '#1971C2', soft: '#E7F5FF', words: ['Most'] },
-      Some: { label: 'some', does: 'a few, but not all 🍎🍎🍏🍏🍏', colour: '#C2255C', soft: '#FFF0F6', words: ['Some'] },
-    },
-    order: ['All', 'Most', 'Some'], cards: true,
-    example: (w) => ({ All: 'All of the ducks got wet.', Most: 'Most of the children knew the answer.', Some: 'Some of the pencils were broken.' })[w] || '',
-    patternId: () => 'quant', what: () => 'a quantifier', wordDoes: (w) => ({ All: 'means every single one', Most: 'means nearly all of them', Some: 'means a few, but not all' })[w], buildWith: () => 'quantifiers',
+    title: '🔢 some, most, all', intro: 'Quantifiers tell us how many. Tap a card to see it in a picture – then play the How many? game!',
+    build: 'quant',
+    // [quantifier, colour, meaning, how many of 10 on the card, scene picture, sentence, 'out of 10' caption]
+    qcards: [
+      ['All', '#2B8A3E', 'every single one', 10, '🦆', 'All of the ducks got wet.', 'all 10 ducks got wet – every single one'],
+      ['Most', '#1971C2', 'nearly all of them', 8, '🙋', 'Most of the children knew the answer.', '8 out of 10 children knew the answer – nearly all of them'],
+      ['Some', '#C2255C', 'a few, but not all', 3, '✏️', 'Some of the pencils were broken.', '3 out of 10 pencils were broken – a few, but not all'],
+    ],
+    // How many? game: [picture, the noun, rest of the sentence]
+    quiz: [['🧁', 'cakes', 'have icing'], ['🐸', 'frogs', 'are jumping'], ['🍎', 'apples', 'are red'], ['🌻', 'flowers', 'are open'], ['🐟', 'fish', 'are swimming'],
+      ['🎈', 'balloons', 'have popped'], ['⭐', 'stars', 'are shining'], ['🐞', 'ladybirds', 'are flying']],
   };
   MATS.timeopen2 = {
     title: '⏰ Time openers', intro: 'Start a sentence with a time opener. Tap one to see it in a sentence.',
