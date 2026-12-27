@@ -5620,6 +5620,27 @@
     }],
   };
 
+  // a/an jigsaw: picture + noun → the phrase with the right article; tricksters have the wrong one
+  const AN1 = 'an – it starts with a vowel sound: a, e, i, o, u.', A1 = 'a – it starts with a consonant sound.';
+  const ARTJ1 = [
+    ['cat', 'a cat', '🐱', 'I have a cat.', A1, 'an cat'], ['dog', 'a dog', '🐶', 'We saw a dog in the park.', A1, 'an dog'],
+    ['ball', 'a ball', '⚽', 'Sam kicked a ball.', A1, 'an ball'], ['hat', 'a hat', '🎩', 'Mia has a hat with a feather.', A1, 'an hat'],
+    ['bus', 'a bus', '🚌', 'We went to school on a bus.', A1, 'an bus'], ['frog', 'a frog', '🐸', 'A frog jumped into the pond.', A1, 'an frog'],
+    ['pig', 'a pig', '🐷', 'The farmer has a pig.', A1, 'an pig'], ['cup', 'a cup', '☕', 'Grandma drank a cup of tea.', A1, 'an cup'],
+    ['apple', 'an apple', '🍎', 'I ate an apple.', AN1, 'a apple'], ['egg', 'an egg', '🥚', 'The hen laid an egg.', AN1, 'a egg'],
+    ['owl', 'an owl', '🦉', 'An owl hooted in the tree.', AN1, 'a owl'], ['umbrella', 'an umbrella', '☂️', 'Take an umbrella – it’s raining!', AN1, 'a umbrella'],
+    ['ant', 'an ant', '🐜', 'An ant crawled up my leg.', AN1, 'a ant'], ['octopus', 'an octopus', '🐙', 'We saw an octopus at the aquarium.', AN1, 'a octopus'],
+    ['elephant', 'an elephant', '🐘', 'An elephant has a long trunk.', AN1, 'a elephant'], ['ice cream', 'an ice cream', '🍦', 'I bought an ice cream.', AN1, 'a ice cream'],
+  ];
+  MATS.jigsawart1 = {
+    title: '🧩 a or an? jigsaws', intro: 'Find the right words for each picture: a or an? Watch out for the tricksters! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    jigsaw: true, build: 'aan', buildLabel: '🧱 Build a sentence with a or an', slotWord: 'words', trayLabel: 'a or an?',
+    sets: { aan: { label: '🍎 a or an?', tip: 'Say it out loud! Use an before a, e, i, o, u (an apple). Use a before other letters (a cat).', decoys: 3,
+      wrongMsg: (noun, phrase) => `Not quite! ‘${phrase}’ goes with the ${noun} picture.`,
+      trickMsg: (fake, real) => `‘${fake}’ is a trickster! We say ‘${real[1]}’ – ${real[1].startsWith('an ') ? `${real[0]} starts with a vowel sound` : `${real[0]} starts with a consonant sound`}. Keep the tricksters in the tray.`,
+      trickEnd: ' have the wrong word.', pairs: ARTJ1 } },
+  };
+  ARTICLES1.mats = ARTICLES1.mats.concat('jigsawart1');
   Y1.unshift(SENTENCES1, CAPITALS1, AND1, ARTICLES1);
   Y1.push(PLURALS1, RHYMING1, ENDINGS1, SEQUENCE1, STORYLANG1, CAPTIONS1_UNIT);
 

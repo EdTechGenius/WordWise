@@ -176,7 +176,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * simple sentences with a capital letter and a full stop (1Wg.01 · 1Wg.02 · 1Wg.04)
   * capital letters for I, names and places (1Wg.03): *sam → Sam*, *i → I*, *london → London*
   * joining words and short sentences with *and* (1Wg.05)
-  * *a, an* and *the* (1Wg.06), with a picture mat (*a cat, an apple, the sun*) and the a/an check in Build it
+  * *a, an* and *the* (1Wg.06), with a picture mat (*a cat, an apple, the sun*) and the a/an check in Build it, and **🧩 a or an? jigsaws**: match each picture (*🍎 apple*) to the right phrase (*an apple*), keeping three trickster pieces with the wrong word (*a apple*, *an cat*) in the tray
   * prepositions, with the animated **Where is the cat?** scene (place prepositions only)
   * plurals with -s and -es (1Ww.04), with **🧩 plural jigsaws** (add -s, add -es, spot the tricksters)
   * rhyming words (1Ww.03 · 1Rv.05), with a **🧩 rhyming jigsaw** of 15 picture pairs (*cat → hat: The cat sat on a hat.*)

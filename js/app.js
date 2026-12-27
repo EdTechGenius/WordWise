@@ -3780,7 +3780,7 @@
       const pool = M.sets[set].grouped ? grouped() : M.sets[set].mix ? shuffle(M.sets[set].mix.flatMap((k) => shuffle(M.sets[k].pairs).slice(0, Math.ceil(6 / M.sets[set].mix.length)))).slice(0, 6) : shuffle(M.sets[set].pairs).slice(0, 6);
       // 'trickster' pieces: made-up past tenses (goed, runned) that fit nowhere
       // never a trickster spelled like a real piece in this round (hoping is real for 'hope' but a trickster for 'hop')
-      const decoys = M.sets[set].decoys ? shuffle(pool).map((p) => p[5]).filter((w, i, a) => w && !pool.some((q) => q[1] === w) && a.indexOf(w) === i).slice(0, 2).map((w) => '~' + w) : [];
+      const decoys = M.sets[set].decoys ? shuffle(pool).map((p) => p[5]).filter((w, i, a) => w && !pool.some((q) => q[1] === w) && a.indexOf(w) === i).slice(0, M.sets[set].decoys === true ? 2 : M.sets[set].decoys).map((w) => '~' + w) : [];
       sb.jig[key] = st = { set, round: pool.map((p) => p[0]), tray: shuffle(pool.map((p) => p[0]).concat(decoys)), placed: {}, selected: null, last: null, wrong: null };
     };
     if (!st || !M.sets[st.set]) newRound(Object.keys(M.sets)[0]);
@@ -3804,7 +3804,7 @@
     const last = st.last && pair(st.last);
     let msg;
     if (st.wrong) msg = `<p class="jz-msg bad">🤔 ${esc(st.wrong)}</p>`;
-    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!${tricks.length ? ` 🕵️ And you left out the tricksters: ${tricks.map((t) => `‘${t}’`).join(' and ')}${S.trickEnd || ' aren’t real words.'}` : ''}</p>`;
+    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!${tricks.length ? ` 🕵️ And you left out the tricksters: ${tricks.map((t) => `‘${t}’`).join(', ').replace(/, ([^,]*)$/, ' and $1')}${S.trickEnd || ' aren’t real words.'}` : ''}</p>`;
     else if (last) msg = '';
     else msg = `<p class="jz-msg">💡 ${esc(S.tip)}</p>`;
     const lastHtml = last ? `<div class="jz-last" style="--c:${colourOf(last[0])}">
