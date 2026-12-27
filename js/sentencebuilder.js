@@ -1498,6 +1498,31 @@
     ['skip', 'skipped', '🪢', 'The girls skipped across the playground.', R3.dbl, 'skiped'], ['drop', 'dropped', '🍦', 'I dropped my ice cream.', R3.dbl, 'droped'],
   ];
 
+  // Year 3 prefixes and suffixes jigsaw: [meaning, word, picture, sentence, rule, made-up trickster]
+  const RE3 = 're- means again.', IN3 = 'in- means not.', MENT3 = '-ment turns a verb into a noun.', NESS3 = '-ness turns an adjective into a noun.',
+    NESSY3 = '-ness makes a noun – change the y to i first: happy → happiness.', LESS3 = '-less means without – and it has two s’s!', FUL3 = '-ful means full of – and it has only one l!';
+  const AFFJ3_PRE = [
+    ['write again', 'rewrite', '✍️', 'Please rewrite your sentence neatly.', RE3, 'unwrite'], ['do again', 'redo', '🔁', 'We had to redo the puzzle.', RE3, 'disdo'],
+    ['fill again', 'refill', '🥤', 'Can I refill my water bottle?', RE3, 'unfill'], ['build again', 'rebuild', '🧱', 'The builders will rebuild the old wall.', RE3, 'unbuild'],
+    ['play again', 'replay', '▶️', 'Let’s replay the last level.', RE3, 'unplay'], ['not correct', 'incorrect', '❌', 'Sadly, my answer was incorrect.', IN3, 'uncorrect'],
+    ['not visible', 'invisible', '👻', 'The magic cloak made the wizard invisible.', IN3, 'unvisible'], ['not complete', 'incomplete', '🧩', 'The jigsaw is incomplete – a piece is missing.', IN3, 'uncomplete'],
+    ['not expensive', 'inexpensive', '💷', 'The pencils were inexpensive.', IN3, 'unexpensive'], ['not active', 'inactive', '🛋️', 'The volcano has been inactive for years.', IN3, 'unactive'],
+  ];
+  const AFFJ3_NOUN = [
+    ['being excited', 'excitement', '🎉', 'The children squealed with excitement.', MENT3, 'excitness'], ['enjoying something', 'enjoyment', '🎢', 'The rollercoaster gave us lots of enjoyment.', MENT3, 'enjoyness'],
+    ['paying for something', 'payment', '💳', 'The shop took my payment.', MENT3, 'payness'], ['moving', 'movement', '🕺', 'I saw a movement in the bushes.', MENT3, 'moveness'],
+    ['agreeing', 'agreement', '🤝', 'We came to an agreement.', MENT3, 'agreeness'], ['being kind', 'kindness', '💗', 'Thank you for your kindness.', NESS3, 'kindment'],
+    ['being happy', 'happiness', '😊', 'The puppy filled our home with happiness.', NESSY3, 'happyness'], ['being dark', 'darkness', '🌑', 'The owl hunted in the darkness.', NESS3, 'darkment'],
+    ['being ill', 'illness', '🤒', 'Grandad is getting over his illness.', NESS3, 'illment'], ['being sad', 'sadness', '😢', 'There was sadness when our class pet died.', NESS3, 'sadment'],
+  ];
+  const AFFJ3_LESS = [
+    ['without care', 'careless', '⚠️', 'Leaving the gate open was careless.', LESS3, 'careles'], ['without fear', 'fearless', '🦁', 'The fearless knight faced the dragon.', LESS3, 'fearles'],
+    ['without an end', 'endless', '♾️', 'The journey felt endless.', LESS3, 'endles'], ['without harm', 'harmless', '🐛', 'This little spider is harmless.', LESS3, 'harmles'],
+    ['without hope', 'hopeless', '😩', 'I felt hopeless when I lost my homework.', LESS3, 'hopeles'], ['without a use', 'useless', '🗑️', 'A broken umbrella is useless.', LESS3, 'useles'],
+    ['full of hope', 'hopeful', '🤞', 'We are hopeful that it will be sunny.', FUL3, 'hopefull'], ['full of use', 'useful', '🧰', 'A torch is useful in a power cut.', FUL3, 'usefull'],
+    ['full of care', 'careful', '🦺', 'Be careful on the climbing frame.', FUL3, 'carefull'], ['full of fear', 'fearful', '😨', 'The fearful kitten hid under the bed.', FUL3, 'fearfull'],
+  ];
+
   // prefixes and suffixes
   const AFF3 = [['Please', 'rewrite', 'verb', 'your sentence neatly', 'unwrite', '‘un-’ means not. To write something again, use the prefix re-: rewrite.'],
     ['Sadly, my answer was', 'incorrect', 'adjective', 'this time', 'uncorrect', 'We don’t say uncorrect. The prefix in- means not: incorrect.'],
@@ -4022,6 +4047,22 @@
           pairs: END3_ING.map((p) => [`${p[0]} + ing`].concat(p.slice(1))).concat(END3_ED.map((p) => [`${p[0]} + ed`].concat(p.slice(1)))) },
       },
     },
+    jigsawaff3: {
+      title: '🧩 Prefix and suffix jigsaws', intro: 'What does it mean? Match each meaning to the word with the right prefix or suffix. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      jigsaw: true, build: 'affix', buildLabel: '🧱 Build a sentence', slotWord: 'word', trayLabel: 'Words:',
+      sets: {
+        pre: { label: '⬅️ re- and in-', tip: 'A prefix goes at the start. re- means again (rewrite). in- means not (incorrect).',
+          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the prefix at the start.`, pairs: AFFJ3_PRE },
+        noun: { label: '🏷️ -ment and -ness', tip: '-ment and -ness make nouns: enjoy → enjoyment, kind → kindness. Watch out: happy → happiness!',
+          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the root word before the suffix.`, pairs: AFFJ3_NOUN },
+        less: { label: '⚖️ -less and -ful', tip: '-less means without (careless). -ful means full of (careful). They are opposites!',
+          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Is it without (-less) or full of (-ful)?`, pairs: AFFJ3_LESS },
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘uncorrect’ or ‘happyness’. Match the real ones and keep the tricksters in the tray!', decoys: true,
+          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Try again!`,
+          trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! The word for ‘${real[0]}’ is ‘${real[1]}’. ${real[4]}`,
+          mix: ['pre', 'noun', 'less'] },
+      },
+    },
     fanboys2: {
       title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',
       rainbow: [
@@ -5073,7 +5114,7 @@
       ],
     },
     {
-      id: 'affixes3', codes: '3Ww.03', title: 'Prefixes and suffixes: re-, in-, -ment, -ness, -less', short: 'Prefixes and suffixes', icon: '🧩', mats: ['affixes3'],
+      id: 'affixes3', codes: '3Ww.03', title: 'Prefixes and suffixes: re-, in-, -ment, -ness, -less', short: 'Prefixes and suffixes', icon: '🧩', mats: ['affixes3', 'jigsawaff3'],
       teach: [
         'A <strong>prefix</strong> goes at the <strong>start</strong> of a word and changes its meaning: <strong>re-</strong> means again (rewrite), <strong>in-</strong> means not (incorrect).',
         'A <strong>suffix</strong> goes at the <strong>end</strong> of a word: <strong>-ment</strong> and <strong>-ness</strong> make nouns (enjoyment, kindness), <strong>-less</strong> means without (careless).',
