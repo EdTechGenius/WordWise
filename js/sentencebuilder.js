@@ -22,12 +22,22 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  // feedback openers vary, so the same words don't appear every time
+  const oneOf = (a) => a[Math.floor(Math.random() * a.length)];
+  /** an opener for a wrong answer; `rest` is the message that follows, so it never says the same thing twice */
+  function nopeLine(rest = '') {
+    const r = String(rest).toLowerCase();
+    return oneOf(['Not quite.', 'Nearly.', 'Have another look.', 'Try again.'].filter((o) => !(/try|again/.test(r) && o.startsWith('Try')) && !(/look/.test(r) && o.startsWith('Have'))));
+  }
+  /** an opener for a right answer */
+  function yayLine() { return oneOf(['Yes!', 'That’s right.', 'Spot on!', 'Well spotted.']); }
+
   // ------------------------------------------------------------------ the key
   // shape: the CSS shape class. group: where it sits in the key.
   const PARTS = {
     noun: {
       name: 'noun', kid: 'naming word', group: 'words', shape: 'rect', colour: 'noun',
-      shapeName: 'square box', shapeWhy: 'Nouns are solid things – like a box you could hold.',
+      shapeName: 'square box', shapeWhy: 'Nouns are solid things, like a box you could hold.',
       explain: 'A noun names a person, animal, place, thing or idea.',
       example: [['The', 'determiner'], ['dog', 'noun'], ['chased', 'verb'], ['the', 'determiner'], ['ball', 'noun'], ['.', 'punct']],
       test: 'Can you put ‘the’ or ‘a’ in front of it?',
@@ -62,7 +72,7 @@
     },
     verb: {
       name: 'verb', kid: 'doing or being word', group: 'words', shape: 'arrow', colour: 'verb',
-      shapeName: 'arrow', shapeWhy: 'Verbs are action words – the arrow moves the sentence forward.',
+      shapeName: 'arrow', shapeWhy: 'Verbs are action words: the arrow moves the sentence forward.',
       explain: 'A verb is a doing or being word. Every sentence needs one. A command starts with a verb (sometimes called a ‘bossy verb’).',
       example: [['The', 'determiner'], ['frog', 'noun'], ['jumped', 'verb'], ['.', 'punct']],
       test: 'Can you put ‘I’, ‘he’ or ‘they’ in front of it? Can you change it to the past or present?',
@@ -83,7 +93,7 @@
     },
     preposition: {
       name: 'preposition', kid: 'position word', group: 'words', shape: 'banner', colour: 'preposition',
-      shapeName: 'banner with notched ends', shapeWhy: 'Prepositions show position – where things are in relation to each other.',
+      shapeName: 'banner with notched ends', shapeWhy: 'Prepositions show position: where things are in relation to each other.',
       explain: 'A preposition shows where something is or when something happens, e.g. in, on, under, near, before, after.',
       example: [['The', 'determiner'], ['cat', 'noun'], ['hid', 'verb'], ['under', 'preposition'], ['the', 'determiner'], ['bed', 'noun'], ['.', 'punct']],
       test: 'Does it tell you where or when, before a noun?',
@@ -98,7 +108,7 @@
     conjs: {
       name: 'subordinating conjunction', kid: 'joining word (when, if, that, because)', group: 'words', shape: 'trap', colour: 'conjunction',
       shapeName: 'box with a wide base', shapeWhy: 'It starts an extra part of the sentence that leans on the main clause.',
-      explain: 'A subordinating conjunction starts a subordinate clause – an extra part of the sentence that gives more information, e.g. when, if, that, because.',
+      explain: 'A subordinating conjunction starts a subordinate clause: an extra part of the sentence that gives more information, e.g. when, if, that, because.',
       example: [['We', 'pronoun'], ['stayed', 'verb'], ['inside', 'adverb'], ['because', 'conjs'], ['it', 'pronoun'], ['rained', 'verb'], ['.', 'punct']],
       test: 'Does it start a part of the sentence that could not make sense on its own?',
     },
@@ -111,7 +121,7 @@
     },
     starter: {
       name: 'exclamation starter', kid: 'What… ! or How… !', group: 'words', shape: 'arch', colour: 'adverb',
-      shapeName: 'arch', shapeWhy: 'It opens the sentence, like a doorway – just like a question word, but this sentence shows surprise instead of asking.',
+      shapeName: 'arch', shapeWhy: 'It opens the sentence, like a doorway. It works just like a question word, but this sentence shows surprise instead of asking.',
       explain: 'In Year 2, an exclamation sentence starts with ‘What’ or ‘How’, has a verb, and ends with an exclamation mark, e.g. How fast the cheetah ran!',
       example: [['How', 'starter'], ['fast', 'adverb'], ['the', 'determiner'], ['cheetah', 'noun'], ['ran', 'verb'], ['!', 'punct']],
       test: 'Does the sentence start with ‘What’ or ‘How’ and show surprise or strong feeling?',
@@ -131,7 +141,7 @@
       test: 'Is there a noun at the heart of the group of words?',
     },
     prepphrase: {
-      name: 'preposition phrase', kid: 'where or when – extra detail', group: 'groups', shape: 'phrase', colour: 'preposition',
+      name: 'preposition phrase', kid: 'where or when: extra detail', group: 'groups', shape: 'phrase', colour: 'preposition',
       shapeName: 'dashed box', shapeWhy: 'A dashed box holds a group of words (a phrase).',
       explain: 'A preposition phrase starts with a preposition and adds extra detail about where or when, e.g. in the park, to school, under the bridge.',
       example: [['Ben', 'propernoun'], ['walked', 'verb'], ['to school', 'prepphrase'], ['.', 'punct']],
@@ -196,13 +206,13 @@
     relpron: {
       name: 'relative pronoun', kid: 'who, which, whose, where, when, that', group: 'words', shape: 'tagl', colour: 'pronoun',
       shapeName: 'box pointing back', shapeWhy: 'A relative pronoun points back to the noun it tells us more about.',
-      explain: 'A relative pronoun starts a relative clause and links it to a noun: who (people), whom (a person who has something done to them – formal), which (things and animals), whose (belonging), where (places), when (times), that (people or things, without commas).',
+      explain: 'A relative pronoun starts a relative clause and links it to a noun: who (people), whom (a person who has something done to them, formal), which (things and animals), whose (belonging), where (places), when (times), that (people or things, without commas).',
       example: [['My grandad', 'mainclause'], [',', 'punct'], ['who', 'relpron'], ['was born in Jamaica', 'relclause'], [',', 'punct'], ['tells amazing stories', 'mainclause'], ['.', 'punct']],
       test: 'Does it come straight after a noun and start extra information about that noun?',
     },
     relclause: {
       name: 'relative clause', kid: 'extra detail about a noun', group: 'groups', shape: 'subclause', colour: 'rel',
-      shapeName: 'dotted box', shapeWhy: 'A relative clause is a kind of subordinate clause – the dotted line shows it can’t stand on its own.',
+      shapeName: 'dotted box', shapeWhy: 'A relative clause is a kind of subordinate clause. The dotted line shows it can’t stand on its own.',
       explain: 'A relative clause gives more information about a noun. It starts with a relative pronoun. If the information is extra (not needed to know which one), it goes between commas.',
       example: [['I found the key', 'mainclause'], ['that', 'relpron'], ['opens the shed', 'relclause'], ['.', 'punct']],
       test: 'Does it start with who, which, whose, where, when or that, and describe the noun just before it?',
@@ -216,7 +226,7 @@
     },
     speech: {
       name: 'spoken words', kid: 'exactly what is said', group: 'groups', shape: 'bubble', colour: 'speech',
-      shapeName: 'speech bubble', shapeWhy: 'Spoken words go in a speech bubble – and in writing, inside inverted commas.',
+      shapeName: 'speech bubble', shapeWhy: 'Spoken words go in a speech bubble, and in writing, inside inverted commas.',
       explain: 'Direct speech is the exact words someone says. They go inside inverted commas, and the punctuation at the end of the speech goes inside the inverted commas too.',
       example: [['“', 'punct'], ['Where is the map', 'speech'], ['?', 'punct'], ['”', 'punct'], ['asked the captain', 'reporting'], ['.', 'punct']],
       test: 'Are these the exact words someone said out loud?',
@@ -265,13 +275,13 @@
     return [
       o(present, {
         need, tense: 'present',
-        note: `‘${present}’ is in the present tense – it happens now, or again and again.`,
+        note: `‘${present}’ is in the present tense. It happens now, or again and again.`,
         wrong: [{ if: PAST, msg: `This already happened, so the verb needs to be in the past tense: ‘${past}’.` }],
       }),
       o(past, {
         need, tense: 'past',
-        note: /ed$/.test(past) ? `‘${past}’ is in the past tense – it has already happened. Lots of past tense verbs end in -ed.`
-          : `‘${past}’ is in the past tense – it has already happened. Some verbs change completely in the past: ${present} → ${past}.`,
+        note: /ed$/.test(past) ? `‘${past}’ is in the past tense. It has already happened. Lots of past tense verbs end in -ed.`
+          : `‘${past}’ is in the past tense. It has already happened. Some verbs change completely in the past: ${present} → ${past}.`,
         wrong: [{ if: PRESENT, msg: `This happens again and again, so the verb needs to be in the present tense: ‘${present}’.` }],
       }),
     ];
@@ -285,7 +295,7 @@
         'A <strong>statement</strong> tells you something. It ends with a full stop.',
         'A <strong>question</strong> asks something. It often starts with a question word or a helping verb, and ends with a question mark.',
         'An <strong>exclamation</strong> shows surprise or strong feeling. In Year 2 it starts with ‘What’ or ‘How’, has a verb, and ends with an exclamation mark.',
-        'A <strong>command</strong> tells someone to do something. It starts with a command verb (a ‘bossy verb’) and ends with a full stop – or an exclamation mark if it is urgent.',
+        'A <strong>command</strong> tells someone to do something. It starts with a command verb (a ‘bossy verb’), and ends with a full stop, or an exclamation mark if it is urgent.',
       ],
       patterns: [
         {
@@ -318,7 +328,7 @@
             { part: 'determiner', opts: [o('the')] },
             { part: 'noun', opts: [o('cheetah', { emoji: '🐆', need: ['fast'] }), o('frog', { emoji: '🐸', need: ['high', 'loudly'] }), o('lion', { emoji: '🦁', need: ['loudly', 'fast'] }), o('snail', { emoji: '🐌', need: ['slowly'] }), o('kangaroo', { emoji: '🦘', need: ['high', 'fast'] })] },
             { part: 'verb', opts: [o('ran', { need: ['fast&cheetah', 'fast&lion'] }), o('jumped', { need: ['high&frog'] }), o('hopped', { need: ['high&kangaroo', 'fast&kangaroo'] }), o('croaked', { need: ['loudly&frog'] }), o('roared', { need: ['loudly&lion'] }), o('crawled', { need: ['slowly&snail'] })] },
-            { part: 'punct', opts: punct(['!'], 'This sentence starts with ‘How’ and shows surprise, so it is an exclamation. An exclamation ends with an exclamation mark.', { '?': 'It starts with ‘How’, but it isn’t asking anything – it shows surprise. So it is an exclamation and needs an exclamation mark.' }) },
+            { part: 'punct', opts: punct(['!'], 'This sentence starts with ‘How’ and shows surprise, so it is an exclamation. An exclamation ends with an exclamation mark.', { '?': 'It starts with ‘How’, but it isn’t asking anything. It shows surprise. So it is an exclamation and needs an exclamation mark.' }) },
           ],
         },
         {
@@ -328,7 +338,7 @@
             { part: 'determiner', opts: each(['the', 'your']) },
             { part: 'noun', opts: [o('door', { emoji: '🚪', need: ['Close', 'Open'] }), o('window', { emoji: '🪟', need: ['Close', 'Open'] }), o('hands', { emoji: '🙌', need: ['Wash&your'] }), o('dishes', { emoji: '🍽️', need: ['Wash'] }), o('toys', { emoji: '🧸', need: ['Tidy'] }), o('fish', { emoji: '🐟', need: ['Feed'] })] },
             { part: 'adverb', opts: each(['quietly', 'carefully', 'now', 'gently']) },
-            { part: 'punct', opts: punct(['.', '!'], 'A command ends with a full stop.', { '!': 'A command can end with an exclamation mark if it is urgent or said strongly.', '?': 'A command tells someone what to do – it isn’t asking. It ends with a full stop, or an exclamation mark if it is urgent.' }) },
+            { part: 'punct', opts: punct(['.', '!'], 'A command ends with a full stop.', { '!': 'A command can end with an exclamation mark if it is urgent or said strongly.', '?': 'A command tells someone what to do. It isn’t asking. It ends with a full stop, or an exclamation mark if it is urgent.' }) },
           ],
         },
       ],
@@ -339,7 +349,7 @@
         'A <strong>noun phrase</strong> is a group of words built around a noun: <em>the pilot</em>.',
         'We <strong>expand</strong> it by adding an adjective to describe the noun: <em>the friendly pilot</em>.',
         'We can add even more detail with a preposition phrase: <em>the tiny mouse in the barn</em>.',
-        'Remember: use <strong>an</strong> before a word that starts with a vowel sound – <em>an enormous dragon</em>.',
+        'Remember: use <strong>an</strong> before a word that starts with a vowel sound, as in <em>an enormous dragon</em>.',
       ],
       patterns: [
         {
@@ -377,9 +387,9 @@
       teach: [
         'A <strong>co-ordinating conjunction</strong> joins two main clauses to make one longer sentence.',
         '<strong>and</strong> adds another idea that goes with the first one.',
-        '<strong>but</strong> shows a contrast – the second idea is different or surprising.',
+        '<strong>but</strong> shows a contrast. The second idea is different or surprising.',
         '<strong>or</strong> gives a choice.',
-        'Both clauses make sense on their own – they are both main clauses.',
+        'Both clauses make sense on their own. They are both main clauses.',
       ],
       patterns: [
         {
@@ -417,7 +427,7 @@
             { part: 'conjs', opts: [
               o('because', { need: ['I wore my coat', 'Tom was sad', 'The dog barks'], note: '‘because’ gives a reason.' }),
               o('when', { need: ['I wore my coat', 'We will go to the beach', 'Tom was sad', 'The dog barks'], note: '‘when’ tells us when something happens.' }),
-              o('if', { need: ['We will go to the beach', 'The dog barks'], note: '‘if’ tells us what might happen – something that depends on something else.' }),
+              o('if', { need: ['We will go to the beach', 'The dog barks'], note: '‘if’ tells us what might happen: something that depends on something else.' }),
               o('that', { need: ['I hope', 'I know'], note: '‘that’ adds more information about what someone hopes, thinks or knows.' })] },
             { part: 'subclause', opts: [
               o('it was cold', { need: ['I wore my coat&because'] }), o('I went outside', { need: ['I wore my coat&when'] }),
@@ -435,7 +445,7 @@
             { part: 'subclause', opts: [o('the bell rang', { need: ['When'] }), o('it snowed', { need: ['When'] }), o('it rains', { need: ['If'] }), o('you are tired', { need: ['If'] }), o('it was cold', { need: ['Because'] }), o('we were late', { need: ['Because'] })] },
             { part: 'punct', label: 'comma', opts: [
               o(',', { note: 'The comma shows where the subordinate clause ends and the main clause begins.' }),
-              o('.', { wrong: [{ if: ['*'], msg: 'The sentence isn’t finished yet! When a sentence starts with when, if or because, we use a comma before the main clause.' }] })] },
+              o('.', { wrong: [{ if: ['*'], msg: 'The sentence isn’t finished yet. When a sentence starts with when, if or because, we use a comma before the main clause.' }] })] },
             { part: 'mainclause', opts: [o('we lined up', { need: ['the bell rang'] }), o('we built a snowman', { need: ['it snowed'] }), o('we will play inside', { need: ['it rains'] }), o('you should go to bed', { need: ['you are tired'] }), o('I wore my hat', { need: ['it was cold'] }), o('we ran to school', { need: ['we were late'] })] },
             { part: 'punct', opts: punct(['.'], 'This sentence tells us something, so it ends with a full stop.') },
           ],
@@ -474,10 +484,10 @@
         '<strong>Tenses</strong> tell us <strong>when</strong> something happens: in the past, now (the present) or in the future.',
         'The <strong>progressive</strong> form shows an action that is going on (or was going on) for a while.',
         'It has three parts: <strong>who</strong> is doing it (the subject) + a form of the verb <strong>‘to be’</strong> (the helping verb) + a verb ending in <strong>-ing</strong>.',
-        '<strong>Present progressive</strong> – happening <strong>now</strong>: <em>am, is</em> or <em>are</em> + -ing. <em>I <strong>am</strong> practising my spellings. She <strong>is</strong> feeding the lambs. We <strong>are</strong> going on holiday.</em>',
-        '<strong>Past progressive</strong> – was happening in the <strong>past</strong>: <em>was</em> or <em>were</em> + -ing. <em>He <strong>was</strong> talking to the teacher. They <strong>were</strong> playing in the tree house.</em>',
+        '<strong>Present progressive</strong> (happening <strong>now</strong>): <em>am, is</em> or <em>are</em> + -ing. <em>I <strong>am</strong> practising my spellings. She <strong>is</strong> feeding the lambs. We <strong>are</strong> going on holiday.</em>',
+        '<strong>Past progressive</strong> (was happening in the <strong>past</strong>): <em>was</em> or <em>were</em> + -ing. <em>He <strong>was</strong> talking to the teacher. They <strong>were</strong> playing in the tree house.</em>',
         'Match the helping verb to who is doing it: <em>I am / I was</em> · <em>he, she, it is / was</em> · <em>you, we, they are / were</em>. Use <em>is</em> and <em>was</em> for one thing; <em>are</em> and <em>were</em> for more than one.',
-        'The <strong>-ing verb stays the same</strong> in both tenses – only the helping verb changes: <em>She is singing → She was singing.</em>',
+        'The <strong>-ing verb stays the same</strong> in both tenses. Only the helping verb changes: <em>She is singing → She was singing.</em>',
       ],
       patterns: [
         {
@@ -695,23 +705,23 @@
     ['Zoos protect endangered animals', { contrast: 'some animals have very little space', add: 'they teach visitors about conservation', cause: 'some species have been saved from extinction' }],
   ];
   const LINKERS = {
-    contrast: [['However', 'shows a different or opposite idea'], ['On the other hand', 'introduces the other side of the argument'], ['Nevertheless', 'means ‘even so’ – the point still stands']],
+    contrast: [['However', 'shows a different or opposite idea'], ['On the other hand', 'introduces the other side of the argument'], ['Nevertheless', 'means ‘even so’: the point still stands']],
     add: [['Furthermore', 'adds another point that supports the first'], ['In addition', 'adds another point'], ['Moreover', 'adds an even stronger point']],
     cause: [['As a result', 'shows what happens because of the first point'], ['Consequently', 'shows a result'], ['Therefore', 'shows a result or conclusion']],
   };
 
   // past perfect
   const FLASH = [
-    { sub: 'By the time we reached the station', subj: 'the train', pp: 'left', rest: 'without us', bad: [['leaved', '‘leaved’ isn’t standard English – the past participle of ‘leave’ is ‘left’.']] },
+    { sub: 'By the time we reached the station', subj: 'the train', pp: 'left', rest: 'without us', bad: [['leaved', '‘leaved’ isn’t standard English: the past participle of ‘leave’ is ‘left’.']] },
     { sub: 'When Mum got home', subj: 'the dog', pp: 'eaten', rest: 'her sandwich', bad: [['ate', 'After ‘had’, use the past participle: ‘eaten’, not ‘ate’.']] },
-    { sub: 'Before the storm arrived', subj: 'the farmer', pp: 'brought', rest: 'the sheep inside', bad: [['brung', '‘brung’ isn’t standard English – the past participle of ‘bring’ is ‘brought’.']] },
+    { sub: 'Before the storm arrived', subj: 'the farmer', pp: 'brought', rest: 'the sheep inside', bad: [['brung', '‘brung’ isn’t standard English: the past participle of ‘bring’ is ‘brought’.']] },
     { sub: 'When we opened the classroom door', subj: 'someone', pp: 'written', rest: 'a message on the board', bad: [['wrote', 'After ‘had’, use the past participle: ‘written’, not ‘wrote’.']] },
   ];
   const FLASH_B = [
     { subj: 'Grandad', pp: 'hidden', rest: 'the map under the floorboards', bad: [['hid', 'After ‘had’, use the past participle: ‘hidden’, not ‘hid’.']] },
     { subj: 'the explorer', pp: 'sailed', rest: 'across the Atlantic alone' },
     { subj: 'a terrible storm', pp: 'flooded', rest: 'the whole village' },
-    { subj: 'the two friends', pp: 'made', rest: 'a secret promise', bad: [['maked', '‘maked’ isn’t a word – the past participle of ‘make’ is ‘made’.']] },
+    { subj: 'the two friends', pp: 'made', rest: 'a secret promise', bad: [['maked', '‘maked’ isn’t a word: the past participle of ‘make’ is ‘made’.']] },
   ];
   const HAD_SLOT = () => ({ part: 'aux', opts: [
     o('had', { note: '‘had’ + past participle = the past perfect. It shows this happened even earlier, before the other past event.' }),
@@ -762,17 +772,17 @@
     if (after) {
       // the speech ends the sentence
       return [
-        o('.', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.'), wrongIf(ex, 'This is said with strong feeling – try an exclamation mark.')] }),
+        o('.', { wrong: [wrongIf(qs, 'This is a question. It needs a question mark.'), wrongIf(ex, 'This is said with strong feeling. Try an exclamation mark.')] }),
         o('?', { wrong: [wrongIf(stmt.concat(ex), 'This isn’t a question.')] }),
-        o('!', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.')] }),
+        o('!', { wrong: [wrongIf(qs, 'This is a question. It needs a question mark.')] }),
         o(',', bad('The speech ends the sentence here, so use a full stop, question mark or exclamation mark inside the inverted commas.')),
       ];
     }
     // the sentence carries on after the speech
     return [
-      o(',', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.'), wrongIf(ex, 'This is said with strong feeling – use an exclamation mark.')] }),
+      o(',', { wrong: [wrongIf(qs, 'This is a question. It needs a question mark.'), wrongIf(ex, 'This is said with strong feeling. Use an exclamation mark.')] }),
       o('?', { wrong: [wrongIf(stmt.concat(ex), 'This isn’t a question.')] }),
-      o('!', { wrong: [wrongIf(qs, 'This is a question – it needs a question mark.')] }),
+      o('!', { wrong: [wrongIf(qs, 'This is a question. It needs a question mark.')] }),
       o('.', bad('The sentence carries on after the speech, so don’t use a full stop inside the inverted commas.')),
     ];
   };
@@ -786,7 +796,7 @@
         { part: 'speech', opts: C.speech.map(([s]) => o(s)) },
         { part: 'punct', label: 'end of speech', opts: SEAT_PUNCT(char, false) },
         { part: 'punct', label: 'close', opts: [o('”')] },
-        { part: 'reporting', label: 'speech verb + speaker', opts: C.verbs.map((v) => o(`${v} ${C.speaker}`, { need: verbNeed(char)(v), note: `‘${v}’ tells us much more than ‘said’ – it shows what the character is like.` })) },
+        { part: 'reporting', label: 'speech verb + speaker', opts: C.verbs.map((v) => o(`${v} ${C.speaker}`, { need: verbNeed(char)(v), note: `‘${v}’ tells us much more than ‘said’. It shows what the character is like.` })) },
         { part: 'prepphrase', label: 'emotion (how it was said)', opts: C.emotion.map((e) => o(e, { note: 'Emotion: this shows HOW it was said, so the reader can picture the character.' })) },
         stop('Speech + emotion: the reader knows what the character is like without being told.'),
       ],
@@ -807,7 +817,7 @@
         { part: 'punct', label: 'end of speech', opts: SEAT_PUNCT(char, true) },
         { part: 'punct', label: 'close', opts: [o('”')] },
         { part: 'mainclause', label: 'thoughts (the reaction)', opts: C.thoughts.map((t) => o(t, { note: 'Thoughts: how the others react tells the reader even more about the character.' })) },
-        stop('Speech, emotion, action and thoughts – the character comes alive! Remember: use SEAT sparingly – not for every line of dialogue.'),
+        stop('Speech, emotion, action and thoughts. The character comes alive! Remember to use SEAT sparingly, not for every line of dialogue.'),
       ],
     };
   }
@@ -823,7 +833,7 @@
     ['S', 'Speech', 'Get the speech accurate first: inverted commas, punctuation inside them, then a speech verb and the speaker.', '#C92A2A', '#FFF5F5', SEAT_CHARS.witch.verbs.concat(SEAT_CHARS.child.verbs)],
     ['E', 'Emotion', 'Show how it was said: the tone of voice, the look in their eyes, or their smile.', '#237032', '#EBFBEE', SEAT_CHARS.witch.emotion.concat(SEAT_CHARS.child.emotion)],
     ['A', 'Action', 'Add the movement that went with the speech, often as a fronted adverbial.', '#1971C2', '#E7F5FF', SEAT_CHARS.witch.action.concat(SEAT_CHARS.child.action)],
-    ['T', 'Thoughts', 'Show how the listeners reacted – their thoughts and feelings.', '#862E9C', '#F8F0FC', SEAT_CHARS.witch.thoughts.concat(SEAT_CHARS.child.thoughts)],
+    ['T', 'Thoughts', 'Show how the listeners reacted: their thoughts and feelings.', '#862E9C', '#F8F0FC', SEAT_CHARS.witch.thoughts.concat(SEAT_CHARS.child.thoughts)],
   ];
   function seatExample(w) {
     for (const char of ['witch', 'child']) {
@@ -859,14 +869,14 @@
   };
   const ACCORDING = [['the weather forecast', 'it will snow tomorrow'], ['the museum guide', 'the castle is over 900 years old'], ['our teacher', 'the trip will go ahead whatever the weather']];
   const REPORT_VOCAB_PATTERN = {
-    id: 'vocab', name: 'Powerful reporting verbs', blurb: 'Choose a precise reporting verb instead of ‘said’ – and check what comes after it.',
+    id: 'vocab', name: 'Powerful reporting verbs', blurb: 'Choose a precise reporting verb instead of ‘said’, and check what comes after it.',
     slots: [
       { part: 'subject', label: 'who spoke', opts: Object.keys(REPORT_VOCAB).map((sp) => o(sp)) },
       { part: 'verb', label: 'reporting verb', opts: merge(Object.entries(REPORT_VOCAB).flatMap(([sp, list]) => list.map(([v]) => o(v, { need: [sp], note: `‘${v}’ means the speaker ${REPORT_MEANING[v]}.` }))))
         .concat([o('said', bad('‘said’ is correct, but it’s a bit plain. Choose a more precise reporting verb from the word bank.'))]) },
       { part: 'subclause', label: 'what was reported', opts: merge(Object.entries(REPORT_VOCAB).flatMap(([sp, list]) => list.flatMap(([v, rest, wrongOne]) => [o(rest, { need: [`${sp}&${v}`] })]
         .concat(wrongOne ? [o(wrongOne[0], { need: [`${sp}&${v}`], ...bad(wrongOne[1]) })] : [])))) },
-      stop('Reported speech with a precise reporting verb – no inverted commas needed.'),
+      stop('Reported speech with a precise reporting verb: no inverted commas needed.'),
     ],
   };
   const ACCORDING_PATTERN = {
@@ -874,15 +884,15 @@
     slots: [
       { part: 'fronted', opts: [o('According to', { note: '‘According to’ tells the reader where the information comes from.' })] },
       { part: 'nounphrase', label: 'the source', opts: ACCORDING.map(([src]) => o(src)) },
-      { part: 'punct', label: 'comma', opts: [o(','), o('.', bad('The sentence isn’t finished yet – put a comma after the source and carry on.'))] },
+      { part: 'punct', label: 'comma', opts: [o(','), o('.', bad('The sentence isn’t finished yet. Put a comma after the source and carry on.'))] },
       { part: 'mainclause', label: 'the information', opts: ACCORDING.map(([src, info]) => o(info, { need: [src] })) },
       stop('The reader knows exactly where the information came from.'),
     ],
   };
   const REPORT_VOCAB_CHANGE = change('“You broke the window!” the shopkeeper shouted at the boys.', 'Report it using a precise reporting verb.', [
     ['subject', 'The shopkeeper'],
-    ['verb', 'accused', [['said', '‘said’ is a bit plain – choose a verb that shows what the shopkeeper meant.'], ['agreed', '‘agreed’ means having the same opinion. The shopkeeper was blaming the boys.']]],
-    ['subclause', 'the boys of breaking the window', [['the boys for breaking the window', 'We accuse someone OF doing something.'], ['that you broke the window', 'In reported speech, ‘you’ changes – and ‘accused’ is followed by someone + of + -ing.']]],
+    ['verb', 'accused', [['said', '‘said’ is a bit plain. Choose a verb that shows what the shopkeeper meant.'], ['agreed', '‘agreed’ means having the same opinion. The shopkeeper was blaming the boys.']]],
+    ['subclause', 'the boys of breaking the window', [['the boys for breaking the window', 'We accuse someone OF doing something.'], ['that you broke the window', 'In reported speech, ‘you’ changes, and ‘accused’ is followed by someone + of + -ing.']]],
     ['punct', '.'],
   ]);
 
@@ -920,13 +930,13 @@
   };
   const SEMI_CHANGE = change('I ordered a drink and my friend asked for a burger.', 'Replace the co-ordinating conjunction with a semi-colon.', [
     ['mainclause', 'I ordered a drink'],
-    ['punct', ';', [[',', 'A comma can’t join two main clauses on its own – that’s a comma splice.'], [':', 'The second clause doesn’t explain the first, so use a semi-colon.']]],
-    ['mainclause', 'my friend asked for a burger', [['and my friend asked for a burger', 'The semi-colon replaces ‘and’ – you don’t need both.']]],
+    ['punct', ';', [[',', 'A comma can’t join two main clauses on its own. That’s a comma splice.'], [':', 'The second clause doesn’t explain the first, so use a semi-colon.']]],
+    ['mainclause', 'my friend asked for a burger', [['and my friend asked for a burger', 'The semi-colon replaces ‘and’: you don’t need both.']]],
     ['punct', '.'],
   ]);
   const COLON_DASH_CHANGE = change('There were two options – fight or run.', 'Swap the dash for a colon.', [
     ['mainclause', 'There were two options'],
-    ['punct', ':', [[';', 'A semi-colon needs a main clause on both sides – ‘fight or run’ is only a phrase.']]],
+    ['punct', ':', [[';', 'A semi-colon needs a main clause on both sides. ‘Fight or run’ is only a phrase.']]],
     ['nounphrase', 'fight or run', [['Fight or run', 'After a colon in the middle of a sentence, carry on in lower case.']]],
     ['punct', '.'],
   ]);
@@ -959,7 +969,7 @@
   };
   const LF_ALL = Object.assign({}, LF_WORDS.less, LF_WORDS.fewer, LF_WORDS.lessthan);
   const LESS_THAN = [['I spent', '£5', 'at the school fair'], ['The journey took', '10 minutes', 'on the train'], ['The baby elephant weighed', '100 kilograms', 'at birth'], ['Our school is', '2 miles', 'from the beach']];
-  const LESS_THAN_WHY = 'When we talk about an amount of money, time, weight or distance, we use ‘less than’ – even though the unit is plural.';
+  const LESS_THAN_WHY = 'When we talk about an amount of money, time, weight or distance, we use ‘less than’, even though the unit is plural.';
   const LESS_THAN_PATTERN = {
     id: 'lessthan', name: 'Exception: less than', blurb: 'Money, time, weight and distance: use ‘less than’, even with a plural.',
     slots: [
@@ -991,7 +1001,7 @@
     slots: [
       { part: 'mainclause', label: 'hesitant start', opts: HESITATE.map(([a]) => o(a)) },
       { part: 'punct', label: 'ellipsis', opts: [
-        o('…', { note: 'The ellipsis shows the speaker stopping to think – they are hesitating.' }),
+        o('…', { note: 'The ellipsis shows the speaker stopping to think. They are hesitating.' }),
         o(',', bad('A comma doesn’t show hesitation. Use an ellipsis to show the speaker pausing.')),
       ] },
       { part: 'mainclause', label: 'carry on', opts: merge(HESITATE.map(([a, b]) => o(b, { need: [a] }))) },
@@ -1004,14 +1014,14 @@
     slots: [
       { part: 'mainclause', label: 'the thought', opts: TRAIL.map((a) => o(a)) },
       { part: 'punct', label: 'ending', opts: [
-        o('…', { note: 'The thought trails off – the reader is left wondering.' }),
+        o('…', { note: 'The thought trails off: the reader is left wondering.' }),
         o('.', bad('A full stop finishes the thought firmly. Use an ellipsis to make it trail off.')),
       ] },
     ],
   };
   const HESITATE_CHANGE = change('I’m not sure. Should we?', 'Use an ellipsis to show the speaker is hesitating.', [
     ['mainclause', 'I’m not sure'],
-    ['punct', '…', [['.', 'A full stop doesn’t show hesitation – use an ellipsis.'], [',', 'A comma doesn’t show hesitation – use an ellipsis.']]],
+    ['punct', '…', [['.', 'A full stop doesn’t show hesitation. Use an ellipsis.'], [',', 'A comma doesn’t show hesitation. Use an ellipsis.']]],
     ['mainclause', 'should we', [['Should we', 'The sentence carries on after the ellipsis, so ‘should’ doesn’t need a capital letter.']]],
     ['punct', '?'],
   ]);
@@ -1199,7 +1209,7 @@
   const OPINION_ALL = Object.assign({}, ...Object.values(OPINION_PAST));
   const DOUBTS = [['Goldilocks', 'anyone lived in the cottage', 'if'], ['The second little pig', 'sticks would keep the wolf out', 'that'], ['Red Riding Hood', 'it was really Grandma', 'that'], ['Jack', 'the beans were really magic', 'that']];
   const DOUBT_PATTERN = {
-    id: 'doubt', name: 'Doubt', blurb: 'The character isn’t sure – use a past-tense doubt phrase.',
+    id: 'doubt', name: 'Doubt', blurb: 'The character isn’t sure: use a past-tense doubt phrase.',
     slots: [
       { part: 'propernoun', label: 'character', opts: DOUBTS.map(([c]) => o(c, c.startsWith('The') ? { part: 'nounphrase' } : {})) },
       { part: 'verb', label: 'doubt phrase', opts: [
@@ -1394,14 +1404,14 @@
   // [[[word, emoji, sentence], …], memory tip or '']
   const HOMO_BOOK = [
     [[['to', '➡️', 'We walked to the park after lunch.'], ['two', '✌️', 'I have two pet rabbits.'], ['too', '🥵', 'This soup is too hot to eat.']], '‘two’ has a w, like twin and twelve. ‘too’ has too many o’s!'],
-    [[['right', '✅', 'Well done – that is the right answer!'], ['write', '✍️', 'Please write your name at the top.']], 'You write with your hand: w-r-i-t-e.'],
-    [[['there', '👉', 'Put the box over there.'], ['their', '🏠', 'The children walked to their house.'], ['they’re', '🏃', 'They’re running in a race.']], '‘there’ has ‘here’ inside it – it’s about places. ‘they’re’ = they are.'],
+    [[['right', '✅', 'Well done, that is the right answer!'], ['write', '✍️', 'Please write your name at the top.']], 'You write with your hand: w-r-i-t-e.'],
+    [[['there', '👉', 'Put the box over there.'], ['their', '🏠', 'The children walked to their house.'], ['they’re', '🏃', 'They’re running in a race.']], '‘there’ has ‘here’ inside it. It’s about places. ‘they’re’ = they are.'],
     [[['I', '🙋', 'I like to eat strawberries.'], ['eye', '👁️', 'The pirate wore a patch over one eye.']], '‘eye’ looks like a face: two e’s for eyes and a y for a nose!'],
     [[['piece', '🥧', 'Can I have a piece of pie, please?'], ['peace', '🕊️', 'The dove is a sign of peace.']], 'A piece of pie.'],
     [[['hole', '🕳️', 'The rabbit hopped down a hole.'], ['whole', '🎂', 'Tom ate the whole cake!']], ''],
     [[['be', '🏞️', 'We will be at the park at three o’clock.'], ['bee', '🐝', 'A bee buzzed around the flowers.']], ''],
     [[['see', '👀', 'I can see a boat far away.'], ['sea', '🌊', 'We paddled in the sea.']], 'You see with your eyes: two e’s, like two eyes.'],
-    [[['new', '🆕', 'Ella wore her new shoes to school.'], ['knew', '💡', 'Sam knew the answer straight away.']], '‘knew’ comes from ‘know’ – both have a silent k.'],
+    [[['new', '🆕', 'Ella wore her new shoes to school.'], ['knew', '💡', 'Sam knew the answer straight away.']], '‘knew’ comes from ‘know’. Both have a silent k.'],
     [[['no', '🚫', 'There are no biscuits left.'], ['know', '🧠', 'I know how to tie my shoelaces.']], ''],
     [[['hear', '🎧', 'Can you hear the music?'], ['here', '📍', 'Come and sit here, next to me.']], 'You hear with your ear!'],
     [[['one', '1️⃣', 'There is one sweet left in the jar.'], ['won', '🏆', 'Our team won the match!']], ''],
@@ -1479,7 +1489,7 @@
   ];
 
   // Year 3 verb ending jigsaw: [verb, with ending, picture, sentence, spelling rule, misspelt trickster]
-  const R3 = { add: 'Just add the ending.', ing_e: 'It ends in e – drop the e, then add -ing.', ed_e: 'It ends in e – just add -d.', dbl: 'Short vowel and one consonant – double the last letter.' };
+  const R3 = { add: 'Just add the ending.', ing_e: 'It ends in e. Drop the e, then add -ing.', ed_e: 'It ends in e. Just add -d.', dbl: 'Short vowel and one consonant. Double the last letter.' };
   const END3_ING = [
     ['jump', 'jumping', '🤸', 'The frogs are jumping into the pond.', R3.add, 'jumpping'], ['play', 'playing', '⚽', 'We are playing in the snow.', R3.add, 'plaing'],
     ['walk', 'walking', '🚶', 'They are walking to school.', R3.add, 'walkking'], ['make', 'making', '🎂', 'Mia is making a birthday card.', R3.ing_e, 'makeing'],
@@ -1500,7 +1510,7 @@
 
   // Year 3 prefixes and suffixes jigsaw: [meaning, word, picture, sentence, rule, made-up trickster]
   const RE3 = 're- means again.', IN3 = 'in- means not.', MENT3 = '-ment turns a verb into a noun.', NESS3 = '-ness turns an adjective into a noun.',
-    NESSY3 = '-ness makes a noun – change the y to i first: happy → happiness.', LESS3 = '-less means without – and it has two s’s!', FUL3 = '-ful means full of – and it has only one l!';
+    NESSY3 = '-ness makes a noun. Change the y to i first: happy → happiness.', LESS3 = '-less means without, and it has two s’s!', FUL3 = '-ful means full of, and it has only one l!';
   const AFFJ3_PRE = [
     ['write again', 'rewrite', '✍️', 'Please rewrite your sentence neatly.', RE3, 'unwrite'], ['do again', 'redo', '🔁', 'We had to redo the puzzle.', RE3, 'disdo'],
     ['fill again', 'refill', '🥤', 'Can I refill my water bottle?', RE3, 'unfill'], ['build again', 'rebuild', '🧱', 'The builders will rebuild the old wall.', RE3, 'unbuild'],
@@ -1593,11 +1603,11 @@
     id: 'advnp', title: 'Advanced expanded noun phrases', short: 'Advanced noun phrases', icon: '🔍', mats: ['compoundadj'],
     teach: [
       'An <strong>expanded noun phrase</strong> adds detail to a noun. The whole phrase includes the <strong>determiner</strong>, any <strong>adjectives</strong> and any detail <strong>after</strong> the noun: <em>the beautiful, star-soaked skies</em>.',
-      'Advanced writers use <strong>compound adjectives</strong>: two or more words joined with <strong>hyphens</strong> to make one describing word – <em>bad-tempered, world-famous, midnight-black, once-in-a-lifetime</em>.',
+      'Advanced writers use <strong>compound adjectives</strong>: two or more words joined with <strong>hyphens</strong> to make one describing word, such as <em>bad-tempered, world-famous, midnight-black, once-in-a-lifetime</em>.',
       'Detail can come <strong>before</strong> the noun (adjectives) or <strong>after</strong> it (a preposition phrase): <em>the large, googly-eyed monster</em> · <em>the large monster with googly eyes</em>.',
       'Use a <strong>comma</strong> between two adjectives if you could put ‘and’ between them: <em>the beautiful, star-soaked skies</em>.',
-      'An expanded noun phrase doesn’t always need two adjectives – one well-chosen adjective can be enough!',
-      'When you underline an expanded noun phrase, include <strong>all</strong> of it – the determiner too.',
+      'An expanded noun phrase doesn’t always need two adjectives. One well-chosen adjective can be enough!',
+      'When you underline an expanded noun phrase, include <strong>all</strong> of it: the determiner too.',
     ],
     patterns: [
       {
@@ -1605,7 +1615,7 @@
         brackets: [{ from: 0, to: 2, part: 'nounphrase', label: 'expanded noun phrase' }],
         slots: [
           { part: 'determiner', opts: [o('The')] },
-          { part: 'adjective', label: 'compound adjective', opts: ADVNP_ROWS.flatMap(([, adjs]) => adjs.map((a) => o(a, { note: `‘${a}’ is a compound adjective – the hyphen joins the words into one describing word.` })))
+          { part: 'adjective', label: 'compound adjective', opts: ADVNP_ROWS.flatMap(([, adjs]) => adjs.map((a) => o(a, { note: `‘${a}’ is a compound adjective. The hyphen joins the words into one describing word.` })))
             .concat([o('bad tempered', bad('Join the two words with a hyphen so they work as one adjective: bad-tempered.')), o('world famous', bad('Join the two words with a hyphen so they work as one adjective: world-famous.'))]) },
           { part: 'noun', opts: ADVNP_ROWS.map(([n, adjs]) => o(n, { need: adjs })) },
           { part: 'mainclause', label: 'what happened', opts: ADVNP_ROWS.map(([n, , r]) => o(r, { need: [n], part: 'verb' })) },
@@ -1619,7 +1629,7 @@
           { part: 'determiner', opts: [o('The')] },
           { part: 'adjective', opts: ADVNP_AFTER.map(([, a]) => o(a)) },
           { part: 'noun', opts: ADVNP_AFTER.map(([n, a]) => o(n, { need: [a] })) },
-          { part: 'prepphrase', label: 'detail after the noun', opts: ADVNP_AFTER.map(([n, , p]) => o(p, { need: [n], note: 'This preposition phrase adds detail after the noun – it is still part of the noun phrase.' })) },
+          { part: 'prepphrase', label: 'detail after the noun', opts: ADVNP_AFTER.map(([n, , p]) => o(p, { need: [n], note: 'This preposition phrase adds detail after the noun. It is still part of the noun phrase.' })) },
           { part: 'verb', label: 'what happened', opts: ADVNP_AFTER.map(([n, , , v]) => o(v, { need: [n] })) },
           stop('Detail before and after the noun!'),
         ],
@@ -1629,7 +1639,7 @@
         slots: [
           { part: 'mainclause', label: 'start', opts: ADVNP_TWO.map(([s]) => o(s)) },
           { part: 'adjective', opts: ADVNP_TWO.map(([s, a]) => o(a, { need: [s] })) },
-          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma separates the two adjectives – you could say ‘and’ between them.' }), o('.', bad('The sentence isn’t finished – put a comma between the two adjectives.'))] },
+          { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma separates the two adjectives. You could say ‘and’ between them.' }), o('.', bad('The sentence isn’t finished: put a comma between the two adjectives.'))] },
           { part: 'adjective', label: 'compound adjective', opts: ADVNP_TWO.map(([s, , c]) => o(c, { need: [s] })) },
           { part: 'noun', opts: ADVNP_TWO.map(([s, , , n]) => o(n, { need: [s] })) },
           stop('Two carefully chosen adjectives, separated by a comma.'),
@@ -1670,7 +1680,7 @@
     ['It was getting dark', 'but', 'we still had miles to go'],
   ];
   const FANBOYS_DOES = {
-    for: 'gives a reason (it sounds quite formal, and has a comma before it)', and: 'adds another idea', nor: 'adds another ‘not’ idea – the words after it swap round (nor did he…)',
+    for: 'gives a reason (it sounds quite formal, and has a comma before it)', and: 'adds another idea', nor: 'adds another ‘not’ idea: the words after it swap round (nor did he…)',
     but: 'shows a contrast', or: 'gives a choice', yet: 'shows a surprising contrast', so: 'shows a result',
   };
   const FANBOYS_COLOURS = { for: ['#E8590C', '#FFE8CC'], and: ['#F08C00', '#FFF3BF'], nor: ['#E0B400', '#FFF9DB'], but: ['#2F9E44', '#EBFBEE'], or: ['#1C7ED6', '#E7F5FF'], yet: ['#7048E8', '#F3F0FF'], so: ['#D6336C', '#FFF0F6'] };
@@ -1701,7 +1711,7 @@
   const AWHITEBUS_DOES = {
     although: 'shows a contrast', after: 'tells us when (afterwards)', as: 'tells us when (at the same time), or gives a reason',
     when: 'tells us when', whenever: 'means ‘every time that’', whatever: 'means ‘no matter what’', whether: 'shows two possibilities', whereas: 'compares two different things',
-    if: 'shows a condition – what needs to happen first', 'in order that': 'gives a purpose', 'in case': 'prepares for something that might happen',
+    if: 'shows a condition: what needs to happen first', 'in order that': 'gives a purpose', 'in case': 'prepares for something that might happen',
     though: 'shows a contrast', till: 'means ‘until’ (it is a little less formal)', that: 'introduces what someone knows, thinks or says',
     'even though': 'shows a strong contrast', 'even if': 'means ‘whether or not’', because: 'gives a reason', before: 'tells us when (earlier)',
     until: 'tells us up to what time', unless: 'means ‘if not’', since: 'gives a reason, or tells us from what time',
@@ -1722,7 +1732,7 @@
       { part: 'mainclause', opts: merge(FANBOYS_EX.map(([a]) => o(a))) },
       { part: 'conjc', opts: merge(FANBOYS_EX.map(([a, c]) => o(c, { need: [a], note: `‘${c}’ ${FANBOYS_DOES[c]}.` }))) },
       { part: 'mainclause', opts: merge(FANBOYS_EX.map(([a, c, b]) => o(b, { need: [`${a}&${c}`] }))) },
-      stop('Two main clauses of equal importance, joined together – a compound sentence.'),
+      stop('Two main clauses of equal importance, joined together: a compound sentence.'),
     ],
   };
   const AWHITEBUS_FIRST = {
@@ -1730,7 +1740,7 @@
     slots: [
       { part: 'conjs', opts: AWHITEBUS_EX.filter((e) => e[1] === 'first').map(([c]) => o(capFirst(c), { note: `‘${c}’ ${AWHITEBUS_DOES[c]}.` })) },
       { part: 'subclause', opts: merge(AWHITEBUS_EX.filter((e) => e[1] === 'first').map(([c, , sub]) => o(sub, { need: [capFirst(c)] }))) },
-      { part: 'punct', label: 'comma', opts: [o(',', { note: 'When the subordinate clause comes first, a comma separates it from the main clause.' }), o('.', bad('The subordinate clause can’t stand on its own – use a comma and carry on with the main clause.'))] },
+      { part: 'punct', label: 'comma', opts: [o(',', { note: 'When the subordinate clause comes first, a comma separates it from the main clause.' }), o('.', bad('The subordinate clause can’t stand on its own. Use a comma and carry on with the main clause.'))] },
       { part: 'mainclause', opts: merge(AWHITEBUS_EX.filter((e) => e[1] === 'first').map(([c, , sub, main]) => o(main, { need: [`${capFirst(c)}&${sub}`] }))) },
       stop('Subordinate clause + main clause = a complex sentence.'),
     ],
@@ -1755,7 +1765,7 @@
         'The parenthesis often splits the main clause in two: <em>Mr Hughes, our head teacher, announced the winners.</em>',
       ],
       patterns: [{
-        id: 'paren', name: 'Add parenthesis', blurb: 'Choose commas, dashes or brackets – but they must match!',
+        id: 'paren', name: 'Add parenthesis', blurb: 'Choose commas, dashes or brackets – but they must match.',
         brackets: [{ from: 1, to: 3, part: 'parenthesis', label: 'parenthesis' }],
         slots: [
           { part: 'mainclause', label: 'start of main clause', opts: PAREN.map(([s]) => o(s)) },
@@ -1792,7 +1802,7 @@
       id: 'relative', codes: '6Wg.07', title: 'Relative clauses (who, whom, which, whose, where, when, that)', short: 'Relative clauses', icon: '🔗', mats: ['relpron'],
       teach: [
         'A <strong>relative clause</strong> adds detail about a noun. It starts with a <strong>relative pronoun</strong>.',
-        '<strong>who</strong> – people · <strong>whom</strong> – people, when something is done to them · <strong>which</strong> – things and animals · <strong>whose</strong> – belonging · <strong>where</strong> – places · <strong>when</strong> – times · <strong>that</strong> – people or things.',
+        '<strong>who</strong>: people · <strong>whom</strong>: people, when something is done to them · <strong>which</strong>: things and animals · <strong>whose</strong>: belonging · <strong>where</strong>: places · <strong>when</strong>: times · <strong>that</strong>: people or things.',
         '<strong>whom</strong> is a more formal word for a person who has something done to them (the object): <em>The author, whom we met at the festival, signed our books.</em> (We met <em>him</em> → whom.)',
         'If the information is <strong>extra</strong>, put the relative clause between commas: <em>My grandad, who was born in Jamaica, tells amazing stories.</em> Don’t use ‘that’ between commas.',
         'If the information tells us <strong>which one</strong>, there are no commas: <em>I found the key that opens the shed.</em>',
@@ -1803,7 +1813,7 @@
           brackets: [{ from: 2, to: 3, part: 'relclause', label: 'relative clause' }],
           slots: [
             { part: 'mainclause', label: 'start of main clause', opts: REL_A.map(([s]) => o(s)) },
-            { part: 'punct', label: 'comma', opts: [o(',', { note: 'Extra information goes between commas.' }), o('.', bad('The sentence isn’t finished yet – use a comma to start the extra information.'))] },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'Extra information goes between commas.' }), o('.', bad('The sentence isn’t finished yet. Use a comma to start the extra information.'))] },
             { part: 'relpron', opts: [
               o('who', { wrong: [wrongIf(['The castle'], 'We use ‘who’ for people. For a place, use ‘which’ or ‘where’.'), wrongIf(['Our dog'], 'For an animal, we normally use ‘which’ in writing.')] }),
               o('which', { wrong: [wrongIf(PEOPLE_A, 'We use ‘who’ for people, not ‘which’.')] }),
@@ -1813,7 +1823,7 @@
               o('that', bad('Don’t use ‘that’ for extra information between commas. Use who, which, whose or where.')),
             ] },
             { part: 'relclause', label: 'rest of the relative clause', opts: merge(REL_A.flatMap(([s, , map]) => Object.entries(map).flatMap(([rp, list]) => list.map((x) => o(x, { need: [`${s}&${rp}`] }))))) },
-            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A second comma closes the extra information.' }), o('.', bad('The main clause isn’t finished – close the relative clause with a comma.'))] },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A second comma closes the extra information.' }), o('.', bad('The main clause isn’t finished. Close the relative clause with a comma.'))] },
             { part: 'mainclause', label: 'end of main clause', opts: merge(REL_A.flatMap(([s, , , ends]) => ends.map((x) => o(x, { need: [s] })))) },
             stop('Take out the relative clause and the sentence still makes sense.'),
           ],
@@ -1827,7 +1837,7 @@
               o('that', { note: '‘that’ works for people and things when the clause tells us which one.' }),
               o('which', { wrong: [wrongIf(['That is the girl', 'We met the author'], 'We use ‘who’ (or ‘that’) for people.'), wrongIf(['I remember the day'], 'For a time, use ‘when’ (or ‘that’).')] }),
               o('who', { wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], 'We use ‘who’ for people only.')] }),
-              o('whose', { wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], 'Here, ‘whose’ works best for people – try another relative pronoun.')] }),
+              o('whose', { wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], 'Here, ‘whose’ works best for people. Try another relative pronoun.')] }),
               o('whom', { note: '‘whom’ is a formal word for a person who has something done to them (we met them → whom).', wrong: [wrongIf(['I found the key', 'This is the park', 'I remember the day'], '‘whom’ is only for people.')] }),
               o('where', { wrong: [wrongIf(['I found the key', 'That is the girl', 'We met the author', 'I remember the day'], '‘where’ is for places.')] }),
               o('when', { wrong: [wrongIf(['I found the key', 'This is the park', 'That is the girl', 'We met the author'], '‘when’ is for times.')] }),
@@ -1843,8 +1853,8 @@
           ['punct', ','],
           ['relpron', 'who', [['which', 'We use ‘who’ for people.'], ['he', '‘he’ would make two sentences again. A relative pronoun joins them.', 'pronoun']]],
           ['relclause', 'was born in Jamaica'],
-          ['punct', ',', [['.', 'The sentence isn’t finished – close the relative clause with a comma.']]],
-          ['mainclause', 'tells amazing stories', [['he tells amazing stories', 'The relative clause has already told us who – we don’t need ‘he’ again.']]],
+          ['punct', ',', [['.', 'The sentence isn’t finished: close the relative clause with a comma.']]],
+          ['mainclause', 'tells amazing stories', [['he tells amazing stories', 'The relative clause has already told us who. We don’t need ‘he’ again.']]],
           ['punct', '.'],
         ]),
         change('The author signed every copy. We met her at the book festival.', 'Join them with a relative clause between commas, using ‘whom’.', [
@@ -1871,9 +1881,9 @@
         'The punctuation at the end of the speech goes <strong>inside</strong> the inverted commas.',
         'If the speech comes first and the sentence carries on, end the speech with a comma (or ? or !), not a full stop: <em>“We need to leave now,” whispered Maya.</em>',
         'If the reporting clause comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
-        'Speech starts with a capital letter – unless it is the second half of a split sentence: <em>“I think,” said Leo, “that we are lost.”</em>',
+        'Speech starts with a capital letter, unless it is the second half of a split sentence: <em>“I think,” said Leo, “that we are lost.”</em>',
         'Start a new line each time a new person speaks.',
-        '<strong>Characterise</strong> your speech with <strong>SEAT</strong> – Speech, Emotion, Action, Thoughts – to show the reader what a character is like without telling them. Use it sparingly: not every line needs all four!',
+        '<strong>Characterise</strong> your speech with <strong>SEAT</strong> (Speech, Emotion, Action, Thoughts) to show the reader what a character is like without telling them. Use it sparingly: not every line needs all four!',
       ],
       patterns: [
         {
@@ -1885,7 +1895,7 @@
               o(',', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark inside the inverted commas.')], note: 'The sentence carries on, so the speech ends with a comma, not a full stop.' }),
               o('?', { wrong: [wrongIf(kinds('statement').concat(kinds('exclaim')), 'This isn’t a question. Use a comma (or an exclamation mark for strong feeling).')] }),
               o('!', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark.')], note: 'An exclamation mark inside the inverted commas shows it was said with strong feeling.' }),
-              o('.', bad('The sentence isn’t finished yet – the reporting clause comes next. End the speech with a comma (or ? or !).')),
+              o('.', bad('The sentence isn’t finished yet. The reporting clause comes next. End the speech with a comma (or ? or !).')),
             ] },
             { part: 'punct', label: 'close', opts: [o('”', { note: 'The punctuation stays inside the inverted commas.' })] },
             { part: 'reporting', opts: merge(Object.entries(REPORT_AFTER).flatMap(([k, list]) => list.map((r) => o(r, { need: kinds(k) })))) },
@@ -1896,11 +1906,11 @@
           id: 'reportfirst', name: 'Reporting clause first', blurb: 'Who is speaking comes first, then a comma, then the speech.',
           slots: [
             { part: 'reporting', opts: Object.values(REPORT_BEFORE).map((r) => o(r)) },
-            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma comes before the speech.' }), o('.', bad('Use a comma before the speech, not a full stop – the sentence isn’t finished.'))] },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma comes before the speech.' }), o('.', bad('Use a comma before the speech, not a full stop: the sentence isn’t finished.'))] },
             { part: 'punct', label: 'open', opts: [o('“')] },
             { part: 'speech', opts: merge(Object.entries(REPORT_BEFORE).flatMap(([k, r]) => kinds(k).map((s) => o(s, { need: [r] })))) },
             { part: 'punct', label: 'end of speech', opts: [
-              o('.', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark.'), wrongIf(['Leo shouted'], 'Leo shouted it – an exclamation mark shows how it was said.')] }),
+              o('.', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark.'), wrongIf(['Leo shouted'], 'Leo shouted it: an exclamation mark shows how it was said.')] }),
               o('?', { wrong: [wrongIf(['Maya whispered', 'Leo shouted'], 'This isn’t a question.')] }),
               o('!', { wrong: [wrongIf(kinds('question'), 'This is a question, so it needs a question mark.')] }),
             ] },
@@ -1915,10 +1925,10 @@
             { part: 'punct', label: 'comma', opts: [o(','), o('.', bad('The speech carries on after the reporting clause, so use a comma, not a full stop.'))] },
             { part: 'punct', label: 'close', opts: [o('”')] },
             { part: 'reporting', opts: each(['said Leo', 'Mum explained', 'whispered Ava']) },
-            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma after the reporting clause shows the speech carries on.' }), o('.', bad('A full stop here would end the sentence – but the speech carries on, so use a comma.'))] },
+            { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma after the reporting clause shows the speech carries on.' }), o('.', bad('A full stop here would end the sentence, but the speech carries on, so use a comma.'))] },
             { part: 'punct', label: 'open', opts: [o('“')] },
             { part: 'speech', opts: merge(SPLIT.flatMap(([a, b]) => [
-              o(b, { need: [a], note: 'No capital letter here – the speech is carrying on in the same sentence.' }),
+              o(b, { need: [a], note: 'No capital letter here: the speech is carrying on in the same sentence.' }),
               o(b.charAt(0).toUpperCase() + b.slice(1), { need: [a], wrong: [{ if: ['*'], msg: 'The speech is carrying on in the same sentence, so it doesn’t start with a capital letter.' }] }),
             ])) },
             { part: 'punct', label: 'end', opts: [o('.')] },
@@ -1957,7 +1967,7 @@
     {
       id: 'reported', codes: '6Wg.02', title: 'Reported speech', short: 'Reported speech', icon: '🗞️', mats: ['reportvocab'],
       teach: [
-        'Reported (indirect) speech tells us <strong>what someone said</strong> without using their exact words – so there are <strong>no inverted commas</strong>.',
+        'Reported (indirect) speech tells us <strong>what someone said</strong> without using their exact words, so there are <strong>no inverted commas</strong>.',
         'We often use <strong>that</strong> (for statements) or <strong>if / whether</strong> (for questions).',
         '<strong>Pronouns change</strong>: “I am tired,” said Maya → Maya said that <em>she</em> was tired.',
         'The <strong>tense moves back</strong> one step: am → was, has finished → had finished, will → would, can → could.',
@@ -1966,7 +1976,7 @@
         'Check what follows the verb: <em>accused</em> someone <strong>of</strong> doing · <em>blamed</em> someone <strong>for</strong> something · <em>denied</em> do<strong>ing</strong> · <em>according to</em> + the source + comma.',
       ],
       patterns: [{
-        id: 'report', name: 'Report what was said', blurb: 'No inverted commas – change the pronouns and move the tense back.',
+        id: 'report', name: 'Report what was said', blurb: 'No inverted commas: change the pronouns and move the tense back.',
         brackets: [{ from: 2, to: 3, part: 'subclause', label: 'what was said' }],
         slots: [
           { part: 'propernoun', label: 'who spoke', opts: SPEAKERS.map(([s]) => o(s, s === 'The twins' ? { part: 'nounphrase' } : {})) },
@@ -2011,8 +2021,8 @@
         'A <strong>semi-colon ( ; )</strong> joins two main clauses that are closely related and equally important: <em>The sun was setting; the birds fell silent.</em>',
         'A semi-colon often <strong>replaces a co-ordinating conjunction</strong>: <em>I ordered a drink <s>and</s>; my friend asked for a burger.</em> Only use it when there is a main clause on <strong>both</strong> sides.',
         'A <strong>colon ( : )</strong> comes after a main clause and introduces an <strong>explanation</strong> (or a list): <em>There was only one problem: the bridge had collapsed.</em>',
-        'A colon <strong>adds detail</strong> or <strong>sums up</strong>, and what follows can be a <strong>phrase</strong> or a <strong>clause</strong> – just like a dash: <em>There were two options: fight or run.</em>',
-        'A comma on its own can’t join two main clauses – that is called a <strong>comma splice</strong>.',
+        'A colon <strong>adds detail</strong> or <strong>sums up</strong>, and what follows can be a <strong>phrase</strong> or a <strong>clause</strong>, just like a dash: <em>There were two options: fight or run.</em>',
+        'A comma on its own can’t join two main clauses. That is called a <strong>comma splice</strong>.',
         'After a colon or semi-colon in the middle of a sentence, carry on in lower case (unless it’s a name or ‘I’).',
       ],
       patterns: [
@@ -2022,7 +2032,7 @@
             { part: 'mainclause', opts: SEMI.map(([a]) => o(a)) },
             { part: 'punct', opts: [
               o(';', { note: 'A semi-colon joins two closely related main clauses.' }),
-              o(',', bad('A comma can’t join two main clauses on its own – that’s a comma splice. Use a semi-colon.')),
+              o(',', bad('A comma can’t join two main clauses on its own. That’s a comma splice. Use a semi-colon.')),
               o(':', bad('A colon introduces an explanation. These two ideas are balanced side by side, so a semi-colon fits best.')),
             ] },
             { part: 'mainclause', opts: merge(SEMI.map(([a, b]) => o(b, { need: [a] }))) },
@@ -2049,13 +2059,13 @@
         COLON_DASH_CHANGE,
         change('The sun was setting. The birds fell silent.', 'Join the two sentences with a semi-colon.', [
           ['mainclause', 'The sun was setting'],
-          ['punct', ';', [[',', 'A comma can’t join two main clauses – that’s a comma splice.'], [':', 'Use a semi-colon this time.']]],
+          ['punct', ';', [[',', 'A comma can’t join two main clauses. That’s a comma splice.'], [':', 'Use a semi-colon this time.']]],
           ['mainclause', 'the birds fell silent', [['The birds fell silent', 'After a semi-colon, carry on in lower case.']]],
           ['punct', '.'],
         ]),
         change('There was only one problem. The bridge had collapsed.', 'Join them with a colon, so the second part explains the first.', [
           ['mainclause', 'There was only one problem'],
-          ['punct', ':', [[';', 'A colon introduces an explanation – use a colon here.'], [',', 'A comma can’t join two main clauses.']]],
+          ['punct', ':', [[';', 'A colon introduces an explanation. Use a colon here.'], [',', 'A comma can’t join two main clauses.']]],
           ['mainclause', 'the bridge had collapsed', [['The bridge had collapsed', 'After a colon in the middle of a sentence, carry on in lower case.']]],
           ['punct', '.'],
         ]),
@@ -2076,7 +2086,7 @@
           slots: [
             { part: 'subject', opts: each(['The door', 'Nobody', 'Something', 'The lights']) },
             { part: 'verb', opts: [o('slammed', { need: ['The door'] }), o('moved', { need: ['Nobody'] }), o('growled', { need: ['Something'] }), o('flickered', { need: ['The lights'] })] },
-            stop('Short and sharp – the reader feels the tension.'),
+            stop('Short and sharp: the reader feels the tension.'),
           ],
         },
         FANBOYS_PATTERN,
@@ -2099,13 +2109,13 @@
         change('The wind howled. Ella crept towards the cabin.', 'Combine them into one complex sentence starting with ‘As’.', [
           ['conjs', 'As'],
           ['subclause', 'the wind howled', [['The wind howled', 'It’s in the middle of the sentence now, so ‘the’ doesn’t need a capital letter.']]],
-          ['punct', ',', [['.', 'The subordinate clause can’t stand on its own – use a comma.']]],
+          ['punct', ',', [['.', 'The subordinate clause can’t stand on its own. Use a comma.']]],
           ['mainclause', 'Ella crept towards the cabin'],
           ['punct', '.'],
         ]),
         change('We were exhausted. We kept walking.', 'Join them into a compound sentence that shows a contrast.', [
           ['mainclause', 'We were exhausted'],
-          ['conjc', 'but', [['so', '‘so’ shows a result, but keeping walking is surprising – use a contrast word.'], ['or', '‘or’ gives a choice. This needs a contrast.']]],
+          ['conjc', 'but', [['so', '‘so’ shows a result, but keeping walking is surprising. Use a contrast word.'], ['or', '‘or’ gives a choice. This needs a contrast.']]],
           ['mainclause', 'we kept walking', [['We kept walking', 'It’s the same sentence now, so ‘we’ doesn’t need a capital letter.']]],
           ['punct', '.'],
         ]),
@@ -2228,7 +2238,7 @@
       id: 'connectives', codes: '6Ws.03', title: 'Linking ideas with connectives', short: 'Linking connectives', icon: '🌉',
       teach: [
         'Linking adverbials (connectives) join ideas <strong>across sentences and paragraphs</strong>, making writing <strong>cohesive</strong>.',
-        '<strong>Contrast</strong> (the other side): However, On the other hand, Nevertheless – great for introducing a counter-argument in a balanced argument.',
+        '<strong>Contrast</strong> (the other side): However, On the other hand, Nevertheless. These are great for introducing a counter-argument in a balanced argument.',
         '<strong>Adding</strong> a point: Furthermore, In addition, Moreover.',
         '<strong>Cause and effect</strong>: As a result, Consequently, Therefore.',
         'At the start of a sentence, a linking adverbial is followed by a <strong>comma</strong>.',
@@ -2237,7 +2247,7 @@
         id: 'link', name: 'Point + linked point', blurb: 'Make a point, then link the next sentence to it.',
         slots: [
           { part: 'mainclause', label: 'first point', opts: POINTS.map(([p]) => o(p)) },
-          { part: 'punct', opts: [o('.', { note: 'The first sentence ends here.' }), o(',', bad('These are two separate sentences. Joining them with a comma makes a comma splice – use a full stop.'))] },
+          { part: 'punct', opts: [o('.', { note: 'The first sentence ends here.' }), o(',', bad('These are two separate sentences. Joining them with a comma makes a comma splice. Use a full stop.'))] },
           { part: 'linker', opts: Object.entries(LINKERS).flatMap(([fn, list]) => list.map(([w, why]) => o(w, { fn, note: `‘${w}’ ${why}.` }))) },
           { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma follows the linking adverbial.' })] },
           { part: 'mainclause', label: 'linked point', opts: merge(POINTS.flatMap(([p, map]) => Object.entries(map).map(([fn, s]) => o(s, { need: LINKERS[fn].map(([w]) => `${p}&${w}`) })))) },
@@ -2267,9 +2277,9 @@
       id: 'flashback', codes: '6Wc.04', title: 'Past perfect for flashbacks', short: 'Past perfect flashbacks', icon: '⏪',
       teach: [
         'The <strong>past perfect</strong> (<strong>had + past participle</strong>) shows that something happened <strong>before</strong> another event in the past.',
-        '<em>By the time we reached the station, the train had left.</em> – the train left first.',
+        '<em>By the time we reached the station, the train had left.</em> The train left first.',
         'It is perfect for <strong>flashbacks</strong> in stories: <em>Three years earlier, Grandad had hidden the map.</em>',
-        'Use the <strong>past participle</strong> after ‘had’: had eaten (not had ate), had written (not had wrote). Some verbs are tricky: brought, not brung – that’s standard English.',
+        'Use the <strong>past participle</strong> after ‘had’: had eaten (not had ate), had written (not had wrote). Some verbs are tricky: brought, not brung. That’s standard English.',
       ],
       patterns: [
         {
@@ -2368,7 +2378,7 @@
     {
       id: 'lists', codes: '6Ws.04', title: 'Lists with colons and bullet points', short: 'Colons and bullet points', icon: '📋',
       teach: [
-        'A <strong>colon</strong> can introduce a list – but only after a complete main clause: <em>You will need three things: a torch, a map and a compass.</em>',
+        'A <strong>colon</strong> can introduce a list, but only after a complete main clause: <em>You will need three things: a torch, a map and a compass.</em>',
         'Commas separate the items; <strong>and</strong> comes before the last one.',
         '<strong>Bullet points</strong> make a list easy to read in instructions and information texts. Introduce them with a colon.',
         'Keep bullet points <strong>consistent</strong>: either all start in lower case with no full stops, or all start with a capital letter and end with a full stop.',
@@ -2442,7 +2452,7 @@
     ['we arrived at the castle', 'we explored its towers and tunnels', 'we climbed back onto the coach'],
   ];
   const COMPARE = [
-    { subj: 'The cheetah', more: 'faster', most: 'fastest', wrongs: [['more faster', 'Don’t use ‘more’ and ‘-er’ together – just say ‘faster’.']], than: 'the lion' },
+    { subj: 'The cheetah', more: 'faster', most: 'fastest', wrongs: [['more faster', 'Don’t use ‘more’ and ‘-er’ together. Just say ‘faster’.']], than: 'the lion' },
     { subj: 'Jupiter', more: 'bigger', most: 'biggest', wrongs: [['more big', 'Short adjectives add ‘-er’: big → bigger (double the g!).'], ['biger', 'Double the last letter: big → bigger.']], than: 'Earth' },
     { subj: 'This puzzle', more: 'more difficult', most: 'most difficult', wrongs: [['difficulter', 'Long adjectives use ‘more’: more difficult.']], than: 'that one' },
     { subj: 'Your idea', more: 'better', most: 'best', wrongs: [['gooder', '‘good’ is irregular: good → better → best.'], ['more good', '‘good’ is irregular: good → better → best.']], than: 'mine' },
@@ -2610,12 +2620,12 @@
       id: k, name: C.label, blurb: `${/^[aeiou]/.test(lab) ? 'An' : 'A'} ${lab} adverbial ${C.does}.`,
       slots: [
         { part: 'mainclause', label: 'first sentence', opts: C.scenes.map(([first]) => o(first)) },
-        { part: 'punct', opts: [o('.'), o(',', bad('These are two separate sentences. Joining them with a comma makes a comma splice – use a full stop.'))] },
+        { part: 'punct', opts: [o('.'), o(',', bad('These are two separate sentences. Joining them with a comma makes a comma splice. Use a full stop.'))] },
         { part: 'linker', label: `${lab} adverbial`, opts: merge(C.scenes.flatMap(([first, links]) => links.flatMap(([advs]) => advs.map((a) => o(a, { need: [first], note: `‘${a}’ is ${/^[aeiou]/.test(lab) ? 'an' : 'a'} ${lab} adverbial: it ${C.does}.` })))))
-          .concat(COHESION_DECOYS[k].map((d) => { const t = COHESION[decoyType(d)]; const tl = t.label.toLowerCase(); return o(d, bad(`‘${d}’ is ${/^[aeiou]/.test(tl) ? 'an' : 'a'} ${tl} adverbial – it ${t.does}. Here you need ${/^[aeiou]/.test(lab) ? 'an' : 'a'} ${lab} adverbial, which ${C.does}.`)); })) },
+          .concat(COHESION_DECOYS[k].map((d) => { const t = COHESION[decoyType(d)]; const tl = t.label.toLowerCase(); return o(d, bad(`‘${d}’ is ${/^[aeiou]/.test(tl) ? 'an' : 'a'} ${tl} adverbial. It ${t.does}. Here you need ${/^[aeiou]/.test(lab) ? 'an' : 'a'} ${lab} adverbial, which ${C.does}.`)); })) },
         { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma comes after an adverbial at the start of a sentence.' })] },
         { part: 'mainclause', label: 'linked sentence', opts: merge(C.scenes.flatMap(([first, links]) => links.map(([advs, second]) => o(second, { need: advs.map((a) => `${first}&${a}`) })))) },
-        stop('Two sentences, linked by an adverbial – that’s cohesion!'),
+        stop('Two sentences, linked by an adverbial. That’s cohesion!'),
       ],
     };
   }
@@ -2623,13 +2633,13 @@
   const MODAL_SCALE = [
     ['might', 'It is possible, but not very likely.', 'It might snow tomorrow.'],
     ['may', 'It is possible. (May can also ask for permission: May I go out?)', 'We may go to the park later.'],
-    ['could', 'It is possible – it could happen.', 'The bus could be late today.'],
+    ['could', 'It is possible. It could happen.', 'The bus could be late today.'],
     ['can', 'It is possible, or someone is able to do it.', 'Anyone can join the chess club.'],
     ['should', 'It is likely, or it is good advice.', 'You should wear a coat – it’s freezing!'],
     ['would', 'It would happen, if something else happened too.', 'I would help you if I had more time.'],
     ['will', 'It is certain to happen.', 'The sun will rise tomorrow morning.'],
     ['must', 'It is certain, or it is necessary.', 'You must wear a seatbelt in the car.'],
-    ['have to', 'It is necessary – there is no choice.', 'We have to leave at three o’clock.'],
+    ['have to', 'It is necessary. There is no choice.', 'We have to leave at three o’clock.'],
   ];
 
   const Y5 = [
@@ -2647,8 +2657,8 @@
           id: 'contraction', name: 'Contraction', blurb: 'The apostrophe goes where the missing letters were.',
           slots: [
             { part: 'contraction', opts: CONTRACT.map(([c, full]) => o(c, { full: full.charAt(0).toUpperCase() + full.slice(1), note: `${c} = ${full}. The apostrophe shows where letters are missing.` })).concat([
-              o('Were', bad('‘were’ is a different word. ‘we are’ is shortened to ‘we’re’ – with an apostrophe.')),
-              o('Its', bad('‘its’ means ‘belonging to it’. ‘it is’ is shortened to ‘it’s’ – with an apostrophe.')),
+              o('Were', bad('‘were’ is a different word. ‘we are’ is shortened to ‘we’re’, with an apostrophe.')),
+              o('Its', bad('‘its’ means ‘belonging to it’. ‘it is’ is shortened to ‘it’s’, with an apostrophe.')),
               o('Dont', bad('Put the apostrophe where the letter is missing: do not → don’t.')),
             ]) },
             { part: 'mainclause', label: 'rest of the sentence', opts: CONTRACT.map(([c, , rest]) => o(rest, { need: [c] })) },
@@ -2658,7 +2668,7 @@
         {
           id: 'possession', name: 'Possession', blurb: 'Who does it belong to? One owner or more than one?',
           slots: [
-            { part: 'nounphrase', label: 'owner', opts: OWNERS.map(([w, k]) => o(w, k === 'name-s' ? { note: 'For a name ending in s, you can add ’s (James’s) or just ’ (James’) – both are correct.' } : {})) },
+            { part: 'nounphrase', label: 'owner', opts: OWNERS.map(([w, k]) => o(w, k === 'name-s' ? { note: 'For a name ending in s, you can add ’s (James’s), or just ’ (James’). Both are correct.' } : {})) },
             { part: 'punct', label: 'apostrophe', opts: [
               o('’s', { wrong: [wrongIf(ownerOf('plural-s'), 'This plural already ends in s, so just add an apostrophe after the s.')], note: 'Add ’s to show belonging.' }),
               o('’', { wrong: [wrongIf(ownerOf('one'), 'There is only one owner, so add ’s.'), wrongIf(ownerOf('plural'), '‘children’ is plural but doesn’t end in s, so add ’s.')], note: 'The plural already ends in s, so the apostrophe goes after the s.' }),
@@ -2684,7 +2694,7 @@
           ['nounphrase', 'the dog'],
           ['aux', 'is'],
           ['verb', 'wagging'],
-          ['determiner', 'its', [['it’s', '‘it’s’ means ‘it is’. For ‘belonging to it’, use ‘its’ – no apostrophe.']], 'its or it’s?'],
+          ['determiner', 'its', [['it’s', '‘it’s’ means ‘it is’. For ‘belonging to it’, use ‘its’: no apostrophe.']], 'its or it’s?'],
           ['noun', 'tail'],
           ['punct', '.'],
         ]),
@@ -2697,11 +2707,11 @@
         'The punctuation at the end of the speech goes <strong>inside</strong> the inverted commas: <em>“Watch out!” shouted Leo.</em>',
         'If the speech comes first and the sentence carries on, end the speech with a comma (or ? or !): <em>“We need to leave now,” whispered Maya.</em>',
         'If the reporting clause comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
-        '<strong>Reported speech</strong> tells us what someone said without their exact words – no inverted commas: <em>Maya said that she was hungry.</em>',
-        '<strong>Characterise</strong> your speech with <strong>SEAT</strong> – Speech, Emotion, Action, Thoughts – to show the reader what a character is like without telling them.',
+        '<strong>Reported speech</strong> tells us what someone said without their exact words (no inverted commas): <em>Maya said that she was hungry.</em>',
+        '<strong>Characterise</strong> your speech with <strong>SEAT</strong> (Speech, Emotion, Action, Thoughts) to show the reader what a character is like without telling them.',
       ],
       patterns: DIRECT6.patterns.slice(0, 2).concat(SEAT_PATTERNS, [{
-        id: 'reported', name: 'Reported speech', blurb: 'No inverted commas – tell the reader what was said.',
+        id: 'reported', name: 'Reported speech', blurb: 'No inverted commas: tell the reader what was said.',
         slots: [
           { part: 'propernoun', label: 'who spoke', opts: each(['Maya', 'Leo']) },
           { part: 'verb', label: 'reporting verb', opts: each(['said', 'asked']) },
@@ -2737,7 +2747,7 @@
         'From weakest to strongest: <strong>might, may, could, can, should, would, will, must, have to</strong>. Use the gauge to compare them.',
         '<strong>won’t</strong> and <strong>can’t</strong> say something is not going to happen, or is impossible.',
         'After a modal verb, use the verb without -s or -ed: it might <em>rain</em> (not it might rains).',
-        'Standard English: <strong>should have, could have, would have</strong> – never ‘should of’.',
+        'Standard English: <strong>should have, could have, would have</strong>. Never ‘should of’.',
       ],
       patterns: [
         {
@@ -2745,9 +2755,9 @@
           slots: [
             { part: 'subject', opts: each(['It', 'Our team', 'The bus', 'You']) },
             { part: 'modal', opts: [
-              o('will', { note: '‘will’ – it is certain to happen.' }), o('must', { note: '‘must’ – it has to happen, or we are sure it is true.' }),
-              o('should', { note: '‘should’ – it is likely, or it is good advice.' }), o('might', { note: '‘might’ – it is possible, but not certain.' }),
-              o('could', { note: '‘could’ – it is possible.' }), o('may', { note: '‘may’ – it is possible.' }), o('won’t', { note: '‘won’t’ (will not) – it is not going to happen.' }),
+              o('will', { note: '‘will’: it is certain to happen.' }), o('must', { note: '‘must’: it has to happen, or we are sure it is true.' }),
+              o('should', { note: '‘should’: it is likely, or it is good advice.' }), o('might', { note: '‘might’: it is possible, but not certain.' }),
+              o('could', { note: '‘could’: it is possible.' }), o('may', { note: '‘may’: it is possible.' }), o('won’t', { note: '‘won’t’ (will not): it is not going to happen.' }),
             ] },
             { part: 'verb', label: 'main verb (and the rest)', opts: [
               o('rain later', { need: ['It'] }), o('win the match', { need: ['Our team'] }), o('arrive late', { need: ['The bus'] }), o('wear a coat', { need: ['You'] }),
@@ -2762,8 +2772,8 @@
           slots: [
             { part: 'subject', opts: each(['We', 'You', 'The explorers']) },
             { part: 'modal', label: 'modal + have', opts: [
-              o('should have', { note: '‘should have’ – it would have been the right thing to do.' }), o('could have', { note: '‘could have’ – it was possible.' }), o('might have', { note: '‘might have’ – perhaps it happened.' }),
-              o('should of', bad('‘should of’ isn’t standard English – it only sounds like it. Write ‘should have’.')),
+              o('should have', { note: '‘should have’: it would have been the right thing to do.' }), o('could have', { note: '‘could have’: it was possible.' }), o('might have', { note: '‘might have’: perhaps it happened.' }),
+              o('should of', bad('‘should of’ isn’t standard English. It only sounds like it. Write ‘should have’.')),
               o('could of', bad('‘could of’ isn’t standard English. Write ‘could have’.')),
             ] },
             { part: 'verb', label: 'past participle (and the rest)', opts: [
@@ -2793,10 +2803,10 @@
       id: 'pronouns', codes: '5Wg.06 · 5Rg.04', title: 'Pronouns and possessive pronouns', short: 'Pronouns', icon: '👉', mats: ['pronountypes'],
       teach: [
         '<strong>Pronouns</strong> (I, you, he, she, it, we, they, me, him, her, us, them) replace nouns so we don’t keep repeating them.',
-        'Make it <strong>clear</strong> who or what the pronoun refers to – and make it agree: one thing → it, more than one → they/them.',
+        'Make it <strong>clear</strong> who or what the pronoun refers to, and make it agree: one thing → it, more than one → they/them.',
         '<strong>Possessive pronouns</strong> show who something belongs to: mine, yours, his, hers, its, ours, theirs.',
         'Possessive pronouns <strong>never</strong> have an apostrophe: hers, yours, theirs (not her’s).',
-        'Ready for more? There are other types too – reflexive, relative, demonstrative, interrogative and indefinite. Explore them on the <strong>Types of pronouns</strong> poster.',
+        'Ready for more? There are other types too: reflexive, relative, demonstrative, interrogative and indefinite. Explore them on the <strong>Types of pronouns</strong> poster.',
       ],
       patterns: [
         {
@@ -2807,11 +2817,11 @@
             { part: 'pronoun', opts: [
               o('She', { wrong: [wrongIf(['Grandad planted some seeds', 'The twins built a den', 'The rocket blasted off'], 'Check who the sentence is about. Which pronoun matches?')], note: '‘She’ refers back to ‘my sister’.' }),
               o('He', { wrong: [wrongIf(['My sister found a kitten', 'The twins built a den', 'The rocket blasted off'], 'Check who the sentence is about. Which pronoun matches?')], note: '‘He’ refers back to ‘Grandad’.' }),
-              o('They', { wrong: [wrongIf(['My sister found a kitten', 'Grandad planted some seeds', 'The rocket blasted off'], '‘They’ is for more than one. Check who the sentence is about.')], note: '‘They’ refers back to ‘the twins’ – more than one.' }),
+              o('They', { wrong: [wrongIf(['My sister found a kitten', 'Grandad planted some seeds', 'The rocket blasted off'], '‘They’ is for more than one. Check who the sentence is about.')], note: '‘They’ refers back to ‘the twins’: more than one.' }),
               o('It', { wrong: [wrongIf(['My sister found a kitten', 'Grandad planted some seeds', 'The twins built a den'], 'We use ‘it’ for things, not people.')], note: '‘It’ refers back to ‘the rocket’.' }),
             ] },
             { part: 'mainclause', label: 'rest of the sentence', opts: [
-              o('took it home', { need: ['My sister found a kitten'], note: '‘it’ refers to the kitten.' }), o('watered them every day', { need: ['Grandad planted some seeds'], note: '‘them’ refers to the seeds – more than one.' }),
+              o('took it home', { need: ['My sister found a kitten'], note: '‘it’ refers to the kitten.' }), o('watered them every day', { need: ['Grandad planted some seeds'], note: '‘them’ refers to the seeds: more than one.' }),
               o('watered it every day', { need: ['Grandad planted some seeds'], ...bad('‘seeds’ is plural, so use ‘them’, not ‘it’.') }),
               o('played in it all afternoon', { need: ['The twins built a den'] }), o('soared into space', { need: ['The rocket blasted off'] }),
             ] },
@@ -2819,7 +2829,7 @@
           ],
         },
         {
-          id: 'possessive', name: 'Possessive pronouns', blurb: 'Whose is it? No apostrophe needed!',
+          id: 'possessive', name: 'Possessive pronouns', blurb: 'Whose is it? No apostrophe needed.',
           slots: [
             { part: 'nounphrase', opts: [o('That bike', { num: 1 }), o('This drawing', { num: 1 }), o('These books', { num: 2 }), o('Those trainers', { num: 2 })] },
             { part: 'verb', opts: [o('is', { num: 1 }), o('are', { num: 2 })] },
@@ -2918,7 +2928,7 @@
         '<strong>First person</strong> (I, we, my, our): the narrator is in the story, telling it from their own viewpoint.',
         '<strong>Third person</strong> (he, she, they, his, her, their): the narrator tells the story from the outside.',
         '<strong>Second person</strong> (you, your) speaks directly to the reader. It is used in instructions, adverts and persuasive writing, and sometimes in ‘choose your own adventure’ stories.',
-        '<strong>Keep the viewpoint consistent</strong> – don’t switch from ‘I’ to ‘she’ halfway through.',
+        '<strong>Keep the viewpoint consistent</strong>: don’t switch from ‘I’ to ‘she’ halfway through.',
         'Rewriting events from another character’s viewpoint can change how the reader feels.',
       ],
       patterns: [{
@@ -2927,7 +2937,7 @@
           { part: 'subject', opts: PERSONS.map(([p]) => o(p)) },
           { part: 'mainclause', label: 'what happened', opts: VIEW_SCENES.map(([a]) => o(a)) },
           { part: 'punct', opts: [o('.')] },
-          { part: 'subject', label: 'same viewpoint', opts: PERSONS.map(([p, , pv]) => o(p, { wrong: PERSONS.filter((x) => x[0] !== p).map(([q, , qv]) => wrongIf([q], qv === pv ? `Keep the same narrator: you started with ‘${q}’, so carry on with ‘${q}’.` : `You started in the ${qv} person (‘${q}’). Keep the viewpoint consistent – carry on with ‘${q}’.`)) })) },
+          { part: 'subject', label: 'same viewpoint', opts: PERSONS.map(([p, , pv]) => o(p, { wrong: PERSONS.filter((x) => x[0] !== p).map(([q, , qv]) => wrongIf([q], qv === pv ? `Keep the same narrator: you started with ‘${q}’, so carry on with ‘${q}’.` : `You started in the ${qv} person (‘${q}’). Keep the viewpoint consistent: carry on with ‘${q}’.`)) })) },
           { part: 'verb', opts: VIEW_SCENES.map(([a, v]) => o(v, { need: [a] })) },
           { part: 'object', opts: merge(VIEW_SCENES.flatMap(([a, , thing]) => PERSONS.map(([p, pos]) => o(`${pos} ${thing}`, { need: [`${a}&${p}`] })))) },
           stop('One viewpoint all the way through.'),
@@ -2957,7 +2967,7 @@
         '<strong>Numbered lists</strong> are for steps that must be done <strong>in order</strong>, e.g. instructions.',
         'Each instruction starts with a <strong>command (imperative) verb</strong>: Fill, Push, Water, Spread…',
         '<strong>Bulleted lists</strong> are for items where the order doesn’t matter. Introduce them with a colon.',
-        'Keep bullet points consistent – all in lower case with no full stops, or all as sentences.',
+        'Keep bullet points consistent: all in lower case with no full stops, or all as sentences.',
       ],
       patterns: [
         {
@@ -2976,7 +2986,7 @@
       changes: [
         Object.assign(change('How to plant a seed: water it gently, fill a pot with soil, push the seed into the soil.', 'Put the instructions in the right order as a numbered list.', [
           ['nounphrase', 'How to plant a seed'],
-          ['mainclause', o('Fill a pot with soil', { order: 1 }), [['Water it gently', 'You can’t water the seed yet – what do you need first?'], ['Push the seed into the soil', 'You need a pot of soil first!']], 'step 1'],
+          ['mainclause', o('Fill a pot with soil', { order: 1 }), [['Water it gently', 'You can’t water the seed yet: what do you need first?'], ['Push the seed into the soil', 'You need a pot of soil first!']], 'step 1'],
           ['mainclause', o('Push the seed into the soil', { order: 2 }), [['Water it gently', 'Is the seed in the soil yet?']], 'step 2'],
           ['mainclause', o('Water it gently', { order: 3 }), [], 'step 3'],
         ]), { layout: 'numbered' }),
@@ -2998,27 +3008,27 @@
           { part: 'punct', label: 'comma', opts: [o(',')] },
           { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[0])) },
           { part: 'punct', opts: [o('.')] },
-          { part: 'linker', label: 'middle', opts: [o('Next'), o('After that'), o('Then'), o('First', bad('We have already started! Use a connective like Next or After that.'))] },
+          { part: 'linker', label: 'middle', opts: [o('Next'), o('After that'), o('Then'), o('First', bad('We have already started. Use a connective like Next or After that.'))] },
           { part: 'punct', label: 'comma', opts: [o(',')] },
           { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[1], { need: [r[0]], note: r[1].includes(' its ') ? '‘its’ links back to the castle.' : '' })) },
           { part: 'punct', opts: [o('.')] },
-          { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('First', bad('This is the last thing that happened – use Finally or In the end.'))] },
+          { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('First', bad('This is the last thing that happened. Use Finally or In the end.'))] },
           { part: 'punct', label: 'comma', opts: [o(',')] },
-          { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[2], { need: [r[1]], note: r[2].includes('them') ? '‘them’ links back to the balls of dough – cohesion!' : '' })) },
+          { part: 'mainclause', opts: RECOUNTS.map((r) => o(r[2], { need: [r[1]], note: r[2].includes('them') ? '‘them’ links back to the balls of dough: cohesion!' : '' })) },
           stop('Three sentences linked together.'),
         ],
       }]),
       changes: [
         change('Plastic waste is polluting our oceans. Thousands of sea creatures are harmed every year.', 'Link the second sentence with a cause and effect adverbial.', [
           ['mainclause', 'Plastic waste is polluting our oceans'], ['punct', '.'],
-          ['linker', 'As a result', [['Similarly', '‘Similarly’ compares two things. This sentence is a result of the first – use a cause and effect adverbial.'], ['Meanwhile', '‘Meanwhile’ is a time adverbial. This sentence is a result of the first.']]],
+          ['linker', 'As a result', [['Similarly', '‘Similarly’ compares two things. This sentence is a result of the first. Use a cause and effect adverbial.'], ['Meanwhile', '‘Meanwhile’ is a time adverbial. This sentence is a result of the first.']]],
           ['punct', ','],
           ['mainclause', 'thousands of sea creatures are harmed every year', [['Thousands of sea creatures are harmed every year', 'After the adverbial and comma, the sentence carries on in lower case.']]],
           ['punct', '.'],
         ]),
         change('Some people believe that zoos protect endangered animals. Others argue that wild animals belong in their natural habitats.', 'Link the second sentence with a contrast adverbial.', [
           ['mainclause', 'Some people believe that zoos protect endangered animals'], ['punct', '.'],
-          ['linker', 'On the other hand', [['Furthermore', '‘Furthermore’ adds a similar point. This is the other side of the argument – use a contrast adverbial.'], ['As a result', 'This isn’t a result – it’s the other side of the argument.']]],
+          ['linker', 'On the other hand', [['Furthermore', '‘Furthermore’ adds a similar point. This is the other side of the argument. Use a contrast adverbial.'], ['As a result', 'This isn’t a result: it’s the other side of the argument.']]],
           ['punct', ','],
           ['mainclause', 'others argue that wild animals belong in their natural habitats'],
           ['punct', '.'],
@@ -3184,9 +3194,9 @@
     ['Before the storm arrived', 'before', 'happened before another past event, so use the past perfect (had…)'],
   ];
   const VF_SCENES = [
-    { subj: 'Sam', rest: 'the windows', forms: [['closed', ['past', 'before'], 'simple past'], ['was closing', ['past'], 'past progressive – it was going on for a while'], ['is closing', ['now'], 'present progressive – it is happening now'], ['will close', ['future'], 'future with ‘will’'], ['is going to close', ['future'], 'future with ‘going to’ – it is planned'], ['had closed', ['before'], 'past perfect – it happened before something else']] },
-    { subj: 'Grandma', rest: 'a chocolate cake', forms: [['baked', ['past', 'before'], 'simple past'], ['was baking', ['past'], 'past progressive – it was going on for a while'], ['is baking', ['now'], 'present progressive – it is happening now'], ['will bake', ['future'], 'future with ‘will’'], ['is going to bake', ['future'], 'future with ‘going to’ – it is planned'], ['had baked', ['before'], 'past perfect – it happened before something else']] },
-    { subj: 'my brothers', rest: 'a den in the garden', forms: [['built', ['past', 'before'], 'simple past'], ['were building', ['past'], 'past progressive – it was going on for a while'], ['are building', ['now'], 'present progressive – it is happening now'], ['will build', ['future'], 'future with ‘will’'], ['are going to build', ['future'], 'future with ‘going to’ – it is planned'], ['had built', ['before'], 'past perfect – it happened before something else']] },
+    { subj: 'Sam', rest: 'the windows', forms: [['closed', ['past', 'before'], 'simple past'], ['was closing', ['past'], 'past progressive: it was going on for a while'], ['is closing', ['now'], 'present progressive: it is happening now'], ['will close', ['future'], 'future with ‘will’'], ['is going to close', ['future'], 'future with ‘going to’: it is planned'], ['had closed', ['before'], 'past perfect: it happened before something else']] },
+    { subj: 'Grandma', rest: 'a chocolate cake', forms: [['baked', ['past', 'before'], 'simple past'], ['was baking', ['past'], 'past progressive: it was going on for a while'], ['is baking', ['now'], 'present progressive: it is happening now'], ['will bake', ['future'], 'future with ‘will’'], ['is going to bake', ['future'], 'future with ‘going to’: it is planned'], ['had baked', ['before'], 'past perfect: it happened before something else']] },
+    { subj: 'my brothers', rest: 'a den in the garden', forms: [['built', ['past', 'before'], 'simple past'], ['were building', ['past'], 'past progressive: it was going on for a while'], ['are building', ['now'], 'present progressive: it is happening now'], ['will build', ['future'], 'future with ‘will’'], ['are going to build', ['future'], 'future with ‘going to’: it is planned'], ['had built', ['before'], 'past perfect: it happened before something else']] },
   ];
   function vfVerbs() {
     return merge(VF_SCENES.flatMap((sc) => sc.forms.map(([w, ok, name]) => o(w, {
@@ -3250,9 +3260,9 @@
             { part: 'punct', opts: [o('.')] },
             { part: 'punct', label: 'open', opts: [o('“')] },
             { part: 'speech', opts: [
-              o('A storm is coming', { note: '‘is coming’ is the present progressive – it is happening now.' }),
-              o('I will close the windows', { note: '‘will close’ is the future – it hasn’t happened yet.' }),
-              o('I have never seen clouds like these', { note: '‘have seen’ is the present perfect – it links the past to now.' }),
+              o('A storm is coming', { note: '‘is coming’ is the present progressive. It is happening now.' }),
+              o('I will close the windows', { note: '‘will close’ is the future. It hasn’t happened yet.' }),
+              o('I have never seen clouds like these', { note: '‘have seen’ is the present perfect. It links the past to now.' }),
             ] },
             { part: 'punct', label: 'end of speech', opts: [o(','), o('.', bad('The sentence carries on after the speech, so use a comma inside the inverted commas.'))] },
             { part: 'punct', label: 'close', opts: [o('”')] },
@@ -3264,12 +3274,12 @@
       changes: [
         change('Tomorrow morning, Grandma baked a chocolate cake.', 'Correct the verb form to match the time words.', [
           ['time', 'Tomorrow morning'], ['punct', ','], ['subject', 'Grandma'],
-          ['verb', 'will bake', [['baked', '‘Tomorrow’ hasn’t happened yet – use a future form.'], ['is baking', 'That means it is happening right now. ‘Tomorrow’ needs a future form.']]],
+          ['verb', 'will bake', [['baked', '‘Tomorrow’ hasn’t happened yet: use a future form.'], ['is baking', 'That means it is happening right now. ‘Tomorrow’ needs a future form.']]],
           ['object', 'a chocolate cake'], ['punct', '.'],
         ]),
         change('Before the storm arrived, Sam closes the windows.', 'Use the past perfect to show he did it first.', [
           ['time', 'Before the storm arrived'], ['punct', ','], ['subject', 'Sam'],
-          ['verb', 'had closed', [['closes', 'That is the present tense. The story is in the past – use ‘had closed’.'], ['will close', 'That is the future. Use ‘had closed’ for something that happened before another past event.']]],
+          ['verb', 'had closed', [['closes', 'That is the present tense. The story is in the past. Use ‘had closed’.'], ['will close', 'That is the future. Use ‘had closed’ for something that happened before another past event.']]],
           ['object', 'the windows'], ['punct', '.'],
         ]),
       ],
@@ -3280,7 +3290,7 @@
         'The verb <strong>to be</strong> changes to agree with its subject.',
         '<strong>Present:</strong> I <em>am</em> · he / she / it <em>is</em> · you / we / they <em>are</em>.',
         '<strong>Past:</strong> I / he / she / it <em>was</em> · you / we / they <em>were</em>.',
-        '‘We was’ and ‘they was’ are not standard English – write ‘we were’ and ‘they were’.',
+        '‘We was’ and ‘they was’ are not standard English. Write ‘we were’ and ‘they were’.',
         'With ‘there’, look at what comes next: <em>there is a spider</em> but <em>there are three spiders</em>.',
       ],
       patterns: [
@@ -3331,10 +3341,10 @@
     {
       id: 'quantifiers', codes: '4Wg.09', title: 'Quantifiers: both, either, neither', short: 'Quantifiers', icon: '⚖️', mats: ['quantifiers'],
       teach: [
-        '<strong>both … and</strong> – the two of them: <em>Both Sam and Ali are in the team.</em> (Use a plural verb.)',
-        '<strong>either … or</strong> – one or the other: <em>Either Mia or Leo is reading the poem.</em>',
-        '<strong>neither … nor</strong> – not one and not the other: <em>Neither the cat nor the dog was hungry.</em>',
-        'With either/or and neither/nor, the verb agrees with the noun closest to it – one person or thing takes <em>is / was</em>.',
+        '<strong>both … and</strong> (the two of them): <em>Both Sam and Ali are in the team.</em> (Use a plural verb.)',
+        '<strong>either … or</strong> (one or the other): <em>Either Mia or Leo is reading the poem.</em>',
+        '<strong>neither … nor</strong> (not one and not the other): <em>Neither the cat nor the dog was hungry.</em>',
+        'With either/or and neither/nor, the verb agrees with the noun closest to it: one person or thing takes <em>is / was</em>.',
         '<strong>each</strong> and <strong>every</strong> go with a singular noun (<em>each child has</em>); <strong>all</strong> goes with a plural (<em>all the children have</em>).',
         'Quantifiers come at the start of a noun phrase and tell us <strong>how much</strong> or <strong>how many</strong>. Some go with <strong>countable</strong> nouns (<em>many cars</em>), some with <strong>uncountable</strong> nouns (<em>much work</em>), and some with both (<em>lots of</em>).',
       ],
@@ -3342,7 +3352,7 @@
         {
           id: 'pairs', name: 'Both, either, neither', blurb: 'Each quantifier has its own partner word.',
           slots: [
-            { part: 'determiner', label: 'quantifier', opts: [o('Both', { note: 'Both … and – the two of them together.' }), o('Either', { note: 'Either … or – one or the other.' }), o('Neither', { note: 'Neither … nor – not one and not the other.' })] },
+            { part: 'determiner', label: 'quantifier', opts: [o('Both', { note: 'Both … and: the two of them together.' }), o('Either', { note: 'Either … or: one or the other.' }), o('Neither', { note: 'Neither … nor: not one and not the other.' })] },
             { part: 'nounphrase', opts: PAIRS.map(([a]) => o(a)) },
             { part: 'conjc', label: 'partner word', opts: [
               o('and', { wrong: [wrongIf(['Either'], '‘Either’ goes with ‘or’.'), wrongIf(['Neither'], '‘Neither’ goes with ‘nor’.')] }),
@@ -3351,7 +3361,7 @@
             ] },
             { part: 'nounphrase', opts: PAIRS.map(([a, b]) => o(b, { need: [a] })) },
             { part: 'verb', opts: [
-              o('are', { wrong: [wrongIf(['Either', 'Neither'], 'With either/or and neither/nor, the verb agrees with the nearest noun – one person or thing, so use ‘is’.')] }),
+              o('are', { wrong: [wrongIf(['Either', 'Neither'], 'With either/or and neither/nor, the verb agrees with the nearest noun: one person or thing, so use ‘is’.')] }),
               o('is', { wrong: [wrongIf(['Both'], '‘Both’ means two, so use ‘are’.')] }),
             ] },
             { part: 'mainclause', label: 'rest of the sentence', opts: PAIRS.map(([a, , r]) => o(r, { need: [a] })) },
@@ -3391,7 +3401,7 @@
       teach: [
         'Use a <strong>numbered list</strong> when the order matters, e.g. instructions. Each step starts with a <strong>command verb</strong>.',
         'Use a <strong>bulleted list</strong> when the order doesn’t matter, e.g. things to pack. Introduce it with a colon.',
-        'Keep bullet points consistent – all in lower case with no full stops, or all as full sentences.',
+        'Keep bullet points consistent: all in lower case with no full stops, or all as full sentences.',
       ],
       patterns: Y5.find((u) => u.id === 'lists5').patterns,
       changes: Y5.find((u) => u.id === 'lists5').changes,
@@ -3417,7 +3427,7 @@
           ],
         },
         {
-          id: 'action', name: 'Action opener', blurb: 'Jump straight into the action!',
+          id: 'action', name: 'Action opener', blurb: 'Jump straight into the action.',
           slots: [
             { part: 'subject', opts: STORY_OPENERS.action.map(([s]) => o(s)) },
             { part: 'verb', opts: STORY_OPENERS.action.map(([s, v]) => o(v, { need: [s], note: `‘${v}’ is a powerful action verb.` })) },
@@ -3431,8 +3441,8 @@
             { part: 'punct', label: 'open', opts: [o('“')] },
             { part: 'speech', opts: [o('Run'), o('Where is everybody'), o('Don’t open that door')] },
             { part: 'punct', label: 'end of speech', opts: [
-              o('!', { wrong: [wrongIf(['Where is everybody'], 'That’s a question – it needs a question mark.')] }),
-              o('?', { wrong: [wrongIf(['Run', 'Don’t open that door'], 'That isn’t a question – try an exclamation mark.')] }),
+              o('!', { wrong: [wrongIf(['Where is everybody'], 'That’s a question: it needs a question mark.')] }),
+              o('?', { wrong: [wrongIf(['Run', 'Don’t open that door'], 'That isn’t a question: try an exclamation mark.')] }),
             ] },
             { part: 'punct', label: 'close', opts: [o('”')] },
             { part: 'reporting', opts: [o('shouted Kai', { need: ['Run', 'Don’t open that door'] }), o('whispered Ella', { need: ['Where is everybody', 'Don’t open that door'] })] },
@@ -3450,7 +3460,7 @@
           id: 'cliffhanger', name: 'Cliffhanger ending', blurb: 'Leave the reader desperate to know what happens next…',
           slots: [
             { part: 'mainclause', opts: each(['Slowly, the door began to open', 'Something cold touched Ella’s hand', 'The footsteps stopped right outside the tent']) },
-            { part: 'punct', opts: [o('…', { note: 'The ellipsis leaves the reader hanging.' }), o('.', { note: 'A full stop works too – but an ellipsis builds even more suspense.' })] },
+            { part: 'punct', opts: [o('…', { note: 'The ellipsis leaves the reader hanging.' }), o('.', { note: 'A full stop works too, but an ellipsis builds even more suspense.' })] },
           ],
         },
         {
@@ -3459,7 +3469,7 @@
             { part: 'linker', opts: each(['At last', 'In the end', 'Finally']) },
             { part: 'punct', label: 'comma', opts: [o(',')] },
             { part: 'mainclause', opts: each(['Ella was safe at home with her family', 'the dragon and the villagers became friends', 'Kai found the treasure buried under the old oak tree']) },
-            stop('The problem is solved – a satisfying ending.'),
+            stop('The problem is solved: a satisfying ending.'),
           ],
         },
       ].concat(FRONTED_ORDER.map(frontedPattern)),
@@ -3471,20 +3481,20 @@
           ['punct', '.'],
         ]),
         change('Tom pushed open the creaky cellar door nervously.', 'Move the adverbial of manner to the front.', [
-          ['fronted', 'Nervously', [['Creaky', '‘creaky’ describes the door – it’s an adjective. Which word tells us how Tom did it?', 'adjective']]],
+          ['fronted', 'Nervously', [['Creaky', '‘creaky’ describes the door. It’s an adjective. Which word tells us how Tom did it?', 'adjective']]],
           ['punct', ','],
           ['mainclause', 'Tom pushed open the creaky cellar door'],
           ['punct', '.'],
         ]),
         change('The children raced outside when the rain had stopped.', 'Start the sentence with the time adverbial.', [
           ['fronted', 'When the rain had stopped'],
-          ['punct', ',', [['.', 'A fronted adverbial needs a comma after it – it can’t stand on its own.']]],
+          ['punct', ',', [['.', 'A fronted adverbial needs a comma after it. It can’t stand on its own.']]],
           ['mainclause', 'the children raced outside', [['The children raced outside', 'It’s the middle of the sentence now, so ‘the’ doesn’t need a capital letter.']]],
           ['punct', '.'],
         ]),
         change('Once upon a time, there was a girl called Zara.', 'Rewrite the beginning as an action opener.', [
           ['subject', 'Zara'],
-          ['verb', 'sprinted', [['was', '‘was’ describes – it isn’t an action. Use a powerful action verb.'], ['lived', '‘lived’ is calm. An action opener needs a dramatic verb.']]],
+          ['verb', 'sprinted', [['was', '‘was’ describes. It isn’t an action. Use a powerful action verb.'], ['lived', '‘lived’ is calm. An action opener needs a dramatic verb.']]],
           ['prepphrase', 'across the slippery rooftops'],
           ['punct', '!'],
         ]),
@@ -3493,7 +3503,7 @@
     {
       id: 'opinions', codes: '4Wc.06', title: 'Viewpoint: characters’ opinions', short: 'Characters’ opinions', icon: '💭', mats: ['opinions'],
       teach: [
-        'A character’s <strong>opinion</strong> shows their <strong>viewpoint</strong> – how they see a setting or another character.',
+        'A character’s <strong>opinion</strong> shows their <strong>viewpoint</strong>: how they see a setting or another character.',
         'Use opinion verbs: <strong>thought, believed, felt, decided</strong>, often followed by <strong>that</strong>.',
         'Give a <strong>reason</strong> with <strong>because</strong>, so the reader understands why they feel that way.',
         'Stories are usually told in the <strong>past tense</strong>, so change opinion phrases to match: <em>I think that</em> → <em>thought that</em>, <em>I doubt that</em> → <em>doubted that</em>, <em>I’m not sure if</em> → <em>was not sure if</em>.',
@@ -3512,7 +3522,7 @@
             { part: 'subclause', label: 'opinion', opts: OPINIONS.map(([c, op]) => o(op, { need: [c] })) },
             { part: 'conjs', opts: [o('because', { note: '‘because’ introduces the reason for the opinion.' }), o('but', { part: 'conjc', ...bad('‘but’ shows a contrast. To explain why they think this, use ‘because’.') })] },
             { part: 'subclause', label: 'reason', opts: OPINIONS.map(([c, , r]) => o(r, { need: [c] })) },
-            stop('The reader knows what the character thinks – and why.'),
+            stop('The reader knows what the character thinks, and why.'),
           ],
         },
         {
@@ -3523,7 +3533,7 @@
             { part: 'conjs', opts: [o('that')] },
             { part: 'subclause', opts: [o('the straw house was perfect')] },
             { part: 'punct', label: 'comma', opts: [o(',')] },
-            { part: 'conjc', opts: [o('but', { note: '‘but’ shows that the next opinion is different.' }), o('so', bad('‘so’ shows a result. The second pig disagrees – use ‘but’.'))] },
+            { part: 'conjc', opts: [o('but', { note: '‘but’ shows that the next opinion is different.' }), o('so', bad('‘so’ shows a result. The second pig disagrees: use ‘but’.'))] },
             { part: 'nounphrase', opts: [o('the third little pig')] },
             { part: 'verb', opts: each(['believed', 'thought']) },
             { part: 'conjs', opts: [o('that')] },
@@ -3546,7 +3556,7 @@
       id: 'playscript', codes: '4Wc.07', title: 'Writing a playscript', short: 'Playscripts', icon: '🎭',
       teach: [
         'In a playscript, the <strong>character’s name</strong> comes first, followed by a <strong>colon</strong>.',
-        'There are <strong>no inverted commas</strong> – just the words the character says.',
+        'There are <strong>no inverted commas</strong>: just the words the character says.',
         '<strong>Stage directions</strong> tell the actor how to say or do something. They go in <strong>brackets</strong> and are written in the <strong>present tense</strong>: (whispering), (stamps his feet).',
         'Start a new line each time a different character speaks.',
       ],
@@ -3560,16 +3570,16 @@
             { part: 'stagedir', opts: DIRECTIONS.map(([d, need]) => o(d, need ? { need } : {})).concat([
               o('stamped his feet', { need: ['The Giant', 'Jack'], ...bad('Stage directions are written in the present tense: stamping his feet, or stamps his feet.') })]) },
             { part: 'punct', label: 'close', opts: [o(')')] },
-            { part: 'speech', opts: merge(Object.entries(SCRIPT).flatMap(([c, lines]) => lines.flatMap(([l]) => [o(l, { need: [c] }), o(`“${l}`, { need: [c], ...bad('In a playscript, there are no inverted commas – just write the words.') })]))) },
+            { part: 'speech', opts: merge(Object.entries(SCRIPT).flatMap(([c, lines]) => lines.flatMap(([l]) => [o(l, { need: [c] }), o(`“${l}`, { need: [c], ...bad('In a playscript, there are no inverted commas. Just write the words.') })]))) },
             { part: 'punct', opts: [
               o('?', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p !== '?').map(([l]) => l), 'That isn’t a question.')] }),
-              o('.', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p === '?').map(([l]) => l), 'That’s a question – it needs a question mark.')] }),
-              o('!', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p === '?').map(([l]) => l), 'That’s a question – it needs a question mark.')] }),
+              o('.', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p === '?').map(([l]) => l), 'That’s a question: it needs a question mark.')] }),
+              o('!', { wrong: [wrongIf(Object.values(SCRIPT).flat().filter(([, p]) => p === '?').map(([l]) => l), 'That’s a question: it needs a question mark.')] }),
             ] },
           ],
         },
         {
-          id: 'direction', name: 'A stage direction line', blurb: 'Tell the actors what happens – in brackets and the present tense.',
+          id: 'direction', name: 'A stage direction line', blurb: 'Tell the actors what happens: in brackets and the present tense.',
           slots: [
             { part: 'punct', label: 'open', opts: [o('(')] },
             { part: 'propernoun', opts: [o('Jack'), o('The Giant', { part: 'nounphrase' })] },
@@ -3598,7 +3608,7 @@
       teach: [
         'A <strong>character profile</strong> helps you plan a character before you write the story.',
         'Describe their <strong>appearance</strong> with expanded noun phrases: <em>a bushy grey beard and a patched eye</em>.',
-        'Describe their <strong>personality</strong> with adjectives – and give <strong>evidence</strong> with <em>because</em>: <em>Granny Flo is kind because she always shares her biscuits.</em>',
+        'Describe their <strong>personality</strong> with adjectives, and give <strong>evidence</strong> with <em>because</em>: <em>Granny Flo is kind because she always shares her biscuits.</em>',
       ],
       patterns: [
         {
@@ -3611,21 +3621,21 @@
           ],
         },
         {
-          id: 'personality', name: 'Personality + evidence', blurb: 'What are they like – and how do we know?',
+          id: 'personality', name: 'Personality + evidence', blurb: 'What are they like, and how do we know?',
           slots: [
             { part: 'propernoun', label: 'character', opts: PROFILES.map(([c]) => o(c)) },
             { part: 'verb', opts: [o('is')] },
             { part: 'adjective', label: 'personality', opts: PROFILES.map(([c, , p]) => o(p, { need: [c] })) },
             { part: 'conjs', opts: [o('because', { note: '‘because’ gives the evidence.' })] },
             { part: 'subclause', label: 'evidence', opts: PROFILES.map(([c, , , e]) => o(e, { need: [c] })) },
-            stop('A personality trait with evidence – a great character profile.'),
+            stop('A personality trait with evidence: a great character profile.'),
           ],
         },
       ],
       changes: [
         change('Granny Flo is kind.', 'Add evidence using ‘because’.', [
           ['propernoun', 'Granny Flo'], ['verb', 'is'], ['adjective', 'kind'],
-          ['conjs', 'because', [['but', '‘but’ shows a contrast. You need a reason – use ‘because’.', 'conjc']]],
+          ['conjs', 'because', [['but', '‘but’ shows a contrast. You need a reason. Use ‘because’.', 'conjc']]],
           ['subclause', 'she always shares her biscuits with everyone'], ['punct', '.'],
         ]),
       ],
@@ -3638,7 +3648,7 @@
   // the relative pronouns poster: [word, what it refers to, example, the relative clause to highlight, Build it pattern]
   const RELPRON_CARDS = [
     ['who', 'refers to a person', 'My grandad, who was born in Jamaica, tells amazing stories.', 'who was born in Jamaica', 'embedded', ['#C92A2A', '#FFF5F5']],
-    ['whose', 'is the possessive form of ‘who’ – it shows belonging', 'That is the girl whose cat went missing.', 'whose cat went missing', 'end', ['#E8590C', '#FFF4E6']],
+    ['whose', 'is the possessive form of ‘who’. It shows belonging', 'That is the girl whose cat went missing.', 'whose cat went missing', 'end', ['#E8590C', '#FFF4E6']],
     ['whom', 'refers to a person when a verb is acting upon them', 'The author, whom we met at the book festival, signed every copy.', 'whom we met at the book festival', 'embedded', ['#2B8A3E', '#EBFBEE']],
     ['that', 'refers to a person or a thing', 'I found the key that opens the shed.', 'that opens the shed', 'end', ['#862E9C', '#F8F0FC']],
     ['which', 'refers to a thing (or an animal)', 'The castle, which was built over 900 years ago, stands on a steep hill.', 'which was built over 900 years ago', 'embedded', ['#1864AB', '#E7F5FF']],
@@ -3653,7 +3663,7 @@
       patternId: () => 'compound', what: () => 'a compound adjective', buildWith: () => 'a compound adjective',
     },
     prepscene: {
-      title: '🐈 Where is the cat?', intro: 'Tap a preposition and watch the cat move!', scene: true, build: 'prep',
+      title: '🐈 Where is the cat?', intro: 'Tap a preposition and watch the cat move.', scene: true, build: 'prep',
       // pos: [left %, bottom %, scale, layer]  layer 1 = behind the furniture, 2 = inside the basket, 3 = normal, 4 = in front of everything, 5 = among the cushions
       places: {
         start: [24, 8, 1, 3],
@@ -3686,7 +3696,7 @@
         { key: 'statement', name: 'Statement', title: 'Statement', colour: '#862E9C', soft: '#F8F0FC', build: 'statement', buildLabel: 'a statement',
           rule: 'A statement is a sentence that gives a simple piece of information.',
           examples: [['Michelle’s stepdad works at the local butcher’s shop.'], ['I have read 100 books so far this year**!**']],
-          note: 'Statements almost always end with a full stop. Sometimes a writer ends a statement with an exclamation mark for effect – but that doesn’t make it an exclamation sentence.',
+          note: 'Statements almost always end with a full stop. Sometimes a writer ends a statement with an exclamation mark for effect, but that doesn’t make it an exclamation sentence.',
           words: {} },
         { key: 'question', name: 'Question', title: 'Question', colour: '#B3470B', soft: '#FFF4E6', build: 'question', buildLabel: 'a question', wordKind: 'a question word',
           rule: 'A question is used to find out more information from the person or people answering.',
@@ -3701,7 +3711,7 @@
         { key: 'exclaim', name: 'Exclamation', title: 'Exclamation', colour: '#C92A2A', soft: '#FFF5F5', build: 'exclaim', buildLabel: 'an exclamation', wordKind: 'it begins an exclamation sentence',
           rule: 'An exclamation sentence is a sentence that expresses surprise or wonder.',
           examples: [['**What** a generous friend you **are**!'], ['**How** annoying this puzzle **is**!']],
-          note: 'Exclamation sentences begin with ‘What’ or ‘How’, always contain a verb and end with an exclamation mark. Questions can begin with What or How too – look at the end punctuation and think: does the sentence need an answer?',
+          note: 'Exclamation sentences begin with ‘What’ or ‘How’, always contain a verb and end with an exclamation mark. Questions can begin with What or How too. Look at the end punctuation and think: does the sentence need an answer?',
           words: { What: 'What a generous friend you are!', How: 'How annoying this puzzle is!' } },
       ],
     },
@@ -3712,7 +3722,7 @@
     },
     irregular3: {
       title: '🔀 Irregular past tense', intro: 'These verbs don’t just add -ed. Tap a card to see it in a sentence.',
-      types: Object.fromEntries(IRREG3.map(([, base, past, wrongP]) => [past, { label: past, does: `the past tense of ‘${base}’ – not ‘${wrongP}’!`, colour: '#6741D9', soft: '#F3F0FF', words: [past] }])),
+      types: Object.fromEntries(IRREG3.map(([, base, past, wrongP]) => [past, { label: past, does: `the past tense of ‘${base}’: not ‘${wrongP}’!`, colour: '#6741D9', soft: '#F3F0FF', words: [past] }])),
       order: IRREG3.map(([, , past]) => past), cards: true, cardCols: 5,
       example: (w) => { const r = IRREG3.find((x) => x[2] === w); return r ? `${r[0]} ${w} ${r[4]}.` : ''; },
       patternId: () => 'irregular', what: () => 'an irregular verb', wordDoes: (w) => { const r = IRREG3.find((x) => x[2] === w); return `is the past tense of ‘${r[1]}’`; },
@@ -3737,7 +3747,7 @@
       order: Object.keys(SYN3), example: SYN3_EXAMPLE, patternId: () => 'syn', what: () => 'a synonym', buildWith: () => 'synonyms',
     },
     sounds3: {
-      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap a burst to hear the sound and see what makes it – or try the listening quiz! (Turn the sound up.)', bursts: true, build: 'sound',
+      title: '💥 Onomatopoeia', intro: 'Words that sound like the noise they describe. Tap a burst to hear the sound and see what makes it, or try the listening quiz. (Turn the sound up.)', bursts: true, build: 'sound',
       // group → [label, burst colour, darker edge, [[word, picture, what makes it, sentence], …]]
       groups: [
         ['🦸 Superhero sounds', '#7048E8', '#4C2FB0', [
@@ -3809,7 +3819,7 @@
       patternId: () => 'affix', what: (l, w) => (w.startsWith('-') ? 'a suffix' : 'a prefix'), wordDoes: (w) => AFFIX3[w][0], buildWith: () => 'prefixes and suffixes',
     },
     opinions: {
-      title: '💬 Expressing opinions – in the past tense', intro: 'Stories are usually told in the past tense, so these opinion phrases have been changed to match. Tap one to see where it came from and how to use it.', gridClass: 'opinions',
+      title: '💬 Expressing opinions: in the past tense', intro: 'Stories are usually told in the past tense, so these opinion phrases have been changed to match. Tap one to see where it came from and how to use it.', gridClass: 'opinions',
       types: {
         opinion: { label: 'Expressing a personal opinion', does: 'shows a character’s personal opinion', colour: '#237032', soft: '#EBFBEE', words: Object.keys(OPINION_PAST.opinion) },
         reasons: { label: 'Giving reasons', does: 'explains why a character has that opinion', colour: '#1864AB', soft: '#E7F5FF', words: Object.keys(OPINION_PAST.reasons) },
@@ -3827,9 +3837,9 @@
     quantifiers: {
       title: '🔢 Quantifiers', intro: 'Quantifiers are used at the beginning of noun phrases. They tell us about the amount or quantity of something. Tap one to see it in a sentence.', gridClass: 'quant', markAll: true,
       types: {
-        countable: { label: 'Countable nouns', does: 'goes with countable nouns – things you can count', colour: '#C2255C', soft: '#FFF0F6', words: ['few', 'many', 'several', 'a number of', 'a great number of', 'a majority of'],
+        countable: { label: 'Countable nouns', does: 'goes with countable nouns: things you can count', colour: '#C2255C', soft: '#FFF0F6', words: ['few', 'many', 'several', 'a number of', 'a great number of', 'a majority of'],
           eg: ['**A majority of** people said that blue was their favourite colour.', 'There are **many** cars parked on the road.', '**Several** birds are sitting in the tree.'] },
-        uncountable: { label: 'Uncountable nouns', does: 'goes with uncountable nouns – things you can’t count one by one', colour: '#1864AB', soft: '#E7F5FF', words: ['much', 'little', 'very little', 'a large quantity of', 'a bit', 'a great deal of', 'less', 'least'],
+        uncountable: { label: 'Uncountable nouns', does: 'goes with uncountable nouns: things you can’t count one by one', colour: '#1864AB', soft: '#E7F5FF', words: ['much', 'little', 'very little', 'a large quantity of', 'a bit', 'a great deal of', 'less', 'least'],
           eg: ['I have so **much** work to do.', 'I like **a bit** of cheese on my pasta.', 'He put a **little** sugar in his porridge.'] },
         both: { label: 'Both', does: 'goes with both countable and uncountable nouns', colour: '#237032', soft: '#EBFBEE', words: ['all', 'lots of', 'enough', 'more', 'most', 'no', 'none', 'plenty of', 'some', 'any'],
           eg: ['There are **lots of** fish in the pond.', 'I ate **some** raisins at break time.', 'I had **no** sleep last night.'] },
@@ -3898,7 +3908,7 @@
     colon: {
       title: '🌸 Colons', intro: 'Tap ‘Another example’ to see more, or swap the colon for a dash.', poster: true,
       colour: '#C2255C', soft: '#FFF0F6', roles: { detail: '#1971C2', mark: '#C2255C' },
-      rule: [['Colons '], ['add detail', 'detail'], [' and '], ['sum up', 'detail'], [' a phrase or clause – just like a dash.']],
+      rule: [['Colons '], ['add detail', 'detail'], [' and '], ['sum up', 'detail'], [' a phrase or clause, just like a dash.']],
       sets: COLON_SETS, tags: ['+ a phrase', '+ a clause'], dash: true,
       builds: [['🧱 Colon + phrase', 'colon-phrase'], ['🧱 Colon + clause', 'colon']],
     },
@@ -3916,7 +3926,7 @@
       wordDoes: (w) => (w === 'according to' ? REPORT_MEANING[w] : `means the speaker ${REPORT_MEANING[w]}`),
     },
     seat: {
-      title: '💺 SEAT – characterising speech', intro: 'Show the reader what a character is like without telling them. Tap any example to see it in a sentence.',
+      title: '💺 SEAT: characterising speech', intro: 'Show the reader what a character is like without telling them. Tap any example to see it in a sentence.',
       types: Object.fromEntries(SEAT_LETTERS.map(([l, name, does, c, soft, words]) => [l, { label: l, name, does, colour: c, soft, words }])),
       order: SEAT_LETTERS.map(([l]) => l), letters: true, seat: true,
       example: seatExample, highlight: (w) => w,
@@ -3942,7 +3952,7 @@
       patternId: (k) => (RELPRON_CARDS.find((x) => x[0] === k) || [])[4] || null, what: () => 'a relative pronoun',
     },
     jigsaw2: {
-      title: '🧩 Past tense jigsaws', intro: 'Match each verb to its past tense. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      title: '🧩 Past tense jigsaws', intro: 'Match each verb to its past tense.',
       jigsaw: true, build: 'pp',
       // [present, past, picture, past tense sentence, (tricky rule)]
       sets: {
@@ -3954,13 +3964,13 @@
           ['help', 'helped', '🤝', 'Amira helped her grandma.'], ['paint', 'painted', '🎨', 'I painted a rainbow.'],
           ['wash', 'washed', '🧼', 'I washed my hands before lunch.'], ['climb', 'climbed', '🧗', 'The cat climbed up the tree.'],
         ] },
-        tricky: { label: '⭐ Tricky -ed', tip: 'Watch the spelling! Ends in e: add d. Ends in y: change y to i. Short vowel: double the last letter.', pairs: [
+        tricky: { label: '⭐ Tricky -ed', tip: 'Watch the spelling. Ends in e: add d. Ends in y: change y to i. Short vowel: double the last letter.', pairs: [
           ['dance', 'danced', '💃', 'Mia danced at the party.', 'It ends in e, so just add d.'], ['bake', 'baked', '🧁', 'We baked cupcakes.', 'It ends in e, so just add d.'],
           ['smile', 'smiled', '😊', 'The baby smiled at me.', 'It ends in e, so just add d.'], ['cry', 'cried', '😢', 'The baby cried all night.', 'Change the y to i, then add ed.'],
           ['carry', 'carried', '🧺', 'Dad carried the shopping.', 'Change the y to i, then add ed.'], ['hop', 'hopped', '🐸', 'The frog hopped onto a lily pad.', 'Double the last letter, then add ed.'],
           ['clap', 'clapped', '👏', 'The audience clapped loudly.', 'Double the last letter, then add ed.'], ['stop', 'stopped', '🛑', 'The bus stopped outside school.', 'Double the last letter, then add ed.'],
         ] },
-        change: { label: '🔀 Irregular verbs', tip: 'Irregular verbs don’t use -ed – they change! Say it out loud: today I run, yesterday I ran.', irregular: true, pairs: [
+        change: { label: '🔀 Irregular verbs', tip: 'Irregular verbs don’t use -ed. They change. Say it out loud: today I run, yesterday I ran.', irregular: true, pairs: [
           ['run', 'ran', '🏃', 'Leo ran all the way home.'], ['eat', 'ate', '🍽️', 'We ate pizza for tea.'], ['swim', 'swam', '🏊', 'I swam in the sea.'],
           ['sing', 'sang', '🎤', 'The choir sang a song.'], ['see', 'saw', '🔭', 'We saw the moon last night.'], ['go', 'went', '🚌', 'We went to the zoo.'],
           ['sleep', 'slept', '😴', 'The puppy slept in its basket.'], ['drink', 'drank', '🥤', 'I drank some milk.'], ['sit', 'sat', '🪑', 'The cat sat on the mat.'],
@@ -3975,11 +3985,11 @@
       },
     },
     jigsaw3: {
-      title: '🧩 Irregular verb jigsaws', intro: 'Match each verb to its irregular past tense. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      title: '🧩 Irregular verb jigsaws', intro: 'Match each verb to its irregular past tense.',
       jigsaw: true, build: 'irregular',
       // [present, past, picture, sentence, (rule), made-up wrong form]
       sets: {
-        unit: { label: '🔀 Our verbs', tip: 'These are the irregular verbs from this unit. They don’t add -ed – they change!', irregular: true,
+        unit: { label: '🔀 Our verbs', tip: 'These are the irregular verbs from this unit. They don’t add -ed: they change.', irregular: true,
           pairs: IRREG3.map(([st, base, past, wrongP, rest]) => [base, past, IRREG3_PIC[base] || '🔀', `${st} ${past} ${rest}.`, '', wrongP]) },
         more: { label: '🚀 More irregular verbs', tip: 'Even more verbs that change in their own way. Say them aloud: today I begin, yesterday I began.', irregular: true, pairs: [
           ['begin', 'began', '🏁', 'The race began at ten o’clock.', '', 'beginned'], ['bring', 'brought', '🎒', 'I brought my lunch to school.', '', 'bringed'],
@@ -3993,15 +4003,15 @@
           ['freeze', 'froze', '🧊', 'The pond froze in the night.', '', 'freezed'], ['wear', 'wore', '🧥', 'I wore my new coat.', '', 'weared'],
           ['build', 'built', '🏗️', 'We built a den in the garden.', '', 'builded'], ['stand', 'stood', '🧍', 'We stood in a straight line.', '', 'standed'],
         ] },
-        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘goed’. Match the real ones and keep the tricksters in the tray!', irregular: true, decoys: true,
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: made-up words like ‘goed’. Match the real ones and keep the tricksters in the tray.', irregular: true, decoys: true,
           mix: ['unit', 'more'] },
       },
     },
     progtable2: {
-      title: '🔄 am, is, are / was, were', intro: 'Who is doing it? Tap a pair to see it in a sentence. The -ing verb stays the same – only the helping verb changes.',
+      title: '🔄 am, is, are / was, were', intro: 'Who is doing it? Tap a pair to see it in a sentence. The -ing verb stays the same. Only the helping verb changes.',
       types: {
-        now: { label: 'Present progressive – happening now', does: 'uses am, is or are + -ing, so it is happening now', colour: '#1971C2', soft: '#E7F5FF', words: ['I am', 'you are', 'he is', 'she is', 'it is', 'we are', 'they are'] },
-        past: { label: 'Past progressive – in the past', does: 'uses was or were + -ing, so it was happening in the past', colour: '#C2255C', soft: '#FFF0F6', words: ['I was', 'you were', 'he was', 'she was', 'it was', 'we were', 'they were'] },
+        now: { label: 'Present progressive: happening now', does: 'uses am, is or are + -ing, so it is happening now', colour: '#1971C2', soft: '#E7F5FF', words: ['I am', 'you are', 'he is', 'she is', 'it is', 'we are', 'they are'] },
+        past: { label: 'Past progressive: in the past', does: 'uses was or were + -ing, so it was happening in the past', colour: '#C2255C', soft: '#FFF0F6', words: ['I was', 'you were', 'he was', 'she was', 'it was', 'we were', 'they were'] },
       },
       order: ['now', 'past'],
       example: (w) => PROG2_EX[w] ? PROG2_EX[w][0] : '', highlight: (w) => PROG2_EX[w] ? PROG2_EX[w][1] : w,
@@ -4009,12 +4019,12 @@
       note: 'Both tenses use the same -ing verb (the present participle): she is singing, she was singing. Only the form of ‘to be’ changes.',
     },
     jigsawprog2: {
-      title: '🧩 Progressive jigsaws', intro: 'Match the pieces! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      title: '🧩 Progressive jigsaws', intro: 'Match the pieces.',
       jigsaw: true, build: 'pronoun', buildLabel: '🧱 Build a progressive sentence', slotWord: 'match',
       // [orange piece, purple piece, picture, sentence, (rule), trickster]
       sets: {
-        ing: { label: '➕ Add -ing', tip: 'Add -ing to the verb: play → playing. The verb doesn’t change – just add -ing!', trayLabel: '-ing pieces:', slotWord: '-ing verb',
-          wrongMsg: (now, ing) => `Not quite! ‘${ing}’ is ‘${now}’ + -ing. Look for the verb hiding at the start.`, pairs: [
+        ing: { label: '➕ Add -ing', tip: 'Add -ing to the verb: play → playing. The verb doesn’t change: just add -ing.', trayLabel: '-ing pieces:', slotWord: '-ing verb',
+          wrongMsg: (now, ing) => `${nopeLine('look')} ‘${ing}’ is ‘${now}’ + -ing. Look for the verb hiding at the start.`, pairs: [
           ['play', 'playing', '⚽', 'The children are playing in the snow.'], ['jump', 'jumping', '🤸', 'The frogs are jumping into the pond.'],
           ['sing', 'singing', '🎤', 'The choir is singing a song.'], ['read', 'reading', '📖', 'I am reading a story.'],
           ['eat', 'eating', '🍽️', 'We are eating our lunch.'], ['cook', 'cooking', '🍳', 'Dad is cooking pancakes.'],
@@ -4022,44 +4032,44 @@
           ['sleep', 'sleeping', '😴', 'The puppy is sleeping in its basket.'], ['climb', 'climbing', '🧗', 'The cat is climbing the tree.'],
           ['paint', 'painting', '🎨', 'I am painting a rainbow.'], ['drink', 'drinking', '🥤', 'We are drinking some milk.'],
         ] },
-        nowpast: { label: '⏪ Now → in the past', tip: 'Change the helping verb: am, is → was and are → were. The -ing verb stays the same!', trayLabel: 'Past progressive pieces:', slotWord: 'past progressive',
-          wrongMsg: (now, past) => `Not quite! ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`, pairs: PROG2_PAIRS },
-        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – their helping verb doesn’t match who is doing it, like ‘We was swimming’. Keep them in the tray!',
+        nowpast: { label: '⏪ Now → in the past', tip: 'Change the helping verb: am, is → was and are → were. The -ing verb stays the same.', trayLabel: 'Past progressive pieces:', slotWord: 'past progressive',
+          wrongMsg: (now, past) => `${nopeLine('look')} ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`, pairs: PROG2_PAIRS },
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: their helping verb doesn’t match who is doing it, like ‘We was swimming’. Keep them in the tray.',
           trayLabel: 'Past progressive pieces:', slotWord: 'past progressive', decoys: true,
-          wrongMsg: (now, past) => `Not quite! ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`,
-          trickMsg: (fake, real) => `‘${fake}’ is a trickster – the helping verb doesn’t match who is doing it! It should be ‘${real[1]}’. Keep the tricksters in the tray.`,
+          wrongMsg: (now, past) => `${nopeLine('look')} ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`,
+          trickMsg: (fake, real) => `‘${fake}’ is a trickster: the helping verb doesn’t match who is doing it. It should be ‘${real[1]}’. Keep the tricksters in the tray.`,
           trickEnd: ' have the wrong helping verb.', pairs: PROG2_PAIRS },
       },
     },
     jigsawend3: {
-      title: '🧩 Verb ending jigsaws', intro: 'Match each verb to its new ending – spelled the right way! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      title: '🧩 Verb ending jigsaws', intro: 'Match each verb to its new ending, spelled the right way.',
       jigsaw: true, build: 'ing', buildLabel: '🧱 Build a sentence with -ing',
       // [orange piece, purple piece, picture, sentence, spelling rule, misspelt trickster]
       sets: {
-        ing: { label: '➕ Add -ing', tip: 'Just add -ing – but if it ends in e, drop the e (make → making), and after a short vowel, double the last letter (hop → hopping).', trayLabel: '-ing pieces:', slotWord: '-ing verb',
-          wrongMsg: (base, form) => `Not quite! ‘${form}’ comes from ‘${form === 'hoping' ? 'hope' : base}’. Look carefully at the start of the word.`, pairs: END3_ING },
-        ed: { label: '✅ Add -ed', tip: 'Just add -ed – but if it ends in e, just add -d (bake → baked), and after a short vowel, double the last letter (stop → stopped).', trayLabel: '-ed pieces:', slotWord: '-ed verb',
-          wrongMsg: (base, form) => `Not quite! ‘${form}’ comes from ‘${base}’. Look carefully at the start of the word.`, pairs: END3_ED },
-        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – they are spelled wrong, like ‘makeing’ or ‘stoped’. Match the real ones and keep the tricksters in the tray!', trayLabel: 'Spelling pieces:', slotWord: 'correct spelling', decoys: true,
-          wrongMsg: (base, form) => `Not quite! ‘${form}’ is ‘${base}’. Look at the verb and the ending.`,
-          trickMsg: (fake, real) => `‘${fake}’ is a trickster – it’s spelled wrong! The correct spelling is ‘${real[1]}’. ${real[4]}`,
+        ing: { label: '➕ Add -ing', tip: 'Just add -ing, but if it ends in e, drop the e (make → making), and after a short vowel, double the last letter (hop → hopping).', trayLabel: '-ing pieces:', slotWord: '-ing verb',
+          wrongMsg: (base, form) => `${nopeLine('look')} ‘${form}’ comes from ‘${form === 'hoping' ? 'hope' : base}’. Look carefully at the start of the word.`, pairs: END3_ING },
+        ed: { label: '✅ Add -ed', tip: 'Just add -ed, but if it ends in e, just add -d (bake → baked), and after a short vowel, double the last letter (stop → stopped).', trayLabel: '-ed pieces:', slotWord: '-ed verb',
+          wrongMsg: (base, form) => `${nopeLine('look')} ‘${form}’ comes from ‘${base}’. Look carefully at the start of the word.`, pairs: END3_ED },
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters. They are spelled wrong, like ‘makeing’ or ‘stoped’. Match the real ones and keep the tricksters in the tray.', trayLabel: 'Spelling pieces:', slotWord: 'correct spelling', decoys: true,
+          wrongMsg: (base, form) => `${nopeLine('look')} ‘${form}’ is ‘${base}’. Look at the verb and the ending.`,
+          trickMsg: (fake, real) => `‘${fake}’ is a trickster. It’s spelled wrong. The correct spelling is ‘${real[1]}’. ${real[4]}`,
           trickEnd: ' are spelled wrong.',
           pairs: END3_ING.map((p) => [`${p[0]} + ing`].concat(p.slice(1))).concat(END3_ED.map((p) => [`${p[0]} + ed`].concat(p.slice(1)))) },
       },
     },
     jigsawaff3: {
-      title: '🧩 Prefix and suffix jigsaws', intro: 'What does it mean? Match each meaning to the word with the right prefix or suffix. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+      title: '🧩 Prefix and suffix jigsaws', intro: 'What does it mean? Match each meaning to the word with the right prefix or suffix.',
       jigsaw: true, build: 'affix', buildLabel: '🧱 Build a sentence', slotWord: 'word', trayLabel: 'Words:',
       sets: {
         pre: { label: '⬅️ re- and in-', tip: 'A prefix goes at the start. re- means again (rewrite). in- means not (incorrect).',
-          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the prefix at the start.`, pairs: AFFJ3_PRE },
-        noun: { label: '🏷️ -ment and -ness', tip: '-ment and -ness make nouns: enjoy → enjoyment, kind → kindness. Watch out: happy → happiness!',
-          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the root word before the suffix.`, pairs: AFFJ3_NOUN },
-        less: { label: '⚖️ -less and -ful', tip: '-less means without (careless). -ful means full of (careful). They are opposites!',
-          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Is it without (-less) or full of (-ful)?`, pairs: AFFJ3_LESS },
-        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘uncorrect’ or ‘happyness’. Match the real ones and keep the tricksters in the tray!', decoys: true,
-          wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Try again!`,
-          trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! The word for ‘${real[0]}’ is ‘${real[1]}’. ${real[4]}`,
+          wrongMsg: (meaning, word) => `${nopeLine('look')} ‘${word}’ means ‘${meaning}’. Look at the prefix at the start.`, pairs: AFFJ3_PRE },
+        noun: { label: '🏷️ -ment and -ness', tip: '-ment and -ness make nouns: enjoy → enjoyment, kind → kindness. Watch out: happy → happiness.',
+          wrongMsg: (meaning, word) => `${nopeLine('look')} ‘${word}’ means ‘${meaning}’. Look at the root word before the suffix.`, pairs: AFFJ3_NOUN },
+        less: { label: '⚖️ -less and -ful', tip: '-less means without (careless). -ful means full of (careful). They are opposites.',
+          wrongMsg: (meaning, word) => `${nopeLine('')} ‘${word}’ means ‘${meaning}’. Is it without (-less) or full of (-ful)?`, pairs: AFFJ3_LESS },
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: made-up words like ‘uncorrect’ or ‘happyness’. Match the real ones and keep the tricksters in the tray.', decoys: true,
+          wrongMsg: (meaning, word) => `${nopeLine('try')} ‘${word}’ means ‘${meaning}’. Try again.`,
+          trickMsg: (fake, real) => `‘${fake}’ is a trickster. It isn’t a real word. The word for ‘${real[0]}’ is ‘${real[1]}’. ${real[4]}`,
           mix: ['pre', 'noun', 'less'] },
       },
     },
@@ -4067,7 +4077,7 @@
       title: '🌈 FANBOYS: and, but, or', intro: 'FANBOYS words join two main clauses. In Year 2 we use the three bright ones: and, but and or. Tap one to see what it does.',
       rainbow: [
         ['for', 'F', '#E03131'], ['and', 'A', '#E8590C', 'adds another idea that goes with the first one', 'It started to rain and we ran inside.'],
-        ['nor', 'N', '#F59F00'], ['but', 'B', '#2B8A3E', 'shows a contrast – the second idea is different or surprising', 'I was hungry but there was no food left.'],
+        ['nor', 'N', '#F59F00'], ['but', 'B', '#2B8A3E', 'shows a contrast. The second idea is different or surprising', 'I was hungry but there was no food left.'],
         ['or', 'O', '#1971C2', 'gives a choice', 'We could play football or we could go on the swings.'], ['yet', 'Y', '#6741D9'], ['so', 'S', '#C2255C'],
       ],
       build: 'join',
@@ -4077,19 +4087,19 @@
       // [letter, word (Year 2 only), colour, what it does, example sentence]
       bus: [
         ['A'], ['WH', 'when', '#1971C2', 'tells us when something happens', 'I wore my coat when I went outside.'],
-        ['I', 'if', '#2B8A3E', 'tells us what might happen – it depends on something else', 'We will go to the beach if it is sunny.'],
+        ['I', 'if', '#2B8A3E', 'tells us what might happen. It depends on something else', 'We will go to the beach if it is sunny.'],
         ['T', 'that', '#6741D9', 'adds more information about what someone hopes, thinks or knows', 'I hope that you can come to my party.'],
         ['E'], ['B', 'because', '#D9480F', 'gives a reason', 'Tom was sad because he lost his kite.'], ['U'], ['S'],
       ],
       build: 'end',
     },
     fanboys: {
-      title: '🔗 FANBOYS – co-ordinating conjunctions', intro: 'These join two main clauses to make a compound sentence. Tap a word to see it in a sentence.',
+      title: '🔗 FANBOYS: co-ordinating conjunctions', intro: 'These join two main clauses to make a compound sentence. Tap a word to see it in a sentence.',
       types: CONJ_TYPES.fanboys, order: Object.keys(FANBOYS_DOES), example: (w) => FANBOYS_SENT[w] || '', letters: true,
       patternId: () => 'compound', what: () => 'a co-ordinating conjunction', wordDoes: (w) => FANBOYS_DOES[w],
     },
     awhitebus: {
-      title: '🚌 A WHITE BUS – subordinating conjunctions', intro: 'These start a subordinate clause to make a complex sentence. Tap a word to see it in a sentence.',
+      title: '🚌 A WHITE BUS: subordinating conjunctions', intro: 'These start a subordinate clause to make a complex sentence. Tap a word to see it in a sentence.',
       types: CONJ_TYPES.awhitebus, order: AWHITEBUS_GROUPS.map(([l]) => l), example: (w) => AWHITEBUS_SENT[w] || '', letters: true,
       patternId: (k, w) => ((AWHITEBUS_EX.find((e) => e[0] === w) || [])[1] === 'end' ? 'complex-end' : 'complex'), what: () => 'a subordinating conjunction', wordDoes: (w) => AWHITEBUS_DOES[w],
     },
@@ -4116,21 +4126,21 @@
   // [[[word, emoji, sentence, meaning, part], …], tip or ''] – the meaning reads after “‘word’ means …”
   const NEAR = 'Near-homophones: these sound almost the same, so they are easy to mix up.';
   const HOMO_BOOK4 = [
-    [[['accept', '🎁', 'Please accept this gift as a thank you.', 'to agree to take something', 'verb'], ['except', '🚫', 'Everyone came to the party except Ben.', 'apart from', 'preposition']], 'accept starts with ‘ac’ like ‘act’ – something you do. except starts with ‘ex’, like ‘exit’ – leaving someone out.'],
-    [[['weather', '⛈️', 'The weather was stormy all weekend.', 'what it is like outside: sun, rain, wind or snow', 'noun'], ['whether', '🤷', 'I wonder whether it will snow tomorrow.', 'if – used when there is a choice', 'conjs']], 'whether is a ‘wh’ question word, like which and where.'],
+    [[['accept', '🎁', 'Please accept this gift as a thank you.', 'to agree to take something', 'verb'], ['except', '🚫', 'Everyone came to the party except Ben.', 'apart from', 'preposition']], 'accept starts with ‘ac’, like ‘act’: something you do. except starts with ‘ex’, like ‘exit’: leaving someone out.'],
+    [[['weather', '⛈️', 'The weather was stormy all weekend.', 'what it is like outside: sun, rain, wind or snow', 'noun'], ['whether', '🤷', 'I wonder whether it will snow tomorrow.', 'if: used when there is a choice', 'conjs']], 'whether is a ‘wh’ question word, like which and where.'],
     [[['rain', '🌧️', 'The rain fell all afternoon.', 'water falling from clouds', 'noun'], ['rein', '🐴', 'The rider pulled gently on the rein.', 'a strap used to guide a horse', 'noun'], ['reign', '👑', 'The queen’s reign lasted for many years.', 'the time a king or queen rules', 'noun']], ''],
     [[['heel', '🦶', 'My new shoes rubbed my heel.', 'the back of your foot', 'noun'], ['heal', '🩹', 'The cut on my knee will heal soon.', 'to get better', 'verb'], ['he’ll', '🧒', 'He’ll be here after school.', 'he will', 'contraction']], 'he’ll = he will.'],
-    [[['scene', '🎭', 'The first scene of the play was in a forest.', 'a part of a play, or a view', 'noun'], ['seen', '👀', 'Have you seen my pencil case?', 'looked at (from ‘see’)', 'verb']], 'seen comes from see – both have ‘ee’.'],
+    [[['scene', '🎭', 'The first scene of the play was in a forest.', 'a part of a play, or a view', 'noun'], ['seen', '👀', 'Have you seen my pencil case?', 'looked at (from ‘see’)', 'verb']], 'seen comes from see. Both have ‘ee’.'],
     [[['grown', '🌻', 'The sunflower has grown taller than me!', 'got bigger (from ‘grow’)', 'verb'], ['groan', '😩', 'There was a loud groan when the test began.', 'a low, unhappy sound', 'noun']], 'grown comes from grow.'],
     [[['mail', '📬', 'The postman delivered the mail.', 'letters and parcels', 'noun'], ['male', '♂️', 'A male lion has a big mane.', 'a boy or man, or a boy animal', 'adjective']], ''],
     [[['medal', '🥇', 'She won a gold medal for running.', 'a small metal disc given as a prize', 'noun'], ['meddle', '🙅', 'Please don’t meddle with my model!', 'to interfere with something that isn’t yours', 'verb']], ''],
     [[['ball', '⚽', 'Kick the ball into the net.', 'a round thing used in games', 'noun'], ['bawl', '😭', 'The baby began to bawl loudly.', 'to cry very loudly', 'verb']], ''],
     [[['road', '🛣️', 'Look both ways before you cross the road.', 'a way for cars to travel on', 'noun'], ['rode', '🚴', 'Maya rode her bike to the park.', 'travelled on a bike or horse (from ‘ride’)', 'verb'], ['rowed', '🚣', 'We rowed the boat across the lake.', 'moved a boat with oars (from ‘row’)', 'verb']], 'rode is the past of ride. rowed is the past of row.'],
-    [[['wait', '⏳', 'Please wait in the line.', 'to stay until something happens', 'verb'], ['weight', '⚖️', 'The vet checked the puppy’s weight.', 'how heavy something is', 'noun']], 'weight goes with eight – both have ‘eigh’.'],
+    [[['wait', '⏳', 'Please wait in the line.', 'to stay until something happens', 'verb'], ['weight', '⚖️', 'The vet checked the puppy’s weight.', 'how heavy something is', 'noun']], 'weight goes with eight. Both have ‘eigh’.'],
     [[['week', '📅', 'There are seven days in a week.', 'seven days', 'noun'], ['weak', '🥀', 'The flower looked weak without water.', 'not strong', 'adjective']], ''],
     [[['wood', '🪵', 'The table is made of wood.', 'what trees are made of', 'noun'], ['would', '💭', 'I would like a glass of water, please.', 'a helping verb, as in ‘I would like…’', 'modal']], 'would goes with could and should.'],
     [[['hour', '🕐', 'The film lasted for an hour.', 'sixty minutes', 'noun'], ['our', '🏡', 'Our house has a red door.', 'belonging to us', 'determiner']], 'hour has a silent h.'],
-    [[['by', '🚌', 'We went to the zoo by bus.', 'next to, or using', 'preposition'], ['buy', '🛒', 'I want to buy some new trainers.', 'to pay money for something', 'verb'], ['bye', '👋', 'We waved bye to Grandma.', 'a short way to say goodbye', 'noun']], 'buy has a u – you need money to buy things!'],
+    [[['by', '🚌', 'We went to the zoo by bus.', 'next to, or using', 'preposition'], ['buy', '🛒', 'I want to buy some new trainers.', 'to pay money for something', 'verb'], ['bye', '👋', 'We waved bye to Grandma.', 'a short way to say goodbye', 'noun']], 'buy has a u. You need money to buy things!'],
     [[['allowed', '✅', 'We are allowed to play outside today.', 'let someone do something', 'verb'], ['aloud', '📢', 'Mr Khan read the poem aloud.', 'so that people can hear', 'adverb']], 'aloud has ‘loud’ inside it.'],
     [[['hair', '💇', 'Zara has long, curly hair.', 'what grows on your head', 'noun'], ['hare', '🐇', 'The hare raced across the field.', 'an animal like a big rabbit', 'noun']], ''],
     [[['dear', '💌', 'I began my letter with ‘Dear Gran’.', 'loved, or the start of a letter', 'adjective'], ['deer', '🦌', 'A deer was eating grass in the forest.', 'a wild animal with antlers', 'noun']], ''],
@@ -4143,11 +4153,11 @@
   ];
   const HOMO_BOOK5 = [
     [[['affect', '🌧️', 'The rain will affect our sports day.', 'to change something (a doing word)', 'verb'], ['effect', '✨', 'The magic trick had an amazing effect.', 'the result of a change (a thing)', 'noun']], 'Affect is an Action. Effect is the End result.'],
-    [[['past', '🕰️', 'In the past, people wrote with quills.', 'the time before now, or beyond', 'noun'], ['passed', '🏃', 'The runner passed me on the last lap.', 'went by (from ‘pass’)', 'verb']], 'passed is a verb – it ends in -ed.'],
+    [[['past', '🕰️', 'In the past, people wrote with quills.', 'the time before now, or beyond', 'noun'], ['passed', '🏃', 'The runner passed me on the last lap.', 'went by (from ‘pass’)', 'verb']], 'passed is a verb. It ends in -ed.'],
     [[['guessed', '🤔', 'I guessed the answer to the riddle.', 'gave an answer without being sure (from ‘guess’)', 'verb'], ['guest', '🛎️', 'Our guest stayed for dinner.', 'a visitor', 'noun']], 'guessed comes from guess.'],
     [[['led', '🧭', 'The guide led us through the cave.', 'showed the way (from ‘lead’)', 'verb'], ['lead', '🪨', 'Old water pipes were made of lead.', 'a heavy grey metal (said ‘led’)', 'noun']], 'The past of ‘to lead’ is led.'],
     [[['cereal', '🥣', 'I have cereal for breakfast.', 'a breakfast food made from grain', 'noun'], ['serial', '📺', 'We watched the next part of the serial.', 'a story told in parts', 'noun']], ''],
-    [[['aisle', '🛒', 'The pasta is in the next aisle.', 'a walkway between rows', 'noun'], ['isle', '🏝️', 'They sailed to a tiny isle.', 'a small island', 'noun'], ['I’ll', '🙋', 'I’ll help you tidy up.', 'I will', 'contraction']], 'isle is short for island – both have an s.'],
+    [[['aisle', '🛒', 'The pasta is in the next aisle.', 'a walkway between rows', 'noun'], ['isle', '🏝️', 'They sailed to a tiny isle.', 'a small island', 'noun'], ['I’ll', '🙋', 'I’ll help you tidy up.', 'I will', 'contraction']], 'isle is short for island. Both have an s.'],
     [[['altar', '⛪', 'Candles stood on the altar.', 'a table in a place of worship', 'noun'], ['alter', '✂️', 'The tailor will alter my trousers.', 'to change something', 'verb']], ''],
     [[['bridal', '👰', 'The bridal shop sells wedding dresses.', 'to do with a bride', 'adjective'], ['bridle', '🐴', 'She put the bridle on the pony.', 'the straps on a horse’s head', 'noun']], ''],
     [[['morning', '🌅', 'The birds sing early in the morning.', 'the start of the day', 'noun'], ['mourning', '🖤', 'The family was in mourning for their grandad.', 'feeling sad because someone has died', 'noun']], 'mourning has ‘our’ in it, like ‘sorrow’.'],
@@ -4155,7 +4165,7 @@
     [[['father', '👨‍👧', 'My father drives a bus.', 'a dad', 'noun'], ['farther', '🏔️', 'The castle was farther away than we thought.', 'a longer distance', 'adverb']], 'farther has ‘far’ inside it.'],
     [[['desert', '🏜️', 'Camels can live in the desert.', 'a dry, sandy place', 'noun'], ['dessert', '🍨', 'We had ice cream for dessert.', 'a sweet food after a meal', 'noun']], 'Dessert has two s’s, because you always want seconds! ' + NEAR],
     [[['paws', '🐾', 'The dog had muddy paws.', 'an animal’s feet', 'noun'], ['pause', '⏸️', 'Press pause on the film.', 'a short stop', 'noun'], ['pours', '🫖', 'Gran pours the tea.', 'makes a liquid flow out (from ‘pour’)', 'verb']], ''],
-    [[['sight', '👓', 'The glasses helped his sight.', 'being able to see, or something you see', 'noun'], ['site', '🏗️', 'Hard hats must be worn on the building site.', 'a place where something is', 'noun']], 'sight is to do with seeing – like light and bright.'],
+    [[['sight', '👓', 'The glasses helped his sight.', 'being able to see, or something you see', 'noun'], ['site', '🏗️', 'Hard hats must be worn on the building site.', 'a place where something is', 'noun']], 'sight is to do with seeing, like light and bright.'],
     [[['waste', '🗑️', 'Don’t waste your food.', 'to use badly, or rubbish', 'verb'], ['waist', '👖', 'The belt was tight around his waist.', 'the middle part of your body', 'noun']], ''],
     [[['sweet', '🍬', 'The strawberries tasted sweet.', 'tasting of sugar, or kind', 'adjective'], ['suite', '🛋️', 'They bought a new three-piece suite.', 'a set of furniture or rooms', 'noun']], ''],
     [[['thrown', '🏀', 'The ball was thrown over the fence.', 'sent through the air (from ‘throw’)', 'verb'], ['throne', '🪑', 'The king sat on his golden throne.', 'a special chair for a king or queen', 'noun']], 'thrown comes from throw.'],
@@ -4170,28 +4180,28 @@
   const HOMO_BOOK6 = [
     [[['principal', '🏫', 'The principal welcomed the new pupils.', 'the head of a school, or most important', 'noun'], ['principle', '⚖️', 'Being fair is an important principle.', 'a rule or belief', 'noun']], 'The principal is your pal!'],
     [[['stationary', '🚗', 'The car was stationary at the lights.', 'not moving', 'adjective'], ['stationery', '✏️', 'The stationery cupboard is full of pens.', 'paper, pens and envelopes', 'noun']], 'stationEry is for Envelopes. stationAry means stAying still.'],
-    [[['compliment', '😊', 'She paid me a lovely compliment.', 'something kind you say about someone', 'noun'], ['complement', '🧩', 'The red scarf will complement your coat.', 'to go well with something, or complete it', 'verb']], 'A complement completes something – both have ‘comple’.'],
-    [[['practice', '🎹', 'Piano practice is every Tuesday.', 'the noun: the activity of practising', 'noun'], ['practise', '⚽', 'I practise my football skills every day.', 'the verb: to do something again and again', 'verb']], 'C for the thing (noun), S for the doing (verb) – like advice and advise. ' + NEAR],
+    [[['compliment', '😊', 'She paid me a lovely compliment.', 'something kind you say about someone', 'noun'], ['complement', '🧩', 'The red scarf will complement your coat.', 'to go well with something, or complete it', 'verb']], 'A complement completes something. Both have ‘comple’.'],
+    [[['practice', '🎹', 'Piano practice is every Tuesday.', 'the noun: the activity of practising', 'noun'], ['practise', '⚽', 'I practise my football skills every day.', 'the verb: to do something again and again', 'verb']], 'C for the thing (noun), S for the doing (verb), like advice and advise. ' + NEAR],
     [[['advice', '💡', 'My teacher gave me some good advice.', 'the noun: helpful ideas', 'noun'], ['advise', '🗣️', 'I advise you to bring a coat.', 'the verb: to give helpful ideas', 'verb']], 'You can hear the difference: advice ends with an ‘s’ sound, advise ends with a ‘z’ sound.'],
     [[['licence', '🪪', 'Mum showed her driving licence.', 'the noun: a document that gives permission', 'noun'], ['license', '📝', 'The council will license the new café.', 'the verb: to give permission', 'verb']], 'Same rule as practice and practise: c for the noun, s for the verb. ' + NEAR],
-    [[['precede', '1️⃣', 'A short speech will precede the concert.', 'to come before', 'verb'], ['proceed', '➡️', 'Please proceed to the exit.', 'to go on or move forward', 'verb']], 'PREcede – PRE means before. PROceed – PRO means forward. ' + NEAR],
-    [[['ascent', '🧗', 'The climbers began their ascent of the mountain.', 'a climb upwards', 'noun'], ['assent', '👍', 'The head teacher gave her assent to the trip.', 'agreement', 'noun']], 'ascent goes with ascend – going up.'],
+    [[['precede', '1️⃣', 'A short speech will precede the concert.', 'to come before', 'verb'], ['proceed', '➡️', 'Please proceed to the exit.', 'to go on or move forward', 'verb']], 'PREcede: PRE means before. PROceed: PRO means forward. ' + NEAR],
+    [[['ascent', '🧗', 'The climbers began their ascent of the mountain.', 'a climb upwards', 'noun'], ['assent', '👍', 'The head teacher gave her assent to the trip.', 'agreement', 'noun']], 'ascent goes with ascend: going up.'],
     [[['descent', '🪂', 'The plane began its descent.', 'a journey downwards', 'noun'], ['dissent', '🙅', 'There was dissent among the team about the plan.', 'disagreement', 'noun']], NEAR],
     [[['draft', '📝', 'I wrote a first draft of my story.', 'an early version of writing', 'noun'], ['draught', '🌬️', 'A cold draught came under the door.', 'cold air coming into a room', 'noun']], ''],
     [[['its', '🐕', 'The dog wagged its tail.', 'belonging to it', 'determiner'], ['it’s', '☔', 'It’s raining again!', 'it is, or it has', 'contraction']], 'it’s = it is. If you can’t say ‘it is’, use its.'],
-    [[['lose', '😟', 'Don’t lose your house key.', 'to not be able to find something, or not win', 'verb'], ['loose', '🦷', 'My tooth is loose!', 'not tight', 'adjective']], 'loose has two o’s – it has room to wobble! ' + NEAR],
+    [[['lose', '😟', 'Don’t lose your house key.', 'to not be able to find something, or not win', 'verb'], ['loose', '🦷', 'My tooth is loose!', 'not tight', 'adjective']], 'loose has two o’s. It has room to wobble! ' + NEAR],
     [[['cue', '🎱', 'He hit the ball with the cue.', 'a stick used in snooker, or a signal to start', 'noun'], ['queue', '🧍', 'We waited in a long queue for the ride.', 'a line of people waiting', 'noun']], 'queue has a queue of vowels: u-e-u-e!'],
     [[['muscle', '💪', 'I pulled a muscle in my leg.', 'part of the body that helps you move', 'noun'], ['mussel', '🦪', 'We found a mussel shell on the beach.', 'a shellfish with a black shell', 'noun']], ''],
     [[['key', '🔑', 'I found the key to the shed.', 'something that opens a lock', 'noun'], ['quay', '⚓', 'The fishing boats were tied up at the quay.', 'a place where boats are loaded', 'noun']], ''],
-    [[['foul', '🤢', 'The bins had a foul smell.', 'very unpleasant, or against the rules', 'adjective'], ['fowl', '🦃', 'Chickens and ducks are kinds of fowl.', 'birds kept for eggs or meat', 'noun']], 'fowl is a bird – like owl!'],
+    [[['foul', '🤢', 'The bins had a foul smell.', 'very unpleasant, or against the rules', 'adjective'], ['fowl', '🦃', 'Chickens and ducks are kinds of fowl.', 'birds kept for eggs or meat', 'noun']], 'fowl is a bird, like owl!'],
     [[['idle', '😴', 'The machines stood idle all weekend.', 'not working or doing anything', 'adjective'], ['idol', '🎤', 'The singer was her idol.', 'someone who is greatly admired', 'noun']], ''],
-    [[['kernel', '🌽', 'A popcorn kernel popped in the pan.', 'a seed or the soft middle of a nut', 'noun'], ['colonel', '🎖️', 'The colonel gave orders to the soldiers.', 'a senior officer in the army', 'noun']], 'colonel is said ‘kernel’ – a very tricky spelling!'],
+    [[['kernel', '🌽', 'A popcorn kernel popped in the pan.', 'a seed or the soft middle of a nut', 'noun'], ['colonel', '🎖️', 'The colonel gave orders to the soldiers.', 'a senior officer in the army', 'noun']], 'colonel is said ‘kernel’: a very tricky spelling!'],
     [[['council', '🏛️', 'The council will build a new library.', 'a group that runs a town', 'noun'], ['counsel', '🤝', 'The wise owl gave counsel to the animals.', 'advice', 'noun']], ''],
     [[['pray', '🙏', 'They pray before meals.', 'to speak to God', 'verb'], ['prey', '🦅', 'The eagle swooped down on its prey.', 'an animal hunted by another', 'noun']], ''],
     [[['dual', '🚗', 'The car has dual controls for learners.', 'having two parts', 'adjective'], ['duel', '⚔️', 'The two knights fought a duel.', 'a fight between two people', 'noun']], ''],
     [[['currant', '🍇', 'There was a currant in my bun.', 'a small dried grape', 'noun'], ['current', '🌊', 'The current pulled the boat out to sea.', 'a flow of water, air or electricity, or happening now', 'noun']], 'a currAnt is in A cake.'],
     [[['discreet', '🤫', 'Please be discreet about the surprise party.', 'careful not to tell others', 'adjective'], ['discrete', '🧱', 'The story is split into discrete chapters.', 'separate', 'adjective']], 'discrete: the t keeps the two e’s separate!'],
-    [[['aural', '👂', 'We had an aural test in music.', 'to do with hearing', 'adjective'], ['oral', '👄', 'Our oral presentation is on Friday.', 'spoken, or to do with the mouth', 'adjective']], 'aural – like ‘audio’. oral – like ‘orator’. ' + NEAR],
+    [[['aural', '👂', 'We had an aural test in music.', 'to do with hearing', 'adjective'], ['oral', '👄', 'Our oral presentation is on Friday.', 'spoken, or to do with the mouth', 'adjective']], 'aural, like ‘audio’. oral, like ‘orator’. ' + NEAR],
   ];
   // two practice sentences per word for 'which spelling makes sense?': [start, word, rest]
   const HB_PRACTICE = {
@@ -4237,7 +4247,7 @@
         '<strong>Homophones</strong> are words that <strong>sound the same</strong> but have <strong>different meanings and spellings</strong>: <em>weather</em> and <em>whether</em>.',
         year === 'y4' ? 'To choose the right spelling, think about what the word <strong>means</strong> in the sentence.' : '<strong>Near-homophones</strong> sound <strong>almost</strong> the same, so they are easy to mix up: <em>affect</em> and <em>effect</em>, <em>practice</em> and <em>practise</em>.',
         'Spot the clue: is it a <strong>noun</strong> (a thing) or a <strong>verb</strong> (a doing word)? Is it a short form like <em>he’ll</em> or <em>it’s</em>, with an apostrophe for missing letters?',
-        'Make up a memory trick for the tricky ones – the notebook has some to get you started.',
+        'Make up a memory trick for the tricky ones. The notebook has some to get you started.',
       ],
       patterns: sets.map(([id, set, rows]) => bookPattern(id, set, rows)),
     };
@@ -4288,17 +4298,17 @@
     [['to', '🎁', 'I gave a present to my friend.'], ['two', '🚲', 'A bike has two wheels.'], ['too', '🙋', 'Can I come too?']],
     [['there', '🐱', 'There is a cat on the wall.'], ['their', '🎒', 'The children packed their bags.'], ['they’re', '🤝', 'They’re my best friends.']],
   ];
-  const TRIO_TIP = { to: '‘to’ shows where something is going, or comes before a verb.', two: '‘two’ is the number 2 – it has a w, like twin.', too: '‘too’ means as well, or more than enough – it has too many o’s!',
-    there: '‘there’ is about a place – it has ‘here’ inside it.', their: '‘their’ means belonging to them.', 'they’re': '‘they’re’ is short for ‘they are’.' };
+  const TRIO_TIP = { to: '‘to’ shows where something is going, or comes before a verb.', two: '‘two’ is the number 2. It has a w, like twin.', too: '‘too’ means as well, or more than enough. It has too many o’s!',
+    there: '‘there’ is about a place. It has ‘here’ inside it.', their: '‘their’ means belonging to them.', 'they’re': '‘they’re’ is short for ‘they are’.' };
   MATS.jigsawhomo2 = {
-    title: '🧩 Homophone jigsaws', intro: 'Which spelling makes sense? Read the sentence, then drag the right word into the gap – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Homophone jigsaws', intro: 'Which spelling makes sense? Read the sentence, then choose the right spelling.',
     jigsaw: true, build: 'tototoo', buildLabel: '🧱 Build a sentence', slotWord: 'missing word', trayLabel: 'Which spelling?',
     sets: {
-      pairs: { label: '👂 Homophone pairs', tip: 'Homophones sound the same but are spelled differently. Read the whole sentence and look at the picture!', grouped: true, clue: true,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} Read the sentence again – which spelling makes sense?`,
+      pairs: { label: '👂 Homophone pairs', tip: 'Homophones sound the same but are spelled differently. Read the whole sentence and look at the picture.', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `${nopeLine('try')} ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} Read the sentence again. Which spelling makes sense?`,
         pairs: homoPairs(HOMO_BOOK2.filter(([ws]) => ws.length === 2)) },
-      trios: { label: '⭐ Tricky trios', tip: 'to, two or too? there, their or they’re? Read the whole sentence before you choose!', grouped: true, clue: true,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word]}`,
+      trios: { label: '⭐ Tricky trios', tip: 'to, two or too? there, their or they’re? Read the whole sentence before you choose.', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `${nopeLine('')} ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word]}`,
         pairs: TRIOS2.flatMap((ws, g) => ws.map(([w, pic, sentence]) => [gap(sentence, w), w, pic, sentence, TRIO_TIP[w], '', g])) },
     },
   };
@@ -4350,10 +4360,10 @@
   const QUANT2 = [
     ['Every cake on the plate had icing', 'All', 'of the cakes were sweet', 'Every single cake had icing, so use ‘All’.'],
     ['Every duck jumped into the pond', 'All', 'of the ducks got wet', 'Every single duck jumped in, so use ‘All’.'],
-    ['Nearly every child put up a hand', 'Most', 'of the children knew the answer', 'Nearly every child – that’s almost all of them – so use ‘Most’.'],
-    ['Nearly everyone laughed at the clown', 'Most', 'of the people liked the show', 'Nearly everyone – almost all of them – so use ‘Most’.'],
-    ['A few of the pencils were broken', 'Some', 'of the pencils needed sharpening', 'Only a few, not all of them – so use ‘Some’.'],
-    ['Only three birds sang in the big tree', 'Some', 'of the birds were singing', 'Only a few birds, not all of them – so use ‘Some’.'],
+    ['Nearly every child put up a hand', 'Most', 'of the children knew the answer', 'Nearly every child (that’s almost all of them), so use ‘Most’.'],
+    ['Nearly everyone laughed at the clown', 'Most', 'of the people liked the show', 'Nearly everyone (almost all of them), so use ‘Most’.'],
+    ['A few of the pencils were broken', 'Some', 'of the pencils needed sharpening', 'Only a few, not all of them, so use ‘Some’.'],
+    ['Only three birds sang in the big tree', 'Some', 'of the birds were singing', 'Only a few birds, not all of them, so use ‘Some’.'],
   ];
   const QUANTIFIERS2 = {
     id: 'quantifiers2', codes: '2Wg.08', title: 'Quantifiers: some, most, all', short: 'some, most, all', icon: '🔢', mats: ['quant2'],
@@ -4411,10 +4421,10 @@
 
   // ---- time openers (2Wv.03)
   const TIME2 = [
-    ['Once upon a time, there was a little fox.', 'One day', 'he went for a walk in the woods', 'This is the start of the story – ‘One day’ gets it going.'],
-    ['The children were playing quietly.', 'Suddenly', 'a loud bang made everyone jump', 'Something surprising happens – ‘Suddenly’ shows the surprise.'],
-    ['We ate our breakfast.', 'After that', 'we walked to school', 'This happens next – ‘After that’ shows the order.'],
-    ['It rained all week.', 'At last', 'the sun came out', 'We waited a long time – ‘At last’ shows that.'],
+    ['Once upon a time, there was a little fox.', 'One day', 'he went for a walk in the woods', 'This is the start of the story: ‘One day’ gets it going.'],
+    ['The children were playing quietly.', 'Suddenly', 'a loud bang made everyone jump', 'Something surprising happens. ‘Suddenly’ shows the surprise.'],
+    ['We ate our breakfast.', 'After that', 'we walked to school', 'This happens next. ‘After that’ shows the order.'],
+    ['It rained all week.', 'At last', 'the sun came out', 'We waited a long time. ‘At last’ shows that.'],
   ];
   const TIMEOPENERS2 = {
     id: 'timeopeners2', codes: '2Wv.03 · 2Rv.05', title: 'Time openers: Suddenly…, That morning…', short: 'Time openers', icon: '⏰', mats: ['timeopen2'],
@@ -4529,14 +4539,14 @@
         { part: 'speech', opts: SPEECH2.map(([w]) => o(w)) },
         { part: 'punct', label: 'end of speech', opts: [
           o('?', { wrong: [wrongIf(sp2('statement').concat(sp2('exclaim')), 'This isn’t a question.')], note: 'A question mark goes inside the speech marks.' }),
-          o('!', { wrong: [wrongIf(sp2('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp2('statement'), 'This is said calmly – end the speech with a comma.')], note: 'An exclamation mark shows it was said loudly.' }),
-          o(',', { wrong: [wrongIf(sp2('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp2('exclaim'), 'This is shouted – it needs an exclamation mark.')], note: 'The sentence carries on, so the speech ends with a comma.' }),
+          o('!', { wrong: [wrongIf(sp2('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp2('statement'), 'This is said calmly. End the speech with a comma.')], note: 'An exclamation mark shows it was said loudly.' }),
+          o(',', { wrong: [wrongIf(sp2('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp2('exclaim'), 'This is shouted. It needs an exclamation mark.')], note: 'The sentence carries on, so the speech ends with a comma.' }),
         ] },
         { part: 'punct', label: 'close', opts: [o('”', { note: 'Close the speech marks after the punctuation.' })] },
         { part: 'verb', label: 'speech verb', opts: [
           o('asked', { wrong: [wrongIf(sp2('statement').concat(sp2('exclaim')), '‘asked’ is for questions.')] }),
           o('shouted', { wrong: [wrongIf(sp2('question').concat(sp2('statement')), '‘shouted’ is for loud words that end with !')] }),
-          o('said', { wrong: [wrongIf(sp2('question'), 'This is a question – use ‘asked’.')] })] },
+          o('said', { wrong: [wrongIf(sp2('question'), 'This is a question. Use ‘asked’.')] })] },
         { part: 'propernoun', label: 'who said it', opts: [o('Sam'), o('Mum', { part: 'noun' }), o('the teacher', { part: 'nounphrase' })] },
         stop('The whole sentence ends with a full stop.'),
       ],
@@ -4561,11 +4571,11 @@
         { part: 'punct', label: 'comma', opts: [o(',')] },
         { part: 'mainclause', label: 'beginning', opts: STORIES2.map(([a]) => o(a)) },
         { part: 'punct', opts: [o('.')] },
-        { part: 'linker', label: 'middle', opts: [o('Next'), o('Then'), o('First', bad('We have already started! Use Next or Then.'))] },
+        { part: 'linker', label: 'middle', opts: [o('Next'), o('Then'), o('First', bad('We have already started. Use Next or Then.'))] },
         { part: 'punct', label: 'comma', opts: [o(',')] },
-        { part: 'mainclause', label: 'middle', opts: STORIES2.flatMap(([a, b, c]) => [o(b, { need: [a] }), o(c, { need: [a], ...bad('That happens at the end! What happens next?') })]) },
+        { part: 'mainclause', label: 'middle', opts: STORIES2.flatMap(([a, b, c]) => [o(b, { need: [a] }), o(c, { need: [a], ...bad('That happens at the end. What happens next?') })]) },
         { part: 'punct', opts: [o('.')] },
-        { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('Next', bad('This is the last thing that happens – use Finally or In the end.'))] },
+        { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('Next', bad('This is the last thing that happens. Use Finally or In the end.'))] },
         { part: 'punct', label: 'comma', opts: [o(',')] },
         { part: 'mainclause', label: 'end', opts: STORIES2.map(([, b, c]) => o(c, { need: [b] })) },
         stop('The story has a beginning, a middle and an end.'),
@@ -4578,7 +4588,7 @@
     title: '👥 Pronouns', intro: 'Pronouns take the place of nouns, so we don’t keep repeating them. Tap a picture card to see how it works.',
     // [pronoun, picture, who it is about, colour, group, the noun it replaces (or ''), first sentence (or ''), pronoun sentence, build pattern]
     pcards: [
-      ['I', '🙋', 'me – the person talking', '#7048E8', 'Talking about me', '', '', 'I am reading a book.', 'agree'],
+      ['I', '🙋', 'me: the person talking', '#7048E8', 'Talking about me', '', '', 'I am reading a book.', 'agree'],
       ['we', '🙋‍♀️🙋‍♂️', 'me and other people', '#5F3DC4', 'Talking about me', 'My sister and I', 'My sister and I baked a cake.', 'We shared it with our friends.', 'replace'],
       ['you', '👉🧒', 'the person I’m talking to', '#1971C2', 'Talking to someone', '', '', 'You are my best friend.', 'agree'],
       ['he', '👴', 'a boy or a man', '#E8590C', 'Talking about others', 'Grandpa', 'Grandpa planted some seeds.', 'He watered them every day.', 'replace'],
@@ -4588,13 +4598,13 @@
     ],
   };
   MATS.quant2 = {
-    title: '🔢 some, most, all', intro: 'Quantifiers tell us how many. Tap a card to see it in a picture – then play the How many? game!',
+    title: '🔢 some, most, all', intro: 'Quantifiers tell us how many. Tap a card to see it in a picture, then play the How many? game.',
     build: 'quant',
     // [quantifier, colour, meaning, how many of 10 on the card, scene picture, sentence, 'out of 10' caption]
     qcards: [
-      ['All', '#2B8A3E', 'every single one', 10, '🦆', 'All of the ducks got wet.', 'all 10 ducks got wet – every single one'],
-      ['Most', '#1971C2', 'nearly all of them', 8, '🙋', 'Most of the children knew the answer.', '8 out of 10 children knew the answer – nearly all of them'],
-      ['Some', '#C2255C', 'a few, but not all', 3, '✏️', 'Some of the pencils were broken.', '3 out of 10 pencils were broken – a few, but not all'],
+      ['All', '#2B8A3E', 'every single one', 10, '🦆', 'All of the ducks got wet.', 'all 10 ducks got wet: every single one'],
+      ['Most', '#1971C2', 'nearly all of them', 8, '🙋', 'Most of the children knew the answer.', '8 out of 10 children knew the answer: nearly all of them'],
+      ['Some', '#C2255C', 'a few, but not all', 3, '✏️', 'Some of the pencils were broken.', '3 out of 10 pencils were broken: a few, but not all'],
     ],
     // How many? game: [picture, the noun, rest of the sentence]
     quiz: [['🧁', 'cakes', 'have icing'], ['🐸', 'frogs', 'are jumping'], ['🍎', 'apples', 'are red'], ['🌻', 'flowers', 'are open'], ['🐟', 'fish', 'are swimming'],
@@ -4641,23 +4651,23 @@
     ['brush', 'brushes', '🖌️', 'We cleaned the paint brushes.', ES2, 'brushs'], ['watch', 'watches', '⌚', 'The shop sells watches.', ES2, 'watchs'],
   ];
   MATS.jigsawplur2 = {
-    title: '🧩 Plural jigsaws', intro: 'One or more than one? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Plural jigsaws', intro: 'One or more than one?',
     jigsaw: true, build: 'plural', buildLabel: '🧱 Build a sentence with a plural', slotWord: 'plural', trayLabel: 'More than one:',
     sets: {
-      irr: { label: '🐭 Irregular plurals', tip: 'These don’t just add -s. Some change (mouse → mice) and some stay the same (sheep → sheep)!',
-        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}. Try again!`, pairs: PLURJ_IRR },
+      irr: { label: '🐭 Irregular plurals', tip: 'These don’t just add -s. Some change (mouse → mice) and some stay the same (sheep → sheep).',
+        wrongMsg: (one, many) => `${nopeLine('try')} ‘${many}’ is more than one ${one}. Try again.`, pairs: PLURJ_IRR },
       reg: { label: '➕ Add -s or -es', tip: 'Most nouns just add -s (cat → cats). If it ends in s, x, sh or ch, add -es (box → boxes).',
-        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}. Look at the start of the word.`, pairs: PLURJ_REG },
-      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up plurals like ‘mouses’ or ‘boxs’. Match the real ones and keep the tricksters in the tray!', decoys: true,
-        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}. Try again!`,
-        trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! More than one ${real[0]} is ‘${real[1]}’. Keep the tricksters in the tray.`,
+        wrongMsg: (one, many) => `${nopeLine('look')} ‘${many}’ is more than one ${one}. Look at the start of the word.`, pairs: PLURJ_REG },
+      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: made-up plurals like ‘mouses’ or ‘boxs’. Match the real ones and keep the tricksters in the tray.', decoys: true,
+        wrongMsg: (one, many) => `${nopeLine('try')} ‘${many}’ is more than one ${one}. Try again.`,
+        trickMsg: (fake, real) => `‘${fake}’ is a trickster. It isn’t a real word. More than one ${real[0]} is ‘${real[1]}’. Keep the tricksters in the tray.`,
         mix: ['irr', 'reg'] },
     },
   };
   PLURALS2.mats = PLURALS2.mats.concat('jigsawplur2');
 
   // prefixes and suffixes jigsaw: [meaning, word, picture, sentence, rule, made-up trickster ('' = none)]
-  const UN = 'un- means not.', DIS = 'dis- means not, or the opposite.', FUL = '-ful means full of – and it has only one l!', LY = '-ly tells us how something is done.',
+  const UN = 'un- means not.', DIS = 'dis- means not, or the opposite.', FUL = '-ful means full of, and it has only one l!', LY = '-ly tells us how something is done.',
     ER_P = '-er can mean someone who does it.', ER_M = '-er means more.', EST = '-est means the most.';
   const AFFJ_PRE = [
     ['not happy', 'unhappy', '😞', 'I was unhappy when it rained.', UN, 'dishappy'], ['not kind', 'unkind', '😠', 'It is unkind to leave people out.', UN, 'diskind'],
@@ -4679,18 +4689,18 @@
     ['more tall', 'taller', '📏', 'My brother is taller than me.', ER_M, 'tallor'], ['most tall', 'tallest', '🦒', 'The giraffe is the tallest animal at the zoo.', EST, 'tallist'],
   ];
   MATS.jigsawaff2 = {
-    title: '🧩 Prefix and suffix jigsaws', intro: 'What does it mean? Match each meaning to the word with the right prefix or suffix. Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Prefix and suffix jigsaws', intro: 'What does it mean? Match each meaning to the word with the right prefix or suffix.',
     jigsaw: true, build: 'affix', buildLabel: '🧱 Build a sentence', slotWord: 'word', trayLabel: 'Words:',
     sets: {
       pre: { label: '⬅️ un- and dis-', tip: 'A prefix goes at the start. un- means not (unhappy). dis- means not, or the opposite (disagree).',
-        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the prefix at the start.`, pairs: AFFJ_PRE },
+        wrongMsg: (meaning, word) => `${nopeLine('look')} ‘${word}’ means ‘${meaning}’. Look at the prefix at the start.`, pairs: AFFJ_PRE },
       suf: { label: '➡️ -ful and -ly', tip: 'A suffix goes at the end. -ful means full of (helpful). -ly tells us how (slowly).',
-        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the suffix at the end.`, pairs: AFFJ_SUF },
+        wrongMsg: (meaning, word) => `${nopeLine('look')} ‘${word}’ means ‘${meaning}’. Look at the suffix at the end.`, pairs: AFFJ_SUF },
       er: { label: '📏 -er and -est', tip: '-er can mean someone who does it (teacher) or more (faster). -est means the most (fastest).',
-        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Look at the suffix at the end.`, pairs: AFFJ_ER },
-      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘unagree’ or ‘helpfull’. Match the real ones and keep the tricksters in the tray!', decoys: true,
-        wrongMsg: (meaning, word) => `Not quite! ‘${word}’ means ‘${meaning}’. Try again!`,
-        trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! The word for ‘${real[0]}’ is ‘${real[1]}’. ${real[4]}`,
+        wrongMsg: (meaning, word) => `${nopeLine('look')} ‘${word}’ means ‘${meaning}’. Look at the suffix at the end.`, pairs: AFFJ_ER },
+      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: made-up words like ‘unagree’ or ‘helpfull’. Match the real ones and keep the tricksters in the tray.', decoys: true,
+        wrongMsg: (meaning, word) => `${nopeLine('try')} ‘${word}’ means ‘${meaning}’. Try again.`,
+        trickMsg: (fake, real) => `‘${fake}’ is a trickster. It isn’t a real word. The word for ‘${real[0]}’ is ‘${real[1]}’. ${real[4]}`,
         mix: ['pre', 'suf', 'er'] },
     },
   };
@@ -4710,11 +4720,11 @@
   const TIME_KIND = {};
   TIME_STORIES.flat().forEach(([w, k]) => { TIME_KIND[w] = k; });
   MATS.jigsawtime2 = {
-    title: '🧩 Story opener jigsaws', intro: 'Put the right time opener at the start of each part of the story. Drag a purple piece into the gap – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Story opener jigsaws', intro: 'Put the right time opener at the start of each part of the story.',
     jigsaw: true, build: 'fit', buildLabel: '🧱 Build a sentence with a time opener', slotWord: 'time opener', trayLabel: 'Time openers:',
     sets: {
       stories: { label: '📖 Story jigsaws', tip: 'Read the story from the top. Which opener starts a story? Which one shows a surprise? Which one ends it?', grouped: true, ordered: true, clue: true,
-        wrongMsg: (clue, word, gapPair) => `Not quite! ‘${word}’ ${TO_RULE[TIME_KIND[word]]} This part of the story is ${TO_KIND[TIME_KIND[gapPair[1]]]}.`,
+        wrongMsg: (clue, word, gapPair) => `${nopeLine('')} ‘${word}’ ${TO_RULE[TIME_KIND[word]]} This part of the story is ${TO_KIND[TIME_KIND[gapPair[1]]]}.`,
         pairs: TIME_STORIES.flatMap((story, g) => story.map(([w, kind, rest, pic]) => [`___, ${rest}`, w, pic, `${w}, ${rest}`, `‘${w}’ ${TO_RULE[kind]}`, '', g])) },
     },
   };
@@ -4734,11 +4744,11 @@
     id: 'speech', codes: '4Wg.04', title: 'Direct speech and SEAT', short: 'Direct speech', icon: '💬', mats: ['seat'],
     teach: [
       '<strong>Direct speech</strong> shows the exact words someone says, inside <strong>inverted commas</strong> (speech marks).',
-      'The punctuation at the end of the speech – a comma, question mark or exclamation mark – goes <strong>inside</strong> the inverted commas: <em>“Are you lost?” questioned the elderly woman.</em>',
+      'The punctuation at the end of the speech (a comma, question mark or exclamation mark) goes <strong>inside</strong> the inverted commas: <em>“Are you lost?” questioned the elderly woman.</em>',
       'If the speech comes first and the sentence carries on, use a comma instead of a full stop: <em>“Come closer, my dears,” whispered the old woman.</em>',
       'If who is speaking comes first, put a comma before the speech: <em>The captain asked, “Where is the map?”</em>',
       'Swap ‘said’ for a speech verb that shows what the character is like: <em>whispered, cackled, stammered, pleaded</em>.',
-      '<strong>Characterise</strong> your speech with <strong>SEAT</strong> – Speech, Emotion, Action, Thoughts. Start with S and E, then try adding A and T. Use it sparingly!',
+      '<strong>Characterise</strong> your speech with <strong>SEAT</strong>: Speech, Emotion, Action, Thoughts. Start with S and E, then try adding A and T. Use it sparingly!',
     ],
     patterns: DIRECT6.patterns.slice(0, 2).concat(SEAT_PATTERNS),
     changes: [SEAT_CHANGE].concat(DIRECT6.changes.filter((c) => c !== SEAT_CHANGE).slice(0, 2)),
@@ -4767,8 +4777,8 @@
             { part: 'mainclause', label: 'information', opts: STATEMENTS3.map(([s, r]) => o(r, { need: [s], part: 'prepphrase' })) },
             { part: 'punct', opts: [
               o('.', { note: 'A statement almost always ends with a full stop.' }),
-              o('!', { note: 'An exclamation mark can add effect – but this is still a statement, not an exclamation sentence.' }),
-              o('?', bad('This sentence gives information – it doesn’t ask anything. Use a full stop.')),
+              o('!', { note: 'An exclamation mark can add effect, but this is still a statement, not an exclamation sentence.' }),
+              o('?', bad('This sentence gives information. It doesn’t ask anything. Use a full stop.')),
             ] },
           ],
         },
@@ -4777,15 +4787,15 @@
           slots: [
             { part: 'qword', opts: QUESTIONS3.map(([q]) => o(q)) },
             { part: 'mainclause', label: 'rest of the question', opts: QUESTIONS3.map(([q, r]) => o(r, { need: [q] })) },
-            { part: 'punct', opts: [o('?', { note: 'A question always ends with a question mark.' }), o('.', bad('This sentence asks something – it needs a question mark.')), o('!', bad('This sentence asks something and needs an answer – use a question mark.'))] },
+            { part: 'punct', opts: [o('?', { note: 'A question always ends with a question mark.' }), o('.', bad('This sentence asks something: it needs a question mark.')), o('!', bad('This sentence asks something and needs an answer. Use a question mark.'))] },
           ],
         },
         {
           id: 'command', name: 'Command', blurb: 'Start with a bossy (imperative) verb.',
           slots: [
-            { part: 'verb', label: 'bossy verb', opts: COMMANDS3.map(([v]) => o(v, { note: `‘${v}’ is a bossy (imperative) verb – it tells someone what to do.` })) },
+            { part: 'verb', label: 'bossy verb', opts: COMMANDS3.map(([v]) => o(v, { note: `‘${v}’ is a bossy (imperative) verb. It tells someone what to do.` })) },
             { part: 'mainclause', label: 'rest of the command', opts: COMMANDS3.map(([v, r]) => o(r, { need: [v] })) },
-            { part: 'punct', opts: [o('.', { note: 'Commands usually end with a full stop.' }), o('!', { note: 'An exclamation mark makes the command sound urgent – it is still a command.' }), o('?', bad('A command tells someone to do something – it isn’t a question.'))] },
+            { part: 'punct', opts: [o('.', { note: 'Commands usually end with a full stop.' }), o('!', { note: 'An exclamation mark makes the command sound urgent. It is still a command.' }), o('?', bad('A command tells someone to do something. It isn’t a question.'))] },
           ],
         },
         {
@@ -4805,8 +4815,8 @@
             { part: 'mainclause', label: 'the rest', opts: EXCLAIM3.flatMap(([w, list]) => list.map((r) => o(r, { need: [w] }))) },
             { part: 'punct', opts: [
               o('!', { note: 'An exclamation sentence ends with an exclamation mark.' }),
-              o('?', bad('It begins with What or How, but it doesn’t need an answer – it’s an exclamation. Use an exclamation mark.')),
-              o('.', bad('This shows surprise or wonder – it’s an exclamation, so use an exclamation mark.')),
+              o('?', bad('It begins with What or How, but it doesn’t need an answer. It’s an exclamation. Use an exclamation mark.')),
+              o('.', bad('This shows surprise or wonder. It’s an exclamation, so use an exclamation mark.')),
             ] },
           ],
         },
@@ -4815,19 +4825,19 @@
           slots: [
             { part: 'mainclause', label: 'sentence', opts: STYPES3.map(([s]) => o(s)) },
             { part: 'punct', label: 'end mark', opts: [
-              o('.', { wrong: [wrongIf(st3('question'), 'This sentence asks something and needs an answer – it’s a question, so use a question mark.'), wrongIf(st3('exclaim'), 'This begins with What or How and shows surprise – it’s an exclamation, so use an exclamation mark.')], note: 'A full stop ends a statement or a command.' }),
-              o('?', { wrong: [wrongIf(st3('statement'), 'This sentence gives information – it’s a statement, so it ends with a full stop.'), wrongIf(st3('command'), 'This sentence tells someone what to do – it’s a command, so it ends with a full stop.'), wrongIf(st3('exclaim'), 'It begins with What or How, but does it need an answer? No – it’s an exclamation. Use an exclamation mark.')], note: 'It needs an answer – it’s a question.' }),
-              o('!', { wrong: [wrongIf(st3('statement'), 'This sentence just gives information – it’s a statement, so a full stop is best.'), wrongIf(st3('question'), 'This sentence needs an answer – it’s a question, so use a question mark.')], note: 'An exclamation mark ends an exclamation – or adds effect to an urgent command.' }),
+              o('.', { wrong: [wrongIf(st3('question'), 'This sentence asks something and needs an answer. It’s a question, so use a question mark.'), wrongIf(st3('exclaim'), 'This begins with What or How and shows surprise. It’s an exclamation, so use an exclamation mark.')], note: 'A full stop ends a statement or a command.' }),
+              o('?', { wrong: [wrongIf(st3('statement'), 'This sentence gives information. It’s a statement, so it ends with a full stop.'), wrongIf(st3('command'), 'This sentence tells someone what to do. It’s a command, so it ends with a full stop.'), wrongIf(st3('exclaim'), 'It begins with What or How, but does it need an answer? No, it’s an exclamation. Use an exclamation mark.')], note: 'It needs an answer. It’s a question.' }),
+              o('!', { wrong: [wrongIf(st3('statement'), 'This sentence just gives information. It’s a statement, so a full stop is best.'), wrongIf(st3('question'), 'This sentence needs an answer. It’s a question, so use a question mark.')], note: 'An exclamation mark ends an exclamation, or adds effect to an urgent command.' }),
             ] },
           ],
         },
       ],
       changes: [
         change('He was the winner.', 'Turn the statement into a question by swapping the pronoun and verb.', [
-          ['aux', 'Was', [['He', 'To make a question, swap the order: the verb comes first – Was he…?']]],
+          ['aux', 'Was', [['He', 'To make a question, swap the order so the verb comes first: Was he…?']]],
           ['subject', 'he'],
           ['nounphrase', 'the winner'],
-          ['punct', '?', [['.', 'It’s a question now – it needs a question mark.']]],
+          ['punct', '?', [['.', 'It’s a question now: it needs a question mark.']]],
         ]),
         change('where are you going.', 'Correct the capital letter and the end punctuation.', [
           ['qword', 'Where', [['where', 'Every sentence starts with a capital letter.']]],
@@ -4836,7 +4846,7 @@
         ]),
         change('What a mess this room is.', 'This is an exclamation sentence. Change the end punctuation.', [
           ['mainclause', 'What a mess this room is'],
-          ['punct', '!', [['.', 'An exclamation shows surprise or wonder – it ends with an exclamation mark.'], ['?', 'It begins with What, but it doesn’t need an answer – it’s an exclamation.']]],
+          ['punct', '!', [['.', 'An exclamation shows surprise or wonder. It ends with an exclamation mark.'], ['?', 'It begins with What, but it doesn’t need an answer. It’s an exclamation.']]],
         ]),
       ],
     },
@@ -4867,7 +4877,7 @@
           ['punct', '.'],
         ]),
         change('We are going to be late!', 'Shorten ‘We are’ using an apostrophe.', [
-          ['contraction', o('We’re', { full: 'We are' }), [['Were', '‘were’ is a different word. ‘We are’ shortens to we’re – with an apostrophe.'], ['W’ere', 'The apostrophe goes where the letter a is missing: we (a)re → we’re.']]],
+          ['contraction', o('We’re', { full: 'We are' }), [['Were', '‘were’ is a different word. ‘We are’ shortens to we’re, with an apostrophe.'], ['W’ere', 'The apostrophe goes where the letter a is missing: we (a)re → we’re.']]],
           ['mainclause', 'going to be late'],
           ['punct', '!'],
         ]),
@@ -4881,7 +4891,7 @@
         'If the sentence carries on after the speech, use a <strong>comma</strong> instead of a full stop: <em>“I found a shiny shell,” said Ben.</em>',
         'Choose a <strong>speech verb</strong> that fits: <strong>asked</strong> or <strong>wondered</strong> for questions, <strong>shouted</strong> or <strong>yelled</strong> for loud exclamations, <strong>whispered</strong> for quiet words.',
         'Start a <strong>new line</strong> each time a new person speaks.',
-        '⭐ Challenge: add <strong>how</strong> it was said to show the character’s feelings – the S and E of <strong>SEAT</strong> (Speech, Emotion).',
+        '⭐ Challenge: add <strong>how</strong> it was said to show the character’s feelings. These are the S and E of <strong>SEAT</strong> (Speech, Emotion).',
       ],
       patterns: [
         {
@@ -4891,9 +4901,9 @@
             { part: 'speech', opts: SPEECH3.map(([w]) => o(w)) },
             { part: 'punct', label: 'end of speech', opts: [
               o('?', { wrong: [wrongIf(sp3('statement').concat(sp3('exclaim')), 'This isn’t a question.')], note: 'A question mark goes inside the speech marks.' }),
-              o('!', { wrong: [wrongIf(sp3('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp3('statement'), 'This is said calmly – end the speech with a comma.')], note: 'An exclamation mark shows it was said loudly or with strong feeling.' }),
-              o(',', { wrong: [wrongIf(sp3('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp3('exclaim'), 'This is shouted – it needs an exclamation mark.')], note: 'The sentence carries on, so the speech ends with a comma.' }),
-              o('.', bad('The sentence isn’t finished yet – who said it comes next. Use a comma (or ? or !).')),
+              o('!', { wrong: [wrongIf(sp3('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp3('statement'), 'This is said calmly. End the speech with a comma.')], note: 'An exclamation mark shows it was said loudly or with strong feeling.' }),
+              o(',', { wrong: [wrongIf(sp3('question'), 'This is a question, so it needs a question mark.'), wrongIf(sp3('exclaim'), 'This is shouted. It needs an exclamation mark.')], note: 'The sentence carries on, so the speech ends with a comma.' }),
+              o('.', bad('The sentence isn’t finished yet: who said it comes next. Use a comma (or ? or !).')),
             ] },
             { part: 'punct', label: 'close', opts: [o('”', { note: 'Close the speech marks after the punctuation.' })] },
             { part: 'verb', label: 'speech verb', opts: Object.entries(SPEECH_VERBS3).flatMap(([k, vs]) => vs.map((v) => o(v, { wrong: [wrongIf(Object.keys(SPEECH_VERBS3).filter((x) => x !== k).flatMap(sp3),
@@ -4909,7 +4919,7 @@
         change('Where is my hat? asked Mia.', 'Add the speech marks.', [
           ['punct', '“'],
           ['speech', 'Where is my hat'],
-          ['punct', '?', [['.', 'Keep the question mark – it’s a question.']]],
+          ['punct', '?', [['.', 'Keep the question mark: it’s a question.']]],
           ['punct', '”', [['“', 'This is the end of the speech, so use closing speech marks ( ” ).']]],
           ['verb', 'asked'],
           ['propernoun', 'Mia'],
@@ -4930,7 +4940,7 @@
       changes: [
         change('It was raining. We stayed inside.', 'Join them with a connective that shows cause.', [
           ['mainclause', 'We stayed inside'],
-          ['conjs', 'because', [['when', '‘when’ tells us when. We need to show why – use because.'], ['where', '‘where’ tells us where. We need to show why – use because.']]],
+          ['conjs', 'because', [['when', '‘when’ tells us when. We need to show why. Use because.'], ['where', '‘where’ tells us where. We need to show why. Use because.']]],
           ['subclause', 'it was raining', [['It was raining', 'It’s in the middle of the sentence now, so ‘it’ doesn’t need a capital letter.']]],
           ['punct', '.'],
         ]),
@@ -4942,7 +4952,7 @@
         'The <strong>present tense</strong> is for things that happen now or again and again: <em>Every morning, Sam walks to school.</em>',
         'The <strong>past tense</strong> is for things that have already happened. Regular verbs add <strong>-ed</strong>: <em>Yesterday, Sam walked to school.</em>',
         'Time words like <em>yesterday</em>, <em>every day</em> and <em>last week</em> help you choose.',
-        'Keep the <strong>same tense</strong> all the way through – don’t switch from past to present by mistake!',
+        'Keep the <strong>same tense</strong> all the way through. Don’t switch from past to present by mistake!',
       ],
       patterns: [{
         id: 'consistent', name: 'Keep the tense', blurb: 'The time words tell you the tense. Keep both verbs the same.',
@@ -4950,10 +4960,10 @@
           { part: 'time', opts: [o(NOW3), o(THEN3)] },
           { part: 'punct', label: 'comma', opts: [o(',')] },
           { part: 'subject', opts: TENSE3.map(([s]) => o(s)) },
-          { part: 'verb', opts: TENSE3.flatMap(([s, [now, then]]) => [o(now, { need: [s], wrong: [wrongIf([THEN3], THEN_MSG3)], note: 'Present tense – it happens again and again.' }), o(then, { need: [s], wrong: [wrongIf([NOW3], NOW_MSG3)], note: 'Past tense – it has already happened.' })]) },
+          { part: 'verb', opts: TENSE3.flatMap(([s, [now, then]]) => [o(now, { need: [s], wrong: [wrongIf([THEN3], THEN_MSG3)], note: 'Present tense: it happens again and again.' }), o(then, { need: [s], wrong: [wrongIf([NOW3], NOW_MSG3)], note: 'Past tense: it has already happened.' })]) },
           { part: 'prepphrase', label: 'where or what', opts: TENSE3.map(([s, , r]) => o(r, { need: [s], part: r === 'fresh bread' ? 'object' : 'prepphrase' })) },
           { part: 'conjc', opts: [o('and')] },
-          { part: 'verb', label: 'second verb', opts: TENSE3.flatMap(([s, , , [now, then]]) => [o(now, { need: [s], wrong: [wrongIf([THEN3], THEN_MSG3)] }), o(then, { need: [s], wrong: [wrongIf([NOW3], NOW_MSG3)], note: 'Both verbs are in the same tense – well done!' })]) },
+          { part: 'verb', label: 'second verb', opts: TENSE3.flatMap(([s, , , [now, then]]) => [o(now, { need: [s], wrong: [wrongIf([THEN3], THEN_MSG3)] }), o(then, { need: [s], wrong: [wrongIf([NOW3], NOW_MSG3)], note: 'Both verbs are in the same tense. Well done!' })]) },
           { part: 'prepphrase', label: 'the rest', opts: TENSE3.map(([s, , , , r]) => o(r, { need: [s], part: r === 'loudly' ? 'adverb' : r.startsWith('his') || r.startsWith('it') ? 'object' : 'prepphrase' })) },
           stop('Both verbs are in the same tense.'),
         ],
@@ -4970,14 +4980,14 @@
       id: 'irregular3', codes: '3Wg.07', title: 'Irregular past tense verbs', short: 'Irregular verbs', icon: '🔀', mats: ['irregular3', 'jigsaw3'],
       teach: [
         'Most verbs add <strong>-ed</strong> for the past tense: walk → walked.',
-        '<strong>Irregular verbs</strong> don’t follow the rule – they change in their own way: go → <strong>went</strong>, see → <strong>saw</strong>, run → <strong>ran</strong>.',
+        '<strong>Irregular verbs</strong> don’t follow the rule. They change in their own way: go → <strong>went</strong>, see → <strong>saw</strong>, run → <strong>ran</strong>.',
         'Saying ‘goed’ or ‘runned’ is a common mistake. Learn the irregular ones by heart!',
       ],
       patterns: [{
         id: 'irregular', name: 'Irregular past tense', blurb: 'Choose the correct past tense of the verb.',
         slots: [
           { part: 'subject', label: 'start', opts: IRREG3.map(([s]) => o(s)) },
-          { part: 'verb', label: 'past tense', opts: IRREG3.flatMap(([s, base, past, wrongP]) => [o(past, { need: [s], note: `‘${base}’ is irregular: the past tense is ‘${past}’.` }), o(wrongP, { need: [s], ...bad(`‘${base}’ is irregular – the past tense is ‘${past}’, not ‘${wrongP}’.`) })]) },
+          { part: 'verb', label: 'past tense', opts: IRREG3.flatMap(([s, base, past, wrongP]) => [o(past, { need: [s], note: `‘${base}’ is irregular: the past tense is ‘${past}’.` }), o(wrongP, { need: [s], ...bad(`‘${base}’ is irregular. The past tense is ‘${past}’, not ‘${wrongP}’.`) })]) },
           { part: 'prepphrase', label: 'rest of the sentence', opts: IRREG3.map(([s, , , , r]) => o(r, { need: [s] })) },
           stop('Irregular verbs change in their own special way.'),
         ],
@@ -4985,7 +4995,7 @@
       changes: [
         change('Last night, I seed a fox in the garden.', 'Correct the verb.', [
           ['time', 'Last night'], ['punct', ','], ['subject', 'I'],
-          ['verb', 'saw', [['seed', '‘see’ is irregular – the past tense is ‘saw’, not ‘seed’.'], ['seen', '‘seen’ needs a helper: I have seen. On its own, use ‘saw’.']]],
+          ['verb', 'saw', [['seed', '‘see’ is irregular. The past tense is ‘saw’, not ‘seed’.'], ['seen', '‘seen’ needs a helper: I have seen. On its own, use ‘saw’.']]],
           ['object', 'a fox'], ['prepphrase', 'in the garden'], ['punct', '.'],
         ]),
       ],
@@ -4993,7 +5003,7 @@
     {
       id: 'prepositions3', codes: '3Wg.08', title: 'Prepositions', short: 'Prepositions', icon: '📍', mats: ['prepscene', 'prepositions3'],
       teach: [
-        'A <strong>preposition</strong> shows how one thing is linked to another – often <strong>where</strong> or <strong>when</strong>.',
+        'A <strong>preposition</strong> shows how one thing is linked to another: often <strong>where</strong> or <strong>when</strong>.',
         'Prepositions of <strong>place</strong>: under, over, behind, between, beside, through, across, into, towards, on.',
         'Prepositions of <strong>time</strong>: before, after, during, until.',
         'Choose the preposition that matches the picture in your head: the cat hid <em>under</em> the sofa, not <em>in</em> it!',
@@ -5008,7 +5018,7 @@
         ],
       }],
       changes: [
-        change('The cat hid in the sofa.', 'Choose a better preposition – the cat is beneath it.', [
+        change('The cat hid in the sofa.', 'Choose a better preposition: the cat is beneath it.', [
           ['subject', 'The cat'], ['verb', 'hid'],
           ['preposition', 'under', [['in', 'You can’t hide inside a sofa! Which word means beneath?'], ['over', '‘over’ means above. The cat is beneath the sofa.']]],
           ['nounphrase', 'the sofa'], ['punct', '.'],
@@ -5018,7 +5028,7 @@
     {
       id: 'openers3', codes: '3Wv.04 · 3Ws.03', title: 'Sentence openers: time, place and manner', short: 'Sentence openers', icon: '🚪', mats: ['openers3'],
       teach: [
-        'Start some sentences with an <strong>opener</strong> instead of ‘The’ or ‘I’ – it makes your writing more interesting.',
+        'Start some sentences with an <strong>opener</strong> instead of ‘The’ or ‘I’. It makes your writing more interesting.',
         '<strong>Time</strong> openers tell us when: <em>Later that day, … The next morning, …</em>',
         '<strong>Place</strong> openers tell us where: <em>In the distance, … Under the bridge, …</em>',
         '<strong>Manner</strong> openers tell us how: <em>Slowly and carefully, … Without a sound, …</em>',
@@ -5040,7 +5050,7 @@
       teach: [
         '<strong>Synonyms</strong> are words with the same or a similar meaning: big → huge, enormous, gigantic.',
         'Words like <em>big, little, good</em> and <em>bad</em> are used a lot. Swapping them for a more interesting synonym helps the reader picture exactly what you mean.',
-        'Use a thesaurus to find more synonyms – and check the new word fits your sentence!',
+        'Use a thesaurus to find more synonyms, and check the new word fits your sentence!',
       ],
       patterns: [{
         id: 'syn', name: 'Swap the word', blurb: 'Choose a more interesting synonym.',
@@ -5089,14 +5099,14 @@
         '<strong>Onomatopoeia</strong> is a word that sounds like the noise it describes: <em>buzz, crash, sizzle, splash</em>.',
         'A <strong>sound effect</strong> at the start of a sentence grabs the reader’s attention: <em>Crash! The plates smashed on the floor.</em> Use an exclamation mark after it.',
         'Onomatopoeia can be a verb too: <em>The fire <strong>crackled</strong>. The bees <strong>buzzed</strong>.</em>',
-        'Don’t use too many – one or two make the biggest impact!',
+        'Don’t use too many. One or two make the biggest impact!',
       ],
       patterns: [
         {
           id: 'sound', name: 'Sound effect first', blurb: 'Start with a sound effect to grab the reader.',
           slots: [
             { part: 'starter', label: 'sound effect', opts: SOUNDS3.map(([s]) => o(s)) },
-            { part: 'punct', opts: [o('!', { note: 'An exclamation mark makes the sound loud and sudden.' }), o('.', bad('A sound effect is loud and sudden – use an exclamation mark.'))] },
+            { part: 'punct', opts: [o('!', { note: 'An exclamation mark makes the sound loud and sudden.' }), o('.', bad('A sound effect is loud and sudden. Use an exclamation mark.'))] },
             { part: 'mainclause', opts: SOUNDS3.map(([s, m]) => o(m, { need: [s] })) },
             stop('The reader can almost hear it!'),
           ],
@@ -5105,7 +5115,7 @@
           id: 'onoverb', name: 'Sound verbs', blurb: 'Use a verb that sounds like the noise.',
           slots: [
             { part: 'subject', opts: ONO_VERBS3.map(([s]) => o(s)) },
-            { part: 'verb', label: 'sound verb', opts: ONO_VERBS3.map(([s, v]) => o(v, { need: [s], note: `‘${v}’ is onomatopoeia – it sounds like the noise.` }))
+            { part: 'verb', label: 'sound verb', opts: ONO_VERBS3.map(([s, v]) => o(v, { need: [s], note: `‘${v}’ is onomatopoeia. It sounds like the noise.` }))
               .concat([o('made a noise', bad('That doesn’t tell us what it sounded like. Choose a sound word (onomatopoeia).'))]) },
             { part: 'prepphrase', opts: ONO_VERBS3.map(([s, , r]) => o(r, { need: [s] })) },
             stop('The verb lets the reader hear the sound.'),
@@ -5115,7 +5125,7 @@
       changes: [
         change('The balloon burst.', 'Add a sound effect at the start.', [
           ['starter', 'Pop', [['Moo', 'A balloon doesn’t moo! Which sound does a balloon make?']]],
-          ['punct', '!', [['.', 'A sound effect is loud and sudden – use an exclamation mark.']]],
+          ['punct', '!', [['.', 'A sound effect is loud and sudden. Use an exclamation mark.']]],
           ['mainclause', 'The balloon burst'],
           ['punct', '.'],
         ]),
@@ -5125,9 +5135,9 @@
       id: 'homophones3', codes: '3Ww.04', title: 'Homophones: to, two, too and right, write', short: 'Homophones', icon: '👂', mats: ['homophones3', 'homobook3'],
       teach: [
         '<strong>Homophones</strong> are words that <strong>sound the same</strong> but have <strong>different meanings and spellings</strong>.',
-        '<strong>to</strong> – towards, or before a verb: <em>We walked to the park.</em> · <strong>two</strong> – the number 2: <em>two apples</em> · <strong>too</strong> – as well, or more than enough: <em>too hot</em>.',
-        '<strong>right</strong> – correct, or the opposite of left · <strong>write</strong> – to put words on paper.',
-        'Tip: <strong>two</strong> has a <strong>w</strong> like t<strong>w</strong>in and t<strong>w</strong>elve. <strong>too</strong> has an extra <strong>o</strong> – it has too many o’s!',
+        '<strong>to</strong> (towards, or before a verb): <em>We walked to the park.</em> · <strong>two</strong> (the number 2): <em>two apples</em> · <strong>too</strong> (as well, or more than enough): <em>too hot</em>.',
+        '<strong>right</strong>: correct, or the opposite of left · <strong>write</strong>: to put words on paper.',
+        'Tip: <strong>two</strong> has a <strong>w</strong> like t<strong>w</strong>in and t<strong>w</strong>elve. <strong>too</strong> has an extra <strong>o</strong>. It has too many o’s!',
       ],
       patterns: [
         homoPattern('tototoo', 'to, two or too?', 'Read the sentence. Which spelling makes sense?', TO3, ['to', 'two', 'too'], { to: 'preposition', two: 'determiner', too: 'adverb' }),
@@ -5136,7 +5146,7 @@
       changes: [
         change('I have to brothers.', 'Correct the homophone.', [
           ['mainclause', 'I have'],
-          ['determiner', 'two', [['to', 'This is the number 2 – use ‘two’.'], ['too', '‘too’ means more than enough. This is the number 2 – use ‘two’.']]],
+          ['determiner', 'two', [['to', 'This is the number 2. Use ‘two’.'], ['too', '‘too’ means more than enough. This is the number 2. Use ‘two’.']]],
           ['noun', 'brothers'], ['punct', '.'],
         ]),
         change('Can you right your name here?', 'Correct the homophone.', [
@@ -5159,9 +5169,9 @@
         endingPattern('ed', 'Adding -ed', 'Choose the correct spelling.', ED3, 'The -ed word is spelled correctly.'),
       ],
       changes: [
-        change('The rabbit was hoping across the field.', 'Correct the spelling – the rabbit is jumping, not wishing!', [
+        change('The rabbit was hoping across the field.', 'Correct the spelling: the rabbit is jumping, not wishing!', [
           ['subject', 'The rabbit'], ['aux', 'was'],
-          ['verb', 'hopping', [['hoping', '‘hoping’ means wishing. For jumping, double the p: hopping.'], ['hopeing', 'For jumping, the verb is hop – double the p: hopping.']]],
+          ['verb', 'hopping', [['hoping', '‘hoping’ means wishing. For jumping, double the p: hopping.'], ['hopeing', 'For jumping, the verb is hop. Double the p: hopping.']]],
           ['prepphrase', 'across the field'], ['punct', '.'],
         ]),
       ],
@@ -5185,7 +5195,7 @@
       changes: [
         change('My answer was not correct.', 'Use the prefix in- instead of ‘not’.', [
           ['subject', 'My answer'], ['verb', 'was'],
-          ['adjective', 'incorrect', [['uncorrect', 'We don’t say uncorrect – the prefix is in-: incorrect.'], ['not correct', 'Use the prefix in- instead of ‘not’.']]],
+          ['adjective', 'incorrect', [['uncorrect', 'We don’t say uncorrect. The prefix is in-: incorrect.'], ['not correct', 'Use the prefix in- instead of ‘not’.']]],
           ['punct', '.'],
         ]),
       ],
@@ -5193,7 +5203,7 @@
     {
       id: 'sequence3', codes: '3Ws.01', title: 'Putting events in order', short: 'Sequencing events', icon: '🔢',
       teach: [
-        'Events in a story, recount or set of instructions need to be in a <strong>logical order</strong> – the order they happen.',
+        'Events in a story, recount or set of instructions need to be in a <strong>logical order</strong>: the order they happen.',
         'Use <strong>time words</strong> to show the order: <em>First, … Next, … Then, … After that, … Finally, …</em>',
         'Put a <strong>comma</strong> after the time word when it starts a sentence.',
       ],
@@ -5204,11 +5214,11 @@
           { part: 'punct', label: 'comma', opts: [o(',')] },
           { part: 'mainclause', label: 'beginning', opts: STORIES3.map(([a]) => o(a)) },
           { part: 'punct', opts: [o('.')] },
-          { part: 'linker', label: 'middle', opts: [o('Next'), o('Then'), o('After that'), o('First', bad('We have already started! Use Next, Then or After that.'))] },
+          { part: 'linker', label: 'middle', opts: [o('Next'), o('Then'), o('After that'), o('First', bad('We have already started. Use Next, Then or After that.'))] },
           { part: 'punct', label: 'comma', opts: [o(',')] },
-          { part: 'mainclause', label: 'middle', opts: STORIES3.flatMap(([a, b, c]) => [o(b, { need: [a] }), o(c, { need: [a], ...bad('That happens at the end! What happens next?') })]) },
+          { part: 'mainclause', label: 'middle', opts: STORIES3.flatMap(([a, b, c]) => [o(b, { need: [a] }), o(c, { need: [a], ...bad('That happens at the end. What happens next?') })]) },
           { part: 'punct', opts: [o('.')] },
-          { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('First', bad('This is the last thing that happens – use Finally or In the end.'))] },
+          { part: 'linker', label: 'end', opts: [o('Finally'), o('In the end'), o('First', bad('This is the last thing that happens. Use Finally or In the end.'))] },
           { part: 'punct', label: 'comma', opts: [o(',')] },
           { part: 'mainclause', label: 'end', opts: STORIES3.map(([, b, c]) => o(c, { need: [b] })) },
           stop('The events are in a logical order.'),
@@ -5228,24 +5238,24 @@
   // Year 3 homophone jigsaw: the unit's own to/two/too and right/write sentences, the notebook's pairs, and trios
   const OURPIC3 = { 'We walked to': '➡️', 'I ate two': '🍎', 'This soup is too': '🥵', 'She gave the book to': '📕', 'There were two': '🐈', 'These shoes are too': '👟',
     'Please write': '✍️', 'Turn right': '↪️', 'I like to write': '🐉', 'Hold the pencil in your right': '✏️' };
-  const RW_TIP = { right: '‘right’ means correct, or the opposite of left.', write: '‘write’ means to put words on paper – you write with your hand.' };
+  const RW_TIP = { right: '‘right’ means correct, or the opposite of left.', write: '‘write’ means to put words on paper. You write with your hand.' };
   const ourRow = ([st, w, rest], g) => { const sentence = `${st} ${w} ${rest}.`; return [gap(sentence, w), w, OURPIC3[`${st} ${w}`] || '👂', sentence, TRIO_TIP[w] || RW_TIP[w], '', g]; };
   const TRIOS3 = TRIOS2.concat([
     [['to', '🦁', 'We are going to the zoo tomorrow.'], ['two', '🧤', 'I lost two gloves in the snow.'], ['too', '🍰', 'I ate too much cake!']],
     [['there', '🏖️', 'We had a picnic there last summer.'], ['their', '🐶', 'The twins took their dog for a walk.'], ['they’re', '😴', 'They’re tired after the long walk.']],
   ]);
   MATS.jigsawhomo3 = {
-    title: '🧩 Homophone jigsaws', intro: 'Which spelling makes sense? Read the sentence, then drag the right word into the gap – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Homophone jigsaws', intro: 'Which spelling makes sense? Read the sentence, then choose the right spelling.',
     jigsaw: true, build: 'tototoo', buildLabel: '🧱 Build a sentence', slotWord: 'missing word', trayLabel: 'Which spelling?',
     sets: {
       ours: { label: '🎯 to, two, too · right, write', tip: 'These are this unit’s homophones. Read the whole sentence: is it a direction, a number, ‘as well’, correct, or putting words on paper?', grouped: true, clue: true,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word] || RW_TIP[word]}`,
+        wrongMsg: (clue, word) => `${nopeLine('')} ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word] || RW_TIP[word]}`,
         pairs: [TO3.slice(0, 3), TO3.slice(3), [RW3[0], RW3[1]], [RW3[2], RW3[3]]].flatMap((rows, g) => rows.map((r) => ourRow(r, g))) },
-      pairs: { label: '👂 Homophone pairs', tip: 'Homophones sound the same but are spelled differently. Read the whole sentence and look at the picture!', grouped: true, clue: true,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} Read the sentence again – which spelling makes sense?`,
+      pairs: { label: '👂 Homophone pairs', tip: 'Homophones sound the same but are spelled differently. Read the whole sentence and look at the picture.', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `${nopeLine('try')} ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} Read the sentence again. Which spelling makes sense?`,
         pairs: homoPairs(HOMO_BOOK.filter(([ws]) => ws.length === 2)) },
-      trios: { label: '⭐ Tricky trios', tip: 'to, two or too? there, their or they’re? Read the whole sentence before you choose!', grouped: true, clue: true,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word]}`,
+      trios: { label: '⭐ Tricky trios', tip: 'to, two or too? there, their or they’re? Read the whole sentence before you choose.', grouped: true, clue: true,
+        wrongMsg: (clue, word) => `${nopeLine('')} ‘${word}’ fits this one: ${clue.replace('___', word.toUpperCase())} ${TRIO_TIP[word]}`,
         pairs: TRIOS3.flatMap((ws, g) => ws.map(([w, pic, sentence]) => [gap(sentence, w), w, pic, sentence, TRIO_TIP[w], '', g])) },
     },
   };
@@ -5367,9 +5377,9 @@
   MATS.articles1 = {
     title: '🍎 a, an, the', intro: 'Tap a picture to see it in a sentence.',
     types: {
-      a: { label: 'a – before most words', does: 'goes before words that start with a consonant sound', colour: '#1971C2', soft: '#E7F5FF', words: ['a cat', 'a dog', 'a ball', 'a hat'] },
-      an: { label: 'an – before a, e, i, o, u', does: 'goes before words that start with a vowel sound', colour: '#C2255C', soft: '#FFF0F6', words: ['an apple', 'an egg', 'an owl', 'an umbrella'] },
-      the: { label: 'the – a special one', does: 'is for one special thing that we both know about', colour: '#2B8A3E', soft: '#EBFBEE', words: ['the sun', 'the moon', 'the sea'] },
+      a: { label: 'a: before most words', does: 'goes before words that start with a consonant sound', colour: '#1971C2', soft: '#E7F5FF', words: ['a cat', 'a dog', 'a ball', 'a hat'] },
+      an: { label: 'an: before a, e, i, o, u', does: 'goes before words that start with a vowel sound', colour: '#C2255C', soft: '#FFF0F6', words: ['an apple', 'an egg', 'an owl', 'an umbrella'] },
+      the: { label: 'the: a special one', does: 'is for one special thing that we both know about', colour: '#2B8A3E', soft: '#EBFBEE', words: ['the sun', 'the moon', 'the sea'] },
     },
     order: ['a', 'an', 'the'], emoji: ART1_EMOJI,
     example: (w) => ART1_EX[w] || '', highlight: (w) => { const ex = ART1_EX[w] || ''; return ex.includes(w) ? w : w[0].toUpperCase() + w.slice(1); },
@@ -5417,14 +5427,14 @@
   const PLURJ1_S = PLURJ_REG.filter((p) => p[4] === S2).concat([['hat', 'hats', '🎩', 'Mum has two hats.', S2, 'hates'], ['pig', 'pigs', '🐷', 'The farmer has three pigs.', S2, 'piges']]);
   const PLURJ1_ES = PLURJ_REG.filter((p) => p[4] === ES2).concat([['glass', 'glasses', '🥛', 'We filled the glasses with milk.', ES2, 'glasss']]);
   MATS.jigsawplur1 = {
-    title: '🧩 Plural jigsaws', intro: 'One or more than one? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Plural jigsaws', intro: 'One or more than one?',
     jigsaw: true, build: 'plural1', buildLabel: '🧱 Build a sentence', slotWord: 'plural', trayLabel: 'More than one:',
     sets: {
-      s: { label: '➕ Add -s', tip: 'Most words just add -s: cat → cats.', wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}.`, pairs: PLURJ1_S },
-      es: { label: '➕ Add -es', tip: 'Words that end in s, x, sh or ch add -es: box → boxes.', wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}.`, pairs: PLURJ1_ES },
-      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters – made-up words like ‘boxs’. Keep them in the tray!', decoys: true,
-        wrongMsg: (one, many) => `Not quite! ‘${many}’ is more than one ${one}.`,
-        trickMsg: (fake, real) => `‘${fake}’ is a trickster – it isn’t a real word! More than one ${real[0]} is ‘${real[1]}’. ${real[4]}`, mix: ['s', 'es'] },
+      s: { label: '➕ Add -s', tip: 'Most words just add -s: cat → cats.', wrongMsg: (one, many) => `${nopeLine('')} ‘${many}’ is more than one ${one}.`, pairs: PLURJ1_S },
+      es: { label: '➕ Add -es', tip: 'Words that end in s, x, sh or ch add -es: box → boxes.', wrongMsg: (one, many) => `${nopeLine('')} ‘${many}’ is more than one ${one}.`, pairs: PLURJ1_ES },
+      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: made-up words like ‘boxs’. Keep them in the tray.', decoys: true,
+        wrongMsg: (one, many) => `${nopeLine('')} ‘${many}’ is more than one ${one}.`,
+        trickMsg: (fake, real) => `‘${fake}’ is a trickster. It isn’t a real word. More than one ${real[0]} is ‘${real[1]}’. ${real[4]}`, mix: ['s', 'es'] },
     },
   };
   PLURALS1.mats = ['jigsawplur1'];
@@ -5444,14 +5454,14 @@
     ['star', 'car', '⭐', 'I wished on a star from the car.'], ['bed', 'red', '🛏️', 'My bed is red.'], ['snake', 'cake', '🐍', 'The snake ate the cake!'],
     ['moon', 'spoon', '🌙', 'The cow jumped over the moon with a spoon.'], ['fish', 'dish', '🐟', 'The fish swam round the dish.'], ['pig', 'wig', '🐷', 'The pig wore a wig.'],
     ['sun', 'bun', '☀️', 'I ate a bun in the sun.'], ['king', 'ring', '👑', 'The king lost his ring.'], ['rock', 'sock', '🪨', 'I found a sock on a rock.'],
-  ].map((p) => p.concat([`‘${p[0]}’ and ‘${p[1]}’ rhyme – they end with the same sound.`]));
+  ].map((p) => p.concat([`‘${p[0]}’ and ‘${p[1]}’ rhyme: they end with the same sound.`]));
   MATS.jigsawrhyme1 = {
-    title: '🧩 Rhyming jigsaws', intro: 'Find the word that rhymes! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Rhyming jigsaws', intro: 'Find the word that rhymes.',
     jigsaw: true, build: 'rhyme', buildLabel: '🧱 Build a rhyming sentence', slotWord: 'rhyming word', trayLabel: 'Rhyming words:',
-    sets: { rhymes: { label: '🎵 Rhymes', tip: 'Rhyming words end with the same sound: cat, hat. Say them out loud!',
-      wrongMsg: (word, rhyme) => `Not quite! ‘${rhyme}’ rhymes with ‘${word}’. Say them out loud!`, pairs: RHYMEJ1 } },
+    sets: { rhymes: { label: '🎵 Rhymes', tip: 'Rhyming words end with the same sound: cat, hat. Say them out loud.',
+      wrongMsg: (word, rhyme) => `${nopeLine('')} ‘${rhyme}’ rhymes with ‘${word}’. Say them out loud.`, pairs: RHYMEJ1 } },
   };
-  const R1 = pairRows(RHYME1, 'They rhyme – they end with the same sound!');
+  const R1 = pairRows(RHYME1, 'They rhyme: they end with the same sound!');
   const RHYMING1 = {
     id: 'rhyme1', codes: '1Ww.03 · 1Rv.05', title: 'Rhyming words: cat, hat, mat', short: 'Rhyming words', icon: '🎵', mats: ['jigsawrhyme1'],
     teach: [
@@ -5480,10 +5490,10 @@
     [`${v} + ing`, `${v}ing`, pic, `${who} ${who === 'We' ? 'are' : 'is'} ${v}ing ${rest}.`, '-ing: it is happening now.', '', g],
   ]);
   MATS.jigsawend1 = {
-    title: '🧩 Verb ending jigsaws', intro: 'Add the ending! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Verb ending jigsaws', intro: 'Add the ending.',
     jigsaw: true, build: 'end1', buildLabel: '🧱 Build a sentence', slotWord: 'word with its ending', trayLabel: 'Words:',
     sets: { endings: { label: '➕ -s, -ed, -ing', tip: 'Just add the ending: jump + s = jumps, jump + ed = jumped, jump + ing = jumping.', grouped: true,
-      wrongMsg: (job, word) => `Not quite! ‘${word}’ is ${job}. Look at the ending.`, pairs: ENDJ1 } },
+      wrongMsg: (job, word) => `${nopeLine('look')} ‘${word}’ is ${job}. Look at the ending.`, pairs: ENDJ1 } },
   };
   const ENDINGS1 = {
     id: 'endings1', codes: '1Rw.04', title: 'Verb endings: -s, -ed, -ing', short: 'Verb endings', icon: '🏃', mats: ['jigsawend1'],
@@ -5508,10 +5518,10 @@
   const ORDER_WORDS1 = ['First', 'Then', 'Last'];
   const ORDER_WHY1 = { First: 'is for the first thing that happens.', Then: 'is for what happens next.', Last: 'is for the last thing that happens.' };
   MATS.jigsaworder1 = {
-    title: '🧩 First, then, last', intro: 'Put the words First, Then and Last in the right places. Drag a purple piece into the gap – or tap a purple piece, then tap the space.',
+    title: '🧩 First, then, last', intro: 'Put the words First, Then and Last in the right places.',
     jigsaw: true, build: 'order1', buildLabel: '🧱 Build a story', slotWord: 'order word', trayLabel: 'Order words:',
     sets: { order: { label: '🔢 First, then, last', tip: 'Read from the top. What happens first? What happens then? What happens last?', grouped: true, ordered: true, clue: true,
-      wrongMsg: (clue, word, gapPair) => `Not quite! ‘${word}’ ${ORDER_WHY1[word]} This part of the story needs ‘${gapPair[1]}’.`,
+      wrongMsg: (clue, word, gapPair) => `${nopeLine('')} ‘${word}’ ${ORDER_WHY1[word]} This part of the story needs ‘${gapPair[1]}’.`,
       pairs: STORIES1.flatMap((story, g) => story.map(([s, pic], i) => {
         const text = s[0] === 'I' && s[1] === ' ' ? s : s;
         return [`___, ${text}`, ORDER_WORDS1[i], pic, `${ORDER_WORDS1[i]}, ${text}`, `‘${ORDER_WORDS1[i]}’ ${ORDER_WHY1[ORDER_WORDS1[i]]}`, '', g];
@@ -5531,11 +5541,11 @@
         { part: 'punct', label: 'comma', opts: [o(',')] },
         { part: 'mainclause', label: 'first', opts: STORIES1.slice(0, 3).map(([[a]]) => o(a.replace(/\.$/, ''))) },
         { part: 'punct', opts: [o('.')] },
-        { part: 'linker', label: 'then', opts: [o('Then'), o('First', bad('We have already started! Use Then.'))] },
+        { part: 'linker', label: 'then', opts: [o('Then'), o('First', bad('We have already started. Use Then.'))] },
         { part: 'punct', label: 'comma', opts: [o(',')] },
-        { part: 'mainclause', label: 'then', opts: STORIES1.slice(0, 3).flatMap(([[a], [b], [c]]) => [o(b.replace(/\.$/, ''), { need: [a.replace(/\.$/, '')] }), o(c.replace(/\.$/, ''), { need: [a.replace(/\.$/, '')], ...bad('That happens last! What happens next?') })]) },
+        { part: 'mainclause', label: 'then', opts: STORIES1.slice(0, 3).flatMap(([[a], [b], [c]]) => [o(b.replace(/\.$/, ''), { need: [a.replace(/\.$/, '')] }), o(c.replace(/\.$/, ''), { need: [a.replace(/\.$/, '')], ...bad('That happens last. What happens next?') })]) },
         { part: 'punct', opts: [o('.')] },
-        { part: 'linker', label: 'last', opts: [o('Last'), o('First', bad('This is the end – use Last.'))] },
+        { part: 'linker', label: 'last', opts: [o('Last'), o('First', bad('This is the end. Use Last.'))] },
         { part: 'punct', label: 'comma', opts: [o(',')] },
         { part: 'mainclause', label: 'last', opts: STORIES1.slice(0, 3).map(([, [b], [c]]) => o(c.replace(/\.$/, ''), { need: [b.replace(/\.$/, '')] })) },
         stop('The events are in order.'),
@@ -5568,7 +5578,7 @@
       {
         id: 'begin1', name: 'Start a story', blurb: 'Choose story words to start, then who the story is about.',
         slots: [
-          { part: 'fronted', label: 'story start', opts: [o('Once upon a time'), o('Long ago'), o('One day'), o('The end', bad('‘The end’ finishes a story! Choose words that start a story.'))] },
+          { part: 'fronted', label: 'story start', opts: [o('Once upon a time'), o('Long ago'), o('One day'), o('The end', bad('‘The end’ finishes a story. Choose words that start a story.'))] },
           { part: 'punct', label: 'comma', opts: [o(',', { note: 'A comma goes after the story words.' })] },
           { part: 'mainclause', opts: each(['there was a little red hen', 'a giant lived in a castle', 'a princess found a frog', 'three bears lived in the woods']) },
           stop('That’s a great start to a story!'),
@@ -5577,7 +5587,7 @@
       {
         id: 'end1', name: 'End a story', blurb: 'Finish the story with story words.',
         slots: [
-          { part: 'fronted', label: 'story ending', opts: [o('In the end'), o('Finally'), o('Once upon a time', bad('‘Once upon a time’ starts a story! Choose words that end it.'))] },
+          { part: 'fronted', label: 'story ending', opts: [o('In the end'), o('Finally'), o('Once upon a time', bad('‘Once upon a time’ starts a story. Choose words that end it.'))] },
           { part: 'punct', label: 'comma', opts: [o(',')] },
           { part: 'mainclause', opts: each(['they all lived happily ever after', 'the giant was never seen again', 'everyone had a big party']) },
           stop('The end!'),
@@ -5596,10 +5606,10 @@
       ['A cow and a horse chased him too.', '🐄🐴'], ['A fox said he would help him cross the river.', '🦊🌊'], ['Snap! The fox ate him up.', '🦊😋']],
   ];
   MATS.jigsawcap1 = {
-    title: '🧩 Picture caption jigsaws', intro: 'Retell the story! Read each caption, then drag the picture that matches it – or tap a picture, then tap the space where it goes.',
+    title: '🧩 Picture caption jigsaws', howTo: 'Drag a picture to its caption, or tap it and then tap the space.', intro: 'Retell the story. Read each caption, then find the picture that matches it.',
     jigsaw: true, build: 'caption1', buildLabel: '🧱 Build a caption', slotWord: 'picture', trayLabel: 'Pictures:',
     sets: { stories: { label: '📚 Story captions', tip: 'Read each caption from the top. Which picture shows it?', grouped: true, ordered: true, clue: true, picPieces: true,
-      wrongMsg: (caption, pic) => `Not quite! That picture shows: ${caption}`,
+      wrongMsg: (caption, pic) => `${nopeLine('')} That picture shows: ${caption}`,
       pairs: CAPTIONS1.flatMap((story, g) => story.map(([cap, pic]) => [cap, pic, '', cap, '', '', g])) } },
   };
   const CAP1 = [['The first pig', 'built a house of straw'], ['The big bad wolf', 'blew the house down'], ['Goldilocks', 'ate the porridge'], ['The three bears', 'came home'], ['The fox', 'ate the gingerbread man']];
@@ -5621,7 +5631,7 @@
   };
 
   // a/an jigsaw: picture + noun → the phrase with the right article; tricksters have the wrong one
-  const AN1 = 'an – it starts with a vowel sound: a, e, i, o, u.', A1 = 'a – it starts with a consonant sound.';
+  const AN1 = 'an: it starts with a vowel sound (a, e, i, o, u).', A1 = 'a: it starts with a consonant sound.';
   const ARTJ1 = [
     ['cat', 'a cat', '🐱', 'I have a cat.', A1, 'an cat'], ['dog', 'a dog', '🐶', 'We saw a dog in the park.', A1, 'an dog'],
     ['ball', 'a ball', '⚽', 'Sam kicked a ball.', A1, 'an ball'], ['hat', 'a hat', '🎩', 'Mia has a hat with a feather.', A1, 'an hat'],
@@ -5633,45 +5643,45 @@
     ['elephant', 'an elephant', '🐘', 'An elephant has a long trunk.', AN1, 'a elephant'], ['ice cream', 'an ice cream', '🍦', 'I bought an ice cream.', AN1, 'a ice cream'],
   ];
   MATS.jigsawart1 = {
-    title: '🧩 a or an? jigsaws', intro: 'Find the right words for each picture: a or an? Watch out for the tricksters! Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 a or an? jigsaws', intro: 'Find the right words for each picture: a or an? Watch out for the tricksters.',
     jigsaw: true, build: 'aan', buildLabel: '🧱 Build a sentence with a or an', slotWord: 'words', trayLabel: 'a or an?',
-    sets: { aan: { label: '🍎 a or an?', tip: 'Say it out loud! Use an before a, e, i, o, u (an apple). Use a before other letters (a cat).', decoys: 3,
-      wrongMsg: (noun, phrase) => `Not quite! ‘${phrase}’ goes with the ${noun} picture.`,
-      trickMsg: (fake, real) => `‘${fake}’ is a trickster! We say ‘${real[1]}’ – ${real[1].startsWith('an ') ? `${real[0]} starts with a vowel sound` : `${real[0]} starts with a consonant sound`}. Keep the tricksters in the tray.`,
+    sets: { aan: { label: '🍎 a or an?', tip: 'Say it out loud. Use an before a, e, i, o, u (an apple). Use a before other letters (a cat).', decoys: 3,
+      wrongMsg: (noun, phrase) => `${nopeLine('')} ‘${phrase}’ goes with the ${noun} picture.`,
+      trickMsg: (fake, real) => `‘${fake}’ is a trickster. We say ‘${real[1]}’ because ${real[1].startsWith('an ') ? `${real[0]} starts with a vowel sound` : `${real[0]} starts with a consonant sound`}. Keep the tricksters in the tray.`,
       trickEnd: ' have the wrong word.', pairs: ARTJ1 } },
   };
   ARTICLES1.mats = ARTICLES1.mats.concat('jigsawart1');
   // capitals jigsaw: fix the word – names, places, days and I need a capital; ordinary words don't
   const NAME1 = 'Names start with a capital letter.', PLACE1 = 'Names of places start with a capital letter.', DAY1 = 'Days of the week start with a capital letter.';
   const CAPJ1_NAMES = [
-    ['sam – a boy’s name', 'Sam', '👦', 'Sam is my best friend.', NAME1, 'sam'],
-    ['mia – a girl’s name', 'Mia', '👧', 'Mia likes to paint.', NAME1, 'mia'],
-    ['ben – a boy’s name', 'Ben', '🚲', 'Ben rode his bike to the park.', NAME1, 'ben'],
-    ['ella – a girl’s name', 'Ella', '🎤', 'Ella sang a song.', NAME1, 'ella'],
-    ['rex – a dog’s name', 'Rex', '🐕', 'Rex wagged his tail.', 'Pets’ names start with a capital letter too.', 'rex'],
-    ['i – me!', 'I', '🙋', 'I like ice cream.', 'We always write I as a capital letter.', 'i'],
-    ['london – a city', 'London', '🏙️', 'We went to London on the train.', PLACE1, 'london'],
-    ['spain – a country', 'Spain', '🏖️', 'Grandma lives in Spain.', PLACE1, 'spain'],
-    ['wales – a country', 'Wales', '⛰️', 'Wales has lots of mountains.', PLACE1, 'wales'],
-    ['monday – a day', 'Monday', '🏊', 'On Monday we go swimming.', DAY1, 'monday'],
-    ['friday – a day', 'Friday', '🎉', 'On Friday we have a party.', DAY1, 'friday'],
+    ['sam (a boy’s name)', 'Sam', '👦', 'Sam is my best friend.', NAME1, 'sam'],
+    ['mia (a girl’s name)', 'Mia', '👧', 'Mia likes to paint.', NAME1, 'mia'],
+    ['ben (a boy’s name)', 'Ben', '🚲', 'Ben rode his bike to the park.', NAME1, 'ben'],
+    ['ella (a girl’s name)', 'Ella', '🎤', 'Ella sang a song.', NAME1, 'ella'],
+    ['rex (a dog’s name)', 'Rex', '🐕', 'Rex wagged his tail.', 'Pets’ names start with a capital letter too.', 'rex'],
+    ['i (me!)', 'I', '🙋', 'I like ice cream.', 'We always write I as a capital letter.', 'i'],
+    ['london (a city)', 'London', '🏙️', 'We went to London on the train.', PLACE1, 'london'],
+    ['spain (a country)', 'Spain', '🏖️', 'Grandma lives in Spain.', PLACE1, 'spain'],
+    ['wales (a country)', 'Wales', '⛰️', 'Wales has lots of mountains.', PLACE1, 'wales'],
+    ['monday (a day)', 'Monday', '🏊', 'On Monday we go swimming.', DAY1, 'monday'],
+    ['friday (a day)', 'Friday', '🎉', 'On Friday we have a party.', DAY1, 'friday'],
   ];
   const NOCAP1 = (w) => `‘${w}’ is not a name, so it doesn’t need a capital letter.`;
   const CAPJ1_COMMON = [
-    ['dog – an animal', 'dog', '🐶', 'The dog barked at the postman.'], ['cat – an animal', 'cat', '🐱', 'The cat sat on the wall.'],
-    ['ball – a toy', 'ball', '⚽', 'We kicked the ball.'], ['park – a place to play', 'park', '🛝', 'We played in the park.'],
-    ['girl – a child', 'girl', '👧', 'The girl waved to her mum.'], ['apple – a fruit', 'apple', '🍎', 'I ate a red apple.'],
-    ['town – a place', 'town', '🏘️', 'We walked into town.'], ['day – a time', 'day', '☀️', 'It was a sunny day.'],
+    ['dog (an animal)', 'dog', '🐶', 'The dog barked at the postman.'], ['cat (an animal)', 'cat', '🐱', 'The cat sat on the wall.'],
+    ['ball (a toy)', 'ball', '⚽', 'We kicked the ball.'], ['park (a place to play)', 'park', '🛝', 'We played in the park.'],
+    ['girl (a child)', 'girl', '👧', 'The girl waved to her mum.'], ['apple (a fruit)', 'apple', '🍎', 'I ate a red apple.'],
+    ['town (a place)', 'town', '🏘️', 'We walked into town.'], ['day (a time)', 'day', '☀️', 'It was a sunny day.'],
   ].map(([c, w, pic, sent]) => [c, w, pic, sent, NOCAP1(w), w[0].toUpperCase() + w.slice(1)]);
   const capTrick1 = (fake, real) => `‘${fake}’ is a trickster! ${real[4]} It should be ‘${real[1]}’.`;
   MATS.jigsawcap1b = {
-    title: '🧩 Capital letter jigsaws', intro: 'Each orange piece shows a word in small letters. How should it be written – does it need a capital letter? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Capital letter jigsaws', intro: 'Each orange piece shows a word in small letters. How should it be written? Does it need a capital letter?',
     jigsaw: true, build: 'names', buildLabel: '🧱 Build a sentence with names', slotWord: 'word', trayLabel: 'How do we write it?',
     sets: {
-      names: { label: '🔠 Names and I', tip: 'Names of people, pets, places and days – and the word I – always start with a capital letter.', clue: true, decoys: 3,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ goes with another piece.`, trickMsg: capTrick1, trickEnd: ' are written the wrong way.', pairs: CAPJ1_NAMES },
-      mixed: { label: '🤔 Capital or not?', tip: 'Only names, places, days and I need a capital letter. Ordinary words like dog and park don’t!', clue: true, decoys: 3,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ goes with another piece.`, trickMsg: capTrick1, trickEnd: ' are written the wrong way.', mix: ['names', 'common'] },
+      names: { label: '🔠 Names and I', tip: 'Names of people, pets, places and days (and the word I) always start with a capital letter.', clue: true, decoys: 3,
+        wrongMsg: (clue, word) => `${nopeLine('')} ‘${word}’ goes with another piece.`, trickMsg: capTrick1, trickEnd: ' are written the wrong way.', pairs: CAPJ1_NAMES },
+      mixed: { label: '🤔 Capital or not?', tip: 'Only names, places, days and I need a capital letter. Ordinary words like dog and park don’t.', clue: true, decoys: 3,
+        wrongMsg: (clue, word) => `${nopeLine('')} ‘${word}’ goes with another piece.`, trickMsg: capTrick1, trickEnd: ' are written the wrong way.', mix: ['names', 'common'] },
     },
   };
   MATS.jigsawcap1b.sets.common = { label: '', hidden: true, pairs: CAPJ1_COMMON };
@@ -5693,13 +5703,13 @@
     ['Mia found a shell', 'she kept it', '🐚'], ['The baby cried', 'Dad picked her up', '🍼'],
   ].map(([a, b, pic]) => [`${a} and ___`, b, pic, `${a} and ${b}.`, '‘and’ joins two sentences into one.']);
   MATS.jigsawand1 = {
-    title: '🧩 Joining with and jigsaws', intro: 'What comes after and? Drag a purple piece onto its partner – or tap a purple piece, then tap the space where it goes.',
+    title: '🧩 Joining with and jigsaws', intro: 'What comes after and?',
     jigsaw: true, build: 'clauses', buildLabel: '🧱 Build a sentence with and', slotWord: 'words', trayLabel: 'What comes after and?',
     sets: {
       words: { label: '🍟 Join two words', tip: 'Which two things go together? fish and chips, bucket and spade…', clue: true,
-        wrongMsg: (clue, word) => `Not quite! ‘${word}’ goes with another word. Say it out loud: does it sound right?`, pairs: ANDW1 },
+        wrongMsg: (clue, word) => `${nopeLine('')} ‘${word}’ goes with another word. Say it out loud: does it sound right?`, pairs: ANDW1 },
       clauses: { label: '🔗 Join two sentences', tip: 'Look at the picture. What happened next? and joins the two parts into one sentence.', clue: true,
-        wrongMsg: (clue, word) => `Not quite! Look at the pictures – ‘${word}’ goes with another sentence.`, pairs: ANDC1 },
+        wrongMsg: (clue, word) => `${nopeLine('look')} Look at the pictures: ‘${word}’ goes with another sentence.`, pairs: ANDC1 },
     },
   };
   AND1.mats = (AND1.mats || []).concat('jigsawand1');
@@ -5862,12 +5872,12 @@
     const slot = pattern.slots[i];
     const part = slot.part;
     let w = String(typed || '').replace(/\s+/g, ' ').trim();
-    if (!w) return { ok: false, msg: 'Type something first!' };
+    if (!w) return { ok: false, msg: 'Type something first.' };
     const P = PARTS[part] || {};
     const name = P.name || part;
     const an = (x) => (/^[aeiou]/i.test(x) ? 'an' : 'a');
     const aName = (x) => (/[^s]s$/.test(x) ? x : `${an(x)} ${x}`);   // 'spoken words', not 'a spoken words'
-    if (/[.!?;:,]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave off the punctuation at the end – it has its own circle in the sentence.' };
+    if (/[.!?;:,]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave off the punctuation at the end. It has its own circle in the sentence.' };
     if (/^[“"‘'(]|[”"’')]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave out the inverted commas or brackets – they have their own circles.' };
     const lower = w.toLowerCase();
     const before = chosen.slice(0, i).filter(Boolean);
@@ -5979,7 +5989,7 @@
     if (pattern.layout === 'bullets') own.style = /^[A-Z].*\.$/.test(typed.trim()) ? 'sentence' : 'lower';
     const why = problem(pattern, i, own, chosen);
     if (why) return { ok: false, msg: why };
-    return { ok: true, msg: `Great – ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
+    return { ok: true, msg: `${yayLine()} ‘${w}’ works as ${aName(name)}${P.kid ? ` (${P.kid})` : ''}.`, option: own };
   }
 
   // ---- skills that appear in more than one year group: each strand lists its units in year order
@@ -6005,5 +6015,5 @@
   ];
   const strandsFor = (yearId, unitId) => STRANDS.filter((s) => s.units.some(([y, u]) => y === yearId && u === unitId));
 
-  return { PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample, MATS, STRANDS, strandsFor };
+  return { nopeLine, yayLine, PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample, MATS, STRANDS, strandsFor };
 });

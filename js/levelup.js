@@ -20,13 +20,13 @@
   const ENTRIES = {
     // ---------------------------------------------------------- verbs
     say: {
-      cls: 'verb', why: '‘Said’ is used a lot! A more precise verb shows HOW something was said – loudly, quietly, angrily…',
+      cls: 'verb', why: '‘Said’ is used a lot! A more precise verb shows HOW something was said: loudly, quietly, angrily…',
       lower: L('shout, whisper, ask, reply, yell, call, giggle'),
       ambitious: L('mutter, mumble, exclaim, scream, announce, sigh, snap, explain'),
       challenge: L('bellow, stammer, retort, murmur, enquire, declare, protest, splutter'),
     },
     go: {
-      cls: 'verb', why: '‘Go’ and ‘went’ don’t tell us much. A better verb shows HOW someone moved – fast, slowly, nervously…',
+      cls: 'verb', why: '‘Go’ and ‘went’ don’t tell us much. A better verb shows HOW someone moved: fast, slowly, nervously…',
       lower: L('run, walk, rush, hurry, climb, skip, dash'),
       ambitious: L('stroll, march, wander, race, creep, trudge, scurry'),
       challenge: L('amble, saunter, venture, stagger, meander, stride, hurtle, clamber'),
@@ -132,7 +132,7 @@
       challenge: L('microscopic, minuscule, diminutive, minute, infinitesimal'),
     },
     nice: {
-      cls: 'adjective', why: '‘Nice’ is a very plain word – it doesn’t tell the reader much. What was it really like?',
+      cls: 'adjective', why: '‘Nice’ is a very plain word. It doesn’t tell the reader much. What was it really like?',
       lower: L('lovely, pleasant, kind, friendly, cheerful'),
       ambitious: L('delightful, charming, thoughtful, enjoyable, glorious'),
       challenge: L('exquisite, splendid, agreeable, considerate, idyllic, magnificent'),
@@ -300,14 +300,14 @@
       challenge: L('in a flash, like lightning, at breakneck speed, in the blink of an eye'),
     },
     slowly: {
-      cls: 'adverb', why: 'Show the reader exactly how slowly – carefully, lazily, nervously?',
+      cls: 'adverb', why: 'Show the reader exactly how slowly: carefully, lazily, nervously?',
       lower: L('gently, carefully, gradually, steadily'),
       ambitious: L('sluggishly, cautiously, unhurriedly, lazily'),
       challenge: L('ponderously, languidly, laboriously, at a snail’s pace'),
     },
     then: {
       cls: 'adverb', fronted: true,
-      why: 'Lots of sentences start with ‘Then’. Try a fronted adverbial to show WHEN – and remember the comma!',
+      why: 'Lots of sentences start with ‘Then’. Try a fronted adverbial to show WHEN, and remember the comma!',
       lower: L('Next, After that, Later, Suddenly'),
       ambitious: L('Moments later, Without warning, Before long, Soon afterwards, All of a sudden'),
       challenge: L('In the blink of an eye, Without a moment’s hesitation, Shortly afterwards, Out of nowhere, Meanwhile'),

@@ -376,6 +376,14 @@ node tests/dictionary-check.mjs
 * Everything else (looked-up words, students' own writing) is read by the device's own voice, choosing a British voice when one is available.
 * After adding or changing example sentences, record the new ones with `tools/make-audio.mjs` (instructions at the top of that file). Sentences without a recording simply use the device's voice.
 
+## Writing style for on-screen text
+
+- No spaced dashes ( – ) in instructions, feedback or teaching notes: use a full stop, comma, colon or brackets. Dashes stay in example sentences, in the Year 6 dash and parenthesis lessons, and where a task is about the dash.
+- Instructions and descriptions end with a full stop. Praise has one exclamation mark at most; wrong answers never have one.
+- Wrong answers open with `SentenceBuilder.nopeLine()` (Not quite. / Nearly. / Have another look. / Try again.) and right answers with `yayLine()` (Yes! / That’s right. / Spot on! / Well spotted.), so the same words don’t appear every time. Pass `'try'` or `'look'` if the message already says “try again” or “look”.
+- Plain words, not stock phrases (no “sparkle”, “brilliant words”).
+- Jigsaw intros say what to match; the jigsaw shows how to drag or tap once, under the tray.
+
 ## Home page cards
 
 The six home cards are white with a soft shadow. Hovering with a mouse (or pressing with a finger on an iPad) brings up a soft spotlight in the area's colour that follows the pointer, and the card's icon does a little action: the pencil writes, the book opens, the lightning flashes, the palette spins, the bricks bounce and the puzzle piece clicks in. With the device's Reduce motion setting on, the icons stay still.

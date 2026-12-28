@@ -1590,3 +1590,4 @@ button.sb-tile:active { transform: translateY(1px); }
 @keyframes ic-stack { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-6px); } 55% { transform: translateY(1px) scaleY(.9); } }
 @keyframes ic-click { 0%, 100% { transform: translate(0, 0) rotate(0); } 30% { transform: translate(-5px, -5px) rotate(-10deg); } 55% { transform: translate(1px, 1px) rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .corner .corner-icon .ico { animation: none !important; } .corner:hover .corner-icon { transform: none; } }
+.jz-how { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--muted); }

@@ -305,7 +305,7 @@
       const like = /\blike\b/i.test(text);
       const asAs = /\bas\b\s+\w+(\s+\w+)?\s+as\b/i.test(text);
       return like || asAs
-        ? { ok: true, message: `Brilliant! You used “${asAs ? 'as … as' : 'like'}” to compare two things. That’s a simile!` }
+        ? { ok: true, message: `Yes! You used “${asAs ? 'as … as' : 'like'}” to compare two things. That’s a simile.` }
         : { ok: false, message: 'A simile needs “like” or “as … as” to compare two things. Try adding one!' };
     }
     if (deviceId === 'metaphor') {
@@ -323,7 +323,7 @@
         best = Math.max(best, run);
       }
       return best >= 3
-        ? { ok: true, message: `Super! ${best} words in a row start with the same sound. That’s alliteration!` }
+        ? { ok: true, message: `Spot on! ${best} words in a row start with the same sound. That’s alliteration.` }
         : best === 2
           ? { ok: true, message: 'Good start! Two words start with the same sound. Can you add a third?' }
           : { ok: false, message: 'Try starting three or more words in a row with the same sound.' };
@@ -335,7 +335,7 @@
       };
       const found = w.filter((x) => forms(x).some((f) => ONOMATOPOEIA.has(f)));
       return found.length
-        ? { ok: true, message: `Fantastic! “${found[0]}” is onomatopoeia. It sounds like the noise it describes!` }
+        ? { ok: true, message: `Well spotted! “${found[0]}” is onomatopoeia. It sounds like the noise it describes.` }
         : { ok: false, message: 'Can you add a word that sounds like a noise, such as crash, buzz, sizzle or creak?' };
     }
     return null;

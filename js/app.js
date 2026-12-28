@@ -115,7 +115,7 @@
   }
 
   function speakWithDevice(text) {
-    if (!('speechSynthesis' in window)) { toast('Sorry – this device can’t read aloud.'); return; }
+    if (!('speechSynthesis' in window)) { toast('Sorry, this device can’t read aloud.'); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     if (voice) u.voice = voice;
@@ -266,7 +266,7 @@
     app.innerHTML = `
       <section class="hero">
         <h1 class="hero-title"><img class="hero-owl" src="icons/owl.svg" alt="" width="96" height="96"><span>Word<em>Wise</em></span></h1>
-        <p class="lead">Explore any text word by word. See every word class in colour, find out what words mean, and collect brilliant words and sentences in your own notebook.</p>
+        <p class="lead">Explore any text word by word. See every word class in colour, find out what words mean, and save the best words and sentences in your own notebook.</p>
       </section>
       <section class="font-option" aria-label="Reading options">
         <div class="font-option-text">
@@ -292,14 +292,14 @@
         <a class="corner vocab" href="#/vocab">
           <span class="corner-icon">${Icons.svg('book-open')}</span>
           <h2>Vivid Vocabulary</h2>
-          <p>Look up any word. Get its meaning, its word class and lots of synonyms to make your writing sparkle – a dictionary and thesaurus in one.</p>
+          <p>Look up any word to find its meaning, its word class and synonyms to try in your writing. A dictionary and thesaurus in one.</p>
           <span class="go">Look up a word →</span>
         </a>
         <a class="corner levelup" href="#/levelup">
           <span class="corner-icon">${Icons.svg('zap')}</span>
           <h2>Level Up!</h2>
           <div class="sample" aria-hidden="true"><span class="lu-demo-old">said</span> → <span class="lu-demo-new">bellowed</span></div>
-          <p>Type your writing and swap plain words for ambitious and challenge words. Watch your writing level up!</p>
+          <p>Type your writing, then swap plain words for ambitious and challenge words.</p>
           <span class="go">Level up my writing →</span>
         </a>
         <a class="corner figurative" href="#/figurative">
@@ -411,7 +411,7 @@
     $('#go').onclick = () => {
       const text = ta.value.trim();
       if (!text) { toast('Type or paste some text first!'); ta.focus(); return; }
-      if (text.length > 20000) { toast('That text is very long – try a shorter piece (under 20,000 characters).'); return; }
+      if (text.length > 20000) { toast('That text is very long. Try a shorter piece (under 20,000 characters).'); return; }
       state.text = ta.value;
       store.set('text', state.text);
       analyseGrammarText(state.text);
@@ -496,7 +496,7 @@
       return `${lead}<button class="w c-${t.cls}" data-id="${t.id}" aria-label="${esc(t.text)}, ${esc(clsInfo(t.cls).label)}"><span class="wt">${esc(t.text)}</span><span class="wl" aria-hidden="true">${esc(clsInfo(t.cls).short)}</span></button>${trail}`;
     }).join('') + '</p>').join('');
     el.innerHTML = `
-      <div class="legend ${state.filter.size ? 'filtering' : ''}" id="legend" role="group" aria-label="Word classes – tap to show only that class">
+      <div class="legend ${state.filter.size ? 'filtering' : ''}" id="legend" role="group" aria-label="Word classes: tap to show only that class">
         ${ORDER.filter((c) => counts[c]).map((c) => `<button class="c-${c} ${state.filter.has(c) ? 'on' : ''}" data-cls="${c}" aria-pressed="${state.filter.has(c)}"><span class="swatch"></span>${esc(CLASSES[c].label)} <span class="n">${counts[c]}</span></button>`).join('')}
         ${state.filter.size ? '<button class="c-other on" id="show-all">✕ Show all</button>' : ''}
       </div>
@@ -914,7 +914,7 @@
         entry.example = res.best.example;
         refreshBank();
         const formNote = res.lookedUp !== ex.word.toLowerCase()
-          ? `<p class="small muted" style="margin:0 0 8px">We looked up <strong>${esc(res.lookedUp)}</strong>${ex.form === 'past' ? ` – “${esc(ex.word)}” is its past tense` : ex.form === 'plural' ? ` – “${esc(ex.word)}” means more than one` : ex.form === 'ing' ? ` – “${esc(ex.word)}” is its -ing form` : ''}.</p>` : '';
+          ? `<p class="small muted" style="margin:0 0 8px">We looked up <strong>${esc(res.lookedUp)}</strong>${ex.form === 'past' ? `: “${esc(ex.word)}” is its past tense` : ex.form === 'plural' ? `: “${esc(ex.word)}” means more than one` : ex.form === 'ing' ? `: “${esc(ex.word)}” is its -ing form` : ''}.</p>` : '';
         const posNote = !res.matched
           ? `<p class="small muted" style="margin:0 0 8px">The dictionary lists this word as ${/^[aeiou]/.test(res.meaning.pos) ? 'an' : 'a'} ${esc(res.meaning.pos)}, so this meaning might not fit perfectly here.</p>` : '';
         const others = res.meaning.definitions.filter((d) => d !== res.best).slice(0, 5);
@@ -947,7 +947,7 @@
         synEl.innerHTML = shaped.length
           ? `<div class="chips">${shaped.map((s) => `<a class="chip" href="#/vocab/${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}</div>
              <p class="source">Tap a synonym to explore it in Vivid Vocabulary.</p>`
-          : '<p class="muted" style="margin:0">No synonyms for this word – sometimes the word you have is already the best one!</p>';
+          : '<p class="muted" style="margin:0">No synonyms for this word. Sometimes the word you have is already the best one.</p>';
       }).catch(() => {
         if (modal.isConnected) synEl.innerHTML = '<p class="muted" style="margin:0">Synonyms need an internet connection.</p>';
       });
@@ -1365,7 +1365,7 @@
       }
       html += '</div>';
     });
-    if (!groups.length) html += '<p class="muted">This kind of word doesn’t really have synonyms – it does an important job in the sentence!</p>';
+    if (!groups.length) html += '<p class="muted">This kind of word doesn’t really have synonyms. It does an important job in the sentence.</p>';
     if (t && t.antonyms.length) html += `<div class="group"><h4>↔️ Opposites (antonyms)</h4>${chipList(t.antonyms.slice(0, 8))}</div>`;
     if (t && t.describedBy.length && classes.includes('noun')) {
       html += `<div class="group"><h4>🎨 Adjectives to describe a ${esc(info.word)}</h4>${chipList(t.describedBy.slice(0, 8))}</div>`;
@@ -1454,7 +1454,7 @@
           <div class="wh-box">
             <h4>✏️ How to spell it</h4>
             <div class="wh-word" id="wh-word" style="font-size:${word.length > 13 ? 24 : word.length > 10 ? 29 : word.length > 7 ? 34 : 38}px" aria-label="${esc(word.split('').join(' '))}">${letters}</div>
-            <p class="wh-syl-row"><span class="sub-h" style="margin:0">👏 Syllables:</span> ${sylHtml} <span class="muted small">(${nSyl} syllable${nSyl === 1 ? '' : 's'}${syl.sure ? '' : ' – clap it to check'})</span></p>
+            <p class="wh-syl-row"><span class="sub-h" style="margin:0">👏 Syllables:</span> ${sylHtml} <span class="muted small">(${nSyl} syllable${nSyl === 1 ? '' : 's'}${syl.sure ? '' : ': clap it to check'})</span></p>
             <div class="wh-actions">
               <button class="btn small" id="wh-spell">🔡 Spell it out</button>
               <button class="btn small" id="wh-cover">🙈 Look, cover, write, check</button>
@@ -1477,7 +1477,7 @@
             ${histHtml}
           </div>
         </div>
-        ${tips.length ? `<div class="wh-tips"><h4>💡 Spelling tips</h4><ol>${tips.map((t) => `<li><strong>${esc(word.slice(t.start, t.end))}</strong> – ${esc(t.tip)}${t.examples ? ` <span class="muted">e.g. ${esc(t.examples)}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
+        ${tips.length ? `<div class="wh-tips"><h4>💡 Spelling tips</h4><ol>${tips.map((t) => `<li><strong>${esc(word.slice(t.start, t.end))}</strong>: ${esc(t.tip)}${t.examples ? ` <span class="muted">e.g. ${esc(t.examples)}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
         ${entry ? '<p class="source" style="margin:8px 0 0">Word history and syllables from Wiktionary (CC BY-SA).</p>' : ''}`;
       wireWordHistory(word);
     };
@@ -1512,7 +1512,7 @@
         celebrate();
       } else {
         const marked = t.split('').map((c, i) => (c === word[i] ? esc(c) : `<mark>${esc(c)}</mark>`)).join('');
-        $('#wh-result').innerHTML = `<div class="feedback try">Nearly! You wrote <span class="wh-attempt">${marked}</span>. Compare it with the word above – the highlighted letters are different. Cover it and try again!</div>`;
+        $('#wh-result').innerHTML = `<div class="feedback try">Nearly! You wrote <span class="wh-attempt">${marked}</span>. Compare it with the word above: the highlighted letters are different. Cover it and try again.</div>`;
       }
     };
     on('wh-check', check);
@@ -1571,7 +1571,7 @@
           word: info.word, cls: tok.cls, sentence: text,
           definition: meaning ? meaning.definitions[0].definition : '', example: '', synonyms: meaning ? meaning.synonyms.slice(0, 6) : [],
         };
-        res.innerHTML = `<div class="feedback good">🎉 Brilliant! You used “${esc(tok.text)}” as ${a} <strong>${esc(label)}</strong>. ${esc(ex.reasons[0] || '')}</div>
+        res.innerHTML = `<div class="feedback good">🎉 ${SentenceBuilder.yayLine()} You used “${esc(tok.text)}” as ${a} <strong>${esc(label)}</strong>. ${esc(ex.reasons[0] || '')}</div>
           ${sentenceHtml}${tipHtml}
           <div style="margin-top:10px">${bankButton(entry, { small: true })}</div>`;
       } else {
@@ -1817,7 +1817,7 @@
         if (mode === 'plain') core = shown;
         else if (mode === 'after') core = u.chosen ? `<mark class="swap">${esc(shown)}</mark>` : esc(shown);
         else if (u.chosen) core = `<button class="lu-word swapped tier-${u.tier}" data-unit="${lu.units.indexOf(u)}">${esc(shown)}</button>`;
-        else if (lu.mode === 'swap') core = `<button class="lu-word plain" data-unit="${lu.units.indexOf(u)}" aria-label="${esc(shown)}, plain word – tap to level up">${esc(shown)}</button>`;
+        else if (lu.mode === 'swap') core = `<button class="lu-word plain" data-unit="${lu.units.indexOf(u)}" aria-label="${esc(shown)}, plain word, tap to level up">${esc(shown)}</button>`;
         else core = esc(shown);
         i = u.ids[u.ids.length - 1];
       } else {
@@ -1921,7 +1921,7 @@
       <div class="lu-summary">
         ${lu.mode === 'swap' ? (c.plain.length
           ? `<span class="stars" aria-hidden="true">${stars}</span> We found <strong>${c.plain.length}</strong> plain word${c.plain.length === 1 ? '' : 's'}. You’ve levelled up <strong>${c.levelled}</strong>!${c.levelled === c.plain.length ? ' 🎉' : ''}`
-          : '🌟 No plain words found. Great writing! You can still tap any word to look for an upgrade.')
+          : '🌟 No plain words found. You can still tap any word to look for an upgrade.')
           : slotCount[lu.mode] ? `Tap a <span class="lu-plus-demo">＋</span> to add ${{ adverb: 'an adverb', opener: 'a sentence opener', conj: 'a conjunction' }[lu.mode]}. ${doneCount[lu.mode] ? `You’ve added <strong>${doneCount[lu.mode]}</strong> so far!` : ''}`
             : `There’s nowhere obvious to add ${{ adverb: 'an adverb', opener: 'a sentence opener', conj: 'a conjunction' }[lu.mode]} in this writing. Try another way to level up!`}
         ${changes ? `<div class="lu-tally">🔁 ${c.swaps} swapped · ➕ ${c.adverb} adverb${c.adverb === 1 ? '' : 's'} · 🎬 ${c.opener} opener${c.opener === 1 ? '' : 's'} · 🔗 ${c.conj} conjunction${c.conj === 1 ? '' : 's'}${level === 'upper' ? ` <span class="muted">· 🚀 ${challenge} challenge · ✨ ${ambitious} ambitious</span>` : ''}</div>` : ''}
@@ -1999,7 +1999,7 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { toast('Sorry – copying isn’t allowed here.'); }
+    try { document.execCommand('copy'); done(); } catch (e) { toast('Sorry, copying isn’t allowed here.'); }
     ta.remove();
   }
 
@@ -2016,7 +2016,7 @@
 
   function optionGroups(groups, attr) {
     if (!groups.length || !groups.some((g) => g.words.length)) {
-      return '<p class="muted">We couldn’t find any upgrades for this word. Sometimes the word you have is already the best one!</p>';
+      return '<p class="muted">We couldn’t find any upgrades for this word. Sometimes the word you have is already the best one.</p>';
     }
     return groups.filter((g) => g.words.length).map((g) => `
       <h3>${g.title || LU_TIER[g.tier][0]} ${!g.title && LU_TIER[g.tier][1] ? `<span class="muted small" style="font-weight:400">– ${LU_TIER[g.tier][1]}</span>` : ''}</h3>
@@ -2158,7 +2158,7 @@
       const choose = (text, tier) => {
         lu.adds.opener[s] = { text: upperFirst(text.trim().replace(/[,.]+$/, '')), tier };
         closeModal(); renderLevelUp();
-        toast('🎬 Sentence opener added – with a comma!');
+        toast('🎬 Sentence opener added, with a comma.');
       };
       $('#lu-options', modal).addEventListener('click', (ev) => {
         const b = ev.target.closest('.lu-opt');
@@ -2210,7 +2210,7 @@
         lu.adds.conj[s] = { kind: 'join', conj: b.dataset.join, tier: b.dataset.tier };
         delete lu.adds.opener[slot.next];
         closeModal(); renderLevelUp();
-        toast(`🔗 Joined with “${b.dataset.join}” – read it aloud to check it makes sense!`);
+        toast(`🔗 Joined with “${b.dataset.join}”. Read it aloud to check it makes sense.`);
       });
       $('#lu-own-add', modal).onclick = () => {
         const v = $('#lu-own-text', modal).value.trim().replace(/[.!?]+$/, '');
@@ -2482,10 +2482,10 @@
         </div>
         <a class="btn" href="#/peat/mine">📒 My sentence collection${total ? ` (${total})` : ''}</a>
       </div>
-      <p class="lead">${P.TYPES.length} sentence types to make your writing more varied and interesting. Open one to see how it works, read the examples, then write and save your own!</p>
+      <p class="lead">${P.TYPES.length} sentence types to make your writing more varied and interesting. Open one to see how it works, read the examples, then write and save your own.</p>
       <div class="chips peat-sets" role="group" aria-label="Colour sets">
         <button class="chip ${!peatSet ? 'on' : ''}" data-set="">All sentence types</button>
-        ${Object.keys(P.SETS).map((k) => `<button class="chip peat-set-chip ${peatSet === k ? 'on' : ''}" data-set="${k}" style="--pc:${P.SETS[k].colour};--ps:${P.SETS[k].soft}"><span class="peat-dot"></span>${esc(P.SETS[k].label)}<span class="peat-set-blurb"> – ${esc(P.SETS[k].blurb)}</span></button>`).join('')}
+        ${Object.keys(P.SETS).map((k) => `<button class="chip peat-set-chip ${peatSet === k ? 'on' : ''}" data-set="${k}" style="--pc:${P.SETS[k].colour};--ps:${P.SETS[k].soft}"><span class="peat-dot"></span>${esc(P.SETS[k].label)}<span class="peat-set-blurb">: ${esc(P.SETS[k].blurb)}</span></button>`).join('')}
       </div>
       <div class="peat-grid">
         ${list.map((t) => {
@@ -2523,7 +2523,7 @@
         <a class="fig-back" href="#/peat/mine">📒 My sentence collection</a>
       </nav>
       <div class="peat-hero" style="${peatStyle(t)}">
-        <span class="peat-set-label">${esc(set.label)} – ${esc(set.blurb)} · ${idx + 1} of ${P.TYPES.length}</span>
+        <span class="peat-set-label">${esc(set.label)}: ${esc(set.blurb)} · ${idx + 1} of ${P.TYPES.length}</span>
         <h1>${esc(t.name)}</h1>
         <p class="peat-plain big">${esc(t.plain)}</p>
         <p class="peat-formula big">${t.formula}</p>
@@ -2575,7 +2575,7 @@
       const missing = res.filter((r) => r.ok === false).length;
       if (missing && !confirm(`${missing} part${missing === 1 ? ' of the checklist is' : 's of the checklist are'} not ticked yet. Add it anyway?`)) return;
       peatStore.add(t.id, v);
-      toast(missing ? '📓 Added to your examples and your notebook' : '🎉 Brilliant! Added to your examples and your notebook');
+      toast(missing ? '📓 Added to your examples and your notebook' : '🎉 Added to your examples and your notebook.');
       renderPeatType(t);
     };
     $$('[data-peat-remove]').forEach((b) => {
@@ -2605,7 +2605,7 @@
           <button class="btn small" id="peat-print">🖨️ Print</button>
         </div>` : ''}
       </div>
-      ${total ? `<p class="lead">You have written <strong>${total}</strong> sentence${total === 1 ? '' : 's'} using <strong>${types.length}</strong> of the ${P.TYPES.length} sentence types.${types.length < P.TYPES.length ? ' Can you try a new one?' : ' You’ve tried them all. Amazing!'}</p>
+      ${total ? `<p class="lead">You have written <strong>${total}</strong> sentence${total === 1 ? '' : 's'} using <strong>${types.length}</strong> of the ${P.TYPES.length} sentence types.${types.length < P.TYPES.length ? ' Can you try a new one?' : ' You’ve tried them all!'}</p>
         <div class="peat-progress" aria-hidden="true">${P.TYPES.map((t) => `<a href="#/peat/${t.id}" class="${(all[t.id] || []).length ? 'done' : ''}" style="${peatStyle(t)}" title="${esc(t.name)}"></a>`).join('')}</div>
         ${types.map((t) => `
           <section class="card peat-mine-list" style="${peatStyle(t)}">
@@ -2879,7 +2879,7 @@
       ${fb}
       ${done ? (ctx ? ctx.done(txt) : `
         <div class="card sb-done">
-          <p class="sb-done-big">🎉 Brilliant building!</p>
+          <p class="sb-done-big">🎉 Well built!</p>
           <p class="sb-done-sent">${esc(txt)}</p>
           ${inFull}
           <p class="muted" style="margin:0 0 14px">${esc(p.blurb)}</p>
@@ -2933,7 +2933,7 @@
       if (!typed) { ownIn.focus(); return; }
       // if it's one of the suggestions, use that (with all its rules)
       const same = p.slots[cur].opts.find((x) => x.w.toLowerCase() === typed.toLowerCase() && x.w === typed);
-      if (same) { pickOpt(same, { good: true, msg: `That’s one of the suggestions – great choice!` }); return; }
+      if (same) { pickOpt(same, { good: true, msg: `That’s one of the suggestions. Great choice!` }); return; }
       const r = SB.checkOwn(p, cur, typed, chosen, window.Grammar);
       if (r.ok) { pickOpt(r.option, { good: true, msg: r.msg }); return; }
       st.feedback = { good: false, msg: r.msg };
@@ -2946,7 +2946,7 @@
     on0('sb-own-check', checkOwn);
     on0('sb-own-anyway', () => {
       const w = st.ownPending;
-      pickOpt({ w, own: true }, { good: true, msg: `‘${w}’ has been added. The checker wasn’t sure about it – talk it through with your teacher.` });
+      pickOpt({ w, own: true }, { good: true, msg: `‘${w}’ has been added. The checker wasn’t sure about it, so talk it through with your teacher.` });
     });
     if (ownIn) {
       ownIn.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); checkOwn(); } };
@@ -2960,7 +2960,7 @@
     on('sb-again', () => { sb.chosen = []; sb.feedback = null; rerender(); window.scrollTo(0, 0); });
     on('sb-surprise', () => {
       const rest = sbFinish(p, chosen);
-      if (!rest) { toast('Try going back one step – nothing fits from here.'); return; }
+      if (!rest) { toast('Nothing fits from here. Try going back one step.'); return; }
       sb.chosen = rest; sb.feedback = null; rerender(); celebrate(); speak(SB.text(sb.chosen, p));
     });
     on('sb-tospot', () => {
@@ -2992,7 +2992,7 @@
         </div>`,
       done: (txt) => `
         <div class="card sb-done">
-          <p class="sb-done-big">🎉 Brilliantly changed!</p>
+          <p class="sb-done-big">🎉 Changed correctly.</p>
           <p class="muted" style="margin:0">Before: ${esc(item.given)}</p>
           <p class="sb-done-sent">${esc(txt)}</p>
           <div class="sb-actions">
@@ -3099,7 +3099,7 @@
       const m = new RegExp(`\\b${reEsc(word)}\\b`, word === 'I' ? '' : 'i').exec(ex);
       const html = m ? esc(ex.slice(0, m.index)) + `<mark style="--mc:${T.colour};--ms:${T.soft}">${esc(m[0])}</mark>` + esc(ex.slice(m.index + m[0].length)) : esc(ex);
       info = `
-        <p class="mat-info-type" style="--mc:${T.colour}"><strong>${esc(word)}</strong> – ${esc(T.wordKind || `${/^[aeiou]/i.test(T.name) ? 'an' : 'a'} ${T.name.toLowerCase()} ${noun}`)}</p>
+        <p class="mat-info-type" style="--mc:${T.colour}"><strong>${esc(word)}</strong>: ${esc(T.wordKind || `${/^[aeiou]/i.test(T.name) ? 'an' : 'a'} ${T.name.toLowerCase()} ${noun}`)}</p>
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-mat-say>🔊 Hear it</button>
@@ -3151,7 +3151,7 @@
       const row = rows[r];
       const [does, v, more, mv] = row[5][c];
       info = `
-        <p class="mat-info-type" style="--mc:${row[2]}"><strong>${esc(M.cols[c])} ${esc(row[1].toLowerCase())}</strong> – ${esc(does.replace(/^Describes/, 'describes'))}</p>
+        <p class="mat-info-type" style="--mc:${row[2]}"><strong>${esc(M.cols[c])} ${esc(row[1].toLowerCase())}</strong>: ${esc(does.replace(/^Describes/, 'describes'))}</p>
         <p class="mat-info-ex">${markIn(`I ${v} tennis.`, v, row)}</p>
         <p class="mat-info-ex">${markIn(more, mv, row)}</p>
         <div class="sb-actions" style="justify-content:center">
@@ -3307,9 +3307,9 @@
       ${M.groups.map(([label, list]) => `<p class="pp-group-label">${esc(label)}</p>
         <div class="mat-words pp-words">${list.map(([w]) => `<button class="mat-word pp-word ${w === word && !hidden ? 'on' : ''}" data-pp="${esc(w)}" aria-pressed="${w === word && !hidden}">${esc(w)}</button>`).join('')}</div>`).join('')}
       <div class="mat-info" aria-live="polite">${!word ? '<p class="mat-info-empty">Drag the cat or tap a preposition.</p>' : hidden ? `
-        <p class="mat-info-ex">🤔 Where is the cat? Ask the class!</p>
+        <p class="mat-info-ex">🤔 Where is the cat? Ask the class.</p>
         <div class="sb-actions" style="justify-content:center"><button class="btn small primary" data-pp-reveal>👀 Reveal</button></div>` : `
-        <p class="mat-info-type" style="--mc:#0B7285"><strong>${esc(word)}</strong> – a preposition: it tells us ${going ? 'where the cat is going' : 'where the cat is'}.</p>
+        <p class="mat-info-type" style="--mc:#0B7285"><strong>${esc(word)}</strong> is a preposition. It tells us ${going ? 'where the cat is going' : 'where the cat is'}.</p>
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-pp-again>🔁 Watch again</button>
@@ -3447,7 +3447,7 @@
     sb.matWords[key] = word;
     const quiz = sb.soundQuiz;
     const pi = unit.patterns.findIndex((q) => q.id === M.build);
-    const card = (it, extra = '') => `<button class="sb-burst ${it[0] === word ? 'on' : ''}" ${extra || `data-burst="${esc(it[0])}"`} aria-pressed="${it[0] === word}" aria-label="${esc(it[0])}${extra ? '' : ` – ${esc(it[2])}`}">
+    const card = (it, extra = '') => `<button class="sb-burst ${it[0] === word ? 'on' : ''}" ${extra || `data-burst="${esc(it[0])}"`} aria-pressed="${it[0] === word}" aria-label="${esc(it[0])}${extra ? '' : `, ${esc(it[2])}`}">
         ${burstSvg(it[0], it[4], it[5])}${extra ? '' : `<span class="sb-burst-pic" aria-hidden="true">${it[1]}</span>`}</button>`;
     let info = '';
     if (word && !quiz) {
@@ -3455,7 +3455,7 @@
       const re = new RegExp(`\\b(${word.replace(/-/g, '\\-')})\\w*`, 'gi');
       info = `
         <div class="sb-burst-show"><span class="sb-burst-big" aria-hidden="true">${it[1]}</span>
-          <div><p class="mat-info-type" style="--mc:${it[5]}"><strong>${esc(word)}</strong> – the sound of ${esc(it[2])}</p>
+          <div><p class="mat-info-type" style="--mc:${it[5]}"><strong>${esc(word)}</strong>: the sound of ${esc(it[2])}</p>
           <p class="mat-info-ex">${esc(it[3]).replace(re, `<mark style="--mc:${it[5]};--ms:#fff">$&</mark>`)}</p></div></div>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-sfx="${esc(word)}">🔊 Play the sound again</button>
@@ -3469,9 +3469,9 @@
       info = `
         <div class="sb-quiz" aria-live="polite">
           <p class="sb-quiz-q">👂 Listen! Which sound is it?</p>
-          <button class="sb-quiz-play ${q.right ? 'yay' : ''}" data-sfx="${esc(target[0])}" aria-label="${q.right ? esc(target[2]) + ' – play the sound again' : 'Play the mystery sound'}"><span class="sb-burst-big" aria-hidden="true">${q.right ? target[1] : '🔊'}</span><span class="sb-quiz-cap">${q.right ? esc(target[2]) : 'Tap to play the sound'}</span></button>
+          <button class="sb-quiz-play ${q.right ? 'yay' : ''}" data-sfx="${esc(target[0])}" aria-label="${q.right ? esc(target[2]) + ', play the sound again' : 'Play the mystery sound'}"><span class="sb-burst-big" aria-hidden="true">${q.right ? target[1] : '🔊'}</span><span class="sb-quiz-cap">${q.right ? esc(target[2]) : 'Tap to play the sound'}</span></button>
           <div class="sb-burst-row">${q.options.map((w) => card(find(w), `data-quiz="${esc(w)}"`)).join('')}</div>
-          <p class="sb-quiz-fb ${q.right ? 'good' : q.wrong ? 'bad' : ''}">${q.right ? `🎉 ${esc(target[0].toUpperCase())}! Brilliant – ${esc(target[3])}` : q.wrong ? `🤔 Not quite – that wasn’t ‘${esc(q.wrong)}’. Listen again and have another go!` : 'Tap the right sound!'}</p>
+          <p class="sb-quiz-fb ${q.right ? 'good' : q.wrong ? 'bad' : ''}">${q.right ? `🎉 ${esc(target[0].toUpperCase())}! ${SentenceBuilder.yayLine()} ${esc(target[3])}` : q.wrong ? `🤔 ${SentenceBuilder.nopeLine('try look')} That wasn’t ‘${esc(q.wrong)}’. Listen again and have another go.` : 'Tap the right sound!'}</p>
           <div class="sb-actions" style="justify-content:center">
             ${q.right ? '<button class="btn small primary" data-quiz-next>➡️ Next sound</button>' : ''}
             <button class="btn small" data-quiz-stop>✖️ Stop the quiz</button>
@@ -3796,7 +3796,7 @@
     const pair = (id) => (id[0] === '~' ? [trickOf(id)[0], id.slice(1), '', '', '', id.slice(1)] : pairsOf(st.set).find((p) => p[0] === id));
     const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
     const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
-    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ' – matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${S.picPieces ? (pair(id)[1].length >= 6 ? 'emo emo3' : 'emo') : pair(id)[1].length > 9 ? 'long' : pair(id)[1].length > 6 ? 'mid' : ''}">${pair(id)[1]}</span></button>`;
+    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ', matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${S.picPieces ? (pair(id)[1].length >= 6 ? 'emo emo3' : 'emo') : pair(id)[1].length > 9 ? 'long' : pair(id)[1].length > 6 ? 'mid' : ''}">${pair(id)[1]}</span></button>`;
     const rows = st.round.map((id) => {
       const [now, , pic] = pair(id);
       const done = st.placed[id];
@@ -3811,13 +3811,13 @@
     const last = st.last && pair(st.last);
     let msg;
     if (st.wrong) msg = `<p class="jz-msg bad">🤔 ${esc(st.wrong)}</p>`;
-    else if (all) msg = `<p class="jz-msg good">🎉 Brilliant – you matched all ${st.round.length}!${tricks.length ? ` 🕵️ And you left out the tricksters: ${tricks.map((t) => `‘${t}’`).join(', ').replace(/, ([^,]*)$/, ' and $1')}${S.trickEnd || ' aren’t real words.'}` : ''}</p>`;
+    else if (all) msg = `<p class="jz-msg good">🎉 All ${st.round.length} matched!${tricks.length ? ` 🕵️ And you left out the tricksters: ${tricks.map((t) => `‘${t}’`).join(', ').replace(/, ([^,]*)$/, ' and $1')}${S.trickEnd || ' aren’t real words.'}` : ''}</p>`;
     else if (last) msg = '';
     else msg = `<p class="jz-msg">💡 ${esc(S.tip)}</p>`;
     const lastHtml = last ? `<div class="jz-last" style="--c:${colourOf(last[0])}">
         ${S.clue ? `<span class="jz-last-pair"><b>${last[1]}</b></span>` : `<span class="jz-last-pair"><b>${last[0]}</b> → <b>${last[1]}</b></span>`}
         <span class="jz-last-sent">${esc(last[3]).replace(new RegExp(`(^|[^A-Za-z’'])(${last[1]})(?![A-Za-z’'])`, last[1] === 'I' ? '' : 'i'), '$1<mark>$2</mark>')}</span>
-        ${last[4] ? `<span class="jz-rule">${esc(last[4])}</span>` : irregular(last[0]) ? '<span class="jz-rule irr">🔀 irregular – it changes!</span>' : st.set === 'mixed' ? '<span class="jz-rule reg">✅ regular – just add -ed</span>' : ''}
+        ${last[4] ? `<span class="jz-rule">${esc(last[4])}</span>` : irregular(last[0]) ? '<span class="jz-rule irr">🔀 irregular: it changes!</span>' : st.set === 'mixed' ? '<span class="jz-rule reg">✅ regular: just add -ed</span>' : ''}
         <button class="btn small" data-jz-say aria-label="Hear the sentence">🔊</button>
       </div>` : '';
     const pi = unit.patterns.findIndex((q) => q.id === M.build);
@@ -3827,7 +3827,7 @@
         <div class="jz-board">${rows}</div>
         ${msg}${lastHtml}
         ${all ? `<div class="sb-actions" style="justify-content:center"><button class="btn primary" data-jz-new>🔀 New jigsaw</button>${pi >= 0 ? `<button class="btn" data-mat-build="${pi}">${esc(M.buildLabel || '🧱 Build a past tense sentence')}</button>` : ''}</div>`
-          : `<p class="jz-tray-label">${esc(S.trayLabel || M.trayLabel || 'Past tense pieces:')}</p><div class="jz-tray">${left.map((id) => pastPiece(id)).join('')}</div>`}
+          : `<p class="jz-tray-label">${esc(S.trayLabel || M.trayLabel || 'Past tense pieces:')}</p><div class="jz-tray">${left.map((id) => pastPiece(id)).join('')}</div><p class="jz-how">${esc(M.howTo || 'Drag a purple piece to its partner, or tap it and then tap the space.')}</p>`}
       </div>`;
 
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3835,7 +3835,7 @@
       if (id[0] === '~') {
         const real = trickOf(id);
         st.selected = null;
-        st.wrong = S.trickMsg ? S.trickMsg(id.slice(1), real) : `‘${id.slice(1)}’ is a trickster – it isn’t a real word! The past tense of ‘${real[0]}’ is ‘${real[1]}’. Keep the tricksters in the tray.`;
+        st.wrong = S.trickMsg ? S.trickMsg(id.slice(1), real) : `‘${id.slice(1)}’ is a trickster. It isn’t a real word. The past tense of ‘${real[0]}’ is ‘${real[1]}’. Keep the tricksters in the tray.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
         if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });
@@ -3853,8 +3853,8 @@
       } else {
         const [chosenNow, chosenPast] = pair(id);
         st.selected = null;
-        st.wrong = S.wrongMsg ? S.wrongMsg(chosenNow, chosenPast, pair(target)) : irregular(id) ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – it’s irregular, so it changes. Say it out loud: today I ${chosenNow}, yesterday I ${chosenPast}.`
-          : st.set === 'tricky' ? `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again!` : `Not quite! ‘${chosenPast}’ is the past tense of ‘${chosenNow}’ – look for the verb hiding at the start.`;
+        st.wrong = S.wrongMsg ? S.wrongMsg(chosenNow, chosenPast, pair(target)) : irregular(id) ? `${SentenceBuilder.nopeLine()} ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. It’s irregular, so it changes. Say it out loud: today I ${chosenNow}, yesterday I ${chosenPast}.`
+          : st.set === 'tricky' ? `${SentenceBuilder.nopeLine('try')} ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again.` : `${SentenceBuilder.nopeLine('look')} ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Look for the verb hiding at the start.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
         if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });
@@ -3927,8 +3927,8 @@
           </div>
           <p class="pc-why">‘<strong>${esc(w[0].toUpperCase() + w.slice(1))}</strong>’ takes the place of ‘<strong>${esc(noun)}</strong>’, so we don’t repeat it.</p>`
         : `<div class="pc-story"><p class="pc-line"><span class="pc-line-pic" aria-hidden="true">${pic}</span> ${mark(second, w, colour)}</p></div>
-          <p class="pc-why">${w === 'I' ? '‘<strong>I</strong>’ is about me, the person talking – and it is <strong>always a capital letter</strong>!' : '‘<strong>you</strong>’ is about the person I am talking to.'}</p>`;
-      info = `<p class="mat-info-type" style="--mc:${colour}"><strong>${esc(w)}</strong> – ${esc(who)}</p>${swap}
+          <p class="pc-why">${w === 'I' ? '‘<strong>I</strong>’ is about me, the person talking, and it is <strong>always a capital letter</strong>!' : '‘<strong>you</strong>’ is about the person I am talking to.'}</p>`;
+      info = `<p class="mat-info-type" style="--mc:${colour}"><strong>${esc(w)}</strong>: ${esc(who)}</p>${swap}
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-pc-say>🔊 Hear it</button>
           ${pi >= 0 ? '<button class="btn small" data-mat-build="' + pi + '">🧱 Build with pronouns</button>' : ''}
@@ -3966,13 +3966,13 @@
           <span class="qc-word">${w.toLowerCase()}</span>${ten('🍎', n)}<span class="qc-means">${esc(means)}</span>
         </button>`).join('');
     const it = word && Q.find((c) => c[0] === word);
-    let info = '<p class="mat-info-empty">👆 Tap a card – or play the <strong>How many?</strong> game.</p>';
+    let info = '<p class="mat-info-empty">👆 Tap a card, or play the <strong>How many?</strong> game.</p>';
     if (qz) {
       const [pic, noun, rest] = M.quiz[qz.item];
       const answer = qz.n === 10 ? 'All' : qz.n >= 7 ? 'Most' : 'Some';
       const colourOf = (w) => Q.find((c) => c[0] === w)[1];
-      const fb = qz.right ? `<p class="qc-fb good">🎉 Yes! <strong>${answer}</strong> of the ${noun} ${rest}. ${qz.n === 10 ? 'Every single one!' : `${qz.n} out of 10 – ${Q.find((c) => c[0] === answer)[2]}.`}</p>`
-        : qz.wrong ? `<p class="qc-fb bad">🤔 Not quite! Count the bright ones: <strong>${qz.n} out of 10</strong>. ${qz.n === 10 ? 'That’s every single one – so it’s All.' : qz.n >= 7 ? 'That’s nearly all of them – so it’s Most.' : 'That’s a few, but not all – so it’s Some.'}</p>` : '';
+      const fb = qz.right ? `<p class="qc-fb good">🎉 Yes! <strong>${answer}</strong> of the ${noun} ${rest}. ${qz.n === 10 ? 'Every single one!' : `${qz.n} out of 10: ${Q.find((c) => c[0] === answer)[2]}.`}</p>`
+        : qz.wrong ? `<p class="qc-fb bad">🤔 ${SentenceBuilder.nopeLine('look')} Count the bright ones: <strong>${qz.n} out of 10</strong>. ${qz.n === 10 ? 'That’s every single one, so it’s All.' : qz.n >= 7 ? 'That’s nearly all of them, so it’s Most.' : 'That’s a few, but not all, so it’s Some.'}</p>` : '';
       info = `<div class="qc-quiz" aria-live="polite">
           <p class="qc-q">🎯 How many?</p>
           <div class="qc-scene">${ten(pic, qz.n, qz.places)}</div>
@@ -3984,7 +3984,7 @@
     } else if (it) {
       const [w, colour, means, n, pic, sentence, caption] = it;
       const pi = unit.patterns.findIndex((q) => q.id === M.build);
-      info = `<p class="mat-info-type" style="--mc:${colour}"><strong>${w.toLowerCase()}</strong> – ${esc(means)}</p>
+      info = `<p class="mat-info-type" style="--mc:${colour}"><strong>${w.toLowerCase()}</strong>: ${esc(means)}</p>
         <div class="qc-scene">${ten(pic, n)}</div>
         <p class="qc-sentence">${esc(sentence).replace(w, `<mark style="--mc:${colour}">${w}</mark>`)}</p>
         <p class="qc-caption">${esc(caption)}</p>
@@ -4070,7 +4070,7 @@
       const does = M.wordDoes ? M.wordDoes(word) : C[k].does;
       const what = M.what(C[k].label.toLowerCase(), word);
       info = `
-        <p class="mat-info-type" style="--mc:${C[k].colour}"><strong>${esc(word)}</strong> – ${esc(what)}: it ${esc(does)}.</p>
+        <p class="mat-info-type" style="--mc:${C[k].colour}"><strong>${esc(word)}</strong>: ${esc(what)}. It ${esc(does)}.</p>
         <p class="mat-info-ex">${html}</p>
         <div class="sb-actions" style="justify-content:center">
           <button class="btn small" data-mat-say>🔊 Hear it</button>
@@ -4146,7 +4146,7 @@
       <div class="gauge-chips" role="group" aria-label="Modal verbs from weakest to strongest">${scale.map(([w], i) => `<button class="gauge-chip ${i === idx ? 'on' : ''}" data-modal="${esc(w)}" aria-pressed="${i === idx}" style="--gc:${GAUGE_COLOURS[i]}">${esc(w)}</button>`).join('<span class="gauge-arrow" aria-hidden="true">→</span>')}</div>
       <div class="gauge-info" aria-live="polite">${idx >= 0
         ? `<strong style="--gc:${GAUGE_COLOURS[idx]}" class="gauge-chosen">${esc(scale[idx][0])}</strong> ${esc(scale[idx][1])} <span class="gauge-ex">e.g. ${esc(scale[idx][2])}</span> <button class="icon-btn" id="gauge-say" aria-label="Hear the example">🔊</button>`
-        : (word ? `<strong>${esc(word)}</strong> ${word === 'won’t' ? 'says it is not going to happen – it’s off the bottom of the scale!' : ''}` : 'Tap a modal verb on the gauge.')}</div>`;
+        : (word ? `<strong>${esc(word)}</strong> ${word === 'won’t' ? 'says it is not going to happen. It’s off the bottom of the scale!' : ''}` : 'Tap a modal verb on the gauge.')}</div>`;
     $$('[data-modal]', el).forEach((g) => {
       const go = () => { drawGauge(g.dataset.modal); };
       g.onclick = go;
@@ -4235,12 +4235,12 @@
       if (s.selPart === it.part) {
         it.done = true;
         s.good = true;
-        s.msg = `Yes! ‘${it.w}’ is ${/^[aeiou]/i.test(P.name) ? 'an' : 'a'} ${P.name} – ${P.kid}.`;
+        s.msg = `Yes! ‘${it.w}’ is ${/^[aeiou]/i.test(P.name) ? 'an' : 'a'} ${P.name} (${P.kid}).`;
       } else {
         it.miss++;
         s.good = false;
         const W = SB.PARTS[s.selPart];
-        s.msg = `Not quite – ‘${it.w}’ isn’t ${/^[aeiou]/i.test(W.name) ? 'an' : 'a'} ${W.name}. Clue: ${P.test}`;
+        s.msg = `${SentenceBuilder.nopeLine()} ‘${it.w}’ isn’t ${/^[aeiou]/i.test(W.name) ? 'an' : 'a'} ${W.name}. Clue: ${P.test}`;
       }
       s.sel = null; s.selPart = null;
       rerender();
@@ -4406,7 +4406,7 @@
     const pr = $('#nb-print'); if (pr) pr.onclick = () => window.print();
     const cp = $('#nb-copy');
     if (cp) cp.onclick = () => copyText(tab === 'words'
-      ? list.map((e) => `${e.word} (${(e.sub || clsInfo(e.cls).label).toLowerCase()})${e.definition ? ` – ${e.definition}` : ''}`).join('\n')
+      ? list.map((e) => `${e.word} (${(e.sub || clsInfo(e.cls).label).toLowerCase()})${e.definition ? `: ${e.definition}` : ''}`).join('\n')
       : list.map((e) => `• ${e.word}`).join('\n'));
     const clr = $('#nb-clear');
     if (clr) clr.onclick = () => {

@@ -47,7 +47,7 @@
     },
     adverb: {
       label: 'Adverb', short: 'Adv', emoji: '⏱️',
-      kid: 'It tells us more about a verb, an adjective or another adverb – often how, when, where or how often something happens.',
+      kid: 'It tells us more about a verb, an adjective or another adverb: often how, when, where or how often something happens.',
     },
     pronoun: {
       label: 'Pronoun', short: 'Pro', emoji: '👤',
@@ -59,7 +59,7 @@
     },
     preposition: {
       label: 'Preposition', short: 'Prep', emoji: '📍',
-      kid: 'It links a noun or pronoun to the rest of the sentence – often showing where or when.',
+      kid: 'It links a noun or pronoun to the rest of the sentence: often showing where or when.',
     },
     conjunction: {
       label: 'Conjunction', short: 'Conj', emoji: '🔗',
@@ -506,7 +506,7 @@
         if (det && (det === prev || (adj && ts.indexOf(det) === i - 2))) {
           reasons.push(`It comes after the determiner ${q(clean(det))}. Determiners are little signposts that point to a noun.`);
         }
-        if (adj) reasons.push(`The adjective ${q(clean(adj))} is describing it – adjectives describe nouns.`);
+        if (adj) reasons.push(`The adjective ${q(clean(adj))} is describing it. Adjectives describe nouns.`);
         if (tok.sub === 'plural') {
           const single = tok.root && tok.root !== w ? tok.root : null;
           if (/s$/.test(w)) reasons.push(`It is plural (more than one). The ${q('-s')} ending is a clue.${single ? ` One of them would be a ${q(single)}.` : ''}`);
@@ -528,7 +528,7 @@
           reasons.push(`It comes after the preposition ${q(clean(prev))}.`);
         }
         if (!tok.sub || tok.sub === 'plural') {
-          reasons.push(`Test it: can you put ${q('the')} in front of it? ${q('the ' + w)} – yes, so it is a noun.`);
+          reasons.push(`Test it: can you put ${q('the')} in front of it? ${q('the ' + w)}: yes, so it is a noun.`);
         }
         break;
       }
@@ -538,7 +538,7 @@
           : has(tok, 'Organization') ? 'an organisation' : has(tok, 'Date') || has(tok, 'Month') || has(tok, 'WeekDay') ? 'a day or month' : 'something particular';
         reasons.push(`It is the name of ${kind}.`);
         reasons.push(i === 0
-          ? 'It starts with a capital letter – and names always do, wherever they are in the sentence.'
+          ? 'It starts with a capital letter, and names always do, wherever they are in the sentence.'
           : 'It starts with a capital letter even though it is not at the start of the sentence. That is a big clue!');
         break;
       }
@@ -566,7 +566,7 @@
           subLabel = 'past tense verb';
           const base = tok.root && tok.root !== w ? tok.root : null;
           reasons.push(/ed$/.test(w)
-            ? `It is in the past tense – the ${q('-ed')} ending shows it has already happened.`
+            ? `It is in the past tense. The ${q('-ed')} ending shows it has already happened.`
             : `It is in the past tense – it has already happened.${base ? ` It is the past tense of ${q(base)}.` : ''}`);
         }
         if (tok.sub === 'present') subLabel = 'present tense verb';
@@ -579,13 +579,13 @@
         }
         if (tok.sub === 'command') {
           subLabel = 'command (imperative) verb';
-          reasons.push('It is giving an order or instruction – it is a bossy (imperative) verb.');
+          reasons.push('It is giving an order or instruction. It is a bossy (imperative) verb.');
         }
         if (prev && bare(prev.normal) === 'to' && (!tok.sub || tok.sub === 'base')) {
           reasons.push(`With ${q('to')} in front it makes the infinitive ${q('to ' + w)}.`);
         }
         if (['past', 'present', null, 'base'].includes(tok.sub) && !has(tok, 'Copula')) {
-          reasons.push(`Test it: try changing the tense – ${q(tenseSwap(w, tok))}. If the word changes with time, it is a verb.`);
+          reasons.push(`Test it: try changing the tense, as in ${q(tenseSwap(w, tok))}. If the word changes with time, it is a verb.`);
         }
         break;
       }
@@ -601,22 +601,22 @@
         } else if (described && described.cls !== 'pronoun') {
           reasons.push(`It describes the noun ${q(clean(described))}. It answers the question: what kind of ${clean(described).replace(/s$/, '')}?`);
         } else {
-          reasons.push('It is a describing word – it tells us what something is like.');
+          reasons.push('It is a describing word. It tells us what something is like.');
         }
         if (tok.sub === 'comparative') {
           subLabel = 'comparative adjective';
-          reasons.push(`It compares two things – the ${/er$/.test(w) ? q('-er') + ' ending' : 'word'} shows it is comparing.`);
+          reasons.push(`It compares two things: the ${/er$/.test(w) ? q('-er') + ' ending' : 'word'} shows it is comparing.`);
         }
         if (tok.sub === 'superlative') {
           subLabel = 'superlative adjective';
-          reasons.push(`It shows the most or the least – the ${/est$/.test(w) ? q('-est') + ' ending' : 'word'} shows it is the top of the scale.`);
+          reasons.push(`It shows the most or the least. The ${/est$/.test(w) ? q('-est') + ' ending' : 'word'} shows it is the top of the scale.`);
         }
         if (tok.sub === 'ordinal') {
           subLabel = 'ordinal number';
           reasons.push('It tells us the order or position of something (first, second, third…).');
         }
         if (!tok.sub && !copula && !joined && described && described.cls !== 'pronoun') {
-          reasons.push(`Test it: ${q('very ' + w)} – can you put ${q('very')} in front? Most adjectives let you.`);
+          reasons.push(`Test it: ${q('very ' + w)}. Can you put ${q('very')} in front? Most adjectives let you.`);
         }
         break;
       }
@@ -627,16 +627,16 @@
           manner: 'how', time: 'when', place: 'where', frequency: 'how often', degree: 'how much', negative: 'that something is not happening', question: 'a question about how, why, when or where',
         }[tok.sub];
         if (tok.sub === 'degree' && next && (next.cls === 'adjective' || next.cls === 'adverb')) {
-          reasons.push(`It makes the ${next.cls} ${q(clean(next))} stronger or weaker – it tells us how much.`);
+          reasons.push(`It makes the ${next.cls} ${q(clean(next))} stronger or weaker. It tells us how much.`);
         } else if (tok.sub === 'negative') {
-          reasons.push('It turns the meaning into the opposite – it says something is NOT so.');
+          reasons.push('It turns the meaning into the opposite. It says something is NOT so.');
         } else {
           reasons.push(`It tells us more about ${verb ? `the verb ${q(clean(verb))}` : 'the action'}${typeText ? ` – it tells us ${typeText}` : ''}.`);
         }
         if (tok.sub) subLabel = tok.sub === 'negative' ? 'adverb' : `adverb of ${tok.sub === 'frequency' ? 'frequency' : tok.sub === 'manner' ? 'manner (how)' : tok.sub === 'degree' ? 'degree' : tok.sub === 'question' ? 'question' : tok.sub}`;
         if (tok.sub === 'question') subLabel = 'question adverb';
         if (/ly$/.test(w)) reasons.push(`It ends in ${q('-ly')}, which lots of adverbs do.`);
-        if (i === 0 && /,/.test(tok.post)) reasons.push('It is at the front of the sentence followed by a comma – that makes it a fronted adverbial.');
+        if (i === 0 && /,/.test(tok.post)) reasons.push('It is at the front of the sentence followed by a comma. That makes it a fronted adverbial.');
         if (has(tok, 'Particle') || (prev && prev.cls === 'verb' && PARTICLES.has(w))) {
           reasons.push(`It goes with the verb ${q(clean(prev || tok))} to make a phrase: ${q(clean(prev) + ' ' + w)}.`);
         }
@@ -647,7 +647,7 @@
         if (s === 'relative') {
           subLabel = 'relative pronoun';
           const ref = findPrev(ts, i, isNoun, 4);
-          reasons.push(`It starts a relative clause – extra information about ${ref ? q(clean(ref)) : 'a noun before it'}.`);
+          reasons.push(`It starts a relative clause: extra information about ${ref ? q(clean(ref)) : 'a noun before it'}.`);
         } else if (s === 'question') {
           subLabel = 'question pronoun';
           reasons.push('It asks a question about a person or thing we don’t know yet.');
@@ -662,7 +662,7 @@
           reasons.push('It stands in for people or things without saying exactly who or what.');
         } else if (s === 'demonstrative') {
           subLabel = 'demonstrative pronoun';
-          reasons.push('It points to something, and there is no noun straight after it – so it is standing in for the noun.');
+          reasons.push('It points to something, and there is no noun straight after it, so it is standing in for the noun.');
         } else if (s === 'object') {
           subLabel = 'personal pronoun (object)';
           reasons.push('It stands in for a person or thing. Here it is receiving the action (the object).');
@@ -679,8 +679,8 @@
         if (s === 'article') {
           subLabel = w === 'the' ? 'definite article' : 'indefinite article';
           reasons.push(w === 'the'
-            ? `${q('the')} is the definite article – it points to ${n && n.sub === 'plural' ? 'particular' : 'one particular'} ${n ? q(clean(n)) : 'thing'}.`
-            : `${q(w)} is an indefinite article – it means any one ${n ? q(clean(n)) : 'thing'}, not a particular one.${w === 'an' ? ' We use ‘an’ before a vowel sound.' : ''}`);
+            ? `${q('the')} is the definite article. It points to ${n && n.sub === 'plural' ? 'particular' : 'one particular'} ${n ? q(clean(n)) : 'thing'}.`
+            : `${q(w)} is an indefinite article. It means any one ${n ? q(clean(n)) : 'thing'}, not a particular one.${w === 'an' ? ' We use ‘an’ before a vowel sound.' : ''}`);
         } else if (s === 'possessive') {
           subLabel = 'possessive determiner';
           reasons.push(`It tells us whose ${n ? q(clean(n)) : 'thing'} we are talking about.`);
@@ -690,7 +690,7 @@
           reasons.push(`It tells us how many ${n ? q(clean(n)) : 'things'} there are. Numbers before a noun are determiners.`);
         } else if (s === 'demonstrative') {
           subLabel = 'demonstrative determiner';
-          reasons.push(`It points out which ${n ? q(clean(n)) : 'thing'} – this/that one, these/those ones.`);
+          reasons.push(`It points out which ${n ? q(clean(n)) : 'thing'} (this/that one, these/those ones).`);
         } else if (s === 'quantifier') {
           subLabel = 'quantifier';
           reasons.push(`It tells us how many or how much${n ? ` – which ${q(clean(n))}` : ''}.`);
@@ -708,7 +708,7 @@
           if (isNoun(ts[k]) || ts[k].cls === 'pronoun' || /[,.;:!?]/.test(ts[k].post)) break;
         }
         if (tok.sub === 'infinitive') {
-          reasons.push(`Here ${q('to')} is working with the verb ${q(clean(next))} to make ${q('to ' + clean(next))} – the infinitive (the basic form of a verb).`);
+          reasons.push(`Here ${q('to')} is working with the verb ${q(clean(next))} to make ${q('to ' + clean(next))}: the infinitive (the basic form of a verb).`);
           reasons.push(`Strictly speaking, this ${q('to')} is not linking a noun like a normal preposition, but we colour it with the prepositions. When ${q('to')} comes before a noun (${q('to the park')}), it is a true preposition.`);
           subLabel = 'infinitive ‘to’';
           break;
@@ -716,7 +716,7 @@
         const kind = tok.sub === 'place' ? 'where' : tok.sub === 'time' ? 'when' : null;
         reasons.push(`It links ${phrase.length ? q(phrase.join(' ')) : 'a noun'} to the rest of the sentence${kind ? ` – it tells us ${kind}` : ''}.`);
         if (phrase.length) reasons.push(`Together they make a prepositional phrase: ${q(w + ' ' + phrase.join(' '))}.`);
-        if (tok.sub === 'place') reasons.push(`Test it: think of a box – in, on, under, behind… Words that tell you the position of something are often prepositions.`);
+        if (tok.sub === 'place') reasons.push(`Test it: think of a box (in, on, under, behind…). Words that tell you the position of something are often prepositions.`);
         if (tok.sub) subLabel = `preposition of ${tok.sub}`;
         break;
       }
@@ -725,23 +725,23 @@
           subLabel = 'coordinating conjunction';
           const same = prev && next && prev.cls === next.cls && !/[,;]/.test(prev.post);
           reasons.push(same
-            ? `It joins ${q(clean(prev))} and ${q(clean(next))} – two ${CLASSES[prev.cls].label.toLowerCase()}s that are equally important.`
+            ? `It joins ${q(clean(prev))} and ${q(clean(next))}: two ${CLASSES[prev.cls].label.toLowerCase()}s that are equally important.`
             : 'It joins two parts of the sentence that are equally important.');
           reasons.push('Remember FANBOYS: for, and, nor, but, or, yet, so.');
         } else {
           subLabel = 'subordinating conjunction';
-          reasons.push('It starts a subordinate clause – extra information that would not make sense as a sentence on its own.');
+          reasons.push('It starts a subordinate clause: extra information that would not make sense as a sentence on its own.');
           if (['because', 'as', 'since'].includes(w)) reasons.push('Here it gives a reason or shows time.');
           else if (['when', 'while', 'whilst', 'before', 'after', 'until', 'till', 'once', 'whenever'].includes(w)) reasons.push('It tells us when something happens.');
-          else if (['if', 'unless'].includes(w)) reasons.push('It sets up a condition – something that has to happen first.');
-          else if (['although', 'though', 'whereas'].includes(w)) reasons.push('It shows a contrast – something surprising or different.');
+          else if (['if', 'unless'].includes(w)) reasons.push('It sets up a condition: something that has to happen first.');
+          else if (['although', 'though', 'whereas'].includes(w)) reasons.push('It shows a contrast: something surprising or different.');
           if (PREP_OR_CONJ.has(w)) reasons.push(`Careful! ${q(w)} can be a preposition too, but here it is followed by a whole clause with its own verb.`);
         }
         break;
       }
       case 'interjection':
         reasons.push('It shows a feeling or a reaction, and it makes sense on its own.');
-        if (/!/.test(tok.post)) reasons.push('It is followed by an exclamation mark – a big clue!');
+        if (/!/.test(tok.post)) reasons.push('It is followed by an exclamation mark: a big clue!');
         break;
       default:
         reasons.push('This one is tricky to sort! It might be a number, a symbol or a word used in an unusual way.');
@@ -749,9 +749,9 @@
 
     if (tok.contraction) {
       const expanded = tok.parts.map((p) => p.implicit || p.text).join(' ').toLowerCase();
-      note = `${q(word)} is a contraction – a short way of writing ${q(expanded)}. The apostrophe shows where letters are missing. We have coloured it by its first word.`;
+      note = `${q(word)} is a contraction: a short way of writing ${q(expanded)}. The apostrophe shows where letters are missing. We have coloured it by its first word.`;
     } else if (tok.hyphenated) {
-      note = `${q(word)} is a hyphenated (compound) word – two words joined with a hyphen to make one meaning.`;
+      note = `${q(word)} is a hyphenated (compound) word: two words joined with a hyphen to make one meaning.`;
     }
 
     // The base form to look up in the dictionary ("helmets" -> "helmet", "woke" -> "wake")

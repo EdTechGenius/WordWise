@@ -45,9 +45,9 @@
     non: 'the language of the Vikings',
     nci: 'the language of the Aztecs, in what is now Mexico', nah: 'the language of the Aztecs, in what is now Mexico',
     nl: 'many Dutch words came to English with sailors and traders', dum: 'many Dutch words came to English with sailors and traders',
-    'gem-pro': 'a very old language that was never written down – experts have worked out what the words probably were',
-    'gmw-pro': 'a very old language that was never written down – experts have worked out what the words probably were',
-    'ine-pro': 'a language spoken thousands of years ago, the ancestor of English, Latin, Greek, Hindi and many more – no one wrote it down',
+    'gem-pro': 'a very old language that was never written down. Experts have worked out what the words probably were',
+    'gmw-pro': 'a very old language that was never written down. Experts have worked out what the words probably were',
+    'ine-pro': 'a language spoken thousands of years ago, the ancestor of English, Latin, Greek, Hindi and many more: no one wrote it down',
   };
   let displayNames = null;
   try { displayNames = new Intl.DisplayNames(['en-GB'], { type: 'language' }); } catch (e) { /* older browsers */ }
@@ -414,12 +414,12 @@
     [/[^d](ge)$/, 'After other sounds, the ‘j’ sound at the end of a word is spelt ‘ge’.', 'huge, large, cage, orange', (ipa) => /d͡?ʒ\/?$/.test(ipa)],
     [/tch/, 'After a short vowel, the ‘ch’ sound is often spelt ‘tch’.', 'catch, kitchen, stretch (but: much, such, rich, which)'],
     [/ck/, '‘ck’ is used straight after a short vowel.', 'duck, back, pocket, chicken'],
-    [/^kn/, 'The ‘k’ is silent in ‘kn’ at the start of a word – a spelling left over from Old English, when it was said out loud!', 'knee, knight, knock, know'],
+    [/^kn/, 'The ‘k’ is silent in ‘kn’ at the start of a word: a spelling left over from Old English, when it was said out loud!', 'knee, knight, knock, know'],
     [/^gn|gn$/, 'The ‘g’ is silent in ‘gn’.', 'gnat, gnome, sign, design'],
     [/^wr/, 'The ‘w’ is silent in ‘wr’ at the start of a word.', 'write, wrong, wrist, wrap'],
     [/mb$/, 'The ‘b’ is silent in ‘mb’ at the end of a word.', 'lamb, thumb, climb, comb'],
     [/igh/, '‘igh’ makes the long ‘i’ sound.', 'night, light, high, bright'],
-    [/ough/, '‘ough’ is tricky – it makes lots of different sounds.', 'though, through, cough, rough, bought'],
+    [/ough/, '‘ough’ is tricky. It makes lots of different sounds.', 'though, through, cough, rough, bought'],
     [/ph/, '‘ph’ makes an ‘f’ sound. It is often a clue that a word came from Greek.', 'photo, dolphin, alphabet, elephant'],
     [/ch/, '‘ch’ making a ‘k’ sound is often a clue that a word came from Greek.', 'school, chorus, character, echo', (ipa) => /k/.test(ipa) && !/t͡?ʃ/.test(ipa)],
     [/^wh/, '‘wh’ at the start of a word sounds like ‘w’.', 'what, when, where, whisper, wheel'],
@@ -433,14 +433,14 @@
     [/(?:c|t)ial$/, '‘-cial’ and ‘-tial’ make a ‘shul’ sound.', 'special, official, partial, essential'],
     [/ture$/, '‘-ture’ makes a ‘cher’ sound at the end of a word.', 'picture, adventure, creature, mixture'],
     [/sure$/, '‘-sure’ makes a ‘zher’ sound at the end of a word.', 'treasure, measure, pleasure, enclosure', (ipa) => /ʒ/.test(ipa)],
-    [/[^aeiou](el)$/, '‘-el’ at the end of a word is less common than ‘-le’ – it often comes after m, n, r, s, v and w.', 'camel, tunnel, travel, towel'],
+    [/[^aeiou](el)$/, '‘-el’ at the end of a word is less common than ‘-le’. It often comes after m, n, r, s, v and w.', 'camel, tunnel, travel, towel'],
     [/[^aeiou](al)$/, 'Many adjectives end in ‘-al’.', 'metal, hospital, animal, magical'],
     [/ful$/, 'The suffix ‘-ful’ has only one ‘l’.', 'beautiful, careful, wonderful, hopeful'],
     [/(?:ible|able)$/, '‘-able’ is more common than ‘-ible’. If you can hear a whole word before it, it is usually ‘-able’.', 'enjoyable, comfortable (but: horrible, terrible)'],
     [/s(t)(?:le|en)$/, 'The ‘t’ is silent in ‘-stle’ and ‘-sten’.', 'castle, whistle, listen, fasten'],
     [/[^aeiou](le)$/, '‘-le’ is the most common spelling of the ‘l’ sound at the end of a word.', 'table, apple, little, middle'],
-    [/cei/, '‘i before e, except after c’ – when the sound is ‘ee’.', 'receive, ceiling, deceive'],
-    [/ie/, '‘ie’ and ‘ei’ are easy to mix up – say the word slowly and picture it.', 'field, piece, believe, friend', (ipa) => /iː/.test(ipa)],
+    [/cei/, '‘i before e, except after c’: when the sound is ‘ee’.', 'receive, ceiling, deceive'],
+    [/ie/, '‘ie’ and ‘ei’ are easy to mix up: say the word slowly and picture it.', 'field, piece, believe, friend', (ipa) => /iː/.test(ipa)],
     [/^[^aeiou]*[aeiou](ff|ll|ss|zz)$/, 'In short words, ‘f’, ‘l’, ‘s’ and ‘z’ are usually doubled after a short vowel.', 'off, well, miss, buzz'],
     [/c[eiy]/, '‘c’ makes an ‘s’ sound when it comes before e, i or y.', 'city, ice, circle, bicycle'],
     [/(?:^|[^aeiou])(wa)/, 'After ‘w’, the letter ‘a’ often makes an ‘o’ sound.', 'want, watch, swan, wander', (ipa) => /wɒ/.test(ipa)],
@@ -501,7 +501,7 @@
     const ORIGIN = (c) => (/^la/.test(c) ? 'Latin, the language of the ancient Romans' : c === 'grc' ? 'Ancient Greek, spoken more than 2,000 years ago'
       : c === 'non' ? 'Old Norse, the language of the Vikings' : ['nci', 'nah'].includes(c) ? 'Nahuatl, the language of the Aztecs' : ['fro', 'xno', 'frm', 'fr'].includes(c) ? 'French' : langName(c));
     if (codes.includes('ang')) {
-      fact = `${q} is a very old English word – people in England were using it more than 1,000 years ago!`;
+      fact = `${q} is a very old English word. People in England were using it more than 1,000 years ago!`;
       if (oldest && !['ang', 'enm'].includes(oldest.code) && !oldest.proto) fact += ` Before that, it came from ${ORIGIN(oldest.code)}.`;
     } else if (oldest && oldest.code !== 'enm') {
       fact = `${q} ${['fro', 'xno', 'frm', 'fr', 'non', 'es', 'it', 'nl', 'dum', 'de'].includes(oldest.code) ? 'came into English from' : 'comes from'} ${ORIGIN(oldest.code)}${oldest.code === 'non' ? '!' : '.'}`;

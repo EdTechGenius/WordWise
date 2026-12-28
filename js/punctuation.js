@@ -329,9 +329,9 @@
     const first = (S.text.match(/[A-Za-z’']+/) || [''])[0].toLowerCase();
     const looksLikeCommand = /^(please|put|go|come|stop|take|give|look|listen|wait|run|sit|stand|open|close|turn|get|make|bring|let's|remember|don't|try|add|mix|cut|place|pour|fold|write|read|draw|find|choose|use|keep|be)$/.test(first);
     if (speech) return 'It ends the sentence the character says. The full stop goes inside the inverted commas because it belongs to the spoken words.';
-    if (first === 'please') return 'It ends a polite command – a sentence that tells someone to do something. Commands usually end with a full stop.';
-    if (looksLikeCommand) return `It ends a command – a sentence that tells someone to do something (it starts with the verb ${q(first)}). Commands usually end with a full stop.`;
-    return 'It ends a statement – a sentence that tells us something. The next sentence will start with a capital letter.';
+    if (first === 'please') return 'It ends a polite command: a sentence that tells someone to do something. Commands usually end with a full stop.';
+    if (looksLikeCommand) return `It ends a command: a sentence that tells someone to do something (it starts with the verb ${q(first)}). Commands usually end with a full stop.`;
+    return 'It ends a statement: a sentence that tells us something. The next sentence will start with a capital letter.';
   }
 
   function questionReason(S, t, i, roles) {
@@ -415,7 +415,7 @@
     }
     // 5. relative clause / parenthesis: opening ", which/who..." or closing
     if (RELATIVE.has(firstA) && tokBefore && /noun|propernoun/.test(tokBefore.cls || '')) {
-      return `It opens a relative clause (${q(trimWords(after.split(',')[0], 6))}) – extra information about ${q(bw[bw.length - 1])}. Another comma usually closes it.`;
+      return `It opens a relative clause (${q(trimWords(after.split(',')[0], 6))}): extra information about ${q(bw[bw.length - 1])}. Another comma usually closes it.`;
     }
     const openRel = before.match(/,\s*(who|which|whose|where|whom)\b[^,]*$/i);
     if (openRel) return `It closes the relative clause that started with ${q(openRel[1])}. The two commas work like brackets around the extra information.`;
@@ -498,7 +498,7 @@
     const word = (left + "'" + right);
     const lw = word.toLowerCase();
     if (CONTRACTIONS[lw]) {
-      return `${q(word.replace("'", '’'))} is a contraction – a short way of writing ${q(CONTRACTIONS[lw])}. The apostrophe shows where letters have been missed out.`;
+      return `${q(word.replace("'", '’'))} is a contraction: a short way of writing ${q(CONTRACTIONS[lw])}. The apostrophe shows where letters have been missed out.`;
     }
     if (/n$/i.test(left) && /^t$/i.test(right)) return `${q(word.replace("'", '’'))} is a contraction of ${q(left.slice(0, -1) + ' not')}. The apostrophe shows where the letter ‘o’ has been missed out.`;
     if (/^(ll|ve|re|d|m)$/i.test(right)) return `${q(word.replace("'", '’'))} is a contraction. The apostrophe shows where letters have been missed out.`;
@@ -521,7 +521,7 @@
     if (/^\s*\w+,\s*\w+,\s*\w+\s*$/.test(before) && /\?/.test(t.slice(i, S.end + 1))) {
       return 'It comes after a list of three words and before a question about them. It makes the reader pause and think.';
     }
-    if (dashes >= 2) return 'This is one of a pair of dashes around extra information in the middle of the sentence – like brackets, but more dramatic.';
+    if (dashes >= 2) return 'This is one of a pair of dashes around extra information in the middle of the sentence, like brackets, but more dramatic.';
     return 'It adds a dramatic pause before the next part, or adds an extra thought to the end of the sentence.';
   }
 
@@ -555,13 +555,13 @@
       } else if (startsSpeech) {
         reason = 'It starts the spoken words. Direct speech begins with a capital letter, even in the middle of a sentence.';
       } else if (DAYS_MONTHS.has(lw)) {
-        reason = `${q(word)} is a day of the week or a month – these are proper nouns, so they always have a capital letter.`;
+        reason = `${q(word)} is a day of the week or a month. These are proper nouns, so they always have a capital letter.`;
       } else if (/^(mr|mrs|ms|miss|dr|sir|lady|lord|king|queen|prince|princess|captain|professor|uncle|aunt|grandma|grandad|mum|dad)$/.test(lw) && /^\s+[A-Z]/.test(t.slice(pos + word.length))) {
         reason = `${q(word)} is a title that is part of someone’s name, so it has a capital letter.`;
       } else {
         const tok = tokAt(pos);
         if (tok && tok.cls === 'propernoun' || /^[A-Z][a-z]+$/.test(word)) {
-          reason = `${q(word)} is a proper noun – the name of a particular person, place, organisation or thing – so it starts with a capital letter.`;
+          reason = `${q(word)} is a proper noun (the name of a particular person, place, organisation or thing), so it starts with a capital letter.`;
           if (tok && tok.cls !== 'propernoun') reason = `${q(word)} has a capital letter in the middle of a sentence, so it should be a proper noun (a particular name). If it isn’t a name, it should start with a lower-case letter.`;
         } else {
           reason = 'This word starts with a capital letter.';
