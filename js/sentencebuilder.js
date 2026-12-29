@@ -6279,6 +6279,491 @@
   addAfter(Y6, 'colons', HYPHENS6);
   addAfter(Y6, 'voice', SUBJUNCTIVE6, FORMAL6);
 
+  // ------------------------------------------------------------------ spelling patterns that the school's spelling lists leave out
+  /** a "choose the right spelling" pattern. rows: [start, right, wrong, rest, why, part] */
+  const spellPattern = (id, name, blurb, rows, why, label) => ({ id, name, blurb, slots: [
+    { part: 'mainclause', label: 'start', opts: rows.map(([s]) => o(s)) },
+    { part: 'noun', label: label || 'word', opts: rows.flatMap(([s, right, wrongW, , msg, part]) => [o(right, need(s, { part: part || 'noun', note: msg })), o(wrongW, Object.assign(badFor(s, msg), { part: part || 'noun' }))]) },
+  ].concat(rows[0][3] ? [{ part: 'prepphrase', label: 'rest of the sentence', opts: rows.map(([s, , , r]) => o(r, need(s))) }] : [], [stop(why)]) });
+  /** jigsaws. sets: { key: [label, tip, pairs] }, pairs: [left, right, picture, sentence, rule, misspelling] */
+  const spellJigsaw = (title, intro, build, slotWord, sets, tricks) => {
+    const out = {};
+    const wrongMsg = (left, word) => `${nopeLine('')} ‘${word}’ goes with ‘${left}’.`;
+    Object.entries(sets).forEach(([k, [label, tip, pairs]]) => { out[k] = { label, tip, pairs, wrongMsg }; });
+    if (tricks) out.tricks = { label: '🕵️ Spot the tricksters', tip: `Two pieces are tricksters: they are spelled wrongly. ${tricks}`, decoys: true, wrongMsg, mix: Object.keys(sets), pairs: [],
+      trickMsg: (fake, real) => `‘${fake}’ is a trickster. The right spelling is ‘${real[1]}’. ${real[4]}`, trickEnd: ' are spelled wrongly.' };
+    return { title: '🧩 ' + title, intro, jigsaw: true, build, buildLabel: '🧱 Build a sentence', slotWord, trayLabel: 'Words to match:', sets: out };
+  };
+
+  // ---- Year 2: long vowels and magic e
+  const LONG2 = {
+    id: 'longvowels2', codes: '2Ww.01 · 2Ww.02 · 2Ww.03', title: 'Long vowel sounds and magic e', short: 'Long vowels', icon: '🔤', mats: ['jigsawlong2', 'longvowels2'],
+    teach: [
+      'A long vowel sound can be spelled in <strong>different ways</strong>: d<strong>ay</strong>, r<strong>ai</strong>n, m<strong>a</strong>d<strong>e</strong>.',
+      '<strong>Magic e</strong> goes at the end. It makes no sound, but it makes the vowel say its name: <em>tap → tap<strong>e</strong></em>.',
+      'Words can <strong>rhyme</strong> and still have different spellings: <em>whale, snail</em>.',
+    ],
+    patterns: [spellPattern('vowel', 'Choose the spelling', 'Which spelling is right?', [
+      ['I baked a', 'cake', 'caik', 'with my dad', 'In ‘cake’, long a is spelled a_e, with magic e at the end.'],
+      ['We went to the beach by', 'train', 'trane', 'last summer', 'In ‘train’, long a is spelled ai.'],
+      ['Come and', 'play', 'plai', 'in the garden', 'At the end of a word, long a is often spelled ay: play.', 'verb'],
+      ['The stars were very', 'bright', 'brite', 'last night', 'In ‘bright’, long i is spelled igh.', 'adjective'],
+      ['I ate a red', 'apple', 'appel', 'at break time', 'The end of ‘apple’ is spelled -le.'],
+      ['My robot is made of', 'metal', 'metle', 'and plastic', 'The end of ‘metal’ is spelled -al.'],
+    ], 'Read it back. Does the word look right?')],
+    changes: [change('I can rid my bike.', 'Add magic e to one word.', [['subject', 'I'], ['verb', 'can ride', [['can rid', '‘rid’ has a short i. Add magic e to make ‘ride’.'], ['can ried', 'Magic e goes at the end of the word: ride.']]], ['noun', 'my bike'], ['punct', '.']])],
+  };
+  MATS.jigsawlong2 = spellJigsaw('Long vowel jigsaws', 'Add magic e, or find a word that rhymes.', 'vowel', 'matching word', {
+    magic: ['Add magic e', 'Add e to the end and the vowel says its name: hop → hope.', [
+      ['tap', 'tape', '📼', 'Mend the page with some tape.', 'Magic e makes a say its name.', 'taip'], ['hop', 'hope', '🤞', 'I hope it is sunny tomorrow.', 'Magic e makes o say its name.', 'hoap'],
+      ['cub', 'cube', '🧊', 'She put an ice cube in her drink.', 'Magic e makes u say its name.', 'cueb'], ['kit', 'kite', '🪁', 'My kite flew over the trees.', 'Magic e makes i say its name.', 'kight'],
+      ['pin', 'pine', '🌲', 'A pine tree grows by the lake.', 'Magic e makes i say its name.', 'pighn'], ['cap', 'cape', '🦸', 'The hero wore a red cape.', 'Magic e makes a say its name.', 'caip'],
+      ['plan', 'plane', '✈️', 'The plane landed at noon.', 'Magic e makes a say its name.', 'playn']]],
+    rhyme: ['Find the rhyme', 'These words rhyme, but the long vowel is spelled in a different way.', [
+      ['whale', 'snail', '🐌', 'A snail carries its shell on its back.', 'a_e and ai make the same sound.', 'snale'], ['green', 'bean', '🌱', 'We planted a bean in a pot.', 'ee and ea make the same sound.', 'bene'],
+      ['light', 'bite', '🍎', 'Take a big bite of the apple.', 'igh and i_e make the same sound.', 'biet'], ['boat', 'note', '📝', 'Gran left a note on the table.', 'oa and o_e make the same sound.', 'noat'],
+      ['moon', 'June', '📅', 'My birthday is in June.', 'oo and u_e make the same sound.', 'Joon'], ['blue', 'chew', '🐄', 'Cows chew grass all day.', 'ue and ew make the same sound.', 'chue']]],
+  }, 'Match the real words and keep the tricksters in the tray.');
+  MATS.longvowels2 = tabMat('🔤 One sound, different spellings', 'Tap a sound to see how we can spell it.', [
+    ['Long a', 'Look for ai, ay and a_e.', [['r**ai**n, sn**ai**l'], ['d**ay**, pl**ay**'], ['m**a**d**e**, c**a**k**e**']], 'ay often comes at the end of a word. ai often comes in the middle.', 'vowel', 'a sentence'],
+    ['Long e and long i', 'Look for ee and ea, then igh and i_e.', [['gr**ee**n, b**ea**n'], ['l**igh**t, k**i**t**e**']], 'igh has three letters, but it makes one sound.', 'vowel', 'a sentence'],
+    ['Long o and long u', 'Look for oa and o_e, then oo, ew and u_e.', [['b**oa**t, n**o**t**e**'], ['m**oo**n, ch**ew**, J**u**n**e**']], 'Say the word slowly. Can you hear the long vowel?', 'vowel', 'a sentence'],
+    ['The end of apple', 'The same ending can be spelled -le, -el or -al.', [['app**le**, tab**le**'], ['trav**el**, tunn**el**'], ['met**al**, ped**al**']], '-le is the one we use most.', 'vowel', 'a sentence'],
+  ]);
+
+  // ---- Year 3: the j and k sounds
+  const CONS3 = {
+    id: 'consonants3', codes: '3Ww.01', title: 'Spelling the j and k sounds', short: 'j and k sounds', icon: '🔤', mats: ['jigsawcons3', 'consonants3'],
+    teach: [
+      'The <strong>j</strong> sound can be spelled <strong>j</strong> (jar), <strong>g</strong> (giraffe), <strong>-ge</strong> (cage) or <strong>-dge</strong> (bridge).',
+      'The <strong>k</strong> sound can be spelled <strong>c</strong> (cat), <strong>k</strong> (kitten) or <strong>-ck</strong> (brick).',
+      'Use <strong>-dge</strong> and <strong>-ck</strong> straight after a <strong>short vowel</strong>: <em>edge, clock</em>. They never start a word.',
+    ],
+    patterns: [spellPattern('cons', 'Choose the spelling', 'Is the vowel before it short or long?', [
+      ['We walked across the', 'bridge', 'brige', 'to the island', 'After a short vowel, the j sound at the end is spelled -dge: bridge.'],
+      ['The hamster ran around its', 'cage', 'cagge', 'all night', 'After a long vowel, the j sound at the end is spelled -ge: cage.'],
+      ['At the zoo, the', 'giraffe', 'jiraffe', 'ate the highest leaves', 'The j sound can be spelled g when the next letter is e, i or y: giraffe.'],
+      ['Our new', 'kitten', 'citten', 'is asleep on my bed', 'Before e or i, the k sound is usually spelled k: kitten.'],
+      ['The third little pig built a', 'brick', 'brik', 'house', 'After a short vowel, the k sound at the end is spelled -ck: brick.', 'adjective'],
+      ['There is a', 'large', 'lardge', 'puddle by the gate', '-dge only comes straight after a short vowel. In ‘large’, there is an r before the j sound.', 'adjective'],
+    ], 'Listen to the vowel before you choose.')],
+    changes: [change('The milk is in the frige.', 'Fix the spelling of one word.', [['mainclause', 'The milk is in the'], ['noun', 'fridge', [['frige', 'The i is short, so the ending needs a d: fridge.'], ['fridje', 'English words hardly ever end in j. Use -dge: fridge.']]], ['punct', '.']])],
+  };
+  MATS.jigsawcons3 = spellJigsaw('Sound jigsaws', 'Match each clue to the word.', 'cons', 'word', {
+    j: ['The j sound', 'j, g, -ge or -dge? After a short vowel, the ending is -dge.', [
+      ['a very tall animal', 'giraffe', '🦒', 'The giraffe bent down to drink.', 'g before i can make a j sound.', 'jiraffe'], ['it crosses a river', 'bridge', '🌉', 'A train went over the bridge.', 'Short i, so -dge.', 'brige'],
+      ['a pot for jam', 'jar', '🍯', 'The jar was full of honey.', 'The j sound at the start of a word is often j.', 'gjar'], ['a home for a hamster', 'cage', '🐹', 'Please close the cage.', 'Long a, so -ge.', 'cagge'],
+      ['a row of bushes', 'hedge', '🌿', 'A robin lives in our hedge.', 'Short e, so -dge.', 'hege'], ['very, very big', 'huge', '🐘', 'The elephant had huge ears.', 'Long u, so -ge.', 'hudge']]],
+    k: ['The k sound', 'c, k or -ck? After a short vowel, the ending is -ck.', [
+      ['a baby cat', 'kitten', '🐱', 'The kitten chased the wool.', 'Use k before i.', 'citten'], ['a block for a wall', 'brick', '🧱', 'He put one more brick on the wall.', 'Short i, so -ck.', 'brik'],
+      ['it tells the time', 'clock', '🕰️', 'The clock struck twelve.', 'Short o, so -ck.', 'clok'], ['a birthday treat', 'cake', '🎂', 'We ate cake at the party.', 'Long a with magic e, so just k.', 'cacke'],
+      ['it opens a door', 'key', '🔑', 'The key was under the mat.', 'Use k before e.', 'ckey'], ['you drink from it', 'cup', '🥤', 'My cup has stars on it.', 'Use c before a, o and u.', 'kup']]],
+  }, 'Listen for short and long vowels.');
+  MATS.consonants3 = tabMat('🔤 Which spelling?', 'Tap a spelling to see where it goes.', [
+    ['j and g', 'At the start, use j or g. g can only make a j sound before e, i or y.', [['**j**ar, **j**ump'], ['**g**iraffe, **g**em']], 'Before a, o and u, use j: jam, job, jug.', 'cons', 'a sentence'],
+    ['-ge and -dge', 'After a short vowel, use -dge. Everywhere else, use -ge.', [['bri**dge**, e**dge**'], ['ca**ge**, lar**ge**']], 'English words hardly ever end in the letter j.', 'cons', 'a sentence'],
+    ['c, k and -ck', 'Use c before a, o and u. Use k before e and i. Use -ck after a short vowel.', [['**c**at, **c**up'], ['**k**itten, **k**ey'], ['bri**ck**, clo**ck**']], '-ck never starts a word.', 'cons', 'a sentence'],
+  ]);
+
+  // ---- Year 3: super-, anti-, auto-
+  const PRE3 = {
+    id: 'prefixes3', title: 'Prefixes: super-, anti-, auto-', short: 'super-, anti-, auto-', icon: '🧩', mats: ['jigsawpre3', 'prefixes3'],
+    teach: [
+      '<strong>super-</strong> means <strong>above</strong> or <strong>more than</strong>: <em>superhero</em>.',
+      '<strong>anti-</strong> means <strong>against</strong>: <em>antiseptic</em> works against germs.',
+      '<strong>auto-</strong> means <strong>self</strong>: an <em>automatic</em> door opens by itself.',
+    ],
+    patterns: [spellPattern('prefix', 'Choose the prefix', 'Which prefix has the right meaning?', [
+      ['The new', 'supermarket', 'antimarket', 'is open until ten', 'super- means more than: a supermarket is more than a market.'],
+      ['Mum put some', 'antiseptic', 'superseptic', 'cream on my cut', 'anti- means against. This cream works against germs.', 'adjective'],
+      ['The doors at the library are', 'automatic', 'antimatic', 'and very quiet', 'auto- means self. The doors open by themselves.', 'adjective'],
+      ['The footballer wrote her', 'autograph', 'supergraph', 'on my shirt', 'auto- means self. An autograph is your own name in your own writing.'],
+      ['To open the jar, turn the lid', 'anticlockwise', 'superclockwise', 'with your hand', 'anti- means against. Anticlockwise is the opposite way to a clock.', 'adverb'],
+      ['I dressed up as a', 'superhero', 'autohero', 'for the party', 'super- means more than. A superhero can do more than other people.'],
+    ], 'A prefix changes the meaning of a word.')],
+    changes: [change('The door opens by itself.', 'Use a word that starts with auto-.', [['subject', 'The door'], ['verb', 'is'], ['adjective', 'automatic', [['antimatic', 'anti- means against. Use the prefix that means self.'], ['supermatic', 'super- means more than. Use the prefix that means self.']]], ['punct', '.']])],
+  };
+  MATS.jigsawpre3 = spellJigsaw('Prefix jigsaws', 'Match each meaning to the word.', 'prefix', 'word', {
+    words: ['super-, anti-, auto-', 'super- means more than. anti- means against. auto- means self.', [
+      ['a hero with powers', 'superhero', '🦸', 'The superhero lifted the bus.', 'super- means more than.', 'autohero'], ['a big food shop', 'supermarket', '🛒', 'We bought rice at the supermarket.', 'super- means more than.', 'antimarket'],
+      ['it fights germs', 'antiseptic', '🩹', 'The nurse used antiseptic on the graze.', 'anti- means against.', 'autoseptic'], ['the other way to a clock', 'anticlockwise', '🔄', 'Skate anticlockwise around the rink.', 'anti- means against.', 'autoclockwise'],
+      ['it works by itself', 'automatic', '🚪', 'Stand back from the automatic gate.', 'auto- means self.', 'supermatic'], ['your own signature', 'autograph', '✍️', 'The singer gave me her autograph.', 'auto- means self.', 'supergraph'],
+      ['the story of your life', 'autobiography', '📖', 'The explorer wrote an autobiography.', 'auto- means self.', 'superbiography']]],
+  }, 'Think about what the prefix means.');
+  Object.assign(MATS.jigsawpre3.sets.tricks, { tip: 'Two pieces are tricksters: they have the wrong prefix. Think about what the prefix means.', trickMsg: (fake, real) => `‘${fake}’ is a trickster. The real word is ‘${real[1]}’. ${real[4]}`, trickEnd: ' have the wrong prefix.' });
+  MATS.prefixes3 = tabMat('🧩 What does it mean?', 'Tap a prefix to see its meaning.', [
+    ['super-', 'It means above or more than.', [['**super**hero'], ['**super**market']], 'super + star = superstar. The spelling of the root word stays the same.', 'prefix', 'a sentence'],
+    ['anti-', 'It means against.', [['**anti**septic'], ['**anti**clockwise']], 'Don’t mix it up with ante-, which means before.', 'prefix', 'a sentence'],
+    ['auto-', 'It means self.', [['**auto**matic'], ['**auto**graph']], 'An autobiography is the story of your own life. A biography is about someone else’s.', 'prefix', 'a sentence'],
+  ]);
+
+  // ---- Year 4: silent letters, and vowels that don't sound as you expect
+  const SILENT4 = {
+    id: 'silent4', codes: '4Ww.01', title: 'Silent letters and tricky vowels', short: 'Silent letters', icon: '🔤', mats: ['jigsawsilent4', 'silent4'],
+    teach: [
+      'Some letters are <strong>silent</strong>. We write them but we don’t say them: <em><strong>k</strong>nife, lam<strong>b</strong>, <strong>w</strong>rist</em>.',
+      'Before <strong>v</strong>, a short u sound is often spelled <strong>o</strong>: <em>l<strong>o</strong>ve, gl<strong>o</strong>ve</em>.',
+      'After <strong>w</strong>, vowels often change their sound: <em>w<strong>a</strong>nt, w<strong>a</strong>ter, w<strong>o</strong>rd</em>.',
+    ],
+    patterns: [spellPattern('silent', 'Choose the spelling', 'Is there a letter you can’t hear?', [
+      ['The chef sharpened the', 'knife', 'nife', 'before lunch', '‘knife’ starts with a silent k.'],
+      ['The newborn', 'lamb', 'lam', 'stood up on wobbly legs', '‘lamb’ ends with a silent b.'],
+      ['I fell over and hurt my', 'wrist', 'rist', 'on the ice', '‘wrist’ starts with a silent w.'],
+      ['I would', 'love', 'luv', 'to see the northern lights', 'Before v, the short u sound is spelled o: love.', 'verb'],
+      ['The horse drank some', 'water', 'worter', 'from the stream', 'After w, the letter a often makes an ‘or’ sound: water.'],
+      ['Look up this', 'word', 'wurd', 'in a dictionary', 'After w, the letters or often sound like ‘er’: word.'],
+    ], 'Say the silent letter in your head to help you remember it.')],
+    changes: [change('I no the answer.', 'Fix the word with a missing silent letter.', [['subject', 'I'], ['verb', 'know', [['no', '‘no’ is the opposite of yes. This word starts with a silent k.'], ['kno', 'You found the silent k. Now add the w: know.']]], ['noun', 'the answer'], ['punct', '.']])],
+  };
+  MATS.jigsawsilent4 = spellJigsaw('Silent letter jigsaws', 'Match each clue to the word.', 'silent', 'word', {
+    silent: ['Silent letters', 'Look for the letter you can’t hear.', [
+      ['it cuts bread', 'knife', '🔪', 'Use a knife to spread the butter.', 'The k is silent.', 'nife'], ['a baby sheep', 'lamb', '🐑', 'The lamb ran to its mother.', 'The b is silent.', 'lamm'],
+      ['where you wear a watch', 'wrist', '⌚', 'She wore a bracelet on her wrist.', 'The w is silent.', 'rist'], ['a tiny bit of bread', 'crumb', '🍞', 'Not a crumb was left on the plate.', 'The b is silent.', 'crum'],
+      ['land with sea around it', 'island', '🏝️', 'We rowed to the island.', 'The s is silent.', 'iland'], ['use your ears', 'listen', '👂', 'Please listen to the story.', 'The t is silent.', 'lissen']]],
+    vowels: ['Tricky vowels', 'Look at the letter before or after the vowel. Is it v or w?', [
+      ['they warm your hands', 'gloves', '🧤', 'My gloves are in my pocket.', 'o before v sounds like short u.', 'gluvs'], ['not old', 'young', '👶', 'The young fox followed its mother.', 'ou sounds like short u here.', 'yung'],
+      ['it comes from a tap', 'water', '💧', 'The plant needs more water.', 'a after w sounds like ‘or’.', 'worter'], ['a white bird', 'swan', '🦢', 'A swan glided across the lake.', 'a after w sounds like short o.', 'swon'],
+      ['a job to do', 'work', '🧹', 'It was hard work digging the garden.', 'or after w sounds like ‘er’.', 'wurk'], ['a bit hot', 'warm', '🌤️', 'The sand was warm under our feet.', 'ar after w sounds like ‘or’.', 'waurm']]],
+  }, 'Which letter is missing or wrong?');
+  MATS.silent4 = tabMat('🔤 Write it, don’t say it', 'Tap a pattern to see some words.', [
+    ['Silent k and w', 'k is silent before n. w is silent before r.', [['**k**nife, **k**nee, **k**now'], ['**w**rite, **w**rist, **w**rong']], 'Long ago, people did say the k in knife.', 'silent', 'a sentence'],
+    ['Silent b, s and t', 'b is silent after m at the end of a word.', [['lam**b**, crum**b**, thum**b**'], ['i**s**land, lis**t**en, cas**t**le']], 'To remember it, say is-land in your head.', 'silent', 'a sentence'],
+    ['o before v', 'The short u sound is spelled o before v.', [['l**o**ve, gl**o**ve, ab**o**ve']], 'English words hardly ever end in v, so there is an e after it.', 'silent', 'a sentence'],
+    ['Vowels after w', 'w changes the vowel that comes after it.', [['w**a**nt, sw**a**n'], ['w**ar**, w**ar**m, w**a**ter'], ['w**or**d, w**or**k, w**or**m']], 'warm and worm: ar sounds like ‘or’, and or sounds like ‘er’.', 'silent', 'a sentence'],
+  ]);
+
+  // ---- Year 4: plural rules
+  const PLURALS4 = {
+    id: 'plurals4', codes: '4Ww.02 · 4Ww.07', title: 'Plural rules: -s, -es, -ies, -ves', short: 'Plural rules', icon: '🐱', mats: ['jigsawplur4', 'plurals4'],
+    teach: [
+      'Most nouns add <strong>-s</strong>. Nouns that end in <strong>s, x, ch, sh</strong> add <strong>-es</strong>: <em>foxes, dishes</em>.',
+      'If a noun ends in a <strong>consonant + y</strong>, change y to <strong>-ies</strong>: <em>baby → babies</em>. If it ends in a <strong>vowel + y</strong>, just add -s: <em>toy → toys</em>.',
+      'Many nouns that end in <strong>f</strong> or <strong>fe</strong> change to <strong>-ves</strong>: <em>leaf → leaves</em>. Some don’t: <em>chef → chefs</em>.',
+    ],
+    patterns: [spellPattern('plural4', 'More than one', 'Look at the end of the noun. Which rule does it follow?', [
+      ['The twins are only', 'babies', 'babys', 'so they can’t walk yet', 'baby ends in a consonant and y, so change y to ies: babies.'],
+      ['Two cheeky', 'monkeys', 'monkies', 'stole our bananas', 'monkey ends in a vowel and y, so just add s: monkeys.'],
+      ['In autumn, the', 'leaves', 'leafs', 'turn red and gold', 'leaf changes its f to ves: leaves.'],
+      ['We put the books on the', 'shelves', 'shelfs', 'in the library', 'shelf changes its f to ves: shelves.'],
+      ['The family of', 'foxes', 'foxs', 'lived in a den', 'fox ends in x, so add es: foxes.'],
+      ['The restaurant has three', 'chefs', 'cheves', 'in the kitchen', 'chef is an exception. It keeps its f: chefs.'],
+    ], 'Test the rule on another noun. Does it still work?', 'plural noun')],
+    changes: [change('The lady told us a story.', 'Make both nouns plural.', [['mainclause', 'The ladies', [['The ladys', 'lady ends in a consonant and y, so change y to ies: ladies.']]], ['verb', 'told us'], ['noun', 'stories', [['storys', 'story ends in a consonant and y, so change y to ies: stories.'], ['storeys', '‘storeys’ are the floors of a building. Change y to ies: stories.']]], ['punct', '.']])],
+  };
+  MATS.jigsawplur4 = spellJigsaw('Plural jigsaws', 'Match one to more than one.', 'plural4', 'plural', {
+    y: ['Nouns ending in y', 'Is the letter before y a vowel? Then just add s.', [
+      ['baby', 'babies', '👶', 'Both babies were fast asleep.', 'Consonant + y: change y to ies.', 'babys'], ['story', 'stories', '📚', 'Grandpa tells the best stories.', 'Consonant + y: change y to ies.', 'storys'],
+      ['berry', 'berries', '🫐', 'We picked berries in the woods.', 'Consonant + y: change y to ies.', 'berrys'], ['city', 'cities', '🏙️', 'They visited three cities in Spain.', 'Consonant + y: change y to ies.', 'citys'],
+      ['toy', 'toys', '🧸', 'Put your toys in the box.', 'Vowel + y: just add s.', 'toies'], ['monkey', 'monkeys', '🐒', 'The monkeys swung from tree to tree.', 'Vowel + y: just add s.', 'monkies']]],
+    f: ['Nouns ending in f', 'Many change f to ves, but not all of them.', [
+      ['leaf', 'leaves', '🍂', 'We jumped in the leaves.', 'f changes to ves.', 'leafes'], ['wolf', 'wolves', '🐺', 'The wolves howled at the moon.', 'f changes to ves.', 'wolfes'],
+      ['loaf', 'loaves', '🍞', 'The baker made fifty loaves.', 'f changes to ves.', 'loafes'], ['half', 'halves', '🍎', 'Cut the apple into halves.', 'f changes to ves.', 'halfes'],
+      ['knife', 'knives', '🍴', 'Put the knives and forks on the table.', 'fe changes to ves.', 'knifs'], ['chef', 'chefs', '👩‍🍳', 'The chefs wore tall white hats.', 'An exception: just add s.', 'cheves']]],
+    es: ['Add -s or -es', 'Can you hear an extra beat? Then add -es.', [
+      ['fox', 'foxes', '🦊', 'Two foxes crossed the road.', 'x: add es.', 'foxs'], ['dish', 'dishes', '🍽️', 'Dad washed the dishes.', 'sh: add es.', 'dishs'],
+      ['bus', 'buses', '🚌', 'The buses were all full.', 's: add es.', 'bussis'], ['potato', 'potatoes', '🥔', 'We peeled the potatoes.', 'potato is one of the o words that adds es.', 'potatos'],
+      ['chair', 'chairs', '🪑', 'Please stack the chairs.', 'Just add s.', 'chaires'], ['torch', 'torches', '🔦', 'We took torches to the cave.', 'ch: add es.', 'torchs']]],
+  }, 'Which rule has been broken?');
+  MATS.plurals4 = tabMat('🐱 Find the rule', 'Look at the last letters of the noun.', [
+    ['-s or -es', 'Add -es after s, x, ch and sh.', [['chair', 'chair**s**'], ['fox', 'fox**es**'], ['dish', 'dish**es**']], 'Some words that end in o add -es too: potatoes, heroes.', 'plural4', 'a sentence'],
+    ['-ies', 'Consonant + y: change y to ies.', [['baby', 'bab**ies**'], ['city', 'cit**ies**']], 'Vowel + y: just add s, as in toys and keys.', 'plural4', 'a sentence'],
+    ['-ves', 'Many nouns change f or fe to ves.', [['leaf', 'lea**ves**'], ['knife', 'kni**ves**']], 'Exceptions: chefs, roofs, cliffs.', 'plural4', 'a sentence'],
+  ]);
+
+  // ---- Year 4: trans-, pre-, -ion, -ation, -ous
+  const AFFIXES4 = {
+    id: 'affixes4', codes: '4Ww.03', title: 'Prefixes and suffixes: trans-, pre-, -ation, -ous', short: 'trans-, pre-, -ation, -ous', icon: '🧩', mats: ['jigsawaff4', 'affixes4'],
+    teach: [
+      '<strong>pre-</strong> means <strong>before</strong> (preview). <strong>trans-</strong> means <strong>across</strong> or <strong>changed</strong> (transport, transform).',
+      '<strong>-ion</strong> and <strong>-ation</strong> turn verbs into <strong>nouns</strong>: <em>act → action, inform → information</em>.',
+      '<strong>-ous</strong> turns nouns into <strong>adjectives</strong>: <em>danger → dangerous</em>. If the root ends in e, drop it: <em>fame → famous</em>.',
+    ],
+    patterns: [spellPattern('affix4', 'Choose the spelling', 'Does the root word change?', [
+      ['Before you bake,', 'preheat', 'transheat', 'the oven', 'pre- means before. You heat the oven before you use it.', 'verb'],
+      ['Lorries', 'transport', 'preport', 'food across the country', 'trans- means across. Transport is carrying things from one place to another.', 'verb'],
+      ['The website gives', 'information', 'informtion', 'about rare birds', 'inform + ation = information.'],
+      ['We had a big', 'celebration', 'celebrateion', 'at the end of term', 'celebrate drops its e before -ion: celebration.'],
+      ['The story has a', 'famous', 'fameous', 'last line', 'fame drops its e before -ous: famous.', 'adjective'],
+      ['Skating on thin ice is', 'dangerous', 'dangerus', 'and foolish', 'The suffix is spelled -ous: dangerous.', 'adjective'],
+    ], 'Find the root word first, then add the prefix or suffix.')],
+    changes: [change('They explored the cave.', 'Turn ‘explored’ into a noun ending in -ation.', [['mainclause', 'Their'], ['noun', 'exploration', [['exploreation', 'Drop the e from explore before you add -ation: exploration.'], ['exploretion', 'Drop the e and add -ation: exploration.']]], ['mainclause', 'of the cave took all day'], ['punct', '.']])],
+  };
+  MATS.jigsawaff4 = spellJigsaw('Prefix and suffix jigsaws', 'Match each root word or meaning to its partner.', 'affix4', 'word', {
+    pre: ['pre- and trans-', 'pre- means before. trans- means across or changed.', [
+      ['see it before others', 'preview', '🎬', 'We watched a preview of the film.', 'pre- means before.', 'transview'], ['warm it first', 'preheat', '♨️', 'Remember to preheat the oven.', 'pre- means before.', 'transheat'],
+      ['before written history', 'prehistoric', '🦕', 'The museum has a prehistoric footprint.', 'pre- means before.', 'transhistoric'], ['carry across', 'transport', '🚚', 'Boats transport fruit around the world.', 'trans- means across.', 'tranport'],
+      ['change shape', 'transform', '🦋', 'Caterpillars transform into butterflies.', 'trans- can mean changed.', 'tranceform'], ['you can see through it', 'transparent', '🪟', 'The jellyfish was almost transparent.', 'trans- means across or through.', 'tranparent']]],
+    ion: ['-ion and -ation', 'These suffixes make nouns. Does the root lose an e?', [
+      ['act', 'action', '🎬', 'The film was full of action.', 'act + ion', 'actshun'], ['inform', 'information', 'ℹ️', 'Read the information on the sign.', 'inform + ation', 'informtion'],
+      ['invite', 'invitation', '💌', 'An invitation came in the post.', 'invite loses its e.', 'inviteation'], ['celebrate', 'celebration', '🎉', 'The celebration went on all night.', 'celebrate loses its e.', 'celebrateion'],
+      ['explore', 'exploration', '🧭', 'Space exploration takes years.', 'explore loses its e.', 'exploreation'], ['imagine', 'imagination', '💭', 'Use your imagination to finish the story.', 'imagine loses its e.', 'imagineation']]],
+    ous: ['-ous', '-ous makes adjectives. It means full of.', [
+      ['danger', 'dangerous', '⚠️', 'The path was steep and dangerous.', 'danger + ous', 'dangerus'], ['fame', 'famous', '🌟', 'A famous author visited our school.', 'fame loses its e.', 'fameous'],
+      ['poison', 'poisonous', '🍄', 'Some mushrooms are poisonous.', 'poison + ous', 'poisonus'], ['mountain', 'mountainous', '⛰️', 'Nepal is a mountainous country.', 'mountain + ous', 'mountainus'],
+      ['nerve', 'nervous', '😬', 'I felt nervous before the show.', 'nerve loses its e.', 'nerveous'], ['adventure', 'adventurous', '🧗', 'My adventurous aunt climbs cliffs.', 'adventure loses its e.', 'adventureous']]],
+  }, 'Check the root word. Should an e be dropped?');
+  MATS.affixes4 = tabMat('🧩 Build the word', 'Tap one to see how it changes a word.', [
+    ['pre-', 'It means before.', [['view', '**pre**view'], ['heat', '**pre**heat']], 'The word prefix has pre- in it: it is fixed before the root.', 'affix4', 'a sentence'],
+    ['trans-', 'It means across, through or changed.', [['form', '**trans**form'], ['port', '**trans**port']], 'port comes from a Latin word that means carry.', 'affix4', 'a sentence'],
+    ['-ion and -ation', 'They turn verbs into nouns.', [['act', 'act**ion**'], ['inform', 'inform**ation**'], ['invite', 'invit**ation**']], 'If the verb ends in e, drop the e first.', 'affix4', 'a sentence'],
+    ['-ous', 'It turns nouns into adjectives.', [['danger', 'danger**ous**'], ['fame', 'fam**ous**']], 'If the noun ends in e, the e usually goes.', 'affix4', 'a sentence'],
+  ]);
+
+  // ---- Year 4: word families
+  const FAMILIES4 = {
+    id: 'families4', codes: '4Ww.04', title: 'Word families: sign, signal, signature', short: 'Word families', icon: '👪', mats: ['jigsawfam4', 'families4'],
+    teach: [
+      'Words in a <strong>family</strong> share the same root and have linked meanings: <em>medicine, medical</em>.',
+      'The root often keeps its <strong>spelling</strong>, even when the <strong>sound</strong> changes: <em>sign → signature</em>.',
+      'A word’s family can help you with <strong>silent letters</strong>. You can’t hear the g in sign, but you can in signal.',
+    ],
+    patterns: [spellPattern('family', 'Use the family', 'Think of another word from the same family.', [
+      ['At the end of the letter, write your', 'signature', 'sinature', 'in ink', 'signature belongs to the family of sign, so it keeps the g.'],
+      ['The doctor carried a', 'medical', 'medisal', 'bag', 'medical belongs to the family of medicine, so it keeps the c.', 'adjective'],
+      ['Our street feels', 'familiar', 'fermiliar', 'to me now', 'familiar belongs to the family of ‘family’, so it starts fam-.', 'adjective'],
+      ['The', 'electrician', 'electrishun', 'fixed the lights', 'electrician belongs to the family of electric, so it keeps the c.'],
+      ['Fruit is good for your', 'health', 'helth', 'and your teeth', 'health belongs to the family of heal, so it keeps the ea.'],
+      ['Reading adds to your', 'knowledge', 'nowledge', 'of the world', 'knowledge belongs to the family of know, so it keeps the silent k.'],
+    ], 'If you can spell one word in the family, it helps you with the others.')],
+    changes: [change('She plays music for a living.', 'Use a noun from the music family.', [['subject', 'She'], ['verb', 'is'], ['noun', 'a musician', [['a musishun', 'Keep the c from music: musician.'], ['a musicer', 'That isn’t a real word. Someone who plays music is a musician.']]], ['punct', '.']])],
+  };
+  MATS.jigsawfam4 = spellJigsaw('Word family jigsaws', 'Match two words from the same family.', 'family', 'word from the same family', {
+    fam: ['Same family', 'Look for the letters both words share.', [
+      ['sign', 'signature', '🖊️', 'Her signature was hard to read.', 'You can hear the g now.', 'sinature'], ['medicine', 'medical', '🩺', 'The ship had a medical team.', 'Both start medic-.', 'medisal'],
+      ['family', 'familiar', '👋', 'I saw a familiar face in the crowd.', 'Both start famil-.', 'fermiliar'], ['heal', 'health', '🥦', 'Exercise is good for your health.', 'Both have heal.', 'helth'],
+      ['know', 'knowledge', '🧠', 'Her knowledge of bees is amazing.', 'Both start with a silent k.', 'nowledge'], ['two', 'twice', '✌️', 'We went on the slide twice.', 'Both start tw-.', 'tuice'], ['nature', 'natural', '🌳', 'Honey is a natural sweetener.', 'Both start natur-.', 'nacheral']]],
+    people: ['People and jobs', 'The job keeps the spelling of the root word.', [
+      ['music', 'musician', '🎻', 'The musician played a slow tune.', 'Keep the c: -cian.', 'musishun'], ['magic', 'magician', '🎩', 'The magician made a coin disappear.', 'Keep the c: -cian.', 'magishun'],
+      ['electric', 'electrician', '💡', 'An electrician repaired the lamp.', 'Keep the c: -cian.', 'electrishun'], ['science', 'scientist', '🔬', 'The scientist looked at the slide.', 'Keep the sc.', 'sientist'],
+      ['cycle', 'cyclist', '🚴', 'Every cyclist wore a helmet.', 'Keep the cycl.', 'ciclist'], ['act', 'actor', '🎭', 'The actor forgot his lines.', 'act + or', 'actter']]],
+  }, 'Think about the root word.');
+  MATS.families4 = tabMat('👪 Meet the families', 'Tap a family to see who belongs.', [
+    ['sign', 'You can’t hear the g in sign, but you can in the others.', [['si**g**n'], ['si**g**nal'], ['si**g**nature']], 'The root is about making a mark.', 'family', 'a sentence'],
+    ['medicine', 'The c changes its sound, but not its spelling.', [['medi**c**ine'], ['medi**c**al'], ['medi**c**ation']], 'The root is about healing.', 'family', 'a sentence'],
+    ['two', 'The w is silent in two. You can hear it in the others.', [['t**w**o'], ['t**w**ice'], ['t**w**in']], 'All of them are about the number 2.', 'family', 'a sentence'],
+  ]);
+
+  // ---- Years 4 and 5: the same letters with different sounds
+  const STRINGS4 = {
+    id: 'strings4', codes: '4Ww.06', title: 'Same letters, different sounds: ough and ea', short: 'ough and ea', icon: '👂', mats: ['jigsawstr4', 'strings4'],
+    teach: [
+      'The letters <strong>ough</strong> can make many different sounds: <em>t<strong>ough</strong>, thr<strong>ough</strong>, pl<strong>ough</strong>, c<strong>ough</strong></em>.',
+      'The letters <strong>ea</strong> change too: <em>s<strong>ea</strong>, br<strong>ea</strong>d, br<strong>ea</strong>k</em>.',
+      'Learn each word with a <strong>rhyme</strong> or a <strong>sentence</strong> to help you remember how it sounds.',
+    ],
+    patterns: [spellPattern('string', 'Choose the word', 'The words look alike. Which one makes sense?', [
+      ['The farmer pulled the', 'plough', 'through', 'across the field', 'plough rhymes with cow. It turns over the soil.'],
+      ['We walked', 'through', 'though', 'the dark tunnel', 'through rhymes with blue. It means from one side to the other.', 'preposition'],
+      ['The meat was too', 'tough', 'trough', 'to chew', 'tough rhymes with stuff. It means hard or strong.', 'adjective'],
+      ['The pigs ate from a', 'trough', 'tough', 'in the yard', 'trough rhymes with off. It holds food or water for animals.'],
+      ['I made a sandwich with fresh', 'bread', 'break', 'and cheese', 'bread rhymes with shed.'],
+      ['Be careful not to', 'break', 'bread', 'the glass', 'break rhymes with cake.', 'verb'],
+    ], 'Read it aloud. Does it sound right?')],
+    changes: [change('She walked though the door.', 'Fix one word.', [['subject', 'She'], ['verb', 'walked'], ['preposition', 'through', [['though', '‘though’ rhymes with snow and means ‘but’. This word rhymes with blue.'], ['trough', 'A trough holds food for animals. This word rhymes with blue.']]], ['noun', 'the door'], ['punct', '.']])],
+  };
+  MATS.jigsawstr4 = spellJigsaw('Rhyme jigsaws', 'Match each word to a word that rhymes with it.', 'string', 'rhyme', {
+    ough: ['Words with ough', 'Say the word aloud. What does it rhyme with?', [
+      ['through', 'blue', '🔵', 'We saw blue sky through the clouds.', 'In ‘through’, ough sounds like oo.', ''], ['tough', 'stuff', '🎒', 'It was tough to carry all our stuff.', 'In ‘tough’, ough sounds like uff.', ''],
+      ['plough', 'cow', '🐄', 'The cow stood beside the plough.', 'In ‘plough’, ough sounds like ow.', ''], ['though', 'snow', '❄️', 'The snow was deep, though it was melting.', 'In ‘though’, ough sounds like oh.', ''],
+      ['cough', 'off', '🤧', 'I ran off to cough.', 'In ‘cough’, ough sounds like off.', ''], ['thought', 'caught', '🎣', 'I thought I had caught a fish.', 'In ‘thought’, ough sounds like or.', '']]],
+    ea: ['Words with ea', 'ea can sound like ee, e or ay.', [
+      ['sea', 'tree', '🌳', 'You can see the sea from the tree.', 'In ‘sea’, ea sounds like ee.', ''], ['bread', 'shed', '🏚️', 'A mouse ate the bread in the shed.', 'In ‘bread’, ea sounds like short e.', ''],
+      ['break', 'cake', '🎂', 'We ate cake at break.', 'In ‘break’, ea sounds like ay.', ''], ['bear', 'chair', '🪑', 'The bear sat on the chair.', 'In ‘bear’, ear sounds like air.', ''],
+      ['weather', 'feather', '🪶', 'A feather is light in windy weather.', 'In ‘weather’, ea sounds like short e.', ''], ['dream', 'seem', '😴', 'Did the dream seem real?', 'In ‘dream’, ea sounds like ee.', '']]],
+  });
+  MATS.strings4 = tabMat('👂 Listen carefully', 'The letters are the same, but the sounds are different.', [
+    ['ough', 'It can sound like oo, uff, ow, oh, off or or.', [['thr**ough**', 'blue'], ['t**ough**', 'stuff'], ['pl**ough**', 'cow'], ['alth**ough**', 'snow'], ['c**ough**', 'off'], ['th**ough**t', 'caught']], 'Try it: the tough cough made me think it through.', 'string', 'a sentence'],
+    ['ea', 'It can sound like ee, short e or ay.', [['s**ea**, dr**ea**m', 'tree'], ['br**ea**d, w**ea**ther', 'shed'], ['br**ea**k, gr**ea**t', 'cake']], 'read has two sounds: I read every day. I read a book last week.', 'string', 'a sentence'],
+  ]);
+  const STRINGS5 = {
+    id: 'strings5', codes: '5Ww.07', title: 'Same letters, different sounds: ou, ie and ear', short: 'ou, ie and ear', icon: '👂', mats: ['jigsawstr5', 'strings5'],
+    teach: [
+      'Some letter strings have <strong>more than one sound</strong>: <em>p<strong>our</strong></em> and <em>h<strong>our</strong></em>, <em>p<strong>ie</strong></em> and <em>p<strong>ie</strong>ce</em>.',
+      'You can’t always <strong>sound out</strong> these words. Think about how the whole word <strong>looks</strong>.',
+      'Use a <strong>mnemonic</strong> (a memory trick): <em>a p<strong>ie</strong>ce of p<strong>ie</strong></em>, <em>you h<strong>ear</strong> with your <strong>ear</strong></em>.',
+    ],
+    patterns: [spellPattern('string', 'Choose the spelling', 'Which letter string is right?', [
+      ['Dad began to', 'pour', 'poor', 'the juice into glasses', '‘pour’ has our in it. ‘poor’ means having very little money.', 'verb'],
+      ['The match starts in an', 'hour', 'our', 'or so', '‘hour’ is a time and starts with a silent h. ‘our’ means belonging to us.'],
+      ['I saved you a', 'piece', 'peice', 'of my birthday cake', 'Remember a piece of pie: piece has pie in it.'],
+      ['My best', 'friend', 'freind', 'lives next door', 'Remember: a friend to the end. The i comes before the e.'],
+      ['The doctor listened to my', 'heart', 'hart', 'with a stethoscope', 'You can hear a heart: it has hear in it. A hart is a kind of deer.'],
+      ['On Mondays, we', 'learn', 'lern', 'to play the drums', 'You learn with your ears: learn has ear in it.', 'verb'],
+    ], 'Use a memory trick for words that you often get wrong.')],
+    changes: [change('The jurney took an our.', 'Fix two spellings.', [['subject', 'The journey', [['The jurney', 'It has the letter string our: journey.']]], ['verb', 'took'], ['noun', 'an hour', [['an our', '‘our’ means belonging to us. The time word starts with a silent h: hour.']]], ['punct', '.']])],
+  };
+  MATS.jigsawstr5 = spellJigsaw('Rhyme jigsaws', 'Match each word to a word that rhymes with it.', 'string', 'rhyme', {
+    ou: ['Words with ou', 'ou has at least six sounds. Say each word aloud.', [
+      ['pour', 'door', '🚪', 'Rain began to pour under the door.', 'our sounds like or.', ''], ['hour', 'tower', '🗼', 'We climbed the tower for an hour.', 'our sounds like ow-er.', ''],
+      ['soup', 'hoop', '🏀', 'I scored a hoop, then had some soup.', 'ou sounds like oo.', ''], ['touch', 'much', '✋', 'Don’t touch it too much.', 'ou sounds like short u.', ''],
+      ['could', 'wood', '🪵', 'We could build it from wood.', 'ou sounds like the oo in book.', ''], ['shoulder', 'colder', '🥶', 'My shoulder felt colder and colder.', 'ou sounds like oh.', '']]],
+    ie: ['Words with ie and ear', 'One spelling, many sounds.', [
+      ['pie', 'sky', '🌌', 'The moon was a pie in the sky.', 'ie sounds like long i.', ''], ['piece', 'fleece', '🧥', 'A piece of my fleece caught on the gate.', 'ie sounds like ee.', ''],
+      ['friend', 'bend', '🛣️', 'My friend waited at the bend.', 'ie sounds like short e.', ''], ['bear', 'chair', '🪑', 'The bear sat on a chair.', 'ear sounds like air.', ''],
+      ['heart', 'cart', '🛒', 'She painted a heart on the cart.', 'ear sounds like ar.', ''], ['learn', 'burn', '🔥', 'Learn why candles burn.', 'ear sounds like ur.', ''], ['hear', 'cheer', '📣', 'I could hear them cheer.', 'ear sounds like eer.', '']]],
+  });
+  MATS.strings5 = tabMat('👂 One spelling, many sounds', 'Tap a letter string to compare the words.', [
+    ['our and ou', 'Compare the sound in each word.', [['p**our**', 'door'], ['h**our**', 'tower'], ['s**ou**p', 'hoop'], ['t**ou**ch', 'much']], 'Say journey, courage and colour. What sound does our make?', 'string', 'a sentence'],
+    ['ie', 'It can sound like long i, ee or short e.', [['p**ie**, t**ie**', 'sky'], ['p**ie**ce, f**ie**ld', 'ee'], ['fr**ie**nd', 'bend']], 'A piece of pie helps you to remember piece.', 'string', 'a sentence'],
+    ['ear', 'It has four different sounds.', [['h**ear**', 'cheer'], ['b**ear**', 'chair'], ['h**ear**t', 'cart'], ['l**ear**n', 'burn']], 'tear has two sounds: a tear in my eye, and a tear in my jeans.', 'string', 'a sentence'],
+  ]);
+
+  // ---- Year 5: endings you can't hear clearly
+  const UNSTRESSED5 = {
+    id: 'unstressed5', codes: '5Ww.01', title: 'Endings that are hard to hear: -er, -or, -ar, -y, -ey', short: 'Hard-to-hear endings', icon: '👂', mats: ['jigsawuns5', 'unstressed5'],
+    teach: [
+      'At the end of a word, a vowel is often <strong>unstressed</strong>. We say it so weakly that it is hard to know which letters to write.',
+      'The sound at the end of <em>butt<strong>er</strong></em> can be spelled <strong>-er</strong>, <strong>-or</strong>, <strong>-ar</strong> or <strong>-re</strong>: <em>doct<strong>or</strong>, sug<strong>ar</strong>, cent<strong>re</strong></em>.',
+      'The sound at the end of <em>cit<strong>y</strong></em> can be spelled <strong>-y</strong> or <strong>-ey</strong>: <em>mon<strong>ey</strong></em>.',
+    ],
+    patterns: [spellPattern('ending', 'Choose the ending', 'You can’t hear the difference. Which one looks right?', [
+      ['I spread some', 'butter', 'buttar', 'on my toast', 'butter ends in -er. This is the most common spelling.'],
+      ['The', 'doctor', 'docter', 'checked my ears', 'doctor ends in -or, like many words for people’s jobs: actor, author.'],
+      ['Too much', 'sugar', 'suger', 'is bad for your teeth', 'sugar ends in -ar.'],
+      ['There is a fountain in the', 'centre', 'centar', 'of the park', 'centre ends in -re, like theatre and metre.'],
+      ['I keep my', 'money', 'mony', 'in a tin', 'money ends in -ey, like honey and monkey.'],
+      ['After dark, the', 'city', 'citey', 'was full of lights', 'city ends in -y. This is more common than -ey.'],
+    ], 'Say the word as it is spelled to help you remember: doc-TOR.')],
+    changes: [change('The authar told a funny story.', 'Fix the ending of one word.', [['subject', 'The author', [['The authar', 'Many jobs end in -or: author, actor, doctor.'], ['The auther', 'Many jobs end in -or: author, actor, doctor.']]], ['verb', 'told'], ['noun', 'a funny story'], ['punct', '.']])],
+  };
+  MATS.jigsawuns5 = spellJigsaw('Word ending jigsaws', 'Match each clue to the word.', 'ending', 'word', {
+    er: ['-er, -or, -ar, -re', 'They all sound the same, so look carefully.', [
+      ['you spread it', 'butter', '🧈', 'The butter melted in the sun.', 'It ends in -er.', 'buttar'], ['it has eight legs', 'spider', '🕷️', 'A spider spun a web on the gate.', 'It ends in -er.', 'spidor'],
+      ['they help you get well', 'doctor', '🩺', 'The doctor gave me some medicine.', 'It ends in -or.', 'docter'], ['they perform in plays', 'actor', '🎭', 'The actor bowed to the audience.', 'It ends in -or.', 'actar'],
+      ['it makes food sweet', 'sugar', '🍬', 'Add the sugar slowly.', 'It ends in -ar.', 'suger'], ['the middle', 'centre', '🎯', 'The arrow hit the centre.', 'It ends in -re.', 'centar']]],
+    ey: ['-y and -ey', '-y is more common, but -ey words are often useful ones.', [
+      ['a very large town', 'city', '🏙️', 'The city has two rivers.', 'It ends in -y.', 'citey'], ['a baby dog', 'puppy', '🐶', 'The puppy chewed my slipper.', 'It ends in -y.', 'puppey'],
+      ['bees make it', 'honey', '🍯', 'I like honey on porridge.', 'It ends in -ey.', 'huney'], ['you spend it', 'money', '💷', 'We raised money for the shelter.', 'It ends in -ey.', 'mony'],
+      ['a long trip', 'journey', '🧳', 'The journey took two days.', 'It ends in -ey.', 'journy'], ['it says hee-haw', 'donkey', '🐴', 'The donkey refused to move.', 'It ends in -ey.', 'donkie']]],
+  }, 'Does the ending look right?');
+  MATS.unstressed5 = tabMat('👂 What can’t you hear?', 'Tap an ending to see some words.', [
+    ['-er', 'This is the most common spelling.', [['butt**er**, spid**er**, wint**er**']], 'If you aren’t sure, -er is a sensible guess. Then check it.', 'ending', 'a sentence'],
+    ['-or', 'Many words for people end in -or.', [['doct**or**, act**or**, auth**or**']], 'Look for -tor and -sor: inventor, professor.', 'ending', 'a sentence'],
+    ['-ar and -re', 'These are less common, so learn them.', [['sug**ar**, coll**ar**, popul**ar**'], ['cent**re**, theat**re**, met**re**']], 'Many -re words come from French.', 'ending', 'a sentence'],
+    ['-y and -ey', 'Both sound like ee.', [['cit**y**, pupp**y**, famil**y**'], ['mon**ey**, hon**ey**, journ**ey**']], 'Most words end in -y.', 'ending', 'a sentence'],
+  ]);
+
+  // ---- Year 5: homonyms
+  const HOMONYMS5 = {
+    id: 'homonyms5', codes: '5Ww.06', title: 'Homonyms: one word, two meanings', short: 'Homonyms', icon: '🔁', mats: ['jigsawhnym5', 'homonyms5'],
+    teach: [
+      '<strong>Homonyms</strong> have the <strong>same spelling</strong> but <strong>different meanings</strong>: a <em>wave</em> in the sea, and a <em>wave</em> of your hand.',
+      'The rest of the sentence (the <strong>context</strong>) tells you which meaning is right.',
+      'They are not the same as <strong>homophones</strong>, which sound the same but have different spellings: <em>sea, see</em>.',
+    ],
+    patterns: [spellPattern('meaning', 'Which meaning?', 'Use the rest of the sentence to work out the meaning.', [
+      ['In ‘The dog began to bark’, ‘bark’ means', 'the noise a dog makes', 'the outside of a tree', '', 'The word ‘dog’ is the clue.'],
+      ['In ‘The bark felt rough’, ‘bark’ means', 'the outside of a tree', 'the noise a dog makes', '', 'You can’t feel a noise, so it must be part of a tree.'],
+      ['In ‘She sat on the river bank’, ‘bank’ means', 'the side of a river', 'a place that looks after money', '', 'The word ‘river’ is the clue.'],
+      ['In ‘The bat hung upside down’, ‘bat’ means', 'a flying animal', 'something you hit a ball with', '', '‘hung upside down’ is the clue.'],
+      ['In ‘The empty bag was light’, ‘light’ means', 'not heavy', 'not dark', '', 'The word ‘empty’ is the clue. It is about weight.'],
+      ['In ‘Frogs can spring a long way’, ‘spring’ means', 'to jump', 'the season after winter', '', 'It is something that frogs do, so it is a verb.'],
+    ], 'Context means the words around it.', 'meaning')],
+    changes: [change('We watched the ____ and gave a ____.', 'Use the same word twice, with two meanings.', [['subject', 'We'], ['verb', 'watched'], ['noun', 'the wave', [['the waive', '‘waive’ means to give something up. Water in the sea makes a wave.']]], ['conjc', 'and'], ['verb', 'gave'], ['noun', 'a wave', [['a waive', 'Homonyms have the same spelling, so use wave again.']]], ['punct', '.']])],
+  };
+  MATS.jigsawhnym5 = spellJigsaw('Homonym jigsaws', 'Which word fits both meanings?', 'meaning', 'word', {
+    both: ['Two meanings', 'One word must fit both clues.', [
+      ['a hello, or part of the sea', 'wave', '🌊', 'I gave a wave as a huge wave hit the beach.', 'wave: a movement of the hand, or moving water', ''], ['a flying animal, or for cricket', 'bat', '🦇', 'A bat landed on my cricket bat.', 'bat: an animal, or something you hit a ball with', ''],
+      ['a dog’s noise, or part of a tree', 'bark', '🐕', 'The dog began to bark at the bark.', 'bark: a noise, or the outside of a tree', ''], ['for money, or beside a river', 'bank', '🏦', 'The bank stands on the bank of the river.', 'bank: a place for money, or the side of a river', ''],
+      ['not heavy, or not dark', 'light', '💡', 'The light in my tent is very light.', 'light: brightness, or not weighing much', ''], ['jewellery, or a bell sound', 'ring', '💍', 'Her ring fell off when she went to ring the bell.', 'ring: jewellery, or the sound of a bell', ''],
+      ['it tells the time, or look at', 'watch', '⌚', 'Please watch my watch while I swim.', 'watch: a small clock, or to look at something', ''], ['a season, or to jump', 'spring', '🌷', 'In spring, lambs spring around the field.', 'spring: a season, or to jump', ''], ['part of a hand, or a tree', 'palm', '🌴', 'I held a leaf from the palm in my palm.', 'palm: part of your hand, or a tree', '']]],
+  });
+  MATS.homonyms5 = tabMat('🔁 One word, two meanings', 'Tap a word to compare its meanings.', [
+    ['wave', 'It has a noun meaning and a verb meaning.', [['A huge **wave** hit the rocks.'], ['**Wave** to Grandma!']], 'A wave can also be a curl in your hair.', 'meaning', 'a sentence'],
+    ['bark', 'It can be a sound or part of a tree.', [['We heard the dog **bark**.'], ['The **bark** was covered in moss.']], 'Look at the words nearby for a clue.', 'meaning', 'a sentence'],
+    ['match', 'It can be a game or something that lights a fire.', [['We won the **match**.'], ['He struck a **match**.']], 'It can also mean to go together: your socks match.', 'meaning', 'a sentence'],
+  ]);
+
+  // ---- Year 5: verb prefixes and suffixes
+  const AFFIXES5 = {
+    id: 'affixes5', codes: '5Ww.04 · 5Ww.05', title: 'Making verbs: dis-, de-, mis-, over-, re-, -ate, -ise, -ify', short: 'Prefixes and suffixes for verbs', icon: '🧩', mats: ['jigsawaff5', 'affixes5'],
+    teach: [
+      'A <strong>prefix</strong> changes the meaning of a verb: <strong>mis-</strong> (wrongly), <strong>over-</strong> (too much), <strong>re-</strong> (again), <strong>de-</strong> and <strong>dis-</strong> (undo, or not).',
+      'The suffixes <strong>-ate</strong>, <strong>-ise</strong> and <strong>-ify</strong> turn nouns and adjectives into <strong>verbs</strong>: <em>active → activate, advert → advertise, solid → solidify</em>.',
+      'These suffixes begin with a <strong>vowel</strong>, so a root that ends in <strong>e</strong> or <strong>y</strong> usually loses it: <em>pure → purify, apology → apologise</em>.',
+    ],
+    patterns: [spellPattern('verb', 'Choose the verb', 'Think about the meaning and the spelling.', [
+      ['I always', 'misspell', 'mispell', 'that word', 'mis + spell = misspell. Keep both s’s.', 'verb'],
+      ['Please', 'defrost', 'misfrost', 'the soup before lunch', 'de- means to undo or remove. mis- means wrongly.', 'verb'],
+      ['Try not to', 'overcook', 'undercook', 'the pasta, or it will be soggy', 'over- means too much. Pasta goes soggy when it is cooked for too long.', 'verb'],
+      ['You should', 'apologise', 'apologyise', 'to your sister', 'apology loses its y before -ise: apologise.', 'verb'],
+      ['This filter will', 'purify', 'pureify', 'the water', 'pure loses its e before -ify: purify.', 'verb'],
+      ['Press the red button to', 'activate', 'activeate', 'the alarm', 'active loses its e before -ate: activate.', 'verb'],
+    ], 'Check the root word before you add anything.', 'verb')],
+    changes: [change('Make the instructions simple.', 'Use one verb that ends in -ify.', [['verb', 'Simplify', [['Simpleify', 'simple loses its e before -ify: simplify.'], ['Simplise', 'The verb from simple ends in -ify: simplify.']]], ['noun', 'the instructions'], ['punct', '.']])],
+  };
+  MATS.jigsawaff5 = spellJigsaw('Verb jigsaws', 'Match each meaning or root word to the verb.', 'verb', 'verb', {
+    pre: ['Prefixes', 'mis- wrongly, over- too much, re- again, de- and dis- undo or not.', [
+      ['spell wrongly', 'misspell', '✏️', 'Many people misspell this word.', 'mis + spell: keep both s’s.', 'mispell'], ['hear wrongly', 'mishear', '👂', 'It is easy to mishear song lyrics.', 'mis- means wrongly.', 'dishear'],
+      ['cook for too long', 'overcook', '🍳', 'Don’t overcook the eggs.', 'over- means too much.', 'miscook'], ['build again', 'rebuild', '🏗️', 'They had to rebuild the bridge.', 're- means again.', 'debuild'],
+      ['take the ice off', 'defrost', '❄️', 'Leave the bread out to defrost.', 'de- means remove.', 'disfrost'], ['not agree', 'disagree', '🙅', 'We can disagree and still be friends.', 'dis- means not.', 'deagree']]],
+    suf: ['Suffixes', 'Does the root word lose its last letter?', [
+      ['apology', 'apologise', '🙏', 'I must apologise for being late.', 'apology loses its y.', 'apologyise'], ['advert', 'advertise', '📺', 'They advertise their shop on the radio.', 'advert + ise', 'advertify'],
+      ['pure', 'purify', '💧', 'Plants can help to purify the air.', 'pure loses its e.', 'pureify'], ['solid', 'solidify', '🧱', 'The lava began to solidify.', 'solid + ify', 'solidate'],
+      ['active', 'activate', '🔘', 'Say the password to activate the robot.', 'active loses its e.', 'activeate'], ['vaccine', 'vaccinate', '💉', 'Vets vaccinate puppies.', 'vaccine loses its e.', 'vaccineate']]],
+  }, 'Check the root word and the prefix or suffix.');
+  // some of these tricksters have the wrong prefix or suffix, so they are made-up words and not misspellings
+  ['jigsawaff4', 'jigsawaff5'].forEach((k) => Object.assign(MATS[k].sets.tricks, { tip: 'Two pieces are tricksters: they aren’t real words. Check the root word and the prefix or suffix.', trickMsg: (fake, real) => `‘${fake}’ is a trickster. The real word is ‘${real[1]}’. ${real[4]}`, trickEnd: ' aren’t real words.' }));
+  MATS.affixes5 = tabMat('🧩 Make a verb', 'Tap one to see how it works.', [
+    ['mis- and over-', 'mis- means wrongly. over- means too much.', [['spell', '**mis**spell'], ['sleep', '**over**sleep']], 'Keep every letter of the root word: mis + spell has two s’s.', 'verb', 'a sentence'],
+    ['re-, de- and dis-', 're- means again. de- and dis- undo something or mean not.', [['build', '**re**build'], ['frost', '**de**frost'], ['agree', '**dis**agree']], 'Try each prefix with the verb connect. Which one makes a real word?', 'verb', 'a sentence'],
+    ['-ate and -ise', 'They turn nouns and adjectives into verbs.', [['active', 'activ**ate**'], ['apology', 'apolog**ise**']], 'In British English, we usually write -ise. You may also see -ize.', 'verb', 'a sentence'],
+    ['-ify', 'It means to make something become…', [['solid', 'solid**ify**'], ['pure', 'pur**ify**'], ['simple', 'simpl**ify**']], 'A final e disappears before -ify.', 'verb', 'a sentence'],
+  ]);
+
+  // ---- Year 6: when the root word changes
+  const AFFIXES6 = {
+    id: 'affixes6', codes: '6Ww.03 · 6Wv.03', title: 'Prefixes and suffixes: when the root word changes', short: 'When the root changes', icon: '🧩', mats: ['jigsawaff6', 'affixes6'],
+    teach: [
+      'A <strong>prefix</strong> never changes the root. If both have the same letter where they meet, <strong>keep both</strong>: <em>un + necessary = u<strong>nn</strong>ecessary</em>.',
+      'A <strong>suffix</strong> can change the root: <em>rely → rel<strong>i</strong>able</em>, <em>argue → arg<strong>u</strong>ment</em>.',
+      'Sometimes a <strong>vowel in the middle</strong> changes too: <em>expl<strong>ai</strong>n → expl<strong>a</strong>nation, pron<strong>ou</strong>nce → pron<strong>u</strong>nciation</em>.',
+    ],
+    patterns: [spellPattern('root', 'Choose the spelling', 'Does the root change, or stay the same?', [
+      ['Her', 'explanation', 'explaination', 'was clear and helpful', 'explain loses its i: explanation.'],
+      ['Check the', 'pronunciation', 'pronounciation', 'in a dictionary', 'pronounce loses its o: pronunciation. It has the word nun in it.'],
+      ['The brothers had an', 'argument', 'arguement', 'about the remote control', 'argue loses its e: argument.'],
+      ['My bike is old but', 'reliable', 'relyable', 'in all weathers', 'rely changes its y to i: reliable.', 'adjective'],
+      ['It is', 'unnecessary', 'unecessary', 'to shout', 'un + necessary: keep both n’s.', 'adjective'],
+      ['Dropping litter is', 'irresponsible', 'iresponsible', 'and unkind', 'ir + responsible: keep both r’s.', 'adjective'],
+    ], 'Write the root word first, then check what changes.')],
+    changes: [change('She explained it, and it was humorous.', 'Turn ‘explained’ into a noun.', [['mainclause', 'Her'], ['noun', 'explanation', [['explaination', 'The i in the middle disappears: explanation.'], ['explainment', 'That isn’t a real word. Use the suffix -ation.']]], ['verb', 'was'], ['adjective', 'humorous', [['humourous', 'humour loses its second u before -ous: humorous.']]], ['punct', '.']])],
+  };
+  MATS.jigsawaff6 = spellJigsaw('Root word jigsaws', 'Match each root word or meaning to its partner.', 'root', 'word', {
+    change: ['The root changes', 'Look for a letter that changes or disappears.', [
+      ['explain', 'explanation', '💬', 'Give an explanation for your answer.', 'ai becomes a.', 'explaination'], ['pronounce', 'pronunciation', '🗣️', 'His French pronunciation is excellent.', 'ou becomes u.', 'pronounciation'],
+      ['argue', 'argument', '🙎', 'The argument ended with a handshake.', 'The e disappears.', 'arguement'], ['rely', 'reliable', '🚲', 'We need a reliable torch.', 'y becomes i.', 'relyable'],
+      ['decide', 'decision', '🤔', 'It was a difficult decision.', 'd becomes s.', 'decidion'], ['describe', 'description', '🖼️', 'The description made me shiver.', 'b becomes p.', 'describtion'],
+      ['curious', 'curiosity', '🔍', 'Curiosity led them to the attic.', 'The second u disappears.', 'curiousity'], ['humour', 'humorous', '😄', 'He gave a humorous speech.', 'The second u disappears.', 'humourous']]],
+    double: ['Double letters', 'The prefix and the root share a letter. Keep both.', [
+      ['not necessary', 'unnecessary', '🚫', 'Turn off any unnecessary lights.', 'un + necessary', 'unecessary'], ['not legal', 'illegal', '👮', 'It is illegal to park here.', 'il + legal', 'ilegal'],
+      ['not mature', 'immature', '🌱', 'It was immature to sulk about losing.', 'im + mature', 'imature'], ['not responsible', 'irresponsible', '⚠️', 'It was irresponsible to leave the gate open.', 'ir + responsible', 'iresponsible'],
+      ['not satisfied', 'dissatisfied', '😕', 'The dissatisfied customer wrote a letter.', 'dis + satisfied', 'disatisfied'], ['rated too highly', 'overrated', '⭐', 'I think that film is overrated.', 'over + rated', 'overated']]],
+  }, 'Has a letter been left in, or left out?');
+  MATS.affixes6 = tabMat('🧩 What changes?', 'Tap a pattern to see how the root word changes.', [
+    ['Nothing changes', 'Prefixes keep every letter of the root.', [['necessary', 'u**nn**ecessary'], ['legal', 'i**ll**egal'], ['responsible', 'i**rr**esponsible']], 'Cover the prefix. Is the whole root word still there?', 'root', 'a sentence'],
+    ['The ending changes', 'A final y or e often changes before a suffix.', [['rely', 'rel**i**able'], ['argue', 'arg**u**ment'], ['decide', 'deci**s**ion']], 'argument is an exception. Most words keep the e before -ment: excitement.', 'root', 'a sentence'],
+    ['The middle changes', 'A vowel in the middle can change or disappear.', [['explain', 'expl**a**nation'], ['pronounce', 'pron**u**nciation'], ['curious', 'curi**o**sity']], 'Say both words aloud. Can you hear the vowel change?', 'root', 'a sentence'],
+  ]);
+
+  Y2.push(LONG2); Y3.push(CONS3, PRE3); Y4.push(SILENT4, PLURALS4, AFFIXES4, FAMILIES4, STRINGS4); Y5.push(UNSTRESSED5, HOMONYMS5, STRINGS5, AFFIXES5); Y6.push(AFFIXES6);
+
+  // ---- homophones that Cambridge names for Years 4 and 6
+  HOMO_BOOK4.unshift([[['there', '📍', 'Put the box over there, by the window.', 'in that place', 'adverb'], ['their', '👨‍👩‍👧', 'The twins forgot their coats.', 'belonging to them', 'pronoun'], ['they’re', '🏃', 'They’re running to catch the bus.', 'they are', 'contraction']], 'there has ‘here’ in it. their has ‘heir’ in it: someone who owns things. they’re = they are.']);
+  HOMO_BOOK6.unshift(
+    [[['aloud', '📢', 'She read the poem aloud to the class.', 'so that people can hear', 'adverb'], ['allowed', '✅', 'Dogs are not allowed on this beach.', 'given permission', 'verb']], 'aloud has ‘loud’ in it. allowed comes from allow.'],
+    [[['past', '🏛️', 'In the past, letters were written by hand.', 'the time before now, or beyond', 'noun'], ['passed', '🏃', 'We passed a windmill on the way.', 'went by (from ‘pass’)', 'verb']], 'passed is a verb. If you can change it to ‘went by’, it is passed.'],
+    [[['desert', '🏜️', 'Camels can cross the desert.', 'a very dry place', 'noun'], ['dessert', '🍨', 'We had mango for dessert.', 'a sweet dish after a meal', 'noun']], 'dessert has two s’s, for something sweet.']);
+  const unitIn = (Y, id) => Y.find((u) => u.id === id);
+  unitIn(Y4, 'homophones4').codes = '4Ww.05'; unitIn(Y6, 'homophones6').codes = '6Ww.04';
+  unitIn(Y4, 'homophones4').patterns.unshift(spellPattern('theretheir', 'there, their, they’re', 'Is it a place, belonging, or ‘they are’?', [
+    ['The children hung up', 'their', 'there', 'coats', 'The coats belong to them, so use their.', 'pronoun'], ['Look over', 'there', 'their', 'by the pond', 'It is a place, so use there.', 'adverb'],
+    ['I think', 'they’re', 'their', 'lost', 'You can say ‘they are’, so use they’re.', 'contraction'], ['The players lost', 'their', 'they’re', 'first match', 'The match belongs to them, so use their.', 'pronoun'],
+  ], 'Try ‘they are’ first. If it doesn’t fit, is it a place or does it show belonging?'));
+
+  /** units about spelling, shown under their own heading on each year's page */
+  const SPELLING = ['plurals1', 'rhyme1', 'endings1', 'homophones2', 'plurals2', 'affixes2', 'longvowels2', 'homophones3', 'endings3', 'affixes3', 'consonants3', 'prefixes3', 'homophones4', 'silent4', 'plurals4', 'affixes4', 'families4', 'strings4', 'homophones5', 'unstressed5', 'homonyms5', 'strings5', 'affixes5', 'homophones6', 'affixes6'];
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
     { id: 'y1', name: 'Year 1', icon: '🐣', units: Y1 },
@@ -6575,12 +7060,13 @@
     { name: 'Story structure and sequencing', icon: '🔢', units: [['y1', 'sequence1'], ['y1', 'captions1'], ['y2', 'sequence2'], ['y3', 'sequence3'], ['y4', 'openings'], ['y5', 'cohesion']] },
     { name: 'Prepositions', icon: '📍', units: [['y1', 'prepositions'], ['y2', 'prepositions'], ['y3', 'prepositions3']] },
     { name: 'Homophones', icon: '👂', units: [['y2', 'homophones2'], ['y3', 'homophones3'], ['y4', 'homophones4'], ['y5', 'homophones5'], ['y6', 'homophones6']] },
-    { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y3', 'affixes3']] },
-    { name: 'Plurals', icon: '🐱', units: [['y1', 'plurals1'], ['y2', 'plurals2']] },
+    { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y3', 'affixes3'], ['y3', 'prefixes3'], ['y4', 'affixes4'], ['y5', 'affixes5'], ['y6', 'affixes6']] },
+    { name: 'Same letters, different sounds', icon: '👂', units: [['y4', 'strings4'], ['y5', 'strings5']] },
+    { name: 'Plurals', icon: '🐱', units: [['y1', 'plurals1'], ['y2', 'plurals2'], ['y4', 'plurals4']] },
     { name: 'Apostrophes', icon: '❜', units: [['y2', 'contractions2'], ['y2', 'possession2'], ['y3', 'contractions3'], ['y4', 'possession4'], ['y5', 'apostrophes']] },
     { name: 'Playscripts', icon: '🎭', units: [['y3', 'playscript'], ['y4', 'playscript']] },
   ];
   const strandsFor = (yearId, unitId) => STRANDS.filter((s) => s.units.some(([y, u]) => y === yearId && u === unitId));
 
-  return { nopeLine, yayLine, PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample, MATS, STRANDS, strandsFor };
+  return { nopeLine, yayLine, PARTS, PUNCT_NAMES, KEY_GROUPS, YEARS, options, problem, fits, text, label, partOf, randomBuild, unit, checkOwn, missing, MODAL_SCALE, COHESION, COHESION_ORDER, cohesionExample, MATS, SPELLING, STRANDS, strandsFor };
 });

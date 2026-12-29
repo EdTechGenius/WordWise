@@ -419,3 +419,29 @@ const known = new Set(['petrify', 'happy', 'unhappy', 'hope', 'port', 'transport
 
 if (fails) { console.log(fails + ' word class check(s) failed'); process.exit(1); }
 console.log('All grammar checks passed (' + a.tokens.length + ' words).');
+
+// ---- spelling units
+{
+  const SB = require('../js/sentencebuilder.js'); const Safety = require('../js/safety.js');
+  Safety.approve(require('fs').readFileSync(require('path').join(__dirname, '../data/approved-words.txt'), 'utf8'));
+  const all = SB.YEARS.flatMap((y) => (y.units || []).map((u) => u.id));
+  SB.SPELLING.forEach((id) => assert(all.includes(id), 'spelling unit exists: ' + id));
+  let pairs = 0;
+  const NEW = [['y2', 'longvowels2'], ['y3', 'consonants3'], ['y3', 'prefixes3'], ['y4', 'silent4'], ['y4', 'plurals4'], ['y4', 'affixes4'], ['y4', 'families4'], ['y4', 'strings4'], ['y5', 'unstressed5'], ['y5', 'homonyms5'], ['y5', 'strings5'], ['y5', 'affixes5'], ['y6', 'affixes6']];
+  NEW.forEach(([y, id]) => {
+    const u = SB.unit(y, id);
+    u.changes.forEach((c) => c.slots.forEach((s) => assert(SB.PARTS[s.part], `${id}: part ${s.part}`)));
+    u.mats.map((m) => SB.MATS[m]).forEach((M) => {
+      (M.tabs || [M]).forEach((t) => assert(u.patterns.some((q) => q.id === t.build), `${id}: ${t.build} can be built`));
+      const list = Object.values(M.sets || {}).flatMap((s) => s.pairs); const right = list.map((q) => q[1]);
+      assert.strictEqual(new Set(right).size, right.length, id + ': each word is used once');
+      assert.strictEqual(new Set(list.map((q) => q[0])).size, list.length, id + ': each clue is used once');
+      list.forEach(([, word, , sentence, , fake]) => {
+        pairs++;
+        assert(new RegExp('(^|[^a-z])' + word + '(?![a-z])', 'i').test(sentence), `${id}: ‘${sentence}’ uses ${word}`);
+        if (fake) assert(!Safety.isApproved(fake.toLowerCase()) && !right.includes(fake), `${id}: ${fake} is not a real word`);
+      });
+    });
+  });
+  console.log(`Spelling checks passed (${pairs} jigsaw pairs).`);
+}

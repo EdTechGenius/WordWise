@@ -2931,6 +2931,18 @@
 
   function renderBuilderYear(year) {
     document.title = `${year.name} · Sentence Builder · WordWise`;
+    const isSpelling = (u) => SB.SPELLING.includes(u.id);
+    const groups = [['Sentences and punctuation', year.units.filter((u) => !isSpelling(u))], ['Spelling patterns', year.units.filter(isSpelling)]].filter(([, l]) => l.length);
+    const card = (u) => {
+      const ex = SB.randomBuild(u.patterns[0], () => 0) || [];
+      const p = u.patterns[0];
+      return `<a class="card sb-unit" href="#/builder/${year.id}/${u.id}">
+        ${u.codes ? `<span class="sb-code">${esc(u.codes)}</span>` : ''}
+        <h2>${esc(u.title)}</h2>
+        <div class="sb-unit-ex" aria-hidden="true">${ex.map((c, i) => sbTile(SB.partOf(p.slots[i], c), c.w, { cls: 'sb-small' })).join('')}</div>
+        <span class="go">${u.changes ? 'Build, spot and change →' : 'Build and spot →'}</span>
+      </a>`;
+    };
     app.innerHTML = `
       <div class="page-head">
         <div>
@@ -2940,18 +2952,7 @@
         <button class="btn small" id="sb-key">🔑 Key</button>
       </div>
       <p class="lead">Choose a sentence skill. In each one you can <strong>build</strong> sentences and <strong>spot</strong> the parts.</p>
-      <div class="sb-units">
-        ${year.units.map((u) => {
-          const ex = SB.randomBuild(u.patterns[0], () => 0) || [];
-          const p = u.patterns[0];
-          return `<a class="card sb-unit" href="#/builder/${year.id}/${u.id}">
-            ${u.codes ? `<span class="sb-code">${esc(u.codes)}</span>` : ''}
-            <h2>${esc(u.title)}</h2>
-            <div class="sb-unit-ex" aria-hidden="true">${ex.map((c, i) => sbTile(SB.partOf(p.slots[i], c), c.w, { cls: 'sb-small' })).join('')}</div>
-            <span class="go">${u.changes ? 'Build, spot and change →' : 'Build and spot →'}</span>
-          </a>`;
-        }).join('')}
-      </div>`;
+      ${groups.map(([name, units]) => `${groups.length > 1 ? `<h2 class="sb-h2">${name}</h2>` : ''}<div class="sb-units">${units.map(card).join('')}</div>`).join('')}`;
     $('#sb-key').onclick = openKeyModal;
   }
 
@@ -4007,7 +4008,7 @@
     const pair = (id) => (id[0] === '~' ? [trickOf(id)[0], id.slice(1), '', '', '', id.slice(1)] : pairsOf(st.set).find((p) => p[0] === id));
     const colourOf = (id) => JIG_COLOURS[st.round.indexOf(id) % JIG_COLOURS.length];
     const svg = (d, cls) => `<svg class="jz-shape" viewBox="0 0 ${d === jigKnob ? JIG_W + 28 : JIG_W} ${JIG_H}" preserveAspectRatio="none" aria-hidden="true"><path class="${cls}" d="${d}"/></svg>`;
-    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ', matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${S.picPieces ? (pair(id)[1].length >= 6 ? 'emo emo3' : 'emo') : pair(id)[1].length > 9 ? 'long' : pair(id)[1].length > 6 ? 'mid' : ''}">${pair(id)[1]}</span></button>`;
+    const pastPiece = (id, extra = '') => `<button class="jz-piece jz-past ${st.placed[id] ? 'done' : ''} ${st.selected === id ? 'sel' : ''}" data-jz-past="${id}" ${extra} style="--c:${colourOf(id)}" aria-label="${pair(id)[1]}${st.placed[id] ? ', matched' : ''}" aria-pressed="${st.selected === id}">${svg(jigSocket, 'jz-path')}<span class="jz-word ${S.picPieces ? (pair(id)[1].length >= 6 ? 'emo emo3' : 'emo') : pair(id)[1].length > 9 ? 'long' : pair(id)[1].length > 6 ? 'mid' : ''}${/^\S{11,}$/.test(pair(id)[1]) ? ' xlong' : ''}">${pair(id)[1]}</span></button>`;
     const rows = st.round.map((id) => {
       const [now, , pic] = pair(id);
       const done = st.placed[id];
