@@ -290,7 +290,7 @@
   // ------------------------------------------------------------------ Year 2 units
   const Y2 = [
     {
-      id: 'types', title: 'Statements, questions, exclamations and commands', short: 'Sentence types', icon: '❓',
+      id: 'types', title: 'Statements, questions, exclamations and commands', short: 'Sentence types', icon: '❓', mats: ['sentencetypes2'],
       teach: [
         'A <strong>statement</strong> tells you something. It ends with a full stop.',
         'A <strong>question</strong> asks something. It often starts with a question word or a helping verb, and ends with a question mark.',
@@ -3713,6 +3713,31 @@
           examples: [['**What** a generous friend you **are**!'], ['**How** annoying this puzzle **is**!']],
           note: 'Exclamation sentences begin with ‘What’ or ‘How’, always contain a verb and end with an exclamation mark. Questions can begin with What or How too. Look at the end punctuation and think: does the sentence need an answer?',
           words: { What: 'What a generous friend you are!', How: 'How annoying this puzzle is!' } },
+      ],
+    },
+    sentencetypes2: {
+      title: '❓ The four sentence types', intro: 'Choose a sentence type to find out what it does and how it ends.', noun: 'sentence', tapText: 'Tap a word above to see it in a sentence.',
+      tabs: [
+        { key: 'statement', name: 'Statement', title: 'Statement', colour: '#862E9C', soft: '#F8F0FC', build: 'statement', buildLabel: 'a statement',
+          rule: 'A statement is a sentence that tells you something.',
+          examples: [['The dog is asleep in its basket.'], ['We went to the park after school.']],
+          note: 'A statement starts with a capital letter and ends with a full stop.',
+          words: {} },
+        { key: 'question', name: 'Question', title: 'Question', colour: '#B3470B', soft: '#FFF4E6', build: 'question', buildLabel: 'a question', wordKind: 'a question word',
+          rule: 'A question asks something. It needs an answer.',
+          examples: [['**Where** is my reading book?'], ['**Can** we play outside?'], ['It **is** raining.', '**Is** it raining?']],
+          note: 'Questions often start with a question word (what, where, when, who, why or how) or a helping verb (is, can, do). They always end with a question mark.',
+          words: { What: 'What is your name?', Where: 'Where is my reading book?', When: 'When is lunch?', Who: 'Who took my pencil?', Why: 'Why is the sky blue?', How: 'How do you spell your name?' } },
+        { key: 'command', name: 'Command', title: 'Command', colour: '#1864AB', soft: '#E7F5FF', build: 'command', buildLabel: 'a command', wordKind: 'a bossy (imperative) verb',
+          rule: 'A command tells someone to do something.',
+          examples: [['**Wash** your hands before lunch.'], ['**Put** your coat on the peg.'], ['**Stop** right there!']],
+          note: 'A command starts with a bossy verb. It usually ends with a full stop, or an exclamation mark if it is urgent.',
+          words: { Wash: 'Wash your hands before lunch.', Put: 'Put your coat on the peg.', Sit: 'Sit on the carpet, please.', Line: 'Line up at the door.', Stop: 'Stop right there!' } },
+        { key: 'exclaim', name: 'Exclamation', title: 'Exclamation', colour: '#C92A2A', soft: '#FFF5F5', build: 'exclamation', buildLabel: 'an exclamation', wordKind: 'it begins an exclamation sentence',
+          rule: 'An exclamation shows surprise or strong feeling.',
+          examples: [['**What** a big cake that **is**!'], ['**How** fast you **run**!']],
+          note: 'In Year 2, an exclamation starts with ‘What’ or ‘How’, has a verb, and ends with an exclamation mark. Questions can start with What or How too, so look at the end: does it need an answer?',
+          words: { What: 'What a big cake that is!', How: 'How fast you run!' } },
       ],
     },
     joining3: {

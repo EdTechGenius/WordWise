@@ -185,6 +185,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * story language: *Once upon a time… happily ever after* (1Wv.02), with a story language mat
   * retelling a familiar story with picture captions (1Wc.03 · 1Wc.02), with a **🧩 caption jigsaw**: read each caption and drag in the matching picture (The Three Little Pigs, Goldilocks, The Gingerbread Man)
 * **Year 2 skills** (from the Cambridge Primary English Stage 2 objectives; each unit shows its objective code):
+  * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04), with the same **four sentence types** panel as Year 3 (tap a type, then its question words or bossy verbs) using Year 2 sentences
   * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04)
   * expanded noun phrases (2Wv.02 · 2Wv.04)
   * co-ordinating conjunctions (and, or, but) (2Wg.05), with a colourful **🌈 FANBOYS rainbow**: all seven bands so children see the whole word, but only **and**, **but** and **or** are bright and tappable (each shows what it does, a Year 2 sentence, Hear it and Build with it); the other four are pale, for later years
