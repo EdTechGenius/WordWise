@@ -386,6 +386,10 @@ node tests/dictionary-check.mjs
 - **Notebook:** anything unsuitable saved earlier is hidden, not deleted.
 - **To change the lists:** they are scrambled in the file (ROT13) so it is fit to read. Every change must pass `node tests/grammar.test.js`, which also checks all of WordWise's own text.
 
+## Sentence Builder and the curriculum
+
+Units show their Cambridge Primary English (0058) codes. Some units have no code because the school teaches the skill earlier than Cambridge does, or in addition: question and exclamation marks (Year 1), contractions and singular possession (Year 2), present perfect (Year 3), pronouns for cohesion (Year 4), parenthesis, past perfect and relative clauses (Year 5), hyphens and the subjunctive (Year 6). Parenthesis and relative clauses are also in Year 6, where Cambridge places them, with different sentences. The skill's other years are linked in `STRANDS`, which makes the “Also in” line.
+
 ## Interface effects
 
 All plain CSS and a little JavaScript; with the device's Reduce motion setting on, each becomes an instant change.

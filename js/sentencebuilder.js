@@ -2993,7 +2993,7 @@
       ],
     },
     {
-      id: 'cohesion', codes: '5Ws.01 · 5Ws.02', title: 'Adverbials for cohesion', short: 'Cohesion', icon: '🧵', mat: 'cohesion',
+      id: 'cohesion', codes: '5Ws.01 · 5Ws.02 · 5Wg.08', title: 'Adverbials for cohesion', short: 'Cohesion', icon: '🧵', mat: 'cohesion',
       teach: [
         '<strong>Cohesion</strong> means the sentences and paragraphs link together, so the writing flows and the reader can follow it.',
         '<strong>Adverbials</strong> are words or phrases that tell us more about a verb or a clause. They can be adverbs (<em>meanwhile</em>), preposition phrases (<em>beyond the wall</em>) or subordinate clauses (<em>even though the sea was rough</em>).',
@@ -3234,7 +3234,7 @@
 
   const Y4 = [
     {
-      id: 'verbforms', codes: '4Wg.07', title: 'Varying verb forms', short: 'Verb forms', icon: '⏳', mats: ['tenses'],
+      id: 'verbforms', codes: '4Wg.06 · 4Wg.07', title: 'Varying verb forms', short: 'Verb forms', icon: '⏳', mats: ['tenses'],
       teach: [
         'Verbs change their <strong>form</strong> to show <strong>when</strong> something happens, and whether it was going on for a while.',
         '<strong>Past:</strong> closed · was closing · had closed. <strong>Present:</strong> closes · is closing · has closed. <strong>Future:</strong> will close · is going to close.',
@@ -5741,6 +5741,544 @@
   Y1.unshift(SENTENCES1, CAPITALS1, AND1, ARTICLES1);
   Y1.push(PLURALS1, RHYMING1, ENDINGS1, SEQUENCE1, STORYLANG1, CAPTIONS1_UNIT);
 
+  // ------------------------------------------------------------------ grammar units added after the curriculum check
+  // (skills the school teaches earlier than Cambridge, and objectives that had no unit)
+  const TAB_COLOURS = [['#862E9C', '#F8F0FC'], ['#B3470B', '#FFF4E6'], ['#1864AB', '#E7F5FF'], ['#237032', '#EBFBEE']];
+  /** a tabbed poster. Each tab: [name, rule, examples, note, pattern to build, button words] */
+  const tabMat = (title, intro, tabs) => ({ title, intro, noun: 'example', tabs: tabs.map(([name, rule, examples, note, build, buildLabel], i) => ({
+    key: 't' + i, name, title: name, colour: TAB_COLOURS[i % 4][0], soft: TAB_COLOURS[i % 4][1], rule, examples, note, build, buildLabel, words: {} })) });
+  const need = (n, more) => Object.assign({ need: [].concat(n) }, more);
+  const badFor = (n, msg) => Object.assign({ need: [].concat(n) }, bad(msg));
+  const COMMA = (note) => ({ part: 'punct', label: 'comma', opts: [o(',', note ? { note } : {})] });
+
+  // ---- Year 1: question marks and exclamation marks
+  const ASK1 = ['Where is my hat', 'Can I play too', 'What is your name', 'Is it lunch time'], TELL1 = ['The dog is asleep', 'I have a red bag', 'We like jam'];
+  const ENDMARKS1 = {
+    id: 'endmarks1', title: 'Question marks and exclamation marks', short: 'Question marks', icon: '❓', mats: ['endmarks1'],
+    teach: [
+      'A <strong>question</strong> asks something. It ends with a <strong>question mark</strong>: <em>Where is my hat?</em>',
+      'An <strong>exclamation mark</strong> shows a big feeling or a loud voice: <em>Help me!</em>',
+      'A sentence that tells us something ends with a <strong>full stop</strong>: <em>The dog is asleep.</em>',
+    ],
+    patterns: [
+      { id: 'ask', name: 'Ask or tell?', blurb: 'Does it ask something or tell us something?', slots: [
+        { part: 'mainclause', label: 'sentence', opts: each(ASK1.concat(TELL1)) },
+        { part: 'punct', label: 'end mark', opts: [
+          o('?', { note: 'It asks something, so it needs a question mark.', wrong: [wrongIf(TELL1, 'This sentence tells us something. It needs a full stop.')] }),
+          o('.', { note: 'It tells us something, so it needs a full stop.', wrong: [wrongIf(ASK1, 'This sentence asks something. It needs a question mark.')] })] }] },
+      { id: 'shout', name: 'Big feelings', blurb: 'Which mark shows a loud voice or a big feeling?', slots: [
+        { part: 'mainclause', label: 'loud words', opts: each(['Help me', 'Look out', 'Stop that', 'We won']) },
+        { part: 'punct', label: 'end mark', opts: [
+          o('!', { note: 'The exclamation mark shows a loud voice or a big feeling.' }),
+          o('?', bad('Nobody is asking anything. Use the mark that shows a loud voice.')),
+          o('.', bad('A full stop is calm. Use the mark that shows a loud voice.'))] }] },
+    ],
+    changes: [
+      change('Where is my teddy.', 'Fix the end mark.', [['mainclause', 'Where is my teddy'], ['punct', '?', [['.', 'It asks something, so it needs a question mark.']]]]),
+      change('look out!', 'Fix the start.', [['mainclause', 'Look out', [['look out', 'Every sentence starts with a capital letter.']]], ['punct', '!']]),
+    ],
+  };
+  MATS.endmarks1 = tabMat('❓ Which end mark?', 'Tap a mark to see when we use it.', [
+    ['? Question mark', 'Use it when you ask something.', [['Where is my hat**?**'], ['Can I play too**?**']], 'Questions often start with who, what, where, when, why or how.', 'ask', 'a question'],
+    ['! Exclamation mark', 'Use it for a loud voice or a big feeling.', [['Help me**!**'], ['We won**!**']], 'One exclamation mark is enough.', 'shout', 'a loud sentence'],
+    ['. Full stop', 'Use it when you tell someone something.', [['The dog is asleep**.**'], ['We like jam**.**']], 'Most sentences end with a full stop.', 'ask', 'a sentence'],
+  ]);
+
+  // ---- Year 2: contractions
+  const CON2_A = [['I’m', 'I am', 'good at drawing'], ['It’s', 'It is', 'a sunny day'], ['We’ll', 'We will', 'play after lunch'], ['He’s', 'He is', 'in my class'], ['They’re', 'They are', 'building a den']];
+  const CON2_B = [['Mum', 'didn’t', 'did not', 'hear the phone', 'didnt'], ['The boat', 'wasn’t', 'was not', 'very big', 'was’nt'], ['We', 'haven’t', 'have not', 'had our lunch yet', 'have’nt'], ['Ben', 'can’t', 'cannot', 'find his shoe', 'cant'], ['The ducks', 'don’t', 'do not', 'like the snow', 'do’nt']];
+  const CONTRACTIONS2 = {
+    id: 'contractions2', title: 'Apostrophes: I’m, don’t, can’t', short: 'Contractions', icon: '❜', mats: ['jigsawcon2', 'contractions2'],
+    teach: [
+      'We can squash two words together to make one shorter word: <em>do not → don’t</em>. It is called a <strong>contraction</strong>.',
+      'The <strong>apostrophe ( ’ )</strong> goes where the letters are missing: <em>do n<strong>o</strong>t → don<strong>’</strong>t</em>.',
+      'We use contractions when we talk and in friendly writing.',
+    ],
+    patterns: [
+      { id: 'start', name: 'I’m, it’s, we’ll', blurb: 'Choose a short form to start the sentence.', slots: [
+        { part: 'contraction', opts: CON2_A.map(([c, full]) => o(c, { full, note: `${c} is short for ‘${full}’.` })).concat([
+          o('Im', bad('A letter is missing: I am → I’m. Put an apostrophe in its place.')), o('Its', bad('A letter is missing: it is → it’s. Put an apostrophe in its place.'))]) },
+        { part: 'mainclause', label: 'rest of the sentence', opts: CON2_A.map(([c, , rest]) => o(rest, need(c))) }, stop('The apostrophe shows where letters are missing.')] },
+      { id: 'not', name: 'Short forms with not', blurb: 'The apostrophe takes the place of the o in ‘not’.', slots: [
+        { part: 'subject', opts: CON2_B.map(([s]) => o(s)) },
+        { part: 'contraction', opts: CON2_B.flatMap(([s, c, full, , fake]) => [o(c, need(s, { full, note: `${c} is short for ‘${full}’.` })), o(fake, badFor(s, `The apostrophe goes where the missing letters were: ${full} → ${c}.`))]) },
+        { part: 'mainclause', label: 'rest of the sentence', opts: CON2_B.map(([s, , , rest]) => o(rest, need(s))) }, stop('The apostrophe shows where letters are missing.')] },
+    ],
+    changes: [
+      change('I dont like peas.', 'Add the missing apostrophe.', [['subject', 'I'], ['contraction', o('don’t', { full: 'do not' }), [['dont', 'The o is missing from ‘not’, so put an apostrophe there.'], ['do’nt', 'The apostrophe goes where the o was: do n(o)t → don’t.']]], ['mainclause', 'like peas'], ['punct', '.']]),
+      change('She is my sister.', 'Make ‘She is’ into one short word.', [['contraction', o('She’s', { full: 'She is' }), [['Shes', 'The i is missing, so put an apostrophe there.'], ['Sh’es', 'The apostrophe goes where the i was: she (i)s → she’s.']]], ['mainclause', 'my sister'], ['punct', '.']]),
+    ],
+  };
+  const CONJ2_NOT = [
+    ['do not', 'don’t', '🧦', 'I don’t like wet socks.', 'The o in ‘not’ is missing.', 'do’nt'], ['did not', 'didn’t', '⏰', 'We didn’t hear the bell.', 'The o in ‘not’ is missing.', 'did’nt'],
+    ['is not', 'isn’t', '🌧️', 'It isn’t raining now.', 'The o in ‘not’ is missing.', 'is’nt'], ['cannot', 'can’t', '🐧', 'Penguins can’t fly.', 'The n and o are missing.', 'ca’nt'],
+    ['was not', 'wasn’t', '🍲', 'The soup wasn’t hot.', 'The o in ‘not’ is missing.', 'was’nt'], ['has not', 'hasn’t', '🚌', 'The bus hasn’t come yet.', 'The o in ‘not’ is missing.', 'has’nt']];
+  const CONJ2_BE = [
+    ['I am', 'I’m', '🙋', 'I think I’m next.', 'The a in ‘am’ is missing.', 'Im'], ['it is', 'it’s', '☀️', 'Today it’s sunny.', 'The i in ‘is’ is missing.', 'i’ts'],
+    ['we are', 'we’re', '🏖️', 'Now we’re at the beach.', 'The a in ‘are’ is missing.', 'w’ere'], ['she is', 'she’s', '👧', 'I know she’s my friend.', 'The i in ‘is’ is missing.', 'sh’es'],
+    ['they are', 'they’re', '🐶', 'I think they’re asleep.', 'The a in ‘are’ is missing.', 'the’yre'], ['we will', 'we’ll', '🎂', 'Later we’ll eat the cake.', 'The w and i are missing.', 'wel’l']];
+  const conWrong2 = (full, short) => `${nopeLine('')} ‘${short}’ is short for something else.`;
+  MATS.jigsawcon2 = {
+    title: '🧩 Contraction jigsaws', intro: 'Which short word matches the two words?', jigsaw: true, build: 'not', buildLabel: '🧱 Build a sentence', slotWord: 'short form', trayLabel: 'Short forms:',
+    sets: {
+      not: { label: '🚫 Words with not', tip: 'The apostrophe takes the place of the o in ‘not’: do not → don’t.', wrongMsg: conWrong2, pairs: CONJ2_NOT },
+      be: { label: '🙋 I’m, it’s, we’ll', tip: 'Look for the letters that are missing: it is → it’s.', wrongMsg: conWrong2, pairs: CONJ2_BE },
+      tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: the apostrophe is missing or in the wrong place. Keep them in the tray.', decoys: true, wrongMsg: conWrong2,
+        trickMsg: (fake, real) => `‘${fake}’ is a trickster. ${real[4]} We write ‘${real[1]}’.`, trickEnd: ' have the apostrophe wrong.', mix: ['not', 'be'] },
+    },
+  };
+  MATS.contractions2 = tabMat('❜ Where does the apostrophe go?', 'It goes where the letters are missing.', [
+    ['With not', 'The o in ‘not’ is missing.', [['do n**o**t', 'don**’**t'], ['is n**o**t', 'isn**’**t']], '‘will not’ is a tricky one. It changes to ‘won’t’.', 'not', 'a sentence'],
+    ['With am, is and are', 'The first letter of ‘am’, ‘is’ or ‘are’ is missing.', [['I **a**m', 'I**’**m'], ['it **i**s', 'it**’**s'], ['we **a**re', 'we**’**re']], 'Say the two words slowly, then say the short word.', 'start', 'a sentence'],
+  ]);
+
+  // ---- Year 2: belonging (one owner)
+  const OWN2 = [['The dog', 'bowl', ['was empty', 'was full of water']], ['Sam', 'bike', ['was bright blue', 'was in the shed']], ['The king', 'crown', ['was made of gold', 'fell into the moat']], ['The baby', 'teddy', ['had one ear', 'was under the cot']], ['My teacher', 'mug', ['was on the desk', 'had a cat on it']]];
+  const POSSESSION2 = {
+    id: 'possession2', title: 'Whose is it? Apostrophe and s', short: 'Whose is it?', icon: '❜', mats: ['possession2'],
+    teach: [
+      'We add <strong>’s</strong> to show that something <strong>belongs</strong> to someone: <em>the king<strong>’s</strong> crown</em>.',
+      'It works for people, animals and names: <em>the dog’s bowl</em>, <em>Sam’s bike</em>.',
+      'Don’t use an apostrophe just because there is <strong>more than one</strong>: <em>two dogs</em>, not <em>two dog’s</em>.',
+    ],
+    patterns: [{ id: 'whose', name: 'Whose is it?', blurb: 'Choose the owner, add ’s, then choose what belongs to them.', slots: [
+      { part: 'nounphrase', label: 'owner', opts: OWN2.map(([w]) => o(w)) },
+      { part: 'punct', label: 'belonging', opts: [o('’s', { note: 'The ’s shows that something belongs to the owner.' }), o('’', bad('There is one owner, so we need an s as well: ’s.'))] },
+      { part: 'noun', label: 'what they own', opts: OWN2.map(([w, t]) => o(t, need(w))) },
+      { part: 'mainclause', label: 'rest of the sentence', opts: OWN2.flatMap(([w, , ends]) => ends.map((x) => o(x, need(w)))) }, stop('A full stop ends the sentence.')] }],
+    changes: [
+      change('The cats tail was fluffy. (There is one cat.)', 'Show that the tail belongs to the cat.', [['nounphrase', 'The cat'], ['punct', '’s', [['’', 'There is one cat, so add ’s.']]], ['noun', 'tail'], ['mainclause', 'was fluffy'], ['punct', '.']]),
+      change('I can see two duck’s.', 'Fix the last word.', [['mainclause', 'I can see two'], ['noun', 'ducks', [['duck’s', 'Nothing belongs to the duck. There is just more than one, so add s.']]], ['punct', '.']]),
+    ],
+  };
+  MATS.possession2 = tabMat('❜ Whose is it?', 'Add ’s to the owner.', [
+    ['People and animals', 'Add ’s to the owner.', [['the crown of the king', 'the king**’s** crown'], ['the bowl of the dog', 'the dog**’s** bowl']], 'Ask yourself: who does it belong to?', 'whose', 'a sentence'],
+    ['Names', 'Add ’s to the name.', [['the bike that belongs to Sam', 'Sam**’s** bike'], ['the hat that belongs to Mia', 'Mia**’s** hat']], 'Names still need a capital letter.', 'whose', 'a sentence'],
+    ['Watch out', 'More than one does not need an apostrophe.', [['We saw two dog**s**.'], ['I ate three apple**s**.']], 'If nothing belongs to it, just add s.', 'whose', 'a sentence'],
+  ]);
+
+  // ---- Year 3: although
+  const ALTH3 = [['We played outside', 'we played outside', 'it was raining'], ['Ben finished the race', 'Ben finished the race', 'his legs ached'], ['The cat was still hungry', 'the cat was still hungry', 'it had just eaten'], ['I enjoyed the film', 'I enjoyed the film', 'it was a bit scary'], ['The soup tasted good', 'the soup tasted good', 'it looked very green']];
+  const ALTHOUGH3 = {
+    id: 'although3', codes: '3Wg.05', title: 'Joining clauses with although', short: 'Although', icon: '🔗', mats: ['although3'],
+    teach: [
+      '<strong>although</strong> joins two clauses when the second one is a <strong>surprise</strong>: <em>We played outside although it was raining.</em>',
+      '<strong>even though</strong> means nearly the same, but it is a little stronger.',
+      'Don’t mix it up with <strong>because</strong>, which gives a <strong>reason</strong>: <em>We stayed inside because it was raining.</em>',
+      '⭐ Challenge: start with ‘Although’ and put a <strong>comma</strong> between the clauses: <em>Although it was raining, we played outside.</em>',
+    ],
+    patterns: [
+      { id: 'middle', name: 'Although in the middle', blurb: 'Join two clauses to show a surprise.', brackets: [{ from: 1, to: 2, part: 'subclause', label: 'subordinate clause' }], slots: [
+        { part: 'mainclause', opts: ALTH3.map(([m]) => o(m)) },
+        { part: 'conjs', opts: [o('although', { note: '‘although’ shows that this is a surprise.' }), o('even though', { note: '‘even though’ is a stronger way to say ‘although’.' }),
+          o('because', bad('‘because’ gives a reason. This is a surprise, so use although or even though.')), o('so', bad('‘so’ tells us what happened next. This is a surprise, so use although or even though.'))] },
+        { part: 'subclause', label: 'the surprise', opts: ALTH3.map(([m, , s]) => o(s, need(m))) }, stop('The two clauses make one sentence, with one full stop.')] },
+      { id: 'front', name: 'Although at the start', blurb: 'Start with the surprise, then add a comma.', brackets: [{ from: 0, to: 1, part: 'subclause', label: 'subordinate clause' }], slots: [
+        { part: 'conjs', opts: [o('Although', { note: 'The subordinate clause comes first this time.' }), o('Even though', { note: 'The subordinate clause comes first this time.' })] },
+        { part: 'subclause', label: 'the surprise', opts: ALTH3.map(([, , s]) => o(s)) },
+        { part: 'punct', label: 'comma', opts: [o(',', { note: 'The comma shows where the main clause begins.' }), o('.', bad('The sentence isn’t finished. Use a comma, then add the main clause.'))] },
+        { part: 'mainclause', opts: ALTH3.map(([, m, s]) => o(m, need(s))).concat(o('but we carried on', bad('You already have a joining word at the start, so you don’t need ‘but’.'))) }, stop('One sentence, with one full stop at the end.')] },
+    ],
+    changes: [
+      change('Mia ate an ice cream. It was very cold.', 'Join them with a word that shows a surprise.', [['mainclause', 'Mia ate an ice cream'], ['conjs', 'although', [['because', 'The cold isn’t the reason. It is a surprise, so use although.'], ['so', 'It is a surprise, so use although.']]], ['subclause', 'it was very cold', [['It was very cold', 'It’s in the middle of the sentence now, so ‘it’ doesn’t need a capital letter.']]], ['punct', '.']]),
+      change('Although it was late, but we kept reading.', 'There is one joining word too many. Fix it.', [['conjs', 'Although'], ['subclause', 'it was late'], ['punct', ','], ['mainclause', 'we kept reading', [['but we kept reading', '‘Although’ already joins the clauses, so take out ‘but’.']]], ['punct', '.']]),
+    ],
+  };
+  MATS.although3 = tabMat('🔗 although or because?', 'One shows a surprise. The other gives a reason.', [
+    ['although', 'It shows a surprise.', [['We played outside **although** it was raining.'], ['Ben finished the race **although** his legs ached.']], '‘even though’ works in the same way.', 'middle', 'a sentence with although'],
+    ['Although at the start', 'Put a comma before the main clause.', [['We played outside although it was raining.', '**Although** it was raining**,** we played outside.']], 'Don’t add ‘but’ as well.', 'front', 'a sentence that starts with Although'],
+    ['because', 'It gives a reason.', [['We stayed inside **because** it was raining.'], ['Ben sat down **because** his legs ached.']], 'Ask why. If the clause answers, use because.', 'middle', 'a sentence with although'],
+  ]);
+
+  // ---- Year 3: present perfect
+  const PERF3 = [['Mia', 'has', 'lost', 'her front tooth', 'losed', 'lost', 'loses'], ['The builders', 'have', 'finished', 'the wall', 'finish', 'finished'], ['I', 'have', 'eaten', 'all my lunch', 'ate', 'ate'], ['Our teacher', 'has', 'written', 'a message on the board', 'wrote', 'wrote'], ['The birds', 'have', 'flown', 'away', 'flew', 'flew'], ['Dad', 'has', 'broken', 'his glasses', 'broke', 'broke']];
+  const PERF3_HAS = PERF3.filter((x) => x[1] === 'has').map((x) => x[0]), PERF3_HAVE = PERF3.filter((x) => x[1] === 'have').map((x) => x[0]);
+  const PERFECT3 = {
+    id: 'perfect3', title: 'Present perfect: has eaten, have finished', short: 'Present perfect', icon: '⏳', mats: ['perfect3'],
+    teach: [
+      'The <strong>present perfect</strong> uses <strong>have</strong> or <strong>has</strong> with a verb: <em>Mia has lost her front tooth.</em>',
+      'It tells us about something that has happened and <strong>still matters now</strong>: there is still a gap in Mia’s teeth.',
+      'Use <strong>has</strong> with he, she, it or one person. Use <strong>have</strong> with I, you, we, they or more than one.',
+      'Some verbs change: <em>ate → has eaten</em>, <em>wrote → has written</em>, <em>broke → has broken</em>.',
+      'If you say <strong>when</strong> it happened, use the simple past: <em>Yesterday, Mia lost her front tooth.</em>',
+    ],
+    patterns: [
+      { id: 'perfect', name: 'has or have?', blurb: 'Match has or have to who it is about, then choose the verb.', slots: [
+        { part: 'subject', opts: PERF3.map(([s]) => o(s)) },
+        { part: 'aux', opts: [o('has', { note: 'Use ‘has’ for one person or thing.', wrong: [wrongIf(PERF3_HAVE, 'Use ‘have’ with I, you, we, they or more than one.')] }), o('have', { note: 'Use ‘have’ with I, you, we, they or more than one.', wrong: [wrongIf(PERF3_HAS, 'This is one person, so use ‘has’.')] })] },
+        { part: 'verb', opts: PERF3.flatMap(([s, a, pp, , no]) => [o(pp, need(s)), o(no, badFor(s, `After ‘${a}’, we say ‘${pp}’: ${a} ${pp}.`))]) },
+        { part: 'object', label: 'rest', opts: PERF3.map(([s, , , r]) => o(r, need(s, { part: r === 'away' ? 'adverb' : 'object' }))) }, stop('It has happened, and it still matters now.')] },
+      { id: 'when', name: 'We know when', blurb: 'We are told when it happened, so use the simple past.', slots: [
+        { part: 'time', opts: each(['Yesterday', 'Last week']) }, COMMA('A comma follows the time words at the start.'),
+        { part: 'subject', opts: PERF3.filter(([s]) => s !== 'I' && s !== 'The birds').map(([s]) => o(s[0] === 'T' || s[0] === 'O' ? s[0].toLowerCase() + s.slice(1) : s)) },
+        { part: 'verb', opts: PERF3.filter(([s]) => s !== 'I' && s !== 'The birds').flatMap(([s, a, pp, , , past]) => { const k = s[0] === 'T' || s[0] === 'O' ? s[0].toLowerCase() + s.slice(1) : s; return [o(past, need(k, { note: 'We know when it happened, so use the simple past.' })), o(`${a} ${pp}`, badFor(k, `We know when it happened, so use the simple past: ‘${past}’.`))]; }) },
+        { part: 'object', opts: PERF3.filter(([s]) => s !== 'I' && s !== 'The birds').map(([s, , , r]) => o(r, need(s[0] === 'T' || s[0] === 'O' ? s[0].toLowerCase() + s.slice(1) : s))) }, stop('The time words tell us it is finished.')] },
+    ],
+    changes: [
+      change('Somebody has ate my porridge!', 'Fix the verb.', [['subject', 'Somebody'], ['aux', 'has'], ['verb', 'eaten', [['ate', 'After ‘has’, we say ‘eaten’.'], ['eated', '‘eated’ isn’t a real word. After ‘has’, we say ‘eaten’.']]], ['object', 'my porridge'], ['punct', '!']]),
+      change('We has seen this film before.', 'Match has or have to ‘We’.', [['subject', 'We'], ['aux', 'have', [['has', 'Use ‘have’ with ‘we’.']]], ['verb', 'seen'], ['object', 'this film before'], ['punct', '.']]),
+    ],
+  };
+  MATS.perfect3 = tabMat('⏳ have or has?', 'Has it happened, and does it still matter now?', [
+    ['has', 'Use has with he, she, it or one person.', [['Mia **has lost** her front tooth.'], ['The bus **has gone**.']], 'It happened before now, but it still matters.', 'perfect', 'a sentence'],
+    ['have', 'Use have with I, you, we, they or more than one.', [['I **have eaten** all my lunch.'], ['The birds **have flown** away.']], 'In speech we often say I’ve, we’ve and they’ve.', 'perfect', 'a sentence'],
+    ['Verbs that change', 'Some verbs have a special form after have or has.', [['She **wrote** a letter.', 'She **has written** a letter.'], ['We **saw** a fox.', 'We **have seen** a fox.'], ['He **broke** a cup.', 'He **has broken** a cup.']], 'We never say ‘has wrote’ or ‘have saw’.', 'perfect', 'a sentence'],
+    ['We know when', 'If you say when it happened, use the simple past.', [['Dad **has broken** his glasses.', 'Yesterday, Dad **broke** his glasses.']], 'Look for words like yesterday, last week and in 2020.', 'when', 'a sentence that says when'],
+  ]);
+
+  // ---- Year 4: possession, one owner or more than one
+  const OWN4 = [['The scout', 'one'], ['The scouts', 'many'], ['My cousin', 'one'], ['My cousins', 'many'], ['The children', 'odd'], ['The women', 'odd']];
+  const own4 = (k) => OWN4.filter((x) => x[1] === k).map((x) => x[0]);
+  const CLUE4 = [['There was only one pirate', 'pirate’s', 'pirates’', ['ship sank in the storm', 'map was torn in half']], ['There were three pirates', 'pirates’', 'pirate’s', ['ship sank in the storm', 'map was torn in half']],
+    ['Just one farmer lived in the valley', 'farmer’s', 'farmers’', ['tractor was stuck in the mud', 'sheep had all escaped']], ['Two farmers lived in the valley', 'farmers’', 'farmer’s', ['tractor was stuck in the mud', 'sheep had all escaped']]];
+  const POSSESSION4 = {
+    id: 'possession4', codes: '4Wg.03 · 4Rg.02', title: 'Apostrophes for possession: one owner or more?', short: 'Possession', icon: '❜', mats: ['possession4'],
+    teach: [
+      'An apostrophe can show <strong>possession</strong>: something belongs to someone.',
+      '<strong>One owner:</strong> add <strong>’s</strong>. <em>the scout<strong>’s</strong> tent</em> (one scout)',
+      '<strong>More than one owner, ending in s:</strong> add only an <strong>apostrophe</strong>. <em>the scouts<strong>’</strong> tent</em> (several scouts)',
+      '<strong>A plural that doesn’t end in s:</strong> add <strong>’s</strong>. <em>the children<strong>’s</strong> tent</em>, <em>the women<strong>’s</strong> tent</em>',
+      'Write the owner first, then add the apostrophe. An ordinary plural doesn’t need one: <em>three scouts</em>.',
+    ],
+    patterns: [
+      { id: 'owners', name: 'Whose is it?', blurb: 'Look at the end of the owner’s name, then choose.', slots: [
+        { part: 'nounphrase', label: 'owner', opts: OWN4.map(([w]) => o(w)) },
+        { part: 'punct', label: 'apostrophe', opts: [
+          o('’s', { note: 'Add ’s to one owner, or to a plural that doesn’t end in s.', wrong: [wrongIf(own4('many'), 'This plural already ends in s, so just add an apostrophe.')] }),
+          o('’', { note: 'The plural already ends in s, so add only an apostrophe.', wrong: [wrongIf(own4('one'), 'There is one owner, so add ’s.'), wrongIf(own4('odd'), 'This plural doesn’t end in s, so add ’s.')] })] },
+        { part: 'noun', opts: each(['tent', 'team']) },
+        { part: 'mainclause', label: 'rest of the sentence', opts: [o('blew away in the wind', need('tent')), o('was full of mud', need('tent')), o('won the match', need('team')), o('practised every week', need('team'))] }, stop('The apostrophe shows who it belongs to.')] },
+      { id: 'howmany', name: 'How many owners?', blurb: 'The first sentence is a clue. How many owners are there?', slots: [
+        { part: 'mainclause', label: 'clue', opts: CLUE4.map(([c]) => o(c)) }, stop('The clue sentence ends here.'),
+        { part: 'determiner', opts: [o('The')] },
+        { part: 'noun', label: 'owner', opts: CLUE4.flatMap(([c, yes, no]) => [o(yes, need(c, { note: /s’$/.test(yes) ? 'There is more than one owner, so the apostrophe goes after the s.' : 'There is one owner, so add ’s.' })), o(no, badFor(c, /s’$/.test(no) ? 'There is only one owner, so the apostrophe goes before the s.' : 'There is more than one owner, so the apostrophe goes after the s.'))]) },
+        { part: 'mainclause', label: 'rest of the sentence', opts: merge(CLUE4.flatMap(([c, , , ends]) => ends.map((x) => o(x, need(c))))) }, stop('The apostrophe tells the reader how many owners there are.')] },
+    ],
+    changes: [
+      change('The boys coats were wet. (There are four boys.)', 'Add the missing apostrophe.', [['nounphrase', 'The boys'], ['punct', '’', [['’s', '‘boys’ already ends in s, so just add an apostrophe.']]], ['noun', 'coats'], ['mainclause', 'were wet'], ['punct', '.']]),
+      change('The mens hats blew off.', 'Add the missing apostrophe.', [['nounphrase', 'The men'], ['punct', '’s', [['’', '‘men’ is plural but doesn’t end in s, so add ’s.']]], ['noun', 'hats'], ['mainclause', 'blew off'], ['punct', '.']]),
+    ],
+  };
+  MATS.possession4 = tabMat('❜ Where does the apostrophe go?', 'Find the owner first, then look at the last letter.', [
+    ['One owner', 'Add ’s.', [['the tent of the scout', 'the scout**’s** tent'], ['the crown of the queen', 'the queen**’s** crown']], 'If a name ends in s, both James’s and James’ are correct.', 'owners', 'a sentence'],
+    ['More than one', 'If the plural ends in s, add only an apostrophe.', [['the tent of the scouts', 'the scouts**’** tent'], ['the names of the girls', 'the girls**’** names']], 'Write the plural first. Then add the apostrophe.', 'howmany', 'a sentence with a clue'],
+    ['Children, women, men', 'If the plural doesn’t end in s, add ’s.', [['the toys of the children', 'the children**’s** toys'], ['the team of the women', 'the women**’s** team']], '‘childrens’’ and ‘mens’’ are never right.', 'owners', 'a sentence'],
+  ]);
+
+  // ---- Year 4: pronouns for clarity, and possessive pronouns
+  const MINE4 = [['This coat belongs to me', 'mine', 'my', '‘my’ goes before a noun: my coat. On its own, use ‘mine’.'], ['That bike belongs to you', 'yours', 'your’s', 'Possessive pronouns never have an apostrophe: yours.'], ['The red scarf belongs to Aisha', 'hers', 'her’s', 'Possessive pronouns never have an apostrophe: hers.'],
+    ['The blue bag belongs to Tom', 'his', 'him', '‘him’ doesn’t show belonging. Use ‘his’.'], ['This tent belongs to us', 'ours', 'our', '‘our’ goes before a noun: our tent. On its own, use ‘ours’.'], ['The noisy dog belongs to the neighbours', 'theirs', 'there’s', '‘there’s’ means ‘there is’. Use ‘theirs’.']];
+  const SWAP4 = [['The dragon opened its eyes', ['It', 'The huge beast'], 'The dragon', ['stretched its wings', 'breathed out a cloud of smoke']], ['The explorers reached the river', ['They', 'The tired travellers'], 'The explorers', ['looked for a bridge', 'filled their bottles']], ['Grandma unlocked the old box', ['She', 'The curious old lady'], 'Grandma', ['gasped in surprise', 'found a golden key']]];
+  const PRONOUNS4 = {
+    id: 'pronouns4', title: 'Pronouns: avoid repeating, and mine, yours, theirs', short: 'Pronouns', icon: '👉', mats: ['pronouns4'],
+    teach: [
+      'If you repeat the same noun again and again, your writing sounds clumsy. Swap it for a <strong>pronoun</strong> (it, she, they) or a <strong>different noun phrase</strong> (the huge beast).',
+      'Make sure the reader still knows <strong>who or what</strong> you mean.',
+      '<strong>Possessive pronouns</strong> show who something belongs to: <strong>mine, yours, his, hers, ours, theirs</strong>.',
+      'Possessive pronouns stand on their own and <strong>never have an apostrophe</strong>: <em>The scarf is hers.</em>',
+    ],
+    patterns: [
+      { id: 'mine', name: 'Whose is it?', blurb: 'Use the clue to choose the right possessive pronoun.', slots: [
+        { part: 'mainclause', label: 'clue', opts: MINE4.map(([c]) => o(c)) }, stop('The clue sentence ends here.'), { part: 'mainclause', opts: [o('It is')] },
+        { part: 'pronoun', label: 'possessive pronoun', opts: MINE4.flatMap(([c, yes, no, msg]) => [o(yes, need(c, { note: `‘${yes}’ shows who it belongs to.` })), o(no, badFor(c, msg))]) }, stop('The possessive pronoun stands on its own.')] },
+      { id: 'swap', name: 'Don’t repeat the noun', blurb: 'Start the second sentence without repeating the noun.', slots: [
+        { part: 'mainclause', label: 'first sentence', opts: SWAP4.map(([c]) => o(c)) }, stop('The first sentence ends here.'),
+        { part: 'subject', opts: SWAP4.flatMap(([c, yes, no]) => yes.map((w, i) => o(w, need(c, { part: i ? 'nounphrase' : 'pronoun', note: 'The reader knows who or what you mean, and you haven’t repeated yourself.' }))).concat(o(no, badFor(c, `You have just used ‘${no}’. Try a pronoun or a different noun phrase.`)))) },
+        { part: 'mainclause', label: 'rest of the sentence', opts: SWAP4.flatMap(([c, , , ends]) => ends.map((x) => o(x, need(c)))) }, stop('The two sentences are linked by the pronoun or noun phrase.')] },
+    ],
+    changes: [
+      change('That football is her’s.', 'Fix the possessive pronoun.', [['mainclause', 'That football is'], ['pronoun', 'hers', [['her’s', 'Possessive pronouns never have an apostrophe.'], ['her', '‘her’ goes before a noun: her football. On its own, use ‘hers’.']]], ['punct', '.']]),
+      change('Ravi picked up the book. Ravi opened the book.', 'Use pronouns in the second sentence.', [['mainclause', 'Ravi picked up the book'], ['punct', '.'], ['pronoun', 'He', [['Ravi', 'Swap the name for a pronoun.'], ['It', '‘It’ would mean the book. Ravi is a person here, so use ‘He’.']]], ['verb', 'opened'], ['pronoun', 'it', [['the book', 'Swap ‘the book’ for a pronoun too.'], ['them', 'There is only one book.']]], ['punct', '.']]),
+    ],
+  };
+  MATS.pronouns4 = tabMat('👉 Pronouns at work', 'Avoid repeating, and show who owns something.', [
+    ['Avoid repeating', 'Swap the noun for a pronoun.', [['The dragon woke. **The dragon** was hungry.', 'The dragon woke. **It** was hungry.']], 'Check that the reader still knows who you mean.', 'swap', 'two linked sentences'],
+    ['A new noun phrase', 'Give the same thing a different name.', [['The hedgehog curled up. **This prickly creature** sleeps all winter.'], ['Grandma smiled. **The old lady** had a plan.']], 'This works well in information texts and stories.', 'swap', 'two linked sentences'],
+    ['mine, yours, theirs', 'These show who owns something. They stand on their own.', [['It is my coat.', 'It is **mine**.'], ['It is their dog.', 'It is **theirs**.']], 'They never have an apostrophe.', 'mine', 'a sentence with a clue'],
+  ]);
+
+  // ---- Year 4: expanded noun phrases (adjective + noun + noun + preposition phrase)
+  const NP4 = [[['strict', 'cheerful'], [['maths', 'teacher'], ['science', 'teacher']], ['with curly hair', 'in the spotty tie'], ['handed out the books', 'told us a joke']],
+    [['battered', 'rusty'], [['fishing', 'boat']], ['with a torn sail', 'from the next village'], ['drifted towards the rocks', 'creaked in the wind']],
+    [['ancient', 'crooked'], [['oak', 'tree'], ['apple', 'tree']], ['at the end of the lane', 'beside the church'], ['had lost its leaves', 'was full of birds']]];
+  const NOUNPHRASES4 = {
+    id: 'nounphrases4', codes: '4Wc.04 · 4Wv.04', title: 'Expanded noun phrases: before and after the noun', short: 'Noun phrases', icon: '🏰', mats: ['nounphrases4'],
+    teach: [
+      'An <strong>expanded noun phrase</strong> gives more detail about a noun: <em>the teacher → the strict maths teacher with curly hair</em>.',
+      'Before the noun, add an <strong>adjective</strong> (<em>strict</em>) or another <strong>noun</strong> (<em>maths</em>).',
+      'After the noun, add a <strong>preposition phrase</strong>: <em>with curly hair</em>, <em>at the end of the lane</em>.',
+      'Choose details that matter. Too many slow the reader down.',
+    ],
+    patterns: [{ id: 'build', name: 'Before and after the noun', blurb: 'Build a noun phrase one part at a time.', brackets: [{ from: 0, to: 4, part: 'nounphrase', label: 'expanded noun phrase' }], slots: [
+      { part: 'determiner', opts: [o('The')] },
+      { part: 'adjective', opts: NP4.flatMap(([adj]) => adj.map((w) => o(w))).concat(o('slowly', bad('‘slowly’ is an adverb. It tells us about a verb. Choose an adjective to describe the noun.'))) },
+      { part: 'noun', label: 'noun that describes', opts: NP4.flatMap(([adj, ns]) => ns.map(([w]) => o(w, need(adj, { note: `‘${w}’ is a noun, but here it tells us what kind.` })))) },
+      { part: 'noun', label: 'main noun', opts: merge(NP4.flatMap(([, ns]) => ns.map(([w, n]) => o(n, need(w))))) },
+      { part: 'prepphrase', opts: NP4.flatMap(([adj, , pp]) => pp.map((w) => o(w, need(adj, { note: 'This adds detail after the noun.' })))) },
+      { part: 'mainclause', label: 'what happened', opts: NP4.flatMap(([adj, , , ends]) => ends.map((w) => o(w, need(adj)))) }, stop('The whole noun phrase is the subject of the sentence.')] }],
+    changes: [change('The dog barked.', 'Expand the noun phrase: add an adjective, a describing noun and a preposition phrase.', [['determiner', 'The'], ['adjective', 'enormous', [['loudly', '‘loudly’ is an adverb. You need an adjective.']]], ['noun', 'guard', [['guarding', 'You need a noun that tells us what kind of dog.', 'verb']], 'noun that describes'], ['noun', 'dog'], ['prepphrase', 'with sharp teeth', [['it had sharp teeth', 'That is a whole clause. Use a preposition phrase that starts with ‘with’.', 'mainclause']]], ['verb', 'barked'], ['punct', '.']])],
+  };
+  MATS.nounphrases4 = tabMat('🏰 Grow a noun phrase', 'Start with a noun. Then add detail before it and after it.', [
+    ['An adjective', 'Add an adjective before the noun.', [['the boat', 'the **battered** boat'], ['the tree', 'the **ancient** tree']], 'Adjectives tell us what it is like.', 'build', 'an expanded noun phrase'],
+    ['Another noun', 'Add a noun before the noun to say what kind.', [['the boat', 'the **fishing** boat'], ['the tree', 'the **oak** tree']], 'The describing noun goes right next to the main noun.', 'build', 'an expanded noun phrase'],
+    ['After the noun', 'Add a preposition phrase after the noun.', [['the boat', 'the boat **with a torn sail**'], ['the tree', 'the tree **at the end of the lane**']], 'Use words like with, in, at, on and beside.', 'build', 'an expanded noun phrase'],
+    ['All together', 'Use all three.', [['the teacher', 'the **strict maths** teacher **with curly hair**']], 'Choose details that help the reader picture it.', 'build', 'an expanded noun phrase'],
+  ]);
+
+  // ---- Year 5: relative clauses
+  const REL5 = [['Marie Curie', { who: ['was born in Poland'], whose: ['work helped doctors around the world'] }, ['discovered radium', 'won two Nobel Prizes']],
+    ['The Amazon rainforest', { which: ['stretches across nine countries and territories'], where: ['jaguars hunt'] }, ['is home to millions of insects', 'is under threat']],
+    ['Our head teacher', { who: ['loves gardening'], whose: ['office is full of plants'] }, ['planted a cherry tree', 'opened the new pond']],
+    ['The old theatre', { which: ['closed ten years ago'], where: ['my grandparents met'], whose: ['roof was leaking'] }, ['has been repaired', 'stands beside the river']]];
+  const REL5_END = [['We visited the museum', { where: ['my aunt works'], which: ['has a dinosaur skeleton'], that: ['has a dinosaur skeleton'] }], ['She is the athlete', { who: ['broke the record'], that: ['broke the record'], whose: ['photo was in the newspaper'] }], ['I still have the medal', { which: ['I won in Year 3'], that: ['I won in Year 3'] }]];
+  const REL5_DROP = [['The book', 'I borrowed from the library', 'tells you about space', ['was brilliant', 'is on my desk']], ['The cake', 'we made yesterday', 'has pink icing', ['tasted of lemon', 'has all gone']], ['The film', 'they watched', 'stars a talking dog', ['made everyone laugh', 'lasted three hours']]];
+  const relSlots5 = (rows, words, whyNot) => words.map((rp) => { const no = rows.filter(([, map]) => !map[rp]).map(([s]) => s); return o(rp, no.length ? { wrong: [wrongIf(no, whyNot[rp])] } : {}); });
+  const RELATIVE5 = {
+    id: 'relative5', title: 'Relative clauses: who, which, where, whose, that', short: 'Relative clauses', icon: '🔗', mats: ['relative5'],
+    teach: [
+      'A <strong>relative clause</strong> gives more information about a noun. It starts with a <strong>relative pronoun</strong>.',
+      '<strong>who</strong> is for people, <strong>which</strong> is for things and animals, <strong>where</strong> is for places and <strong>whose</strong> shows belonging.',
+      'If the information is <strong>extra</strong>, put a <strong>comma on each side</strong>: <em>Marie Curie, who was born in Poland, discovered radium.</em>',
+      'If it tells us <strong>which one</strong>, don’t use commas: <em>She is the athlete who broke the record.</em>',
+      'Sometimes the pronoun is <strong>left out</strong>: <em>The book (that) I borrowed was brilliant.</em>',
+    ],
+    patterns: [
+      { id: 'extra', name: 'Extra information', blurb: 'Drop the relative clause into the sentence, with a comma on each side.', brackets: [{ from: 2, to: 3, part: 'relclause', label: 'relative clause' }], slots: [
+        { part: 'mainclause', label: 'start of main clause', opts: REL5.map(([s]) => o(s)) },
+        { part: 'punct', label: 'comma', opts: [o(',', { note: 'The first comma opens the extra information.' }), o('.', bad('The sentence isn’t finished. Use a comma to open the extra information.'))] },
+        { part: 'relpron', opts: relSlots5(REL5, ['who', 'which', 'where', 'whose'], { who: 'Use ‘who’ for people. This is a place, so try another pronoun.', which: 'Use ‘which’ for things and animals. This is a person.', where: 'Use ‘where’ for places. This is a person.', whose: 'Try ‘which’ or ‘where’ for this one.' }).concat(o('that', bad('Don’t use ‘that’ for extra information between commas.'))) },
+        { part: 'relclause', label: 'rest of the relative clause', opts: merge(REL5.flatMap(([s, map]) => Object.entries(map).flatMap(([rp, l]) => l.map((x) => o(x, need(`${s}&${rp}`)))))) },
+        { part: 'punct', label: 'comma', opts: [o(',', { note: 'The second comma closes the extra information.' }), o('.', bad('The main clause isn’t finished. Use a comma to close the extra information.'))] },
+        { part: 'mainclause', label: 'end of main clause', opts: REL5.flatMap(([s, , ends]) => ends.map((x) => o(x, need(s)))) }, stop('Cover the relative clause. The sentence still makes sense.')] },
+      { id: 'whichone', name: 'Which one?', blurb: 'This clause tells us which one, so there are no commas.', brackets: [{ from: 1, to: 2, part: 'relclause', label: 'relative clause' }], slots: [
+        { part: 'mainclause', opts: REL5_END.map(([s]) => o(s)) },
+        { part: 'relpron', opts: relSlots5(REL5_END, ['who', 'which', 'where', 'whose', 'that'], { who: 'Use ‘who’ for people.', which: 'Use ‘who’ or ‘that’ for people.', where: 'Use ‘where’ for places.', whose: 'Nothing belongs to it here. Try another pronoun.' }) },
+        { part: 'relclause', label: 'rest of the relative clause', opts: merge(REL5_END.flatMap(([s, map]) => Object.entries(map).flatMap(([rp, l]) => l.map((x) => o(x, need(`${s}&${rp}`)))))) }, stop('It tells us which one, so there are no commas.')] },
+      { id: 'leftout', name: 'Leave the pronoun out', blurb: 'You can leave out ‘that’ when someone else does the action.', slots: [
+        { part: 'nounphrase', opts: REL5_DROP.map(([s]) => o(s)) },
+        { part: 'relclause', opts: REL5_DROP.flatMap(([s, yes, no]) => [o(yes, need(s, { note: `The pronoun has been left out: ${s.toLowerCase()} (that) ${yes}.` })), o(no, badFor(s, `Read it aloud. You can’t leave the pronoun out here: ${s.toLowerCase()} that ${no}.`))]) },
+        { part: 'mainclause', label: 'end of main clause', opts: REL5_DROP.flatMap(([s, , , ends]) => ends.map((x) => o(x, need(s)))) }, stop('The reader understands the missing pronoun.')] },
+    ],
+    changes: [
+      change('Our cat sleeps all day. Our cat is called Pepper.', 'Join them with a relative clause.', [['mainclause', 'Our cat'], ['punct', ','], ['relpron', 'which', [['where', '‘where’ is for places.'], ['that', 'Don’t use ‘that’ for extra information between commas.']]], ['relclause', 'is called Pepper', [['our cat is called Pepper', 'The pronoun ‘which’ replaces ‘our cat’.']]], ['punct', ',', [['.', 'Close the extra information with a comma.']]], ['mainclause', 'sleeps all day'], ['punct', '.']]),
+      change('The woman which lives next door is a chef.', 'Choose a better relative pronoun.', [['nounphrase', 'The woman'], ['relpron', 'who', [['which', 'Use ‘who’ for people.'], ['whose', '‘whose’ shows belonging.']]], ['relclause', 'lives next door'], ['mainclause', 'is a chef'], ['punct', '.']]),
+    ],
+  };
+  MATS.relative5 = tabMat('🔗 Choose the relative pronoun', 'What are you giving more information about?', [
+    ['who', 'Use who for people.', [['Our head teacher, **who** loves gardening, planted a tree.'], ['She is the athlete **who** broke the record.']], 'Use whose when something belongs to the person.', 'extra', 'a sentence with extra information'],
+    ['which and that', 'Use which for things and animals. Use that when it tells us which one.', [['The theatre, **which** closed ten years ago, has been repaired.'], ['I still have the medal **that** I won.']], 'Never use that between two commas.', 'whichone', 'a sentence that says which one'],
+    ['where and whose', 'Use where for places and whose for belonging.', [['We visited the museum **where** my aunt works.'], ['Marie Curie, **whose** work helped doctors, won two Nobel Prizes.']], 'Don’t mix up whose and who’s (who is).', 'extra', 'a sentence with extra information'],
+    ['Left out', 'Sometimes we leave the pronoun out.', [['The book **that** I borrowed was brilliant.', 'The book I borrowed was brilliant.']], 'Put ‘that’ back in to check it works.', 'leftout', 'a sentence without the pronoun'],
+  ]);
+
+  // ---- Year 5: parenthesis
+  const PAREN5 = [['Neptune', ['the farthest planet from the Sun', 'a huge blue world'], ['takes 165 years to orbit the Sun', 'has very strong winds']], ['The Year 5 class', ['all thirty of them', 'full of excitement'], ['boarded the coach', 'waited at the gate']],
+    ['My uncle', ['a firefighter', 'a brilliant cook'], ['rescued a kitten from a tree', 'is coming to stay']], ['The old bridge', ['built by the Romans', 'now closed to cars'], ['crosses the river', 'needs to be repaired']]];
+  const PARENTHESIS5 = {
+    id: 'parenthesis5', title: 'Brackets, dashes and commas for extra information', short: 'Parenthesis', icon: '🫧', mats: ['parenthesis5'],
+    teach: [
+      '<strong>Parenthesis</strong> is extra information added to a sentence: <em>My uncle, a firefighter, is coming to stay.</em>',
+      'It needs a mark <strong>on each side</strong>, and the two marks must match: two commas, two dashes or a pair of brackets.',
+      'Use <strong>brackets</strong> for facts, <strong>dashes</strong> to make something stand out and <strong>commas</strong> for a smooth sentence.',
+      'To check it, cover the extra information. The sentence should still make sense.',
+    ],
+    patterns: [{ id: 'paren5', name: 'Add extra information', blurb: 'Choose a pair of marks. They must match.', brackets: [{ from: 1, to: 3, part: 'parenthesis', label: 'parenthesis' }], slots: [
+      { part: 'mainclause', label: 'start of main clause', opts: PAREN5.map(([s]) => o(s)) },
+      { part: 'punct', label: 'open', opts: [o(',', { note: 'Commas keep the sentence smooth.' }), o('–', { note: 'Dashes make the extra information stand out.' }), o('(', { note: 'Brackets work well for facts.' })] },
+      { part: 'parenthesis', opts: PAREN5.flatMap(([s, ps]) => ps.map((x) => o(x, need(s)))) },
+      { part: 'punct', label: 'close', opts: [closeParen(','), closeParen('–'), closeParen(')')] },
+      { part: 'mainclause', label: 'end of main clause', opts: PAREN5.flatMap(([s, , ends]) => ends.map((x) => o(x, need(s)))) }, stop('Cover the extra information. The sentence still makes sense.')] }],
+    changes: [
+      change('Axolotls can regrow their legs. (Extra information: a type of salamander.)', 'Add the extra information, using brackets.', [['mainclause', 'Axolotls'], ['punct', '(', [[',', 'This time, use brackets.'], ['–', 'This time, use brackets.']]], ['parenthesis', 'a type of salamander', [['they are a type of salamander', 'Just use the extra words, not a whole sentence.']]], ['punct', ')', [[',', 'You opened with a bracket, so close with a bracket.']]], ['mainclause', 'can regrow their legs'], ['punct', '.']]),
+      change('Mrs Lee, our music teacher plays the cello.', 'Add the missing mark.', [['mainclause', 'Mrs Lee'], ['punct', ','], ['parenthesis', 'our music teacher'], ['punct', ',', [[')', 'You opened with a comma, so close with a comma.'], ['–', 'You opened with a comma, so close with a comma.']]], ['mainclause', 'plays the cello'], ['punct', '.']]),
+    ],
+  };
+  MATS.parenthesis5 = tabMat('🫧 Which pair of marks?', 'All three do the same job, but they feel different.', [
+    ['Brackets', 'Use brackets for a fact or a short explanation.', [['The old bridge **(**built by the Romans**)** crosses the river.']], 'Brackets always come in pairs.', 'paren5', 'a sentence with extra information'],
+    ['Dashes', 'Use dashes to make the extra information stand out.', [['The Year 5 class **–** all thirty of them **–** boarded the coach.']], 'Leave a space on each side of a dash.', 'paren5', 'a sentence with extra information'],
+    ['Commas', 'Use commas to keep the sentence smooth.', [['My uncle**,** a firefighter**,** is coming to stay.']], 'Don’t forget the second comma.', 'paren5', 'a sentence with extra information'],
+  ]);
+
+  // ---- Year 5: past perfect
+  const PP5 = [['By the time the bell rang', 'we', 'finished', 'our posters', 'finish'], ['When Zara reached the shop', 'the owner', 'gone', 'home', 'went'], ['Before the match began', 'our coach', 'chosen', 'the team', 'chose'], ['When the farmer woke up', 'the fox', 'taken', 'two eggs', 'took']];
+  const PPP5 = [['For hours', 'the children', 'searching', 'for the lost puppy', 'searched'], ['All morning', 'the baker', 'making', 'bread', 'made'], ['For weeks', 'the twins', 'planning', 'a surprise party', 'planned']];
+  const PASTPERFECT5 = {
+    id: 'pastperfect5', title: 'Past perfect: what had already happened', short: 'Past perfect', icon: '⏪', mats: ['pastperfect5'],
+    teach: [
+      'Sometimes you tell the reader about <strong>two</strong> things in the past. The <strong>past perfect</strong> shows which one happened <strong>first</strong>.',
+      'It is <strong>had</strong> with a past participle: <em>When Zara reached the shop, the owner <strong>had gone</strong> home.</em> The owner left first.',
+      'Some verbs change after ‘had’: <em>went → had gone</em>, <em>took → had taken</em>, <em>chose → had chosen</em>.',
+      'For something that went on for a while, use <strong>had been</strong> and an -ing verb: <em>For hours, the children <strong>had been searching</strong>.</em>',
+    ],
+    patterns: [
+      { id: 'first', name: 'What happened first?', blurb: 'Use had to show what had already happened.', slots: [
+        { part: 'subclause', opts: PP5.map(([s]) => o(s)) }, COMMA('The comma separates the two clauses.'), { part: 'subject', opts: PP5.map(([s, w]) => o(w, need(s))) }, HAD_SLOT(),
+        { part: 'verb', label: 'past participle', opts: PP5.flatMap(([s, , pp, , no]) => [o(pp, need(s)), o(no, badFor(s, `After ‘had’, use ‘${pp}’: had ${pp}.`))]) },
+        { part: 'object', label: 'rest', opts: PP5.map(([s, , , r]) => o(r, need(s, { part: r === 'home' ? 'adverb' : 'object' }))) }, stop('‘had’ shows that this happened first.')] },
+      { id: 'been', name: 'had been + -ing', blurb: 'Show that something had been going on for a while.', slots: [
+        { part: 'time', opts: PPP5.map(([t]) => o(t)) }, COMMA('A comma follows the time phrase.'), { part: 'subject', opts: PPP5.map(([t, s]) => o(s, need(t))) },
+        { part: 'aux', opts: [o('had been', { note: '‘had been’ + -ing shows it went on for a while before something else happened.' }), o('have been', bad('‘have been’ links to now. This is about the past, so use ‘had been’.')), o('had', bad('With an -ing verb, use ‘had been’.'))] },
+        { part: 'verb', label: '-ing verb', opts: PPP5.flatMap(([t, , v, , no]) => [o(v, need(t)), o(no, badFor(t, `After ‘had been’, use the -ing form: ${v}.`))]) },
+        { part: 'object', label: 'rest', opts: PPP5.map(([t, , , r]) => o(r, need(t, { part: /^for/.test(r) ? 'prepphrase' : 'object' }))) }, stop('It went on for a while in the past.')] },
+    ],
+    changes: [
+      change('When we got to the cinema, the film has started.', 'Show that the film started first.', [['subclause', 'When we got to the cinema'], ['punct', ','], ['subject', 'the film'], ['aux', 'had', [['has', '‘has’ links to now. Use ‘had’ for something that happened even earlier.']]], ['verb', 'started'], ['punct', '.']]),
+      change('The pirates had been search for hours before they found the cave.', 'Fix the verb.', [['subject', 'The pirates'], ['aux', 'had been'], ['verb', 'searching', [['search', 'After ‘had been’, use the -ing form.'], ['searched', 'After ‘had been’, use the -ing form.']]], ['prepphrase', 'for hours'], ['subclause', 'before they found the cave'], ['punct', '.']]),
+    ],
+  };
+  MATS.pastperfect5 = tabMat('⏪ Which happened first?', 'The past perfect takes the reader one step further back.', [
+    ['had + verb', 'Use it for the thing that happened first.', [['The owner **had gone** home. (first)', 'Zara reached the shop. (second)'], ['When Zara reached the shop, the owner **had gone** home.']], 'If things happen in order, you only need the simple past.', 'first', 'a sentence'],
+    ['had been + -ing', 'Use it for something that went on for a while.', [['For hours, the children **had been searching**.'], ['All morning, the baker **had been making** bread.']], 'It often goes with for, since or all day.', 'been', 'a sentence with had been'],
+    ['Verbs that change', 'Some verbs have a special form after had.', [['The fox **took** the eggs.', 'The fox **had taken** the eggs.'], ['Our coach **chose** the team.', 'Our coach **had chosen** the team.'], ['They **went** home.', 'They **had gone** home.']], 'We never say ‘had went’ or ‘had took’.', 'first', 'a sentence'],
+  ]);
+
+  // ---- Year 5: commas for clear meaning
+  const COM5 = [['While we were eating', 'a seagull stole the chips', 'Without the comma, it sounds as if we were eating a seagull.'], ['As the boy was painting', 'his sister walked in', 'Without the comma, it sounds as if he was painting his sister.'], ['After the lion had eaten', 'the keeper cleaned the cage', 'Without the comma, it sounds as if the lion had eaten the keeper.'], ['When the horse stopped kicking', 'the vet looked at its leg', 'Without the comma, it sounds as if the horse was kicking the vet.']];
+  const CALL5 = [['Let’s eat', 'Grandma', 'Without the comma, Grandma is the dinner.'], ['Stop pulling', 'Ben', 'Without the comma, someone is pulling Ben.'], ['I don’t know', 'Sam', 'Without the comma, it means you have never met Sam.'], ['It’s time to wash', 'Biscuit', 'Without the comma, someone is about to give Biscuit a bath.']];
+  const COMMAS5 = {
+    id: 'commas5', codes: '5Wg.01', title: 'Commas that make the meaning clear', short: 'Commas for meaning', icon: '📝', mats: ['commas5'],
+    teach: [
+      'A comma can <strong>change the meaning</strong> of a sentence: <em>Let’s eat, Grandma</em> is very different from <em>Let’s eat Grandma</em>.',
+      'When a <strong>subordinate clause comes first</strong>, put a comma after it: <em>While we were eating, a seagull stole the chips.</em>',
+      'When you <strong>speak to someone by name</strong>, use a comma to separate the name: <em>Stop pulling, Ben.</em>',
+      'Read your sentence aloud. If it could mean two things, a comma may help.',
+    ],
+    patterns: [
+      { id: 'clause', name: 'After the first clause', blurb: 'Add a comma so nobody misreads the sentence.', slots: [
+        { part: 'subclause', opts: COM5.map(([s]) => o(s)) },
+        { part: 'punct', label: 'comma', opts: COM5.map(([s, , why]) => o(',', need(s, { note: why }))).concat(o('.', bad('The first part can’t stand on its own. Use a comma.'))) },
+        { part: 'mainclause', opts: COM5.map(([s, m]) => o(m, need(s))) }, stop('The comma shows where the main clause begins.')] },
+      { id: 'name', name: 'Speaking to someone', blurb: 'Put a comma before the name of the person you are talking to.', slots: [
+        { part: 'mainclause', opts: CALL5.map(([s]) => o(s)) },
+        { part: 'punct', label: 'comma', opts: CALL5.map(([s, , why]) => o(',', need(s, { note: why }))).concat(o('.', bad('The name belongs to the same sentence. Use a comma.'))) },
+        { part: 'propernoun', label: 'name', opts: CALL5.map(([s, n]) => o(n, need(s))) }, stop('The comma shows that we are talking to them, not about them.')] },
+    ],
+    changes: [
+      change('While Dad was cooking the cat fell asleep.', 'Dad wasn’t cooking the cat. Make the meaning clear.', [['subclause', 'While Dad was cooking', [['While Dad was cooking the cat', 'Dad wasn’t cooking the cat. End the first clause sooner.']]], ['punct', ',', [['.', 'The first part can’t stand on its own. Use a comma.']]], ['mainclause', 'the cat fell asleep'], ['punct', '.']]),
+      change('Can we paint Mia?', 'You are talking to Mia. Show this with punctuation.', [['mainclause', 'Can we paint'], ['punct', ',', [['.', 'The name belongs to the same sentence.']]], ['propernoun', 'Mia'], ['punct', '?']]),
+    ],
+  };
+  MATS.commas5 = tabMat('📝 Same words, new meaning', 'Read each pair aloud. What does the comma change?', [
+    ['After a clause', 'Put a comma after a subordinate clause at the start.', [['While we were eating a seagull stole the chips.', 'While we were eating**,** a seagull stole the chips.']], 'If the main clause comes first, you don’t usually need a comma.', 'clause', 'a sentence'],
+    ['Names', 'Put a comma before the name of the person you are talking to.', [['Let’s eat Grandma.', 'Let’s eat**,** Grandma.'], ['Stop pulling Ben.', 'Stop pulling**,** Ben.']], 'If the name comes first, the comma goes after it.', 'name', 'a sentence with a name'],
+    ['Lists', 'Commas in a list show how many things there are.', [['We packed chocolate cake and juice. (two things)', 'We packed chocolate**,** cake and juice. (three things)']], 'Check that each item is separate.', 'clause', 'a sentence'],
+  ]);
+
+  // ---- Year 6: hyphens
+  const HY6 = [['Swimmers fled from the', 'man-eating', 'man eating', 'shark', 'Without the hyphen, it sounds as if a man is eating a shark.'], ['The museum displayed', 'thirty-odd', 'thirty odd', 'paintings', '‘thirty-odd’ means about thirty. ‘thirty odd’ means thirty strange ones.'], ['Grandad decided to', 're-cover', 'recover', 'the old sofa', '‘re-cover’ means put a new cover on. ‘recover’ means get better, or get something back.'], ['The striker agreed to', 're-sign', 'resign', 'for the team', '‘re-sign’ means sign again. ‘resign’ means leave the job.']];
+  const HY6_B = [['She is a', 'well-known', 'well known', 'author'], ['The author is', 'well known', 'well-known', 'all over the world'], ['We need an', 'up-to-date', 'up to date', 'map'], ['The website is', 'up to date', 'up-to-date', 'at last']];
+  const HYPHENS6 = {
+    id: 'hyphens6', title: 'Hyphens to avoid ambiguity', short: 'Hyphens', icon: '➖', mats: ['hyphens6'],
+    teach: [
+      'A <strong>hyphen</strong> ( - ) joins words, or parts of words, to make the meaning clear. If something is <strong>ambiguous</strong>, it could mean two different things.',
+      '<em>a man-eating shark</em> is dangerous. <em>a man eating shark</em> is having his dinner.',
+      'Hyphens also separate some prefixes: <strong>re-cover</strong> (cover again) and <strong>recover</strong> (get better).',
+      'Use a hyphen when the joined words come <strong>before</strong> the noun: <em>a well-known author</em>. After the noun, you don’t usually need one: <em>The author is well known.</em>',
+      'A hyphen is shorter than a dash and has <strong>no spaces</strong> around it.',
+    ],
+    patterns: [
+      { id: 'meaning', name: 'Which meaning?', blurb: 'Choose the spelling that gives the right meaning.', slots: [
+        { part: 'mainclause', label: 'start', opts: HY6.map(([s]) => o(s)) },
+        { part: 'adjective', label: 'hyphen or not?', opts: HY6.flatMap(([s, yes, no, , why]) => { const part = /^re/.test(yes) ? 'verb' : 'adjective'; return [o(yes, need(s, { part, note: why })), o(no, Object.assign(badFor(s, why), { part }))]; }) },
+        { part: 'noun', label: 'rest', opts: HY6.map(([s, , , r]) => o(r, need(s, { part: r === 'the old sofa' ? 'object' : r === 'for the team' ? 'prepphrase' : 'noun' }))) }, stop('The hyphen makes the meaning clear.')] },
+      { id: 'position', name: 'Before or after the noun?', blurb: 'Before a noun, join the words with hyphens.', slots: [
+        { part: 'mainclause', label: 'start', opts: HY6_B.map(([s]) => o(s)) },
+        { part: 'adjective', label: 'hyphen or not?', opts: HY6_B.flatMap(([s, yes, no]) => [o(yes, need(s, { note: /-/.test(yes) ? 'The words come before the noun, so join them with hyphens.' : 'The words come after the noun, so you don’t need hyphens.' })), o(no, badFor(s, /-/.test(yes) ? 'The words come before the noun, so join them with hyphens.' : 'The words come after the noun, so you don’t need hyphens.'))]) },
+        { part: 'noun', label: 'rest', opts: HY6_B.map(([s, , , r]) => o(r, need(s, { part: /^(all|at)/.test(r) ? 'prepphrase' : 'noun' }))) }, stop('Look at where the noun is.')] },
+    ],
+    changes: [
+      change('Twenty odd children waited for the bus. (About twenty, not strange!)', 'Make the meaning clear.', [['adjective', 'Twenty-odd', [['Twenty odd', 'This means twenty strange children. Join the words with a hyphen.'], ['Twenty – odd', 'That is a dash. A hyphen is shorter and has no spaces.']]], ['noun', 'children'], ['mainclause', 'waited for the bus'], ['punct', '.']]),
+      change('After the race, she had a well earned rest.', 'Add the missing hyphen.', [['prepphrase', 'After the race'], ['punct', ','], ['mainclause', 'she had a'], ['adjective', 'well-earned', [['well earned', 'The words come before the noun, so join them.']]], ['noun', 'rest'], ['punct', '.']]),
+    ],
+  };
+  MATS.hyphens6 = tabMat('➖ One small mark, two meanings', 'Read each pair. How does the hyphen change the meaning?', [
+    ['Joined words', 'A hyphen shows which words belong together.', [['a man eating shark (a man having dinner)', 'a man**-**eating shark (a dangerous shark)'], ['thirty odd paintings (strange paintings)', 'thirty**-**odd paintings (about thirty)']], 'Ask yourself: could this mean two things?', 'meaning', 'a sentence with a clear meaning'],
+    ['The prefix re-', 'A hyphen can show that re- means ‘again’.', [['recover (get better)', 're**-**cover (cover again)'], ['resign (leave a job)', 're**-**sign (sign again)']], 'Most re- words don’t need a hyphen: rewrite, redo, return.', 'meaning', 'a sentence with a clear meaning'],
+    ['Before the noun', 'Join words that work as one adjective before a noun.', [['The author is well known.', 'She is a well**-**known author.'], ['The map is up to date.', 'It is an up**-**to**-**date map.']], 'Don’t use a hyphen after an -ly adverb: a freshly baked loaf.', 'position', 'a sentence'],
+  ]);
+
+  // ---- Year 6: subjunctive
+  const WERE6 = [['I', 'a giant', 'I would step over the rooftops'], ['she', 'in charge', 'she would make every Friday a holiday'], ['the king', 'alive today', 'he would be amazed'], ['people', 'to recycle more', 'the oceans would be cleaner']];
+  const THAT6 = [['It is vital', 'every cyclist', 'wear', 'a helmet', 'wears'], ['The judge demanded', 'the thief', 'return', 'the jewels', 'returns'], ['The doctor recommended', 'my brother', 'rest', 'for a week', 'rests'], ['The rules require', 'each player', 'be', 'on time', 'is']];
+  const SUBJUNCTIVE6 = {
+    id: 'subjunctive6', title: 'The subjunctive: If I were…', short: 'Subjunctive', icon: '🎩', mats: ['subjunctive6'],
+    teach: [
+      'The <strong>subjunctive</strong> is a very formal verb form. It is for things that are <strong>imagined, wished for, or demanded</strong>.',
+      'For something that isn’t real, use <strong>were</strong>, even with I, he, she or it: <em>If I <strong>were</strong> a giant, I would step over the rooftops.</em>',
+      'After a formal demand or suggestion with <strong>that</strong>, use the verb with <strong>no -s</strong>: <em>The judge demanded that the thief <strong>return</strong> the jewels.</em>',
+      'The verb ‘to be’ becomes <strong>be</strong>: <em>The rules require that each player <strong>be</strong> on time.</em>',
+      'You will often hear ‘If I was…’ in everyday speech. In formal writing, choose ‘If I were…’.',
+    ],
+    patterns: [
+      { id: 'were', name: 'If I were…', blurb: 'Imagine something that isn’t real.', brackets: [{ from: 0, to: 3, part: 'subclause', label: 'subordinate clause' }], slots: [
+        { part: 'conjs', opts: [o('If')] }, { part: 'subject', opts: WERE6.map(([s]) => o(s)) },
+        { part: 'verb', opts: [o('were', { note: '‘were’ shows that this is imagined.' }), o('was', { wrong: [wrongIf(['people'], '‘people’ is plural, so use ‘were’.'), { if: ['*'], msg: 'You may hear ‘was’ in everyday speech. In formal writing, use ‘were’ for something imagined.' }] })] },
+        { part: 'object', label: 'rest of the clause', opts: WERE6.map(([s, r]) => o(r, need(s))) }, COMMA('The subordinate clause comes first, so add a comma.'),
+        { part: 'mainclause', opts: WERE6.map(([s, , m]) => o(m, need(s))) }, stop('This is imagined, not real.')] },
+      { id: 'that', name: 'Formal demands', blurb: 'After ‘that’, use the verb with no -s.', slots: [
+        { part: 'mainclause', label: 'demand or suggestion', opts: THAT6.map(([s]) => o(s)) }, { part: 'conjs', opts: [o('that')] }, { part: 'subject', opts: THAT6.map(([c, s]) => o(s, need(c))) },
+        { part: 'verb', opts: THAT6.flatMap(([c, , yes, , no]) => [o(yes, need(c, { note: 'This is the subjunctive: the verb has no -s.' })), o(no, badFor(c, `After a formal demand, use the subjunctive: ‘${yes}’.`))]) },
+        { part: 'object', label: 'rest', opts: THAT6.map(([c, , , r]) => o(r, need(c, { part: /^(for|on)/.test(r) ? 'prepphrase' : 'object' }))) }, stop('This sounds formal and serious.')] },
+    ],
+    changes: [
+      change('If I was you, I would apologise.', 'Make this formal, using the subjunctive.', [['conjs', 'If'], ['subject', 'I'], ['verb', 'were', [['was', 'For something imagined, use ‘were’ in formal writing.'], ['am', 'This isn’t real. I am not you, so use ‘were’.']]], ['pronoun', 'you'], ['punct', ','], ['mainclause', 'I would apologise'], ['punct', '.']]),
+      change('The coach insisted that he arrives early.', 'Use the subjunctive for this demand.', [['mainclause', 'The coach insisted'], ['conjs', 'that'], ['subject', 'he'], ['verb', 'arrive', [['arrives', 'After a formal demand, the verb has no -s.'], ['arrived', 'After a formal demand, use the plain verb: ‘arrive’.']]], ['adverb', 'early'], ['punct', '.']]),
+    ],
+  };
+  MATS.subjunctive6 = tabMat('🎩 The formal verb form', 'Use it in speeches, formal letters and arguments.', [
+    ['If… were', 'Use were for something imagined.', [['If I **was** a giant…', 'If I **were** a giant…'], ['If she **was** in charge…', 'If she **were** in charge…']], 'It often goes with ‘would’ in the main clause.', 'were', 'an imagined sentence'],
+    ['If… were to', 'Use were to for something that might happen. It works well in arguments.', [['If people **were to** recycle more, the oceans would be cleaner.'], ['If the park **were to** close, families would suffer.']], 'This makes a strong point in persuasive and balanced writing.', 'were', 'an imagined sentence'],
+    ['Formal demands', 'After that, use the verb with no -s.', [['He **returns** the jewels.', 'The judge demanded that he **return** the jewels.'], ['Each player **is** on time.', 'The rules require that each player **be** on time.']], 'Look for insist, demand, recommend, vital and essential.', 'that', 'a formal demand'],
+  ]);
+
+  // ---- Year 6: formal and informal
+  const FORMAL6_G = ['Dear Councillor Shah', 'Dear Sir or Madam'], INFORMAL6_G = ['Hi Zoe', 'Hey Grandad'];
+  const FORMAL6_S = ['I am writing to request a new zebra crossing', 'I would be grateful for your reply'], INFORMAL6_S = ['I can’t wait to see you', 'thanks loads for the card'];
+  const REG6 = [['The museum', 'purchased', 'got', 'a rare painting', '‘got’ is informal. Choose a more formal verb.'], ['Visitors', 'must not', 'can’t', 'touch the exhibits', 'Contractions are informal. Write it in full.'], ['Children', 'require', 'gotta have', 'regular exercise', '‘gotta’ is slang. Choose a more formal verb.'], ['The scientists', 'investigated', 'checked out', 'the strange noise', '‘checked out’ is informal. Choose one formal verb.']];
+  const FORMAL6 = {
+    id: 'formal6', codes: '6Wg.08', title: 'Formal and informal language', short: 'Formal or informal?', icon: '🎭', mats: ['formal6'],
+    teach: [
+      'Think about your <strong>audience</strong> and <strong>purpose</strong>. A letter to the council is <strong>formal</strong>. A message to a friend is <strong>informal</strong>.',
+      '<strong>Formal</strong> writing uses full forms (<em>do not</em>), precise verbs (<em>purchased</em>) and standard English (<em>we were</em>).',
+      '<strong>Informal</strong> writing can use contractions (<em>don’t</em>), chatty words (<em>loads of</em>) and exclamation marks.',
+      'Keep the same level all the way through, unless you change it for effect. In a story, the narrator can be formal while a character chats.',
+    ],
+    patterns: [
+      { id: 'letter', name: 'Who are you writing to?', blurb: 'Match the message to the person.', slots: [
+        { part: 'fronted', label: 'greeting', opts: each(FORMAL6_G.concat(INFORMAL6_G)) }, COMMA('A comma follows the greeting.'),
+        { part: 'mainclause', opts: FORMAL6_S.map((w) => o(w, { note: 'This is polite and formal.', wrong: [wrongIf(INFORMAL6_G, 'This sounds too formal for a friend or relative.')] })).concat(INFORMAL6_S.map((w) => o(w, { note: 'This is friendly and informal.', wrong: [wrongIf(FORMAL6_G, 'This sounds too chatty for a formal letter.')] }))) },
+        { part: 'punct', label: 'end mark', opts: [o('.', { note: 'A full stop works in formal and informal writing.' }), o('!', { note: 'An exclamation mark is fine in a friendly message.', wrong: [wrongIf(FORMAL6_G, 'Exclamation marks are too chatty for a formal letter.')] })] }] },
+      { id: 'verbs', name: 'Make it formal', blurb: 'Choose the formal words for a report or a sign.', slots: [
+        { part: 'subject', opts: REG6.map(([s]) => o(s)) },
+        { part: 'verb', opts: REG6.flatMap(([s, yes, no, , why]) => { const part = /^must/.test(yes) ? 'modal' : 'verb'; return [o(yes, need(s, { part, note: 'This is formal and precise.' })), o(no, Object.assign(badFor(s, why), { part }))]; }) },
+        { part: 'object', label: 'rest', opts: REG6.map(([s, , , r]) => o(r, need(s, { part: /^touch/.test(r) ? 'verb' : 'object' }))) }, stop('Formal writing ends calmly, with a full stop.')] },
+    ],
+    changes: [
+      change('We was gutted when the trip got cancelled.', 'Rewrite it for a formal letter.', [['subject', 'We'], ['verb', 'were', [['was', 'Standard English is ‘we were’.']]], ['adjective', 'disappointed', [['gutted', '‘gutted’ is informal. Choose a formal adjective.']]], ['subclause', 'when the trip was cancelled', [['when the trip got cancelled', '‘got cancelled’ is informal. Use ‘was cancelled’.']]], ['punct', '.']]),
+      change('Kids can’t bring phones.', 'Rewrite it for a formal school notice.', [['subject', 'Pupils', [['Kids', '‘Kids’ is informal.']]], ['modal', 'must not', [['can’t', 'Contractions are informal. Write it in full.'], ['better not', 'This sounds like a chat, not a notice.']]], ['verb', 'bring'], ['object', 'phones'], ['punct', '.']]),
+    ],
+  };
+  MATS.formal6 = tabMat('🎭 Formal or informal?', 'Who will read it? Why are you writing?', [
+    ['Formal', 'Use it for letters to people you don’t know, reports, news and notices.', [['I would be grateful for your reply.'], ['Visitors must not touch the exhibits.']], 'Write words in full and choose precise verbs.', 'verbs', 'a formal sentence'],
+    ['Informal', 'Use it for friends, family, diaries and characters’ speech.', [['Thanks loads for the card!'], ['I can’t wait to see you!']], 'Contractions and chatty words are fine here.', 'letter', 'a message'],
+    ['Swap it', 'The same idea can be formal or informal.', [['We **got** a new bus.', 'We **purchased** a new bus.'], ['**Loads of** people came.', '**Many** people attended.'], ['**Sorry** I’m late.', 'I **apologise** for being late.']], 'Passive verbs often sound formal too: ‘The trip was cancelled.’', 'verbs', 'a formal sentence'],
+  ]);
+
+  // put each one next to the unit it follows on from
+  const addAfter = (list, after, ...units) => list.splice(list.findIndex((u) => u.id === after) + 1, 0, ...units);
+  addAfter(Y1, 'capitals1', ENDMARKS1);
+  addAfter(Y2, 'list', CONTRACTIONS2, POSSESSION2);
+  addAfter(Y3, 'joining3', ALTHOUGH3);
+  addAfter(Y3, 'irregular3', PERFECT3);
+  addAfter(Y4, 'tobe', POSSESSION4);
+  addAfter(Y4, 'quantifiers', PRONOUNS4);
+  addAfter(Y4, 'opinions', NOUNPHRASES4);
+  addAfter(Y5, 'apostrophes', COMMAS5, PARENTHESIS5);
+  addAfter(Y5, 'modals', PASTPERFECT5);
+  addAfter(Y5, 'pronouns', RELATIVE5);
+  addAfter(Y6, 'colons', HYPHENS6);
+  addAfter(Y6, 'voice', SUBJUNCTIVE6, FORMAL6);
+
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
     { id: 'y1', name: 'Year 1', icon: '🐣', units: Y1 },
@@ -6019,13 +6557,17 @@
 
   // ---- skills that appear in more than one year group: each strand lists its units in year order
   const STRANDS = [
-    { name: 'Sentences and capital letters', icon: '✏️', units: [['y1', 'sentences1'], ['y1', 'capitals1'], ['y2', 'types'], ['y3', 'types3']] },
-    { name: 'Noun phrases and description', icon: '🔍', units: [['y1', 'articles1'], ['y2', 'enp'], ['y3', 'nounphrases3'], ['y4', 'profiles'], ['y5', 'advnp'], ['y6', 'advnp']] },
-    { name: 'Joining clauses', icon: '🔗', units: [['y1', 'and1'], ['y2', 'coord'], ['y2', 'subord'], ['y3', 'joining3'], ['y4', 'effect'], ['y5', 'effect'], ['y6', 'effect'], ['y6', 'relative']] },
-    { name: 'Verb tenses', icon: '⏰', units: [['y2', 'tense'], ['y2', 'progressive'], ['y3', 'tense3'], ['y3', 'irregular3'], ['y4', 'verbforms'], ['y4', 'tobe'], ['y6', 'flashback']] },
+    { name: 'Sentences and capital letters', icon: '✏️', units: [['y1', 'sentences1'], ['y1', 'capitals1'], ['y1', 'endmarks1'], ['y2', 'types'], ['y3', 'types3']] },
+    { name: 'Noun phrases and description', icon: '🔍', units: [['y1', 'articles1'], ['y2', 'enp'], ['y3', 'nounphrases3'], ['y4', 'nounphrases4'], ['y4', 'profiles'], ['y5', 'advnp'], ['y6', 'advnp']] },
+    { name: 'Joining clauses', icon: '🔗', units: [['y1', 'and1'], ['y2', 'coord'], ['y2', 'subord'], ['y3', 'joining3'], ['y3', 'although3'], ['y4', 'effect'], ['y5', 'effect'], ['y6', 'effect']] },
+    { name: 'Relative clauses', icon: '🔗', units: [['y5', 'relative5'], ['y6', 'relative']] },
+    { name: 'Extra information', icon: '🫧', units: [['y5', 'parenthesis5'], ['y6', 'parenthesis']] },
+    { name: 'Hyphens', icon: '➖', units: [['y5', 'advnp'], ['y6', 'hyphens6']] },
+    { name: 'Commas', icon: '📝', units: [['y2', 'list'], ['y5', 'commas5'], ['y6', 'parenthesis']] },
+    { name: 'Verb tenses', icon: '⏰', units: [['y2', 'tense'], ['y2', 'progressive'], ['y3', 'tense3'], ['y3', 'irregular3'], ['y3', 'perfect3'], ['y4', 'verbforms'], ['y4', 'tobe'], ['y5', 'pastperfect5'], ['y6', 'flashback']] },
     { name: 'Adding -ed and -ing', icon: '✏️', units: [['y1', 'endings1'], ['y2', 'tense'], ['y2', 'progressive'], ['y3', 'endings3']] },
     { name: 'Lists', icon: '📝', units: [['y2', 'list'], ['y3', 'lists4'], ['y4', 'lists4'], ['y5', 'lists5'], ['y6', 'lists']] },
-    { name: 'Pronouns', icon: '👥', units: [['y2', 'pronouns2'], ['y5', 'pronouns'], ['y5', 'viewpoint']] },
+    { name: 'Pronouns', icon: '👥', units: [['y2', 'pronouns2'], ['y4', 'pronouns4'], ['y5', 'pronouns'], ['y5', 'viewpoint']] },
     { name: 'Quantifiers', icon: '🔢', units: [['y2', 'quantifiers2'], ['y4', 'quantifiers'], ['y6', 'lessfewer']] },
     { name: 'Comparing', icon: '📏', units: [['y2', 'compare2'], ['y5', 'compare']] },
     { name: 'Sentence openers and adverbials', icon: '🚪', units: [['y1', 'storylang1'], ['y2', 'timeopeners2'], ['y3', 'openers3'], ['y4', 'openings'], ['y5', 'cohesion'], ['y6', 'connectives']] },
@@ -6035,7 +6577,7 @@
     { name: 'Homophones', icon: '👂', units: [['y2', 'homophones2'], ['y3', 'homophones3'], ['y4', 'homophones4'], ['y5', 'homophones5'], ['y6', 'homophones6']] },
     { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y3', 'affixes3']] },
     { name: 'Plurals', icon: '🐱', units: [['y1', 'plurals1'], ['y2', 'plurals2']] },
-    { name: 'Apostrophes', icon: '❜', units: [['y3', 'contractions3'], ['y5', 'apostrophes']] },
+    { name: 'Apostrophes', icon: '❜', units: [['y2', 'contractions2'], ['y2', 'possession2'], ['y3', 'contractions3'], ['y4', 'possession4'], ['y5', 'apostrophes']] },
     { name: 'Playscripts', icon: '🎭', units: [['y3', 'playscript'], ['y4', 'playscript']] },
   ];
   const strandsFor = (yearId, unitId) => STRANDS.filter((s) => s.units.some(([y, u]) => y === yearId && u === unitId));

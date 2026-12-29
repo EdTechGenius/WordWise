@@ -319,6 +319,18 @@ console.log('Alan Peat sentence checks passed.');
   assert.match(own(sc, 2, 'because it was late', ['The sun was setting', ';']).msg, /subordinate clause/);
   const tn = SB.unit('y2', 'tense').patterns[0];
   assert.match(own(tn, 3, 'runs', ['Yesterday', ',', 'Ben']).msg, /past tense/);
+  // units added after the curriculum check: the mistake each one is there to catch
+  const wrongAt = (y, u, pid, words, bad) => { const p = SB.unit(y, u).patterns.find((x) => x.id === pid); const ch = pk(p, words); return SB.problem(p, words.length, p.slots[words.length].opts.find((o) => o.w === bad && SB.fits(o, ch)), ch) || ''; };
+  assert.match(wrongAt('y1', 'endmarks1', 'ask', ['Where is my hat'], '.'), /question mark/);
+  assert.match(wrongAt('y2', 'possession2', 'whose', ['The dog'], '’'), /one owner/);
+  assert.match(wrongAt('y3', 'although3', 'middle', ['We played outside'], 'because'), /reason/);
+  assert.match(wrongAt('y3', 'perfect3', 'perfect', ['Mia'], 'have'), /‘has’/);
+  assert.match(wrongAt('y4', 'possession4', 'owners', ['The scouts'], '’s'), /already ends in s/);
+  assert.match(wrongAt('y4', 'possession4', 'owners', ['The children'], '’'), /doesn’t end in s/);
+  assert.match(wrongAt('y5', 'relative5', 'extra', ['Marie Curie', ','], 'which'), /person/);
+  assert.match(wrongAt('y5', 'parenthesis5', 'paren5', ['My uncle', '(', 'a firefighter'], ','), /matching pair/);
+  assert.match(wrongAt('y6', 'subjunctive6', 'were', ['If', 'I'], 'was'), /‘were’/);
+  assert.match(wrongAt('y6', 'formal6', 'letter', ['Dear Councillor Shah', ',', 'I would be grateful for your reply'], '!'), /formal letter/);
   // contractions in full, with the missing letters marked
   const gone = (a, b) => SB.missing(a, b).map((x) => (x.gone ? '[' + x.t + ']' : x.t)).join('');
   assert.strictEqual(gone('I’ve', 'I have'), 'I [h][a]ve');
