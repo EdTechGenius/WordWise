@@ -1,9 +1,9 @@
 /* Service worker: lets WordWise open and colour text offline.
  * App files: served from cache, refreshed in the background.
  * Dictionary/thesaurus answers: fetched live, with a cached copy as a fallback. */
-const VERSION = 'wtw-v91';
+const VERSION = 'wtw-v92';
 const SHELL = [
-  './', 'index.html', 'css/styles.css', 'js/icons.js', 'js/app.js', 'js/wordforms.js', 'js/grammar.js', 'js/lookup.js', 'js/wordparts.js', 'js/wordhistory.js', 'js/levelup.js', 'js/punctuation.js', 'js/tenses.js', 'js/structure.js', 'js/sentencebuilder.js', 'js/figurative.js', 'js/peat.js', 'js/audioclips.js', 'js/sfx.js', 'audio/index.json',
+  './', 'index.html', 'css/styles.css', 'js/icons.js', 'js/app.js', 'js/wordforms.js', 'js/grammar.js', 'js/safety.js', 'data/approved-words.txt', 'js/lookup.js', 'js/wordparts.js', 'js/wordhistory.js', 'js/levelup.js', 'js/punctuation.js', 'js/tenses.js', 'js/structure.js', 'js/sentencebuilder.js', 'js/figurative.js', 'js/peat.js', 'js/audioclips.js', 'js/sfx.js', 'audio/index.json',
   'audio/sfx/moo.mp3', 'audio/sfx/quack.mp3', 'audio/sfx/woof.mp3', 'audio/sfx/buzz.mp3', 'audio/sfx/tweet.mp3', 'audio/sfx/roar.mp3',
   'vendor/compromise.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/apple-touch-icon.png', 'icons/owl.svg',
@@ -18,7 +18,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== 'wtw-api').map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== 'wtw-api-2').map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (e) => {
       fetch(req).then((res) => {
         if (res.ok || res.status === 404) {
           const copy = res.clone();
-          caches.open('wtw-api').then((c) => c.put(req, copy));
+          caches.open('wtw-api-2').then((c) => c.put(req, copy));
         }
         return res;
       }).catch(() => caches.match(req).then((r) => r || Promise.reject(new Error('offline')))),

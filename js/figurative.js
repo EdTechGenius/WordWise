@@ -235,7 +235,7 @@
         { t: 'Only a [[small crowd]] came to watch the match.', m: 'Just a few people came.', u: 'Describing an event that was quieter than expected.', tags: ['city'] },
         { t: 'The new pizza place is [[awfully good]].', m: 'It is extremely good.', u: 'A character giving a review or an opinion.', tags: ['happy', 'city'] },
         { t: 'Dad looked [[clearly confused]] by the instructions.', m: 'It was obvious that Dad didn’t understand.', u: 'A funny moment with a puzzled character.', tags: ['character', 'home'] },
-        { t: 'Her crush on Leo was an [[open secret]].', m: 'It was meant to be a secret, but everyone knew!', u: 'A school or friendship story.', tags: ['home', 'character'] },
+        { t: 'Leo’s surprise party was an [[open secret]].', m: 'It was meant to be a secret, but everyone knew!', u: 'A school or friendship story.', tags: ['home', 'character'] },
         { t: 'The school kitchen at lunchtime was [[organised chaos]].', m: 'It was busy and messy, but everything still got done.', u: 'Describing a busy, hectic place.', tags: ['action', 'home'] },
       ],
     },

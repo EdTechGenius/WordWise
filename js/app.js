@@ -23,12 +23,15 @@
       try { const v = localStorage.getItem('wtw.' + key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; }
     },
     set(key, value) {
+      if ((key === 'text' || key === 'lutext') && window.Safety.check(value)) value = '';   // never keep unsuitable writing for the next pupil
       try { localStorage.setItem('wtw.' + key, JSON.stringify(value)); } catch (e) { /* storage full or blocked */ }
     },
   };
 
+  function savedText(key) { const t = store.get(key, ''); return window.Safety.check(t) ? '' : t; }
+
   const state = {
-    text: store.get('text', ''),
+    text: savedText('text'),
     analysis: null,
     editing: true,
     filter: new Set(),
@@ -107,6 +110,8 @@
   function finishSpeech() { const f = pendingEnd; pendingEnd = null; if (f) f(); }
   function speak(text, onEnd) {
     finishSpeech();
+    const unsuitable = window.Safety.check(text);
+    if (unsuitable) { safetyWarning(unsuitable.kind); if (onEnd) onEnd(); return; }
     if (playing) { playing.pause(); playing = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     let done = false;
@@ -176,6 +181,8 @@
     key(word, cls) { return (word + '|' + cls).toLowerCase(); },
     has(word, cls) { return this.all().some((e) => this.key(e.word, e.cls) === this.key(word, cls)); },
     add(entry) {
+      const unsuitable = window.Safety.check([entry.word, entry.own ? entry.definition : ''].join(' . '));
+      if (unsuitable) { safetyWarning(unsuitable.kind); return; }
       const list = this.all().filter((e) => this.key(e.word, e.cls) !== this.key(entry.word, entry.cls));
       list.unshift(Object.assign({ added: new Date().toISOString() }, entry));
       store.set('bank', list);
@@ -186,8 +193,14 @@
       updateCount();
     },
   };
+  /** What may be shown: anything unsuitable that was saved before is hidden (not deleted), and old online meanings are checked again. */
+  const shownBank = () => bank.all().filter((e) => !window.Safety.check(e.word)).map((e) => {
+    if (isSentence(e)) return e;
+    const ok = (t) => (!t || (e.own ? !window.Safety.check(t) : window.Safety.okText(t)) ? t : '');
+    return Object.assign({}, e, { definition: ok(e.definition), example: ok(e.example), synonyms: (e.synonyms || []).filter((w) => window.Safety.lookUp(w) === 'ok') });
+  });
   function updateCount() {
-    const n = bank.all().length;
+    const n = shownBank().length;
     const el = document.getElementById('bank-count');
     el.textContent = n;
     el.hidden = n === 0;
@@ -216,6 +229,83 @@
     }
     if (location.hash.startsWith('#/notebook')) renderNotebook(location.hash.split('/')[2]);
   });
+
+  // ------------------------------------------------------------ keeping writing suitable for school (see safety.js)
+  const SAFETY_TEXT = {
+    rude: ['Let’s choose a different word', 'Something you typed isn’t right for school. Please change it, then you can carry on.'],
+    adult: ['This word isn’t in our children’s dictionary', 'You haven’t done anything wrong. Ask your teacher or another adult you trust about it.'],
+    care: ['Are you OK?', 'If something is worrying you, or someone is hurting you, please tell your teacher or another adult you trust today. It is never your fault, and they will want to help.'],
+  };
+  const TYPING = 'textarea, input[type="text"], input[type="search"], input:not([type])';
+  let safetyField = null;
+  /** The pop-up. It never repeats the word. */
+  function safetyWarning(kind, field) {
+    const [title, text] = SAFETY_TEXT[kind] || SAFETY_TEXT.rude;
+    const box = document.getElementById('safety-root');
+    const back = document.activeElement;
+    safetyField = field || null;
+    box.innerHTML = `<div class="safety-back"><div class="safety-box ${kind}" role="alertdialog" aria-modal="true" aria-labelledby="safety-title" aria-describedby="safety-text">
+      <img src="icons/owl.svg" alt="" width="84" height="84">
+      <h2 id="safety-title">${title}</h2>
+      <p id="safety-text">${text}</p>
+      ${kind === 'rude' ? '<p class="safety-more">If something is worrying you, talk to an adult you trust.</p>' : ''}
+      <button class="btn primary" id="safety-ok">${field && kind === 'rude' ? 'Show me where' : 'OK'}</button></div></div>`;
+    const close = () => {
+      box.innerHTML = '';
+      const f = safetyField; safetyField = null;
+      const c = f && f.isConnected && window.Safety.check(f.value);
+      if (c) { f.focus(); try { f.setSelectionRange(c.start, c.end); } catch (e) { /* not selectable */ } } else if (back && document.contains(back)) back.focus({ preventScroll: true });
+    };
+    const ok = document.getElementById('safety-ok');
+    ok.onclick = close; ok.focus();
+    box.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } if (e.key === 'Tab') { e.preventDefault(); ok.focus(); } };
+  }
+  /** A warning under the box while a pupil is typing. */
+  function safetyNote(field) {
+    const c = window.Safety.check(field.value);
+    let note = field.nextElementSibling && field.nextElementSibling.classList.contains('safety-note') ? field.nextElementSibling : null;
+    field.classList.toggle('safety-flag', !!c && c.kind === 'rude');
+    if (!c) { if (note) note.remove(); return; }
+    if (!note) { note = document.createElement('p'); note.className = 'safety-note'; note.setAttribute('role', 'alert'); field.after(note); }
+    const [title, text] = SAFETY_TEXT[c.kind];
+    if (note.dataset.kind !== c.kind) { note.dataset.kind = c.kind; note.innerHTML = `<img src="icons/owl.svg" alt="" width="36" height="36"><span><strong>${title}.</strong> ${text}</span>`; }
+  }
+  let safetyTimer = 0;
+  document.addEventListener('input', (e) => {
+    const f = e.target;
+    if (!f.matches || !f.matches(TYPING)) return;
+    clearTimeout(safetyTimer);
+    // wait for a pause, so a longer word isn't judged half-way through
+    if (f.nextElementSibling && f.nextElementSibling.classList.contains('safety-note')) safetyNote(f);
+    else safetyTimer = setTimeout(() => { if (f.isConnected) safetyNote(f); }, 700);
+  });
+  document.addEventListener('focusout', (e) => {   // after a moment, so the note doesn't push a button away while it is being tapped
+    const f = e.target;
+    if (f.matches && f.matches(TYPING)) setTimeout(() => { if (f.isConnected) safetyNote(f); }, 450);
+  });
+  // no button works while there is an unsuitable word in a box nearby (except clearing, closing and leaving)
+  const cared = new WeakMap();
+  function safetyStop(e, from) {
+    if (from.closest('#safety-root')) return;
+    const area = from.closest('#modal-root') || from.closest('#app');
+    if (!area) return;
+    const field = $$(TYPING, area).find((f) => f.offsetParent && window.Safety.check(f.value));
+    if (!field) return;
+    const c = window.Safety.check(field.value);
+    if (c.kind === 'care') { if (cared.get(field) === field.value) return; cared.set(field, field.value); }   // a kind word once, then they can carry on
+    e.preventDefault(); e.stopImmediatePropagation();
+    safetyNote(field);
+    safetyWarning(c.kind, field);
+  }
+  const SAFETY_FREE = '#clear, #lu-clear, #nb-clear, [data-close], [data-sample], [data-lu-sample], [data-lu-sentence], [data-gmode]';
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button, [role="button"], input[type="submit"]');
+    if (b && !b.matches(SAFETY_FREE)) safetyStop(e, b);
+  }, true);
+  document.addEventListener('submit', (e) => safetyStop(e, e.target), true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches(TYPING) && e.target.tagName !== 'TEXTAREA') safetyStop(e, e.target);
+  }, true);
 
   // ------------------------------------------------------------ router
   function route() {
@@ -689,7 +779,8 @@
         </div>
         ${r.checks.length
           ? `<div class="gm-checks"><h3>🔍 Things to check</h3><ul>${r.checks.map((c) => `<li><span class="chk-snip">“${esc(snippet(r.text, c.start))}”</span> ${esc(c.message)}</li>`).join('')}</ul></div>`
-          : '<p class="gm-ok">✅ No common punctuation mistakes found. Well done!</p>'}
+          : '<p class="gm-ok">🔍 We didn’t find anything to fix in the things WordWise can check.</p>'}
+        ${checkedNote(r.checks.length)}
       </section>
       <article class="reading punct-reading" id="reading" lang="en"><p>${html}</p></article>`;
     $$('[data-ptype]').forEach((b) => {
@@ -1037,6 +1128,12 @@
   function renderVocab(word) {
     document.title = 'Vivid Vocabulary · WordWise';
     const level = store.get('level', null);
+    const verdict = word ? window.Safety.lookUp(word) : 'ok';
+    if (verdict !== 'ok') {           // also covers words typed into the address bar
+      history.replaceState(null, '', '#/vocab');
+      word = '';
+      safetyWarning(verdict);
+    }
     if (!LEVELS[level]) { renderLevelChoice(word); return; }
     app.innerHTML = `
       <div class="page-head">
@@ -1089,6 +1186,14 @@
     });
   }
 
+  /** WordWise can't find every mistake, so it says what it looked for and what is left for the writer to check. */
+  function checkedNote(found) {
+    return `<div class="gm-honest">
+      <p><strong>WordWise can’t spot every mistake${found ? ', so there may be more to find' : ''}.</strong> It looks for capital letters, end punctuation, speech marks, spaces, missing apostrophes in words like <em>don’t</em>, and some common slips like <em>we was</em>.</p>
+      <p>Now read your writing aloud and check:</p>
+      <ul><li>Does every sentence make sense?</li><li>Have I spelled each word correctly?</li><li>Do I need any more commas or apostrophes?</li></ul></div>`;
+  }
+
   /** Look a word up (trying its base form too). Shows a message and returns null if not found. */
   async function fetchWordInfo(word, out) {
     out.innerHTML = '<div class="loading"><span class="spinner"></span> Looking up “' + esc(word) + '”…</div>';
@@ -1106,6 +1211,10 @@
       return null;
     }
     if (out !== $('#vocab-out')) return null;   // user moved on
+    if (!info && window.Lookup.isHidden(word)) {
+      out.innerHTML = `<div class="notice"><h3>${SAFETY_TEXT.adult[0]}</h3><p style="margin:0">${SAFETY_TEXT.adult[1]}</p></div>`;
+      return null;
+    }
     if (!info) {
       const sug = await window.Lookup.suggest(word).catch(() => []);
       out.innerHTML = `<div class="notice">
@@ -1697,7 +1806,7 @@
     },
   };
   const lu = {
-    text: store.get('lutext', ''),
+    text: savedText('lutext'),
     analysis: null,
     units: [],
     adds: { adverb: {}, opener: {}, conj: {} },
@@ -4415,7 +4524,7 @@
   function renderNotebook(tab) {
     tab = tab === 'sentences' ? 'sentences' : 'words';
     document.title = 'My Notebook · WordWise';
-    const all = bank.all();
+    const all = shownBank();
     const words = all.filter((e) => !isSentence(e));
     const sents = all.filter(isSentence);
     const items = tab === 'words' ? words : sents;

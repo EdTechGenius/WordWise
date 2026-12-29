@@ -87,8 +87,8 @@
       what: 'BOYS sentences have two parts joined by a comma and one of the conjunctions <strong>b</strong>ut, <strong>o</strong>r, <strong>y</strong>et or <strong>s</strong>o.',
       parts: ['first part', 'comma', 'but / or / yet / so', 'second part'],
       examples: [
-        'The princess was intelligent[[, but]] she was ugly.',
-        'The princess could kiss the frog[[, or]] she could leave him for others.',
+        'The princess was intelligent[[, but]] she was lonely.',
+        'The princess could kiss the frog[[, or]] she could walk away.',
         'The frog was grotesque[[, yet]] he was rich.',
         'The princess kissed the frog[[, so]] he turned into a prince.',
       ],

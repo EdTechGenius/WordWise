@@ -5,6 +5,10 @@
  * Synonyms etc: Datamuse API          https://www.datamuse.com/api/
  * Both are free and need no API key. Results are cached in memory and the
  * service worker keeps a copy so words looked up before still work offline.
+ *
+ * Both sources are written for adults, so everything goes through safety.js before it can be shown:
+ * definitions, examples, synonyms, suggestions, phrases and word families. If a word also has an adult meaning,
+ * only its ordinary meanings are kept, and none of its online examples or phrases.
  */
 (function (root) {
   'use strict';
@@ -12,6 +16,9 @@
   const DICT = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
   const MUSE = 'https://api.datamuse.com/';
   const memo = new Map();
+  const Safe = root.Safety || (typeof require === 'function' ? require('./safety.js') : null);
+  const tainted = new Set();      // words with an adult meaning as well as an ordinary one
+  const hidden = new Set();       // words with nothing suitable left to show
 
   // map dictionary part-of-speech names to our word-class keys
   const POS_MAP = {
@@ -23,14 +30,27 @@
   const MUSE_POS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', prop: 'propernoun' };
   const THESAURUS_CLASSES = ['noun', 'verb', 'adjective', 'adverb'];
 
+  // the approved word list is only fetched when the dictionary is first used; without it, no online words are shown
+  let listP = null;
+  function ready() {
+    if (!listP) {
+      listP = fetch('data/approved-words.txt').then((r) => (r.ok ? r.text() : Promise.reject(new Error('no list')))).then((t) => Safe.approve(t)).catch(() => { listP = null; });
+    }
+    return listP;
+  }
+
   async function getJSON(url) {
+    await ready();
     if (memo.has(url)) return memo.get(url);
     const p = fetch(url, { headers: { Accept: 'application/json' } }).then(async (res) => {
       if (res.status === 404) return null;
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       // Datamuse word lists: use British spellings
-      if (Array.isArray(data) && url.startsWith(MUSE)) data.forEach((x) => { if (x && x.word) x.word = british(x.word); });
+      if (Array.isArray(data) && url.startsWith(MUSE)) {
+        data.forEach((x) => { if (x && x.word) x.word = british(x.word); });
+        return data.filter((x) => x && Safe.okWord(x.word));
+      }
       return data;
     });
     memo.set(url, p);
@@ -54,8 +74,16 @@
    * Meanings with the same word class are merged.
    */
   async function define(word) {
+    const w0 = cleanWord(word);
+    if (Safe.lookUp(word) !== 'ok' || Safe.lookUp(w0) !== 'ok') { hidden.add(w0); return null; }
     const entries = await dictionary(word);
     if (!entries) return null;
+    if (Safe.lookUp(entries[0].word) !== 'ok') { hidden.add(w0); return null; }
+    const adult = !Safe.isApproved(w0) || entries.some((e) => (e.meanings || []).some((m) => (m.definitions || []).some((d) => Safe.taints(d.definition) || Safe.taints(d.example)) || (m.synonyms || []).some((s) => Safe.taints(s))));
+    // the more grown-up meanings a word has, the fewer of its meanings are shown
+    const grown = !adult && entries.some((e) => (e.meanings || []).some((m) => (m.definitions || []).some((d) => Safe.mild(d.definition) || Safe.mild(d.example))));
+    const most = adult ? 1 : 3;
+    if (adult) { tainted.add(w0); tainted.add(cleanWord(entries[0].word)); }
     const out = { word: entries[0].word, phonetic: '', audio: '', meanings: [], source: '' };
     const byCls = new Map();
     for (const e of entries) {
@@ -73,9 +101,11 @@
           out.meanings.push(entry);
         }
         const entry = byCls.get(cls);
-        for (const d of m.definitions || []) {
+        for (const [n, d] of (m.definitions || []).entries()) {
+          if (n >= (adult ? 3 : 5) || entry.definitions.length >= most) break;      // main meanings come first; odd and slangy ones come later
           if (!d.definition || /^\(?(obsolete|archaic|dated|rare)\b/i.test(d.definition)) continue;
-          entry.definitions.push({ definition: tidy(d.definition), example: d.example ? tidy(d.example) : '' });
+          if (!Safe.okText(d.definition)) continue;
+          entry.definitions.push({ definition: tidy(d.definition), example: d.example && !adult && !grown && Safe.okExample(d.example) ? tidy(d.example) : '' });
           (d.synonyms || []).forEach((s) => addUnique(entry.synonyms, s));
           (d.antonyms || []).forEach((s) => addUnique(entry.antonyms, s));
         }
@@ -84,6 +114,7 @@
       }
     }
     out.meanings = out.meanings.filter((m) => m.definitions.length);
+    if (!out.meanings.length) hidden.add(w0);
     return out.meanings.length ? out : null;
   }
 
@@ -125,7 +156,7 @@
   }
   function addUnique(arr, s) {
     const v = tidy(s);
-    if (v && !arr.some((x) => x.toLowerCase() === v.toLowerCase())) arr.push(v);
+    if (v && Safe.okWord(v) && !arr.some((x) => x.toLowerCase() === v.toLowerCase())) arr.push(v);
   }
 
   /**
@@ -177,7 +208,7 @@
     try {
       const syn = await getJSON(`${MUSE}words?rel_syn=${encodeURIComponent(w)}&md=pf&max=40`) || [];
       syn.filter(ok).sort(byUsefulness).forEach((x) => keep(x.word));
-      if (out.length < 5) {
+      if (out.length < 5 && !(await adultToo(w))) {
         const ml = await getJSON(`${MUSE}words?ml=${encodeURIComponent(w)}&md=pf&max=40`) || [];
         ml.filter((x) => ok(x) && (x.tags || []).some((t) => MUSE_POS[t] === cls) && x.score > 1000)
           .slice(0, 12).forEach((x) => keep(x.word));
@@ -198,14 +229,19 @@
     return Math.min(n, 60) + (x.score || 0) / 5000;   // don't let very common words crowd everything out
   }
 
+  /** True if the word also has an adult meaning (or we can't tell), so loosely related words and phrases are left out. */
+  async function adultToo(w) {
+    if (Safe.lookUp(w) !== 'ok') return true;
+    try { await define(w); } catch (e) { return true; }
+    return tainted.has(w) || hidden.has(w);
+  }
+
   /** Thesaurus extras for the Vocabulary Corner. */
   async function thesaurus(word) {
     const w = cleanWord(word);
-    const [syn, ant, describe, describes] = await Promise.all([
+    const [syn, ant] = await Promise.all([
       getJSON(`${MUSE}words?rel_syn=${encodeURIComponent(w)}&md=pf&max=60`).catch(() => []),
       getJSON(`${MUSE}words?rel_ant=${encodeURIComponent(w)}&md=p&max=20`).catch(() => []),
-      getJSON(`${MUSE}words?rel_jjb=${encodeURIComponent(w)}&md=f&max=30`).catch(() => []),  // adjectives used to describe a noun
-      getJSON(`${MUSE}words?rel_jja=${encodeURIComponent(w)}&md=f&max=30`).catch(() => []),  // nouns an adjective describes
     ]);
     const grouped = {};
     (syn || []).sort(byUsefulness).forEach((x) => {
@@ -217,8 +253,9 @@
     return {
       synonyms: grouped,
       antonyms: words(ant),
-      describedBy: words((describe || []).sort(byUsefulness)).slice(0, 16),
-      describes: words((describes || []).sort(byUsefulness)).slice(0, 16),
+      // “words to describe a…” came from adult writing and can't be checked for children, so it is switched off
+      describedBy: [],
+      describes: [],
     };
   }
 
@@ -231,8 +268,6 @@
   }
 
   // =================================================== upper primary extras
-  const WIKT = 'https://en.wiktionary.org/api/rest_v1/page/definition/';
-
   /** How common a word is: occurrences per million words (Datamuse), or null if unknown. */
   async function frequency(word) {
     const w = cleanWord(word);
@@ -269,12 +304,13 @@
     const bases = Array.from(new Set([w].concat(o.bases || []).map(cleanWord).filter(Boolean)));
     const found = new Map();      // word -> f
     const fits = (x) => (x.tags || []).some((t) => MUSE_POS[t] === cls);
-    const okWord = (s) => s && !bases.includes(s.toLowerCase()) && s.split(' ').length <= 2 && !/[^a-z' -]/i.test(s);
+    const okWord = (s) => s && Safe.okWord(s) && !bases.includes(s.toLowerCase()) && s.split(' ').length <= 2 && !/[^a-z' -]/i.test(s);
     const add = (s, f) => { if (okWord(s) && !found.has(s)) found.set(s, f); };
 
-    const lists = await Promise.all(bases.flatMap((b) => [
+    const strict = await Promise.all(bases.map(adultToo));
+    const lists = await Promise.all(bases.flatMap((b, k) => [
       getJSON(`${MUSE}words?rel_syn=${encodeURIComponent(b)}&md=pf&max=80`).catch(() => []),
-      getJSON(`${MUSE}words?ml=${encodeURIComponent(b)}&md=pf&max=100`).catch(() => []),
+      strict[k] ? Promise.resolve([]) : getJSON(`${MUSE}words?ml=${encodeURIComponent(b)}&md=pf&max=100`).catch(() => []),
     ]));
     lists.forEach((list, i) => {
       const isMl = i % 2 === 1;
@@ -295,25 +331,14 @@
       .sort((a, b) => (b.f || 0) - (a.f || 0));
   }
 
-  /** Words often found just before / after this word ("absolutely petrified", "petrified of") */
-  const FILLER = new Set('a an the and or but i you he she it we they me him her us them my your his its our their this that these those is are was were be been am to there then so as if s t'.split(' '));
-  async function phrases(word) {
-    const w = cleanWord(word);
-    const [before, after] = await Promise.all([
-      getJSON(`${MUSE}words?rel_bgb=${encodeURIComponent(w)}&md=f&max=40`).catch(() => []),
-      getJSON(`${MUSE}words?rel_bga=${encodeURIComponent(w)}&md=f&max=40`).catch(() => []),
-    ]);
-    const pick = (list) => (list || []).map((x) => x.word).filter((s) => /^[a-z]+$/.test(s) && !FILLER.has(s)).slice(0, 6);
-    return [
-      ...pick(before).map((b) => ({ text: `${b} ${w}`, other: b })),
-      ...pick(after).map((a) => ({ text: `${w} ${a}`, other: a })),
-    ];
-  }
+  /** “Often used with” phrases came from adult writing and can't be checked for children, so they are switched off. */
+  async function phrases() { return []; }
 
   /** Other members of the word's family that share its stem (petrify, petrifying, petrification…) */
   const FAMILY_END = /^(e|y|s|es|ed|ied|ies|ier|iest|ily|iness|ing|ying|er|ers|est|ly|ness|ful|fully|less|ment|ments|ion|ions|tion|ation|ication|ification|ifications|action|able|ably|ible|ibly|ous|ously|ious|iously|ive|ively|ity|ities|al|ally|ise|ised|ising|ize|ized|izing|ify|ifies|ified|ifying|ism|ist|ists|ish|ance|ence|ant|ent|ence|ery|ic|ical|ically)?$/;
   async function family(base) {
     const b = cleanWord(base);
+    if (Safe.lookUp(b) !== 'ok') return [];
     const stem = b.replace(/(e|y|ed|ied|ing)$/, '');
     if (stem.length < 4 || /\s/.test(b)) return [];
     const res = await getJSON(`${MUSE}words?sp=${encodeURIComponent(stem)}*&md=pf&max=80`).catch(() => []);
@@ -324,37 +349,11 @@
       .slice(0, 12);
   }
 
-  /** Extra example sentences from Wiktionary, by word class: { adjective: ['...'], verb: [...] } */
-  async function examples(word) {
-    const w = cleanWord(word);
-    const data = await getJSON(WIKT + encodeURIComponent(w)).catch(() => null);
-    const out = {};
-    ((data && data.en) || []).forEach((entry) => {
-      const cls = POS_MAP[lower(entry.partOfSpeech)] || null;
-      if (!cls) return;
-      (entry.definitions || []).forEach((d) => {
-        const list = (d.parsedExamples || []).map((e) => e.example).concat(d.examples || []);
-        list.forEach((html) => {
-          const text = stripHtml(html);
-          if (text.length >= 15 && text.length <= 220 && !/[{}|]/.test(text)) {
-            (out[cls] = out[cls] || []);
-            if (!out[cls].includes(text)) out[cls].push(text);
-          }
-        });
-      });
-    });
-    return out;
-  }
-  function lower(s) { return String(s || '').toLowerCase(); }
-  function stripHtml(html) {
-    const raw = String(html || '');
-    if (typeof DOMParser !== 'undefined') {
-      return tidy(new DOMParser().parseFromString(raw, 'text/html').body.textContent || '');
-    }
-    return tidy(raw.replace(/<[^>]*>/g, ''));
-  }
+  /** Extra example sentences were quotations from adult books, so they are switched off. Pupils write their own instead. */
+  async function examples() { return {}; }
 
   root.Lookup = {
+    ready, isHidden: (w) => hidden.has(cleanWord(w)),
     define, defineAs, synonyms, thesaurus, suggest, cleanWord, POS_MAP, british, britishText,
     frequency, isWord, tierOf, richSynonyms, phrases, family, examples,
   };

@@ -284,6 +284,7 @@
   }
 
   // ------------------------------------------------------------------ fetching
+  const Safe = typeof Safety !== 'undefined' ? Safety : (typeof require === 'function' ? require('./safety.js') : null);
   const API = 'https://en.wiktionary.org/w/api.php?format=json&formatversion=2&origin=*&redirects=1&action=parse';
   const memo = new Map();
   async function fetchJSON(url) {
@@ -294,7 +295,7 @@
   /** Look a word up on Wiktionary. Resolves to null if there is no English entry. */
   function lookup(word) {
     const w = String(word || '').trim().toLowerCase();
-    if (!w) return Promise.resolve(null);
+    if (!w || (Safe && Safe.lookUp(w) !== 'ok')) return Promise.resolve(null);
     if (memo.has(w)) return memo.get(w);
     const p = (async () => {
       const page = encodeURIComponent(w);
@@ -310,7 +311,10 @@
       const pron = inEnglish.find((s) => /^Pronunciation/.test(s.line));
       const get = (s) => (s ? fetchJSON(`${API}&prop=wikitext&page=${page}&section=${s.index}`).then((j) => (j.parse && j.parse.wikitext) || '') : '');
       const [e, pr] = await Promise.all([get(ety), pron && (!ety || pron.index !== ety.index) ? get(pron) : '']);
-      return parseEntry(`==English==\n${e}\n${pr}`, w);
+      const entry = parseEntry(`==English==\n${e}\n${pr}`, w);
+      // the history is written for adults too: leave it out if anything in it isn't suitable
+      if (entry && Safe && !Safe.okText(JSON.stringify([entry.text, entry.chain, entry.parts]))) return null;
+      return entry;
     })();
     memo.set(w, p);
     p.catch(() => memo.delete(w));

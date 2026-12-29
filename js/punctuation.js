@@ -620,6 +620,39 @@
       if (/\b(e\.g|i\.e)/i.test(t.slice(Math.max(0, m.index - 2), m.index + 3))) continue;
       out.push({ start: m.index + 1, end: m.index + 2, message: 'Leave a space after this punctuation mark.' });
     }
+    commonSlips(t, roles).forEach((c) => { if (!out.some((o) => o.start === c.start)) out.push(c); });
+    return out.sort((a, b) => a.start - b.start);
+  }
+
+  // Mistakes we can be sure about from the words around them. Anything doubtful is left out: a wrong correction is worse than none.
+  const NO_APOSTROPHE = { dont: 'don’t', didnt: 'didn’t', doesnt: 'doesn’t', isnt: 'isn’t', arent: 'aren’t', wasnt: 'wasn’t', werent: 'weren’t', hasnt: 'hasn’t', havent: 'haven’t', hadnt: 'hadn’t', cant: 'can’t', couldnt: 'couldn’t', wouldnt: 'wouldn’t', shouldnt: 'shouldn’t', wont: 'won’t', im: 'I’m', ive: 'I’ve', youre: 'you’re', youve: 'you’ve', theyre: 'they’re', theyve: 'they’ve', weve: 'we’ve', thats: 'that’s', whats: 'what’s', hes: 'he’s', shes: 'she’s', theres: 'there’s', wheres: 'where’s' };
+  const NOT_A_WORD = { runned: 'ran', eated: 'ate', goed: 'went', swimmed: 'swam', sleeped: 'slept', buyed: 'bought', brang: 'brought', brung: 'brought', bringed: 'brought', catched: 'caught', teached: 'taught', thinked: 'thought', taked: 'took', falled: 'fell', throwed: 'threw', drawed: 'drew', writed: 'wrote', rided: 'rode', drinked: 'drank', comed: 'came', gived: 'gave', maked: 'made', finded: 'found', selled: 'sold', telled: 'told', holded: 'held', builded: 'built', keeped: 'kept', breaked: 'broke', choosed: 'chose', winned: 'won', standed: 'stood', sended: 'sent', spended: 'spent', feeled: 'felt', cutted: 'cut', hitted: 'hit', hurted: 'hurt', shutted: 'shut', growed: 'grew', knowed: 'knew', flied: 'flew', stealed: 'stole', speaked: 'spoke', weared: 'wore' };
+  const BIG_PLACES = 'london|paris|england|scotland|ireland|france|spain|italy|germany|africa|europe|asia|america|australia|india|egypt|dubai|manchester|liverpool|birmingham|edinburgh|cardiff|rome';
+  function commonSlips(t, roles) {
+    const out = [];
+    const find = (re, make) => { let m; while ((m = re.exec(t))) { const r = make(m); if (r) { const at = m.index + (r.skip || 0); out.push({ start: at, end: at + (r.len || m[0].length - (r.skip || 0)), message: r.message }); } } };
+    const before = (i) => (t.slice(0, i).match(/([A-Za-z’']+)[^A-Za-z.!?]*$/) || [])[1] || '';
+    find(/\b[A-Za-z]+\b(?!['’])/g, (m) => {
+      const w = m[0].toLowerCase();
+      if (w === 'dont' && /^(he|she|it)$/i.test(before(m.index))) return null;        // ‘doesn’t’, below
+      if (NO_APOSTROPHE[w] && !/['’]/.test(t[m.index - 1] || '') && !(m[0] === m[0].toUpperCase() && w.length < 4)) return { message: `${q(m[0])} is short for two words, so it needs an apostrophe: ${q(NO_APOSTROPHE[w])}.` };
+      if (NOT_A_WORD[w]) return { message: `${q(m[0])} isn’t the right past tense. Try ${q(NOT_A_WORD[w])}.` };
+      return null;
+    });
+    find(/\bits(?= (?:a|an|the|not|been|raining|snowing|getting|going|coming|really|very|too|so|my|your|his|our|because)\b)/gi, () => ({ message: 'Here ‘its’ means ‘it is’ or ‘it has’, so it needs an apostrophe: ‘it’s’.' }));
+    find(/\bit['’]s(?= own\b)/gi, () => ({ message: 'When something belongs to it, write ‘its’ with no apostrophe: ‘its own’.' }));
+    find(/\b(could|should|would|must|might)( not|n['’]t)? of\b(?! course)/gi, (m) => ({ message: `Write ${q(m[1].toLowerCase() + (m[2] || '') + ' have')}, not ‘of’. They sound alike when we speak.` }));
+    find(/\b(we|they|you) was\b/gi, (m) => (/^(of|and|than)$/i.test(before(m.index)) ? null : { message: `With ${q(m[1].toLowerCase())} we write ‘were’: ${q(m[1].toLowerCase() + ' were')}.` }));
+    find(/\b(he|she|it) (don['’]?t)\b/gi, (m) => (/^(did|does|do|make|makes|let|lets|and)$/i.test(before(m.index)) ? null : { message: `With ${q(m[1].toLowerCase())} we write ‘doesn’t’: ${q(m[1].toLowerCase() + ' doesn’t')}.` }));
+    find(/\b(I|he|she|we|they|you) (seen|done)\b/g, (m) => (/^(have|has|had|having|haven['’]t|hasn['’]t|hadn['’]t|was|were|is|are|never|and|get|got)$/i.test(before(m.index)) ? null : { message: m[2] === 'seen' ? `Write ${q(m[1] + ' saw')} or ${q(m[1] + (/^(he|she)$/.test(m[1]) ? ' has seen' : ' have seen'))}.` : `Write ${q(m[1] + ' did')} or ${q(m[1] + (/^(he|she)$/.test(m[1]) ? ' has done' : ' have done'))}.` }));
+    find(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|september|october|november|december)\b/g, (m) => ({ message: `${q(m[0])} is the name of a day or month, so it needs a capital letter.` }));
+    find(new RegExp('\\b(' + BIG_PLACES + ')\\b', 'g'), (m) => ({ message: `${q(m[0])} is the name of a place, so it needs a capital letter.` }));
+    find(/\b(the|a|and|to|in|of|is|was|it|he|she|we|they|my) \1\b/gi, (m) => ({ message: `You have written ${q(m[1].toLowerCase())} twice.` }));
+    find(/\b(the|my|his|her|our|your|their|this|that) (boy|girl|dog|cat|teacher|brother|sister|friend|king|queen|dragon|giant|wizard|witch|horse|bird|farmer|princess|prince|baby)s (coat|hat|bag|book|ball|bike|house|bed|toy|toys|name|tail|nose|eyes|ears|hair|hand|hands|shoe|shoes|lunch|pencil|room|car|castle|crown|sword|cave|nest|bone|collar|desk|birthday) (is|was|are|were|has|had|fell|broke)\b/gi, (m) => ({ skip: m[1].length + 1, len: m[2].length + 1, message: `Does the ${m[3].toLowerCase()} belong to the ${m[2].toLowerCase()}? Then add an apostrophe: ${q(m[2].toLowerCase() + '’s ' + m[3].toLowerCase())} for one, or ${q(m[2].toLowerCase() + 's’ ' + m[3].toLowerCase())} for more than one.` }));
+    // speech that is opened but never closed (speech can run on into a new paragraph that opens with another mark)
+    let open = null;
+    [...roles].sort((a, b) => a[0] - b[0]).forEach(([i, role]) => { open = role === 'open' ? i : null; });
+    if (open !== null && /["“]/.test(t[open])) out.push({ start: open, end: open + 1, message: 'This speech mark opens some speech, but we can’t find the one that closes it. Put a closing speech mark after the last spoken word and its punctuation.' });
     return out;
   }
 

@@ -187,6 +187,38 @@ console.log('Alan Peat sentence checks passed.');
   console.log('Punctuation checks passed.');
 }
 
+// Mistakes the checker must catch, and correct writing it must leave alone
+{
+  const PU = require('../js/punctuation.js');
+  const checks = (t) => PU.analyse(t, G).checks.map((c) => c.message).join(' | ');
+  [['The dog runned away.', /‘ran’/], ['We was playing.', /‘we were’/], ['We went on monday.', /capital/], ['The boys coat was wet.', /boy’s coat/], ['"I am scared said Tom.', /speech mark/],
+    ['Its raining today.', /it’s/], ['We should of stayed.', /should have/], ['She dont like it.', /doesn’t/], ['Yesterday I seen a crab.', /I saw/], ['I dont know.', /don’t/]].forEach(([t, re]) => assert.match(checks(t), re, t));
+  ['One of you was late.', 'If you have seen it, tell me.', 'The dog wagged its tail.', 'Could you, of course, help?', 'Did he don’t matter?', 'The boys were wet.', 'Has she done it?', 'It was made of wood.', 'The dogs’ beds were warm.'].forEach((t) => assert.strictEqual(checks(t), '', t));
+  console.log('Common mistake checks passed.');
+}
+
+// Keeping WordWise suitable for school. The words are written in ROT13 so this file is fit to read.
+{
+  const fs = require('fs');
+  const S = require('../js/safety.js');
+  const rot = (s) => s.replace(/[a-z]/gi, (c) => String.fromCharCode((c <= 'Z' ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26));
+  ['shpx', 'fuvg', 'ovgpu', 'phag', 'jnax', 'chffl', 'pbpx', 'gvgf', 'frkl', 'cbea', 'encr', 'avttre', 'snttbg', 's*px', 'fu1g', 'shhhhpx', 'f u v g', 'S.H.P.X', 'n$$', '@ff', 'c1ff', 'oybj wbo', 'cvff bss', 'oybbql uryy'].forEach((w) => assert.strictEqual((S.check('You are ' + rot(w) + ' today') || {}).kind, 'rude', w));
+  ['The cock crowed at dawn.', 'cock-a-doodle-doo!', 'A blue tit sang.', 'Dick Whittington', 'a pussycat', 'Scunthorpe and Sussex', 'Arsenal won', 'She pricked her finger.', 'shiitake mushrooms', 'The class assessed the bass.', 'grapes', 'a door knocker', 'cumbersome', 'The heroine sniggered.', 'Wow!!! 3 + 4 = 7', 'We learned about World War Two and Hitler.'].forEach((t) => assert.strictEqual(S.check(t), null, t));
+  assert.strictEqual(S.check('I want to die').kind, 'care');
+  assert.ok(S.approve(fs.readFileSync(require('path').join(__dirname, '..', 'data', 'approved-words.txt'), 'utf8')) > 30000);
+  assert.ok(['happy', 'dragon', 'colour', 'photosynthesis'].every(S.okWord), 'ordinary words are allowed');
+  assert.ok(['phzjnq', 'pbpxgrnfr', 'ynovhz', 'fghq'].map(rot).every((w) => !S.okWord(w)), 'slang is not suggested');
+  ['An act of fondling.', 'An ugly woman.', 'A mixed alcoholic beverage.', 'To inject intravenously.', 'Buxom or curvaceous.'].forEach((t) => assert.ok(!S.okText(t), t));
+  ['A flexible container made of cloth.', 'To make a loud noise.', 'A young chicken.'].forEach((t) => assert.ok(S.okText(t), t));
+  // every word and sentence written into WordWise itself
+  const seen = new Set();
+  const walk = (x) => { if (typeof x === 'string') seen.add(x.replace(/<[^>]+>/g, ' ').replace(/\*\*|\[\[|\]\]/g, '')); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
+  const SB = require('../js/sentencebuilder.js');
+  [SB.YEARS, SB.MATS, F.DEVICES, P.TYPES, LU.ENTRIES].forEach(walk);
+  seen.forEach((t) => assert.strictEqual(S.check(t), null, t));
+  console.log(`Safety checks passed (${seen.size} pieces of WordWise’s own text).`);
+}
+
 // Grammar: tenses
 {
   const T = require('../js/tenses.js');

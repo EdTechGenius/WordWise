@@ -377,6 +377,15 @@ node tests/dictionary-check.mjs
 * Everything else (looked-up words, students' own writing) is read by the device's own voice, choosing a British voice when one is available.
 * After adding or changing example sentences, record the new ones with `tools/make-audio.mjs` (instructions at the top of that file). Sentences without a recording simply use the device's voice.
 
+## Keeping WordWise suitable for school
+
+`js/safety.js` does this, in the browser only. Nothing typed is recorded or sent to anyone, **so no adult is alerted**.
+
+- **Typing:** swear words, sexual words, slurs and drug names (also disguised with stars, numbers or spaces) bring up a warning under the box. Until the word is changed, no button works: nothing is analysed, looked up, read aloud or saved. The warning never repeats the word. Words that may mean a child is worried or unsafe bring up a kind message instead, and don't stop them carrying on.
+- **Online dictionary:** it is written for adults, so only a word's main meanings are shown, after checking. If the word also has an adult meaning, only one ordinary meaning is shown and no example. Synonyms and spelling suggestions must be on the approved list (`data/approved-words.txt`: about 38,000 words, 125 KB, from SCOWL, free to use with its copyright notice, in `data/approved-words-LICENCE.txt`). Quotations from books, “often used with” phrases and “words to describe a…” are switched off, because they can't be checked for children.
+- **Notebook:** anything unsuitable saved earlier is hidden, not deleted.
+- **To change the lists:** they are scrambled in the file (ROT13) so it is fit to read. Every change must pass `node tests/grammar.test.js`, which also checks all of WordWise's own text.
+
 ## Interface effects
 
 All plain CSS and a little JavaScript; with the device's Reduce motion setting on, each becomes an instant change.
