@@ -6761,8 +6761,236 @@
     ['I think', 'they’re', 'their', 'lost', 'You can say ‘they are’, so use they’re.', 'contraction'], ['The players lost', 'their', 'they’re', 'first match', 'The match belongs to them, so use their.', 'pronoun'],
   ], 'Try ‘they are’ first. If it doesn’t fit, is it a place or does it show belonging?'));
 
+  // ------------------------------------------------------------------ the last gaps in the school's list and Cambridge 5Wc.04, 6Wv.02
+  // ---- Year 2: -ment and -ness
+  const SUFFIXES2 = {
+    id: 'suffixes2', title: 'Suffixes: -ment and -ness', short: '-ment and -ness', icon: '🧩', mats: ['jigsawsuf2', 'suffixes2'],
+    teach: [
+      'The suffixes <strong>-ment</strong> and <strong>-ness</strong> turn a word into a <strong>noun</strong> (a naming word).',
+      'We often add <strong>-ment</strong> to a doing word: <em>pay → pay<strong>ment</strong></em>.',
+      'We often add <strong>-ness</strong> to a describing word: <em>kind → kind<strong>ness</strong></em>.',
+    ],
+    patterns: [spellPattern('suffix', 'Choose the right word', 'Does the word need -ment or -ness?', [
+      ['Thank you for your', 'kindness', 'kindment', 'today', '‘kind’ is a describing word, so add -ness: kindness.'],
+      ['The owl flew into the', 'darkness', 'darkment', 'of the wood', '‘dark’ is a describing word, so add -ness: darkness.'],
+      ['The children jumped with', 'excitement', 'exciteness', 'at the news', '‘excite’ is a doing word, so add -ment: excitement.'],
+      ['I saw a', 'movement', 'moveness', 'behind the curtain', '‘move’ is a doing word, so add -ment: movement.'],
+      ['We made an', 'agreement', 'agreeness', 'to share the swing', '‘agree’ is a doing word, so add -ment: agreement.'],
+      ['I love the', 'softness', 'softment', 'of my blanket', '‘soft’ is a describing word, so add -ness: softness.'],
+    ], 'The root word stays the same when you add -ment or -ness to these words.')],
+    changes: [change('The queen was kind. Everyone loved it.', 'Turn ‘kind’ into a noun.', [['mainclause', 'Everyone loved'], ['determiner', 'the queen’s'], ['noun', 'kindness', [['kindment', '‘kind’ is a describing word, so add -ness: kindness.'], ['kindly', '‘kindly’ tells us how. The noun ends in -ness: kindness.']]], ['punct', '.']])],
+  };
+  MATS.jigsawsuf2 = spellJigsaw('Suffix jigsaws', 'Match each word to its noun.', 'suffix', 'noun', {
+    ment: ['Add -ment', 'Add -ment to a doing word to make a noun.', [
+      ['pay', 'payment', '💷', 'The payment was ten pounds.', 'pay + ment', 'payness'], ['move', 'movement', '💃', 'Her movement was slow and smooth.', 'move + ment', 'moveness'],
+      ['enjoy', 'enjoyment', '😀', 'He clapped with enjoyment.', 'enjoy + ment', 'enjoyness'], ['agree', 'agreement', '🤝', 'We shook hands on our agreement.', 'agree + ment', 'agreeness'],
+      ['treat', 'treatment', '🩹', 'The vet gave the cat some treatment.', 'treat + ment', 'treatness'], ['excite', 'excitement', '🎉', 'I could not sleep with excitement.', 'excite + ment', 'exciteness']]],
+    ness: ['Add -ness', 'Add -ness to a describing word to make a noun.', [
+      ['kind', 'kindness', '💛', 'Kindness makes people smile.', 'kind + ness', 'kindment'], ['dark', 'darkness', '🌑', 'A torch shone in the darkness.', 'dark + ness', 'darkment'],
+      ['soft', 'softness', '🐑', 'Feel the softness of the wool.', 'soft + ness', 'softment'], ['sad', 'sadness', '😢', 'A hug can help with sadness.', 'sad + ness', 'sadment'],
+      ['ill', 'illness', '🤒', 'Rest helps you get over an illness.', 'ill + ness', 'illment'], ['good', 'goodness', '🍎', 'Fruit is full of goodness.', 'good + ness', 'goodment']]],
+  }, 'Look closely.');
+  Object.assign(MATS.jigsawsuf2.sets.tricks, { tip: 'Two pieces are tricksters: they aren’t real words. Is it a doing word or a describing word?', trickMsg: (fake, real) => `‘${fake}’ is a trickster. The real word is ‘${real[1]}’.`, trickEnd: ' aren’t real words.' });
+  MATS.suffixes2 = tabMat('🧩 Make a noun', 'Tap a suffix to see how it works.', [
+    ['-ment', 'Add it to a doing word.', [['pay', 'pay**ment**'], ['enjoy', 'enjoy**ment**'], ['agree', 'agree**ment**']], 'Keep every letter of the root word: excite + ment = excitement.', 'suffix', 'a sentence'],
+    ['-ness', 'Add it to a describing word.', [['kind', 'kind**ness**'], ['dark', 'dark**ness**'], ['sad', 'sad**ness**']], 'If the word ends in y, change y to i: happy, happiness.', 'suffix', 'a sentence'],
+  ]);
+
+  // ---- Year 3: word families
+  const FAMILIES3 = {
+    id: 'families3', title: 'Word families', short: 'Word families', icon: '👪', mats: ['jigsawfam3', 'families3'],
+    teach: [
+      'A <strong>word family</strong> is a group of words with the <strong>same root</strong>: <em>play, player, playful, replay</em>.',
+      'Words in a family have <strong>linked meanings</strong>, not just the same letters.',
+      'Be careful with <strong>look-alikes</strong>: <em>cactus</em> has the letters <em>act</em> in it, but it has nothing to do with acting.',
+    ],
+    patterns: [spellPattern('family', 'Use the right family member', 'All the choices are in the same family. Which one fits?', [
+      ['The kitten was very', 'playful', 'player', 'this morning', 'We need a describing word here: playful.', 'adjective'],
+      ['Our new', 'teacher', 'teaching', 'reads us stories', 'We need the person who teaches: teacher.'],
+      ['She found the', 'solution', 'solver', 'to the puzzle', 'We need the answer to a problem: solution. A solver is a person.'],
+      ['Their', 'friendship', 'friendly', 'lasted for years', 'We need a noun here: friendship.'],
+      ['The jar was', 'unopened', 'opener', 'when we found it', 'un- means not. The jar had not been opened: unopened.', 'adjective'],
+      ['My uncle is a', 'writer', 'written', 'of funny poems', 'We need the person who writes: writer.'],
+    ], 'Families help you to work out new words.')],
+    changes: [change('The person who helps us is kind.', 'Use a word from the ‘help’ family for the person.', [['determiner', 'Our'], ['noun', 'helper', [['helpful', '‘helpful’ describes someone. The person is a helper.'], ['helping', 'Helping is what they do. The person is a helper.']]], ['verb', 'is'], ['adjective', 'kind'], ['punct', '.']])],
+  };
+  MATS.jigsawfam3 = spellJigsaw('Word family jigsaws', 'Match each word to another member of its family.', 'family', 'family member', {
+    fam: ['Find the family', 'Look for the same root and a linked meaning.', [
+      ['play', 'playful', '🐱', 'A playful kitten chased the string.', 'playful means full of play.', ''], ['solve', 'solution', '💡', 'Teamwork was the solution.', 'A solution solves a problem.', ''],
+      ['teach', 'teacher', '👩‍🏫', 'The teacher opened the window.', 'A teacher is a person who teaches.', ''], ['friend', 'friendship', '🤝', 'Their friendship began in the park.', 'Friendship is what friends share.', ''],
+      ['write', 'writer', '✍️', 'The writer sat at her desk.', 'A writer is a person who writes.', ''], ['know', 'unknown', '❓', 'The painter is unknown.', 'unknown means not known.', '']]],
+    look: ['Act, art, use…', 'Which word has a linked meaning?', [
+      ['act', 'actor', '🎭', 'The actor wore a cloak.', 'An actor is a person who acts.', 'cactus'], ['art', 'artist', '🎨', 'The artist mixed blue and yellow.', 'An artist makes art.', 'party'],
+      ['heat', 'heater', '🔥', 'The heater warmed the room.', 'A heater gives out heat.', 'wheat'], ['rain', 'raincoat', '☔', 'My raincoat has a big hood.', 'A raincoat is for the rain.', 'brain'],
+      ['ice', 'icy', '🧊', 'The path was icy.', 'icy means covered in ice.', 'mice'], ['use', 'useful', '🧰', 'A torch is useful at night.', 'useful means having lots of uses.', 'house'], ['ear', 'earring', '👂', 'I lost my silver earring.', 'You wear an earring on your ear.', 'bear']]],
+  }, 'Look closely.');
+  Object.assign(MATS.jigsawfam3.sets.tricks, { label: '🕵️ Spot the look-alikes', tip: 'Two pieces are look-alikes: they share some letters, but they aren’t in the family.', mix: ['look'],
+    trickMsg: (fake, real) => `‘${fake}’ is a look-alike. It has ‘${real[0]}’ in it, but the meanings aren’t linked.`, trickEnd: ' only look like family.' });
+  MATS.families3 = tabMat('👪 Meet the families', 'Tap a root word to see its family.', [
+    ['play', 'All of these words are about playing.', [['**play**er'], ['**play**ful'], ['re**play**'], ['**play**ground']], 'Can you add another one?', 'family', 'a sentence'],
+    ['solve', 'All of these words are about finding an answer.', [['**solv**e'], ['**solv**er'], ['**solu**tion']], 'In solution, the v has changed to u.', 'family', 'a sentence'],
+    ['help', 'All of these words are about helping.', [['**help**er'], ['**help**ful'], ['un**help**ful'], ['**help**less']], 'Prefixes go before the root and suffixes go after it.', 'family', 'a sentence'],
+    ['Look-alikes', 'These share letters, but they aren’t family.', [['act', 'c**act**us'], ['art', 'p**art**y'], ['ice', 'm**ice**']], 'Ask yourself: do the meanings have a link?', 'family', 'a sentence'],
+  ]);
+
+  // ---- Year 5: a character's opinions
+  const VIEWS5 = {
+    id: 'characterviews5', codes: '5Wc.04', title: 'Viewpoint: showing a character’s opinions', short: 'Characters’ opinions', icon: '💬', mats: ['jigsawview5', 'characterviews5'],
+    teach: [
+      'You can <strong>tell</strong> the reader what a character thinks: <em>Ravi thought that the dog was scary.</em>',
+      'It is often stronger to <strong>show</strong> it. Use <strong>word choices</strong> that match the character’s feelings: <em>A snarling beast bounded towards Ravi.</em>',
+      'You can also use <strong>actions</strong>, <strong>speech</strong> and <strong>thoughts</strong>: <em>Tara rolled her eyes. How long would he go on?</em>',
+      'Two characters can see the <strong>same place or person</strong> in completely different ways.',
+    ],
+    patterns: [
+      spellPattern('words', 'Choose the character’s words', 'How would this character see it?', [
+        ['To Mina, who loved the sea, the beach was', 'a golden playground', 'a cold, empty stretch of mud', '', 'Mina loves the sea, so her words are positive.'],
+        ['To Idris, who longed to go home, the beach was', 'a cold, empty stretch of mud', 'a golden playground', '', 'Idris is unhappy there, so his words are negative.'],
+        ['Ravi, who was afraid of dogs, saw', 'a snarling beast with enormous teeth', 'a cheerful puppy with floppy ears', '', 'Ravi is afraid, so his words make the dog sound dangerous.'],
+        ['Elsie, who had always wanted a dog, saw', 'a cheerful puppy with floppy ears', 'a snarling beast with enormous teeth', '', 'Elsie loves dogs, so her words make it sound friendly.'],
+        ['The crew, who trusted their captain, called her', 'bold and quick-thinking', 'reckless and bossy', '', 'The crew admire their captain, so their words are positive.'],
+        ['The captain’s rival, who was jealous, called her', 'reckless and bossy', 'bold and quick-thinking', '', 'The rival is jealous, so the words are critical.'],
+      ], 'The words belong to the character, not to you.', 'character’s view'),
+      spellPattern('show', 'Show it with an action', 'Choose the ending that shows the opinion and doesn’t just tell us.', [
+        ['Whenever Mr Pike began to boast,', 'Tara rolled her eyes', 'Tara thought he was annoying', '', 'Rolling her eyes shows that Tara is annoyed. The other choice just tells us.', 'mainclause'],
+        ['As the old bus rattled along,', 'Leo gripped his seat', 'Leo felt that it was unsafe', '', 'Gripping his seat shows that Leo doesn’t trust the bus. The other choice just tells us.', 'mainclause'],
+        ['When the queen entered the hall,', 'the guards stood a little taller', 'the guards respected her', '', 'Standing taller shows their respect. The other choice just tells us.', 'mainclause'],
+        ['As soon as Nina saw the attic,', 'she ran to open every trunk', 'she believed it was exciting', '', 'Running to open the trunks shows her excitement. The other choice just tells us.', 'mainclause'],
+      ], 'The reader can work out the opinion from the action.', 'action'),
+    ],
+    changes: [change('The house was old.', 'Show that Billy is afraid of the house.', [['subject', 'The house'], ['verb', 'loomed over Billy', [['welcomed Billy', '‘welcomed’ makes the house sound friendly. Billy is afraid of it.'], ['stood near Billy', 'This is neutral. Choose a verb that shows his fear.']]], ['prepphrase', 'like a hungry giant', [['like an old friend', 'An old friend isn’t frightening. Choose a comparison that shows his fear.']]], ['punct', '.']])],
+  };
+  MATS.jigsawview5 = spellJigsaw('Show, don’t tell jigsaw', 'Match each action to the feeling it shows.', 'show', 'feeling', {
+    show: ['Actions and feelings', 'What does the action tell you about the character’s opinion?', [
+      ['she hid behind the sofa', 'frightened', '🛋️', 'Asha was so frightened that she hid behind the sofa.', 'We hide from things we are afraid of.', ''], ['he rolled his eyes', 'annoyed', '🙄', 'Ben was annoyed, so he rolled his eyes.', 'Rolling your eyes shows that you are fed up.', ''],
+      ['her mouth fell open', 'amazed', '😮', 'Lena was amazed and her mouth fell open.', 'Your mouth can fall open when you are surprised.', ''], ['he yawned loudly', 'bored', '🥱', 'Omar was bored, so he yawned loudly.', 'Yawning can show a lack of interest.', ''],
+      ['she clapped the loudest', 'proud', '👏', 'Gran was proud, so she clapped the loudest.', 'We clap loudly for people we admire.', ''], ['he kept a close watch', 'suspicious', '🕵️', 'Theo was suspicious, so he kept a close watch.', 'We watch people closely when we don’t trust them.', '']]],
+  });
+  MATS.characterviews5 = tabMat('💬 Four ways to show an opinion', 'Tap one to see how it works.', [
+    ['Word choice', 'Pick describing words that match how the character feels.', [['Mina ran across the **warm, golden** sand.'], ['Idris trudged over the **damp, grey** sand.']], 'It is the same beach. Only the viewpoint has changed.', 'words', 'a viewpoint'],
+    ['Actions', 'What does the character do?', [['Tara **folded her arms** and looked away.'], ['The guards **stood a little taller**.']], 'Think about faces, hands and how people move.', 'show', 'an action'],
+    ['Speech', 'What does the character say, and how?', [['“Another speech,” **muttered** Tara.'], ['“She’s the finest captain at sea!” **declared** Jonah.']], 'The reporting verb shows an opinion too.', 'words', 'a viewpoint'],
+    ['Thoughts', 'Let the reader hear what the character is thinking.', [['Idris stared at the waves. **Why would anyone come here?**'], ['Nina gazed at the attic. **What treasures were waiting inside?**']], 'You don’t need ‘she thought’ every time.', 'words', 'a viewpoint'],
+  ]);
+
+  // ---- Year 5: semi-colons and colons
+  const SEMI5 = [['Owls hunt at night', 'eagles hunt by day'], ['Dad likes tea', 'Mum prefers coffee'], ['The north is mountainous', 'the south is flat'], ['Some guests danced', 'others sat and talked']];
+  const LIST5 = [['You will need three things', 'a torch, a map and a whistle'], ['The shop sells old toys', 'spinning tops, marbles and yo-yos'], ['Three animals live on the farm', 'a cow, a goat and a donkey']];
+  const EXPL5 = [['Maya was delighted', 'she had won first prize'], ['The cake was a disaster', 'it had sunk in the middle'], ['Nobody could sleep', 'the wind was howling'], ['We knew who had been there', 'the fox had left its footprints']];
+  const COLONS5 = {
+    id: 'colons5', title: 'Semi-colons and colons', short: 'Semi-colons and colons', icon: '📝', mats: ['colons5'],
+    teach: [
+      'A <strong>semi-colon ( ; )</strong> joins two <strong>main clauses</strong> that are closely linked: <em>Dad likes tea; Mum prefers coffee.</em>',
+      'A <strong>colon ( : )</strong> can introduce a <strong>list</strong> or an <strong>explanation</strong>. It tells the reader that more is coming.',
+      'The words <strong>before</strong> a colon must make a <strong>full sentence</strong> on their own.',
+      'A comma isn’t strong enough to join two main clauses. That mistake is called a <strong>comma splice</strong>.',
+    ],
+    patterns: [
+      { id: 'semi', name: 'Semi-colon', blurb: 'Join two main clauses that are closely linked.', slots: [
+        { part: 'mainclause', label: 'main clause', opts: SEMI5.map(([a]) => o(a)) },
+        { part: 'punct', label: 'punctuation', opts: [o(';', { note: 'Both sides are full sentences, and they are closely linked.' }), o(',', bad('A comma can’t join two main clauses. Use a semi-colon.')), o(':', bad('A colon introduces an explanation or a list. These are two linked ideas, so use a semi-colon.'))] },
+        { part: 'mainclause', label: 'main clause', opts: SEMI5.map(([a, b]) => o(b, need(a))) }, stop('Try a full stop where the semi-colon is. If both parts make sense, you can use a semi-colon.')] },
+      { id: 'list', name: 'Colon before a list', blurb: 'Is there a full sentence before the colon?', slots: [
+        { part: 'mainclause', label: 'introduction', opts: LIST5.map(([a]) => o(a)).concat(o('You will need', bad('‘You will need’ isn’t a full sentence. Before a colon, write a full sentence: You will need three things.'))) },
+        { part: 'punct', label: 'punctuation', opts: [o(':', { note: 'The colon tells the reader that a list is coming.' }), o(';', bad('A semi-colon joins two main clauses. Use a colon before a list.'))] },
+        { part: 'nounphrase', label: 'list', opts: LIST5.map(([a, b], i) => o(b, need(i ? a : [a, 'You will need']))) }, stop('Use commas between the items in the list.')] },
+      { id: 'explain', name: 'Colon before an explanation', blurb: 'The second part explains the first.', slots: [
+        { part: 'mainclause', label: 'main clause', opts: EXPL5.map(([a]) => o(a)) },
+        { part: 'punct', label: 'punctuation', opts: [o(':', { note: 'The colon shows that the reason is coming next.' }), o(',', bad('A comma can’t join two main clauses. Use a colon to introduce the explanation.'))] },
+        { part: 'mainclause', label: 'explanation', opts: EXPL5.map(([a, b]) => o(b, need(a))) }, stop('You could also use ‘because’ here. The colon is shorter and more dramatic.')] },
+    ],
+    changes: [
+      change('Cats like to be alone, but dogs love company.', 'Replace ‘, but’ with one punctuation mark.', [['mainclause', 'Cats like to be alone'], ['punct', ';', [[',', 'A comma on its own can’t join two main clauses. Use a semi-colon.'], [':', 'The second part isn’t an explanation or a list. Use a semi-colon.']]], ['mainclause', 'dogs love company'], ['punct', '.']]),
+      change('Ella was nervous because it was her first day.', 'Replace ‘because’ with one punctuation mark.', [['mainclause', 'Ella was nervous'], ['punct', ':', [[',', 'A comma can’t join two main clauses. A colon can introduce the reason.']]], ['mainclause', 'it was her first day'], ['punct', '.']]),
+    ],
+  };
+  MATS.colons5 = tabMat('📝 Semi-colon or colon?', 'Tap one to see when to use it.', [
+    ['Semi-colon ;', 'It joins two linked main clauses.', [['Dad likes tea**;** Mum prefers coffee.'], ['The north is mountainous**;** the south is flat.']], 'Both sides must be full sentences.', 'semi', 'a sentence'],
+    ['Colon : list', 'It introduces a list after a full sentence.', [['You will need three things**:** a torch, a map and a whistle.']], 'Don’t put a colon straight after ‘need’, ‘are’ or ‘include’.', 'list', 'a sentence'],
+    ['Colon : reason', 'It introduces an explanation.', [['Nobody could sleep**:** the wind was howling.'], ['Maya was delighted**:** she had won first prize.']], 'Read the colon as ‘and here is why’.', 'explain', 'a sentence'],
+  ]);
+
+  // ---- Year 5: adverbs of possibility
+  const POSSIBLE5 = {
+    id: 'possibility5', title: 'Adverbs of possibility: perhaps, probably, certainly', short: 'Adverbs of possibility', icon: '🎚️', mats: ['possibility5'],
+    teach: [
+      '<strong>Adverbs of possibility</strong> show how sure we are: <em>perhaps, maybe, possibly, probably, certainly, definitely</em>.',
+      '<strong>Perhaps</strong> and <strong>maybe</strong> usually go at the <strong>start</strong>. A comma after them is optional, and most writers leave it out: <em>Perhaps it will snow.</em>',
+      'The others often go <strong>after</strong> a modal or helping verb: <em>It will <strong>probably</strong> snow.</em> They go <strong>before</strong> ‘won’t’ and ‘can’t’: <em>It <strong>probably</strong> won’t snow.</em>',
+      'Choose a word that matches your <strong>evidence</strong>.',
+    ],
+    patterns: [
+      spellPattern('evidence', 'Match the evidence', 'How sure can we be?', [
+        ['The sky is black and I can hear thunder. It will', 'probably', 'definitely not', 'rain soon', 'The clues make rain likely, so use ‘probably’.', 'adverb'],
+        ['The parcel has no name on it. It is', 'possibly', 'certainly', 'from Grandad', 'There is no proof, so we can’t be certain.', 'adverb'],
+        ['The bus is late most days. It will', 'probably', 'definitely', 'be late today', 'It is late most days, but not every day. It is likely, not certain.', 'adverb'],
+        ['Ice always melts in the heat. It will', 'certainly', 'possibly', 'melt in this sunshine', 'This always happens, so we can be certain.', 'adverb'],
+        ['I can’t find my glove.', 'Perhaps', 'Certainly', 'it is on the bus', 'I am only guessing, so ‘perhaps’ is right.', 'adverb'],
+      ], 'The adverb matches the evidence.', 'adverb'),
+      spellPattern('place', 'Put it in the right place', 'Where does the adverb go?', [
+        ['The shop', 'probably won’t', 'won’t probably', 'open today', 'The adverb goes before ‘won’t’: probably won’t.', 'modal'],
+        ['You', 'definitely can’t', 'can’t definitely', 'park here', 'The adverb goes before ‘can’t’: definitely can’t.', 'modal'],
+        ['The train', 'will probably', 'will probable', 'be full', 'The adverb ends in -ly: probably.', 'modal'],
+        ['She', 'has certainly', 'has certain', 'read that book before', 'The adverb ends in -ly: certainly.', 'modal'],
+      ], 'Say it aloud. Does it sound natural?', 'verb and adverb'),
+    ],
+    changes: [change('It will snow tonight.', 'Make it likely, but not certain.', [['subject', 'It'], ['modal', 'will'], ['adverb', 'probably', [['definitely', '‘definitely’ means it is certain. Use an adverb that means it is likely.'], ['probable', '‘probable’ is an adjective. The adverb ends in -ly: probably.']]], ['verb', 'snow tonight'], ['punct', '.']])],
+  };
+  MATS.possibility5 = tabMat('🎚️ How sure are you?', 'Tap a box to see the adverbs, from not sure to certain.', [
+    ['Not sure', 'It might be true. There isn’t much evidence.', [['**Perhaps** the key is under the mat.'], ['**Maybe** they missed the train.'], ['This is **possibly** the oldest tree in the wood.']], 'Good for hints and mysteries.', 'evidence', 'a sentence'],
+    ['Likely', 'It is more likely to be true than not.', [['We will **probably** be late.'], ['She has **probably** seen it before.']], 'Use it when you have some evidence.', 'evidence', 'a sentence'],
+    ['Certain', 'There is no doubt.', [['That is **definitely** my coat.'], ['He will **certainly** win.'], ['It is **clearly** a mistake.']], 'Good for persuading. Make sure that you can prove it.', 'evidence', 'a sentence'],
+    ['With won’t and can’t', 'Put the adverb first.', [['It **probably won’t** rain.'], ['We **definitely can’t** stay.']], 'After will and can, the adverb comes second: it will probably rain.', 'place', 'a sentence'],
+  ]);
+
+  // ---- Year 6: synonyms, antonyms and shades of meaning
+  const SYNONYMS6 = {
+    id: 'synonyms6', codes: '6Wv.02', title: 'Synonyms, antonyms and shades of meaning', short: 'Synonyms and antonyms', icon: '🔁', mats: ['jigsawsyn6', 'synonyms6'],
+    teach: [
+      '<strong>Synonyms</strong> have similar meanings: <em>tired, weary</em>. <strong>Antonyms</strong> have opposite meanings: <em>victory, defeat</em>.',
+      'Synonyms are rarely exactly the same. They have different <strong>shades of meaning</strong>: <em>annoyed</em> is weaker than <em>furious</em>.',
+      'Some words sound <strong>positive</strong> and others sound <strong>critical</strong>: <em>thrifty</em> is praise, but <em>stingy</em> is not.',
+      'Choose the word that fits the <strong>context</strong>: who is there, what is happening and how formal the writing is.',
+    ],
+    patterns: [
+      spellPattern('shade', 'Choose the best synonym', 'Both words have a similar meaning. Which one fits the sentence?', [
+        ['The startled mouse', 'scurried', 'trudged', 'under the cupboard', 'Both mean ‘went’. ‘scurried’ is quick and light, like a mouse.', 'verb'],
+        ['After the long climb, the walkers', 'trudged', 'scurried', 'back to camp', 'Both mean ‘went’. ‘trudged’ is slow and tired.', 'verb'],
+        ['The detective', 'scrutinised', 'glanced at', 'every tiny fingerprint', 'Both mean ‘looked at’. ‘scrutinised’ means looked at very carefully.', 'verb'],
+        ['Dad was only mildly', 'irritated', 'furious', 'when I was late', 'Both mean ‘cross’. ‘mildly’ needs a weaker word than furious.', 'adjective'],
+        ['Grandma is proud of being', 'thrifty', 'stingy', 'with her shopping', 'Both mean careful with money. ‘thrifty’ is positive and ‘stingy’ is critical.', 'adjective'],
+        ['In a formal letter, write ‘I would like to', 'request', 'grab', 'a refund’', 'Both mean ‘get’ or ‘ask for’. ‘request’ is formal.', 'verb'],
+      ], 'Try the other word in the same place. How does the picture change?', 'synonym'),
+      spellPattern('opposite', 'Find the antonym', 'Which word means the opposite?', [
+        ['The victory felt sweet after last year’s', 'defeat', 'triumph', 'in the final', '‘defeat’ is an antonym of ‘victory’. ‘triumph’ is a synonym.'],
+        ['The first clue was obvious, but the second was', 'subtle', 'clear', 'and easy to miss', '‘subtle’ is an antonym of ‘obvious’. ‘clear’ is a synonym.', 'adjective'],
+        ['One path looked safe, but the other looked', 'hazardous', 'secure', 'in the fog', '‘hazardous’ is an antonym of ‘safe’. ‘secure’ is a synonym.', 'adjective'],
+        ['Metal rails expand in summer and', 'contract', 'swell', 'in winter', '‘contract’ is an antonym of ‘expand’. ‘swell’ is a synonym.', 'verb'],
+      ], 'Antonyms help you to show a contrast.', 'antonym'),
+    ],
+    changes: [change('The giant was big and cross.', 'Use a stronger synonym for each adjective.', [['subject', 'The giant'], ['verb', 'was'], ['adjective', 'colossal', [['large', '‘large’ is no stronger than ‘big’. Choose a word that means enormous.']]], ['conjc', 'and'], ['adjective', 'furious', [['annoyed', '‘annoyed’ is weaker than ‘cross’. Choose a word that means extremely angry.']]], ['punct', '.']])],
+  };
+  MATS.jigsawsyn6 = spellJigsaw('Synonym and antonym jigsaws', 'Match each word to its partner.', 'shade', 'partner', {
+    syn: ['Synonyms', 'Find the word with a similar meaning.', [
+      ['brave', 'courageous', '🦁', 'The courageous firefighter went back inside.', 'courageous is a more formal word for brave.', ''], ['tired', 'weary', '😪', 'The weary travellers found an inn.', 'weary suggests a tiredness that has built up for a long time.', ''],
+      ['huge', 'colossal', '🗿', 'A colossal statue guarded the harbour.', 'colossal is stronger than huge.', ''], ['quiet', 'hushed', '🤫', 'They spoke in hushed voices.', 'hushed suggests that people are being quiet on purpose.', ''],
+      ['clever', 'ingenious', '💡', 'It was an ingenious invention.', 'ingenious means clever in a new and original way.', ''], ['sad', 'sorrowful', '😢', 'The song had a sorrowful tune.', 'sorrowful is stronger and more literary than sad.', ''], ['shine', 'gleam', '✨', 'The polished floor began to gleam.', 'gleam suggests a soft light on a smooth surface.', '']]],
+    ant: ['Antonyms', 'Find the word with the opposite meaning.', [
+      ['generous', 'selfish', '🎁', 'It was selfish to keep all the sweets.', 'generous people share. selfish people don’t.', ''], ['victory', 'defeat', '🏆', 'The team shook hands after their defeat.', 'A victory is a win and a defeat is a loss.', ''],
+      ['permanent', 'temporary', '⛺', 'The tent was a temporary home.', 'permanent means for ever. temporary means for a short time.', ''], ['cautious', 'reckless', '⚠️', 'It was reckless to climb without a rope.', 'cautious people think about danger. reckless people don’t.', ''],
+      ['transparent', 'opaque', '🪟', 'The bathroom window has opaque glass.', 'You can see through something transparent, but not through something opaque.', ''], ['expand', 'shrink', '🧶', 'Wool can shrink in a hot wash.', 'expand means get bigger. shrink means get smaller.', '']]],
+  });
+  MATS.synonyms6 = tabMat('🔁 Similar, but not the same', 'Tap one to compare the words.', [
+    ['Strength', 'Some synonyms are stronger than others.', [['**annoyed**, then angry, then **furious**'], ['**warm**, then hot, then **scorching**'], ['**surprised**, then amazed, then **astounded**']], 'Save the strongest words for the biggest moments.', 'shade', 'a sentence'],
+    ['Positive or critical', 'Two words can describe the same thing in a kind or an unkind way.', [['**thrifty**', 'stingy'], ['**curious**', 'nosy'], ['**confident**', 'arrogant']], 'Your choice shows the reader what you think.', 'shade', 'a sentence'],
+    ['Formal or informal', 'Match the word to your reader.', [['ask for', '**request**'], ['get', '**obtain**'], ['help', '**assist**']], 'Formal isn’t always better. In a story, a plain word can be stronger.', 'shade', 'a sentence'],
+    ['Antonyms', 'Opposites can show a contrast.', [['victory', '**defeat**'], ['obvious', '**subtle**'], ['cautious', '**reckless**']], 'Some words have several antonyms: the opposite of light can be heavy or dark.', 'opposite', 'a sentence'],
+  ]);
+
+  Y2.push(SUFFIXES2); Y3.push(FAMILIES3); Y5.push(VIEWS5, COLONS5, POSSIBLE5); Y6.push(SYNONYMS6);
+
   /** units about spelling, shown under their own heading on each year's page */
-  const SPELLING = ['plurals1', 'rhyme1', 'endings1', 'homophones2', 'plurals2', 'affixes2', 'longvowels2', 'homophones3', 'endings3', 'affixes3', 'consonants3', 'prefixes3', 'homophones4', 'silent4', 'plurals4', 'affixes4', 'families4', 'strings4', 'homophones5', 'unstressed5', 'homonyms5', 'strings5', 'affixes5', 'homophones6', 'affixes6'];
+  const SPELLING = ['plurals1', 'rhyme1', 'endings1', 'homophones2', 'plurals2', 'affixes2', 'longvowels2', 'suffixes2', 'homophones3', 'endings3', 'affixes3', 'consonants3', 'prefixes3', 'families3', 'homophones4', 'silent4', 'plurals4', 'affixes4', 'families4', 'strings4', 'homophones5', 'unstressed5', 'homonyms5', 'strings5', 'affixes5', 'homophones6', 'affixes6'];
 
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
@@ -7060,7 +7288,10 @@
     { name: 'Story structure and sequencing', icon: '🔢', units: [['y1', 'sequence1'], ['y1', 'captions1'], ['y2', 'sequence2'], ['y3', 'sequence3'], ['y4', 'openings'], ['y5', 'cohesion']] },
     { name: 'Prepositions', icon: '📍', units: [['y1', 'prepositions'], ['y2', 'prepositions'], ['y3', 'prepositions3']] },
     { name: 'Homophones', icon: '👂', units: [['y2', 'homophones2'], ['y3', 'homophones3'], ['y4', 'homophones4'], ['y5', 'homophones5'], ['y6', 'homophones6']] },
-    { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y3', 'affixes3'], ['y3', 'prefixes3'], ['y4', 'affixes4'], ['y5', 'affixes5'], ['y6', 'affixes6']] },
+    { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y2', 'suffixes2'], ['y3', 'affixes3'], ['y3', 'prefixes3'], ['y4', 'affixes4'], ['y5', 'affixes5'], ['y6', 'affixes6']] },
+    { name: 'Word families', icon: '👪', units: [['y3', 'families3'], ['y4', 'families4']] },
+    { name: 'Characters’ opinions', icon: '💬', units: [['y4', 'opinions'], ['y5', 'characterviews5']] },
+    { name: 'Semi-colons and colons', icon: '📝', units: [['y5', 'colons5'], ['y6', 'colons']] },
     { name: 'Same letters, different sounds', icon: '👂', units: [['y4', 'strings4'], ['y5', 'strings5']] },
     { name: 'Plurals', icon: '🐱', units: [['y1', 'plurals1'], ['y2', 'plurals2'], ['y4', 'plurals4']] },
     { name: 'Apostrophes', icon: '❜', units: [['y2', 'contractions2'], ['y2', 'possession2'], ['y3', 'contractions3'], ['y4', 'possession4'], ['y5', 'apostrophes']] },
