@@ -1,0 +1,385 @@
+/*
+ * writing.js – the content for Writing for a Purpose.
+ *
+ * PLANS: one for each type of writing. Each has a few parts (paragraphs), and
+ * each part is [title, question to help planning, [sentence starters], example].
+ * The examples, read in order, make one complete model text.
+ * YEARS: which plans each year group uses.
+ * TOOLKIT: the grammar to use, by purpose and year, with the Sentence Builder
+ * unit that teaches it.
+ *
+ * Works in the browser (window.Writing) and in Node (module.exports).
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Writing = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const PURPOSES = {
+    entertain: { name: 'To entertain', does: 'Tell a story or paint a picture with words.', icon: 'castle', colour: '#862E9C', soft: '#F8F0FC' },
+    inform: { name: 'To inform', does: 'Tell the reader facts, or what happened.', icon: 'info', colour: '#1864AB', soft: '#E7F5FF' },
+    persuade: { name: 'To persuade', does: 'Make the reader agree with you or do something.', icon: 'megaphone', colour: '#B3470B', soft: '#FFF4E6' },
+    discuss: { name: 'To discuss', does: 'Share opinions and give reasons.', icon: 'scale', colour: '#237032', soft: '#EBFBEE' },
+  };
+
+  // name, purpose, toolkit, icon, who it is for, title of the example, parts. shape: how the plan is laid out.
+  const plan = (name, purpose, kit, icon, reader, title, parts, more) => Object.assign({ name, purpose, kit, icon, reader, title,
+    parts: parts.map(([t, ask, starters, model]) => ({ title: t, ask, starters, model })) }, more);
+
+  const PLANS = {
+    // ------------------------------------------------------------ Years 1 and 2
+    story1: plan('A story', 'entertain', 'entertain', 'castle', 'Children who like stories', 'The Lost Mitten', [
+      ['Beginning', 'Who is in your story? Where are they?', ['Once upon a time, there was', 'One day,'], 'Once upon a time, there was a little bear. He lived in a snowy wood.'],
+      ['Middle', 'What goes wrong?', ['But then', 'Oh no!'], 'One day, he lost his red mitten. His paw was very cold.'],
+      ['End', 'How does it end?', ['At last,', 'In the end,'], 'At last, he looked in a tree. A bird was asleep in the mitten! The bear let the bird keep it.'],
+    ]),
+    story2: plan('A story', 'entertain', 'entertain', 'castle', 'Children who like stories', 'The Dragon Who Could Not Roar', [
+      ['Beginning', 'Who is your main character? What is the place like?', ['Once upon a time,', 'Long ago, in a', 'There was once a'], 'Once upon a time, a small green dragon called Ember lived in a deep, dark cave.'],
+      ['Build-up', 'What does your character want? What are they like?', ['Every day,', 'More than anything,', 'The trouble was,'], 'Every dragon could roar, but Ember could only squeak. The other dragons were always laughing at her.'],
+      ['Problem', 'What goes wrong?', ['Suddenly,', 'That night,', 'Just then,'], 'Suddenly, a giant stomped into the valley. All the big dragons hid because they were scared.'],
+      ['Ending', 'How is the problem solved? How does everyone feel?', ['In the end,', 'After that,', 'From that day on,'], 'Ember flew up and squeaked in the giant’s ear. “That tickles!” he giggled, and he ran away. After that, nobody laughed at Ember’s squeak.'],
+    ]),
+    poemA: plan('A rhyming poem', 'entertain', 'poem', 'feather', 'Friends who like rhymes', 'Rain', [
+      ['First two lines', 'What is your poem about? End both lines with words that rhyme.', ['I can see', 'Look at the', 'Up in the sky'], 'Pitter, patter on my hat,\nPuddles on the front door mat.'],
+      ['Next two lines', 'What can you hear or feel? Choose two new rhyming words.', ['I can hear', 'I can feel', 'Splish and splash'], 'Splish and splash along the street,\nWater tickling both my feet.'],
+      ['Last two lines', 'How does your poem finish?', ['Now the', 'And then', 'Last of all'], 'Now the sun is shining through,\nLook, the sky is turning blue!'],
+    ], { lines: true }),
+    recount1: plan('A recount: what I did', 'inform', 'recount', 'calendar', 'Your family or your class', 'Our Trip to the Farm', [
+      ['First', 'Where did you go? Who went with you?', ['On Monday, I', 'I went to', 'My class went'], 'On Friday, I went to the farm with my class.'],
+      ['Next', 'What did you do? What did you see?', ['First, we', 'Then we', 'I saw'], 'First, we fed the lambs. Then we saw a big pig and six piglets.'],
+      ['Last', 'How did it end? How did you feel?', ['At the end,', 'I felt', 'I liked'], 'At the end, we had a picnic. I felt happy and tired.'],
+    ], { shape: 'chain' }),
+    recount2: plan('A recount: what happened', 'inform', 'recount', 'calendar', 'Someone who was not there', 'A Day at the Beach', [
+      ['Opening', 'Where did you go, when, and who with?', ['Last week,', 'On Saturday,', 'In the holidays,'], 'Last week, our class went to the beach. We were all very excited.'],
+      ['First', 'What happened first?', ['First, we', 'When we arrived,', 'As soon as we'], 'First, we looked in the rock pools. I was holding the net when a tiny crab ran over my shoe.'],
+      ['Then', 'What happened after that? Add interesting details.', ['After lunch,', 'Next,', 'Later that day,'], 'After lunch, we built a huge, sandy castle. We had to stop because the sea was coming in.'],
+      ['Ending', 'How did it end? What did you think of it?', ['When we got home,', 'Finally,', 'The best part was'], 'When we got back to school, there was sand in everyone’s socks. It was the best trip ever.'],
+    ], { shape: 'chain' }),
+    instructionsA: plan('Instructions: how to…', 'inform', 'instruct', 'list-ordered', 'Someone who wants to make it', 'How to Make a Fruit Cup', [
+      ['What you will make', 'What are you telling the reader how to do?', ['How to make', 'How to play', 'How to grow'], 'How to make a fruit cup'],
+      ['What you need', 'What does the reader need? Write a list.', ['You will need', 'Find', 'Get'], 'You will need a banana, some strawberries, a cup and a spoon.'],
+      ['What to do', 'What are the steps? Start with a bossy verb.', ['First,', 'Next,', 'Then'], 'First, wash the strawberries. Next, ask a grown-up to cut up the fruit. Then put it in the cup.'],
+      ['The end', 'What happens when it is finished?', ['Last of all,', 'Now you can', 'Finally,'], 'Last of all, mix it with a spoon. Now you can eat it.'],
+    ], { shape: 'chain' }),
+    info1: plan('An information page', 'inform', 'report', 'info', 'Someone who wants to find out more', 'Penguins', [
+      ['Title and first fact', 'What is your page about? What is it?', ['A', 'This is a', 'All about'], 'Penguins\nA penguin is a bird, but it cannot fly.'],
+      ['What it looks like', 'What colour, shape or size is it?', ['It has', 'It is', 'They are'], 'Penguins are black and white. They have two flippers.'],
+      ['What it does', 'What does it eat? Where does it live?', ['It eats', 'It lives', 'It can'], 'Penguins eat fish. They dive into the sea to catch them.'],
+      ['Labels for your picture', 'Draw a picture. Which words will you put on it?', ['beak', 'feet', 'wing'], 'Labels: beak, flipper, tail, feet'],
+    ], { shape: 'web' }),
+    info2: plan('An information text', 'inform', 'report', 'info', 'Someone who wants to find out more', 'All About Foxes', [
+      ['Introduction', 'What is your text about? Tell the reader what it is.', ['A fox is', 'There are many', 'Most people know'], 'All About Foxes\nFoxes are wild animals. Some live in the countryside and some live in towns.'],
+      ['What does it look like?', 'Describe it. Use a question as your heading.', ['It has', 'Most of them have', 'You can spot one by'], 'What do foxes look like?\nRed foxes have orange fur, pointed ears and a long, bushy tail.'],
+      ['What does it do?', 'What does it eat? Where does it live?', ['They eat', 'They live', 'At night,'], 'What do foxes eat?\nFoxes often hunt at night. They eat mice, birds, insects and fruit.'],
+      ['Did you know?', 'What is the most surprising fact?', ['Did you know that', 'The biggest', 'A baby'], 'Did you know?\nA baby fox is called a cub. Cubs are born in a den.'],
+      ['Glossary', 'Which tricky words should you explain?', ['This word means', 'This is a kind of', 'This is another name for'], 'Glossary\nden: the home of a wild animal'],
+    ], { shape: 'web' }),
+    explainA: plan('An explanation: how it works', 'inform', 'explain', 'lightbulb', 'Someone who asks “How?” or “Why?”', 'How Does a Bean Plant Grow?', [
+      ['Question', 'What are you explaining? Use a question as your title.', ['How does', 'Why do', 'How do'], 'How does a bean plant grow?\nA bean plant starts life as a seed.'],
+      ['First', 'What happens first? Why?', ['First,', 'To begin with,', 'This happens because'], 'First, the seed is planted in soil. It needs water because it cannot grow when it is dry.'],
+      ['Next', 'What happens after that?', ['Next,', 'After that,', 'When'], 'Next, a root grows down and a green shoot pushes up. The leaves open so the plant can use the sunlight.'],
+      ['Finally', 'How does it finish?', ['Finally,', 'In the end,', 'Then'], 'Finally, the flowers turn into pods full of new beans. Then it can all start again.'],
+    ], { shape: 'chain' }),
+    poster1: plan('A poster', 'persuade', 'persuade', 'megaphone', 'Anyone who walks past', 'Come to the School Fair!', [
+      ['Big title', 'What do you want people to do?', ['Come to', 'Look at', 'Help us'], 'Come to the School Fair!'],
+      ['What is it?', 'What will they see or do there?', ['There will be', 'You can', 'We have'], 'There will be games, music and yummy cakes.'],
+      ['When and where', 'When is it? Where is it?', ['Come on', 'It is at', 'See you'], 'Come to the school hall on Saturday.'],
+    ]),
+    poster2: plan('A poster or advert', 'persuade', 'persuade', 'megaphone', 'Anyone who walks past', 'Do You Love Cake?', [
+      ['Question', 'Which question will make people stop and read?', ['Do you love', 'Are you ready for', 'Would you like'], 'Do you love cake? Then come to our school fair!'],
+      ['What is on offer?', 'What makes it exciting? Use strong adjectives.', ['There will be', 'You can try', 'We have'], 'There will be delicious cakes, exciting games and a giant slide.'],
+      ['Why come?', 'Give a reason. Use because.', ['You will love it because', 'Everyone will', 'Bring your'], 'Bring your family because there is something for everyone.'],
+      ['When and where', 'What do they need to know?', ['Come to', 'It starts at', 'Don’t miss'], 'Come to the school field on Saturday at two o’clock. Don’t miss it!'],
+    ]),
+    opinionA: plan('My opinion', 'discuss', 'discuss', 'message-circle', 'Your teacher or your class', 'We Need a Longer Playtime', [
+      ['What I think', 'What do you think?', ['I think', 'I believe', 'We should'], 'I think we should have a longer playtime.'],
+      ['My first reason', 'Why do you think so?', ['This is because', 'One reason is', 'First,'], 'This is because running around keeps us healthy.'],
+      ['Another reason', 'What else could you say?', ['Also,', 'Another reason is', 'If we'], 'Another reason is that we listen better when we have had some fresh air.'],
+      ['The other side', 'What might someone else say? What is your answer?', ['Some people think', 'You may think', 'That is why'], 'Some people think we need more lessons, but a rest helps us to learn. That is why playtime should be longer.'],
+    ]),
+
+    // ------------------------------------------------------------ Years 3 and 4
+    storyB: plan('An adventure story', 'entertain', 'entertain', 'castle', 'Readers who enjoy excitement', 'The Light in Whistling Cave', [
+      ['Opening', 'Where are we? Who are the characters?', ['Early one morning,', 'High above the', 'Nobody had ever'], 'Mia and Omar lived beside the sea, but they had never dared to explore Whistling Cave. Dark, dripping rocks guarded the entrance.'],
+      ['Build-up', 'What makes the characters curious or worried?', ['Slowly and carefully,', 'In the distance,', 'Without a sound,'], 'Late one evening, a pale light flickered deep inside. “Did you see that?” whispered Omar. Slowly and carefully, they climbed over the slippery stones.'],
+      ['Problem', 'What goes wrong? Make it sound dangerous.', ['Suddenly,', 'Before they could', 'Without warning,'], 'Suddenly, the tide rushed in behind them. Cold water swirled around their ankles, and they couldn’t see the way out.'],
+      ['Solution', 'How do they get out of trouble?', ['At that moment,', 'Quick as a flash,', 'Just when'], 'At the back of the cave, a lantern hung beside some steps. “Follow me!” shouted Mia. They climbed until they felt fresh air on their faces.'],
+      ['Ending', 'What has changed? Leave the reader with a picture or a surprise.', ['When they looked back,', 'From that day on,', 'As the sun set,'], 'When they looked back, the light had gone out. On the top step lay a tiny note. It said, “You were brave. Come again.”'],
+    ]),
+    storyDilemma: plan('A story with a dilemma', 'entertain', 'entertain', 'castle', 'Readers who wonder what they would do', 'The Broken Greenhouse', [
+      ['Opening', 'Start with action. What has just happened?', ['A second later,', 'It all began when', 'Nobody meant to'], 'The ball left Idris’s foot, curved over the fence and vanished. A second later came the sound of breaking glass.'],
+      ['Build-up', 'How do the other characters react?', ['Without thinking,', 'All around him,', 'Before anyone could speak,'], '“Run!” hissed Dev. The other boys scattered like startled pigeons, but Idris’s feet would not move.'],
+      ['Dilemma', 'What difficult choice does your character have?', ['If he told the truth,', 'Part of her wanted to', 'Nobody would ever know if'], 'Behind the fence, Mr Lowe was staring at his broken greenhouse. “It must have been those older boys,” he muttered. Idris felt his cheeks burn. He could walk away, and nobody would ever know.'],
+      ['Decision', 'What does your character decide? Why?', ['Finally,', 'Taking a deep breath,', 'He thought about'], 'He thought about the older boys. Then he took a deep breath and pushed open the gate. “It wasn’t them, Mr Lowe,” he said quietly. “It was me.”'],
+      ['Ending', 'What has the character learned?', ['That Saturday,', 'Later that week,', 'Looking back,'], 'That Saturday, Idris swept up the last of the glass while Mr Lowe made lemonade. “Same time next week?” asked the old man. “You can help me to plant the tomatoes.”'],
+    ]),
+    descriptionB: plan('A setting description', 'entertain', 'entertain', 'map', 'A reader who has never been there', 'The Forgotten Fairground', [
+      ['First glance', 'What would you see from far away?', ['At the edge of', 'Beyond the', 'High on the hill,'], 'At the edge of the town stood an old fairground with rusty gates.'],
+      ['Look closer', 'Choose one or two things to describe in detail.', ['In the centre,', 'Beside the', 'Covered in'], 'In the centre, a broken carousel leaned to one side. Its painted horses had lost their smiles.'],
+      ['Sounds and smells', 'What can you hear, smell or feel?', ['The air smelled of', 'Somewhere nearby,', 'The only sound was'], 'The wind whistled through the empty stalls, and the air smelled of damp wood and burnt sugar.'],
+      ['The feeling', 'How does this place make you feel?', ['It was as if', 'Nobody had', 'Even so,'], 'Nobody had laughed here for years. Even so, one coloured bulb still blinked, as if it was waiting for someone.'],
+    ], { shape: 'web' }),
+    limerickB: plan('A limerick', 'entertain', 'poem', 'feather', 'Anyone who needs a laugh', 'The Giraffe Called Lee', [
+      ['Lines 1 and 2', 'Who is it about? End both lines with the same rhyme.', ['There once was a', 'There was a young', 'A creature called'], 'There once was a giraffe called Lee,\nWho got his neck stuck in a tree.'],
+      ['Lines 3 and 4', 'What happened? These lines are shorter and have a new rhyme.', ['He', 'She', 'They'], 'He wriggled and wiggled,\nThe monkeys all giggled,'],
+      ['Line 5', 'How does it end? Go back to the first rhyme.', ['Until', 'So', 'And'], 'Until a kind bird set him free.'],
+    ], { lines: true }),
+    poemB: plan('A poem with an image', 'entertain', 'poem', 'feather', 'A reader with imagination', 'The Sea', [
+      ['The image', 'What will you compare your subject to? An animal? A person?', ['The sea is a', 'The wind is like', 'Night is a'], 'The sea is a sleepy cat,\nStretching its paws along the sand.'],
+      ['Sounds and movement', 'How does it move? What sounds does it make?', ['It creeps', 'It whispers', 'It purrs'], 'It purrs against the harbour wall\nAnd hisses at the rocks.'],
+      ['A change', 'What is it like on a different day?', ['When winter comes,', 'But at night,', 'If you wake it,'], 'When winter comes, it arches its back\nAnd spits at the passing ships.'],
+      ['Last lines', 'Finish with a quiet picture or a surprise.', ['But', 'And then', 'Until'], 'But on a summer evening,\nIt curls up, calm and silver.'],
+    ], { lines: true }),
+    playscriptB: plan('A playscript', 'entertain', 'play', 'drama', 'Actors and an audience', 'Who Ate the Porridge?', [
+      ['Title and characters', 'Who is in your play?', ['Characters:', 'NARRATOR:', 'Title:'], 'Who Ate the Porridge?\nCharacters: FATHER BEAR, MOTHER BEAR, BABY BEAR, GOLDILOCKS'],
+      ['Scene', 'Where are we? What is on the stage?', ['Scene 1:', 'The stage is', 'On the table,'], 'Scene 1: The bears’ kitchen. Three empty bowls are on the table.'],
+      ['What they say', 'Write the name, a colon, then the words. Add stage directions in brackets.', ['(whispering)', '(pointing)', '(to the audience)'], 'FATHER BEAR: (angrily) Who has been eating my porridge?\nMOTHER BEAR: (looking into her bowl) Mine has gone too!\nBABY BEAR: (pointing upstairs) I can hear somebody snoring.'],
+      ['How the scene ends', 'What happens at the end? Leave the audience wanting more.', ['(The lights', '(There is a loud', '(Everyone'], '(The three bears tiptoe up the stairs. There is a loud crash.)\nGOLDILOCKS: (jumping out of bed) I can explain everything!'],
+    ]),
+    recountB: plan('A recount of an event', 'inform', 'recount', 'calendar', 'Someone who was not there', 'Our Visit to Stonebridge Castle', [
+      ['Opening', 'Who, what, where and when?', ['Last Thursday,', 'At the start of term,', 'It was a'], 'Last Thursday, our class visited Stonebridge Castle. It stands on a steep hill above the river.'],
+      ['First event', 'What happened first? Who did you meet?', ['As soon as we arrived,', 'To begin with,', 'First of all,'], 'As soon as we arrived, a guide dressed as a knight met us at the gate. “Welcome to my castle!” he boomed. He led us to the great hall, where feasts were once held.'],
+      ['Next event', 'What was the most exciting or funny moment?', ['After lunch,', 'While we were', 'Meanwhile,'], 'After lunch, we climbed ninety-nine steps to the top of the tower. The wind was so strong that my hat blew into the moat.'],
+      ['Ending', 'How did it end? What did you think or learn?', ['Finally,', 'On the way home,', 'I will never forget'], 'Finally, we returned to the coach, tired but happy. I had never seen a real suit of armour before, so that was my favourite part.'],
+    ], { shape: 'chain' }),
+    diaryB: plan('A diary entry', 'inform', 'recount', 'notebook-pen', 'Yourself, or your diary', 'The Relay Team', [
+      ['Opening', 'What sort of day was it?', ['Dear Diary,', 'What a day!', 'You will never guess'], 'Dear Diary,\nWhat a day! I still can’t believe what happened at swimming.'],
+      ['What happened', 'Tell the main event, in order.', ['At two o’clock,', 'Before I knew it,', 'I was just about to'], 'At two o’clock, Miss Reed called out the names for the relay team. I was staring at my feet when I heard mine. Me! I have only been swimming for a year.'],
+      ['Thoughts and feelings', 'What were you thinking and feeling?', ['Part of me', 'I couldn’t help', 'What if'], 'Part of me wanted to cheer, but my stomach was full of butterflies. What if I let everyone down?'],
+      ['Looking ahead', 'What will happen tomorrow?', ['Tomorrow,', 'I hope', 'Wish me'], 'Tomorrow, I am going to practise my dive. Wish me luck!\nZara'],
+    ], { shape: 'chain' }),
+    newspaperB: plan('A newspaper report', 'inform', 'recount', 'newspaper', 'People who read the local news', 'Goat Stops Traffic on High Street', [
+      ['Headline', 'Sum up the story in a few words.', ['Local hero', 'Mystery of the', 'Shock as'], 'Goat Stops Traffic on High Street'],
+      ['Opening', 'Answer who, what, where and when in one or two sentences.', ['Yesterday morning,', 'Residents of', 'A local'], 'A runaway goat brought the centre of Millbrook to a standstill yesterday morning.'],
+      ['The full story', 'Give more details, in order.', ['It all began when', 'At around eight o’clock,', 'Shortly afterwards,'], 'The goat escaped through an open gate at around eight o’clock. It trotted past the bakery, ate a bunch of tulips and sat down in the middle of the road.'],
+      ['What people said', 'Use speech marks for the exact words of a witness.', ['“I couldn’t believe my eyes,” said', 'One witness told us,', 'A police officer said,'], '“I have never seen anything like it,” said the baker, Mrs Costa. “It looked very pleased with itself.”'],
+      ['What happens now?', 'How has it ended? What will happen next?', ['Since then,', 'The animal has', 'Visitors are asked to'], 'The goat was led home with the help of a bag of carrots. The gate has now been repaired.'],
+    ]),
+    instructionsB: plan('Instructions', 'inform', 'instruct', 'list-ordered', 'Someone who has never done it before', 'How to Make a Bird Feeder', [
+      ['Title and aim', 'What will the reader be able to do?', ['How to make', 'Have you ever wanted to', 'Follow these steps to'], 'How to Make a Bird Feeder\nWould you like more birds in your garden? Follow these simple steps.'],
+      ['You will need', 'List everything. Use bullet points.', ['You will need:', '• a', '• some'], 'You will need:\n• a pine cone\n• some vegetable fat\n• bird seed\n• a piece of string'],
+      ['Steps', 'Number the steps. Start each one with a command verb.', ['1. Carefully', '2. After that,', '3. Next,'], '1. Tie the string tightly around the top of the pine cone.\n2. Spread the fat over the cone with a spoon.\n3. Roll the cone in the bird seed until it is covered.\n4. Hang it from a branch, away from cats.'],
+      ['Final tip', 'What should happen now? Is there a warning or a tip?', ['Remember to', 'After a few days,', 'Be careful not to'], 'After a few days, birds will start to visit. Remember to wash your hands when you have finished.'],
+    ], { shape: 'chain' }),
+    infoB: plan('An information text', 'inform', 'report', 'info', 'Someone who is curious', 'Volcanoes', [
+      ['Introduction', 'What is it? Give a general statement.', ['There are many types of', 'A volcano is', 'Although many people think'], 'Volcanoes\nA volcano is an opening in the Earth’s surface. Some are active, although others have been quiet for thousands of years.'],
+      ['First section', 'Choose a heading. Which facts belong together?', ['When', 'This is called', 'One of the main'], 'What happens in an eruption?\nHot, melted rock called magma rises from deep underground. When it reaches the surface, it is called lava.'],
+      ['Second section', 'Choose a new heading for new information.', ['They are found', 'Most of them', 'Unlike'], 'Where are volcanoes found?\nMany volcanoes are found around the edge of the Pacific Ocean. This area is called the Ring of Fire.'],
+      ['Did you know?', 'Finish with an amazing fact.', ['Did you know that', 'Surprisingly,', 'The largest'], 'Did you know?\nThere are volcanoes under the sea as well as on land.'],
+    ], { shape: 'web' }),
+    explainB: plan('An explanation', 'inform', 'explain', 'lightbulb', 'Someone who asks “How?” or “Why?”', 'How Is Honey Made?', [
+      ['Introduction', 'What are you explaining? Why does it matter?', ['Have you ever wondered', 'Every year,', 'Most people know that'], 'How Is Honey Made?\nHoney is a sweet food made by bees. They make it so that they have something to eat in winter.'],
+      ['First stage', 'What happens first?', ['The process begins when', 'To begin with,', 'During the summer,'], 'To begin with, worker bees fly from flower to flower and collect a sugary liquid called nectar. They store it in a special stomach.'],
+      ['Next stage', 'What happens after that? Why?', ['Once this has happened,', 'As a result,', 'This makes'], 'Back at the hive, the bees pass the nectar to each other, which makes it thicker. Next, they put it into small wax cells and fan it with their wings to dry it out.'],
+      ['Conclusion', 'How does it finish? What is the result?', ['Finally,', 'This means that', 'In this way,'], 'Finally, the insects seal each cell with wax. This means that the honey stays fresh for a long time.'],
+    ], { shape: 'chain' }),
+    advertB: plan('A travel brochure', 'persuade', 'persuade', 'megaphone', 'Families planning a holiday', 'Escape to Coral Island', [
+      ['Catchy opening', 'Which question or slogan will grab the reader?', ['Are you dreaming of', 'Imagine', 'Tired of'], 'Are you dreaming of an adventure? Escape to Coral Island!'],
+      ['What you can do', 'What is there to see and do? Use expanded noun phrases.', ['Explore', 'Discover', 'Whether you love'], 'Explore golden beaches, hidden caves and a rainforest full of colourful birds. Our friendly guides know every secret path.'],
+      ['Why it is the best', 'Give reasons, or say what visitors have told you.', ['Families have said that', 'Unlike other places,', 'You will never want to'], 'Families have said that it is the best holiday they have ever had. After a busy day, relax under the stars with a cool coconut drink.'],
+      ['Call to action', 'What should the reader do now?', ['Book', 'Don’t miss', 'Visit'], 'Book today and children stay free. Don’t just dream about Coral Island. Come and see it!'],
+    ]),
+    letterB: plan('A formal letter', 'persuade', 'persuade', 'mail', 'Someone who can help, such as a head teacher', 'Please Open the Library', [
+      ['Greeting and reason', 'Who are you writing to? What do you want?', ['Dear', 'I am writing to ask', 'I would like to suggest'], 'Dear Mrs Grant,\nI am writing to ask you to open the school library at lunchtime.'],
+      ['First reason', 'What is your strongest reason?', ['Firstly,', 'The main reason is', 'As you know,'], 'Firstly, many children enjoy reading, but they do not have a quiet place to sit. The playground is noisy, so it is hard to concentrate.'],
+      ['Second reason', 'What else could persuade them?', ['Secondly,', 'In addition,', 'We have also'], 'Secondly, our class has offered to help. We could tidy the shelves and look after the books.'],
+      ['Ending', 'Say thank you. Finish politely.', ['Thank you for', 'I hope that you will', 'Yours sincerely,'], 'Thank you for reading my letter. I hope that you will think about my idea.\nYours sincerely,\nSam Patel'],
+    ]),
+    viewpointB: plan('A viewpoint', 'discuss', 'discuss', 'message-circle', 'People who may not agree with you', 'Every Child Should Learn to Cook', [
+      ['My view', 'What is your opinion? Say it clearly.', ['I believe that', 'In my opinion,', 'I feel strongly that'], 'I believe that every child should learn to cook.'],
+      ['First reason', 'Give a reason and an example.', ['Firstly,', 'For example,', 'This matters because'], 'Firstly, cooking is a useful skill. If you can make a simple meal, you can help at home.'],
+      ['Second reason', 'Give a different reason.', ['Secondly,', 'Another reason is that', 'It is also true that'], 'Another reason is that cooking brings families together. On Sundays, my brother and I wash the vegetables while Dad tells us stories.'],
+      ['The other side', 'What might other people say? How would you answer?', ['Some people might say that', 'Although', 'However,'], 'Some people might say that kitchens are dangerous. However, an adult can help with anything hot or sharp.'],
+      ['Conclusion', 'Sum up your view in one strong sentence.', ['For these reasons,', 'This is why', 'To sum up,'], 'For these reasons, I think that cooking should be part of every child’s week.'],
+    ]),
+
+    // ------------------------------------------------------------ Years 5 and 6
+    fableC: plan('A fable', 'entertain', 'entertain', 'castle', 'Readers of all ages', 'The Heron and the Tortoise', [
+      ['Characters and setting', 'Which two animals are very different? Where do they live?', ['Beside a wide lake,', 'In a land where', 'There once lived'], 'Beside a wide, reedy lake lived a heron who believed that she was the cleverest creature in the land. Her neighbour, a quiet old tortoise, rarely spoke.'],
+      ['A weakness', 'How does one animal show pride, greed or laziness?', ['Every day,', 'Not once did', 'Whenever'], '“You could never cross this lake as quickly as I can,” the heron boasted. The tortoise (who had lived there for eighty years) simply smiled. “Perhaps not,” he replied.'],
+      ['A problem', 'What goes wrong because of it?', ['Then, one summer,', 'It was not long before', 'Little by little,'], 'Then, one summer, the rain stopped. The lake shrank to a puddle, the fish vanished, and the heron grew weak.'],
+      ['The turning point', 'How does the other animal help or teach a lesson?', ['Years before,', 'To her surprise,', 'Without a word,'], '“Follow me,” said the tortoise. Years before, he had found a hidden spring beyond the hills. Slowly, step by step, he led her there.'],
+      ['Ending and moral', 'What has been learned? Finish with the moral.', ['From that day on,', 'I should have', 'Moral:'], 'The heron drank deeply and lowered her head. “I should have listened to you long ago,” she said.\nMoral: Those who say the least may know the most.'],
+    ]),
+    flashbackC: plan('A story with a flashback', 'entertain', 'entertain', 'castle', 'Readers who enjoy a mystery', 'The Clock on the Landing', [
+      ['Now', 'Start in the present. Which object or place holds a memory?', ['For the first time in years,', 'Nobody had touched', 'The old'], 'The clock on the landing had not ticked for sixty years. Elsie stood in front of it, the key trembling in her hand.'],
+      ['The trigger', 'What takes your character back in time? A smell, a sound, an object?', ['As she lifted the', 'All at once,', 'The smell of'], 'As she lifted the key, a faint smell of lavender drifted up from the drawer. She closed her eyes…'],
+      ['The flashback', 'What had happened? Use the past perfect to begin.', ['Sixty years earlier,', 'Long before', 'He had promised'], 'Sixty years earlier, her brother Jack had stood on this very step with a suitcase in his hand. “I’ll wind it when I come home,” he had promised. Jack had never broken a promise before.'],
+      ['Back to now', 'What brings your character back? What happens next?', ['A knock at the door', 'When she opened her eyes,', 'Now,'], 'A knock at the door pulled her back to the present. Outside stood a young man with Jack’s crooked smile. “My grandfather asked me to find you,” he said.'],
+      ['Ending', 'Link back to your opening. What has changed?', ['Together, they', 'At last,', 'For the first time'], 'Together, they climbed the stairs. Elsie placed the key in his palm and, for the first time in sixty years, the clock on the landing began to tick.'],
+    ]),
+    descriptionC: plan('A description with atmosphere', 'entertain', 'entertain', 'map', 'A reader who wants to step inside', 'The Night Market', [
+      ['Set the scene', 'Give the reader a wide view, like the start of a film.', ['Above the', 'As darkness fell,', 'From the hilltop,'], 'Lanterns swung above the crooked streets like a hundred tiny moons. The night market had begun.'],
+      ['Zoom in', 'Choose precise details. Use hyphenated adjectives.', ['On every side,', 'Stacked in', 'Among the'], 'On every side, stalls overflowed with saffron-yellow silk, hand-painted bowls and sugar-dusted pastries that glistened in the lamplight.'],
+      ['Use the senses', 'What can be heard, smelled, tasted or felt?', ['The air was thick with', 'Somewhere,', 'Beneath the noise,'], 'Drums throbbed. Spices prickled the air. Somewhere, a flute wound its way between the voices.'],
+      ['A character', 'Who is there? Show what they are like. Don’t just tell.', ['At the very last stall', 'A figure whose', 'Nobody noticed'], 'At the very last stall sat a woman whose silver hair reached the floor. She was selling nothing but empty jars.'],
+      ['Final image', 'Leave the reader with a question or a strong picture.', ['As if', 'And then', 'All that remained'], '“They aren’t empty,” she murmured, as if she had heard my thoughts. “Listen.”'],
+    ], { shape: 'web' }),
+    poemC: plan('A free verse poem', 'entertain', 'poem', 'feather', 'A reader who likes to think', 'Winter Arrives', [
+      ['Opening image', 'What is your theme? Can you make it act like a person?', ['Winter comes', 'Silence is', 'The city'], 'Winter comes without knocking,\nshaking the frost from her coat.'],
+      ['Develop it', 'What does it do? Choose powerful verbs.', ['She breathes', 'It steals', 'He gathers'], 'She breathes on the windows,\nwrites her name in silver,\nand steals the last leaf from the oak.'],
+      ['Change the pace', 'Try short lines or repetition.', ['Even the', 'The river', 'Nothing'], 'The river holds its breath.\nThe streetlights shiver.\nEven the wind forgets its song.'],
+      ['Final thought', 'What do you want the reader to feel at the end?', ['But', 'Still,', 'Under the'], 'But under the iron ground\na single bulb is waiting,\ncounting the days in the dark.'],
+    ], { lines: true }),
+    playscriptC: plan('A playscript with production notes', 'entertain', 'play', 'drama', 'Actors, a director and an audience', 'The Missing Crown', [
+      ['Title and characters', 'Who is in the scene? Add a few words about each one.', ['Characters:', 'an anxious', 'a loyal'], 'The Missing Crown\nCharacters:\nQUEEN MARA, a nervous ruler\nFINN, her loyal messenger\nLADY THORNE, her adviser'],
+      ['Production notes', 'What should the lights, sound and set be like?', ['The stage is', 'A single spotlight', 'Throughout the scene,'], 'Production notes: The stage is dim, with one spotlight on an empty velvet cushion. A clock ticks throughout the scene.'],
+      ['Opening lines', 'How does the scene begin? Use stage directions to show feelings.', ['(entering)', '(out of breath)', '(without looking up)'], 'SCENE 1: The throne room, just before dawn.\n(QUEEN MARA paces. FINN enters, out of breath.)\nFINN: (bowing) Your Majesty, the gates are locked. Nobody has left the palace.\nQUEEN MARA: (stopping suddenly) Then the thief is still here.'],
+      ['Tension', 'What does the audience find out? Try an aside.', ['(aside)', '(stepping forward)', '(to the audience)'], 'LADY THORNE: (stepping from the shadows) What a terrible shame. And on the day of the parade, too.\nFINN: (aside, to the audience) I never told her what was missing.'],
+      ['Closing the scene', 'What do we see and hear last?', ['(The lights', '(Silence.', '(The clock'], '(The clock stops. The lights fade slowly to black.)'],
+    ]),
+    newspaperC: plan('A newspaper report', 'inform', 'recount', 'newspaper', 'People who read the news', 'Pupils Save 400-Year-Old Oak', [
+      ['Headline', 'Sum up the story. Leave out small words.', ['Pupils save', 'Council forced to', 'Village celebrates'], 'Pupils Save 400-Year-Old Oak'],
+      ['Lead paragraph', 'Who, what, where, when and why, in one or two sentences.', ['Residents were', 'A campaign', 'Following weeks of'], 'An ancient oak tree has been saved after pupils at Hillside Primary School collected more than 2,000 signatures.'],
+      ['Background', 'What led to this? Use the passive voice to sound formal.', ['The tree, which', 'Plans were', 'Earlier this year,'], 'The tree, which stands beside the school gates, was due to be cut down to make room for a car park. The plans were announced in March, but they were met with immediate protest.'],
+      ['Quotes', 'Use one direct quote and one piece of reported speech.', ['“We couldn’t just', 'A spokesperson said that', 'She added that'], '“We couldn’t just watch it disappear,” said Amina Yusuf, aged ten. The leader of the council admitted that he had been surprised by the strength of feeling.'],
+      ['What happens next?', 'Bring the story up to date.', ['Meanwhile,', 'It is hoped that', 'The council will now'], 'The car park will now be built behind the station. Meanwhile, the pupils are planning a birthday party for the tree.'],
+    ]),
+    biographyC: plan('A biography', 'inform', 'recount', 'user', 'Someone who wants to know about this person', 'Mary Anning, Fossil Hunter', [
+      ['Introduction', 'Who is it, and why are they remembered?', ['is best known for', 'was a', 'Few people have'], 'Mary Anning was a fossil hunter whose discoveries changed the way people thought about the history of the Earth.'],
+      ['Early life', 'When and where were they born? What was their childhood like?', ['Born in', 'As a child,', 'Growing up in'], 'She was born in 1799 in Lyme Regis, a town on the south coast of England. Her family was poor, so Mary and her brother collected fossils to sell to visitors.'],
+      ['Achievements', 'What did they do? Put events in time order.', ['In', 'By the time', 'Soon afterwards,'], 'When Mary was about twelve, they uncovered the skeleton of an ichthyosaur, a huge reptile that had lived in the sea. In 1823, she found the first complete skeleton of a plesiosaur.'],
+      ['Challenges', 'What made life difficult? How did they respond?', ['Although', 'Despite', 'At that time,'], 'Although scientists bought her fossils, her name was often left out of their reports. At that time, women were not allowed to join the Geological Society of London.'],
+      ['Legacy', 'Why do they still matter today?', ['Today,', 'Her work', 'is remembered as'], 'Mary Anning died in 1847. Today, her discoveries can be seen in museums, and she is remembered as one of the greatest fossil hunters who ever lived.'],
+    ], { shape: 'chain' }),
+    explainC: plan('An explanation', 'inform', 'explain', 'lightbulb', 'Someone who wants to understand how it works', 'The Water Cycle', [
+      ['Introduction', 'What are you explaining? Define it.', ['is the process by which', 'Have you ever considered', 'In simple terms,'], 'The Water Cycle\nThe water on our planet is always moving. The water cycle is the journey it takes between the sea, the sky and the land.'],
+      ['First stage', 'What happens first? Explain technical words.', ['The process begins when', 'which means that', 'As a result of'], 'The process begins when the Sun heats the water in seas, lakes and rivers. Some of it evaporates, which means that it turns into an invisible gas called water vapour.'],
+      ['Next stage', 'What does this lead to? Use cause and effect.', ['Consequently,', 'As it', 'This causes'], 'As the vapour rises, it cools. Consequently, it condenses (changes back into tiny drops of liquid water) and forms clouds.'],
+      ['Final stage', 'What happens at the end of the process?', ['Once', 'Eventually,', 'The rest'], 'Eventually, the drops become too heavy and fall as rain, snow or hail. Some of the water may soak into the ground. The rest flows into rivers and back to the sea.'],
+      ['Conclusion', 'Sum up, or leave the reader with something to think about.', ['In this way,', 'Without this process,', 'The next time you'], 'Then the cycle begins again. The next time you fill a glass, remember that the water might once have been part of an ancient ocean.'],
+    ], { shape: 'chain' }),
+    letterC: plan('A persuasive letter', 'persuade', 'persuade', 'mail', 'Someone with the power to change things', 'Riverside Park Needs Our Help', [
+      ['Greeting and purpose', 'Who are you writing to, and why?', ['I am writing to express', 'I wish to draw your attention to', 'Dear'], 'Dear Councillor Shah,\nI am writing to express my concern about the litter in Riverside Park, which is becoming worse every week.'],
+      ['First point', 'Give your strongest point, with evidence.', ['Firstly,', 'Surely we can all agree that', 'Only last month,'], 'Firstly, the litter is dangerous. Last month, a swan was injured by a plastic bag that had been left beside the pond. Surely we can all agree that this has to stop.'],
+      ['Second point', 'Offer a solution.', ['Furthermore,', 'If more', 'This could easily be'], 'Furthermore, the problem could easily be solved. If more bins were to be provided, visitors would have no excuse. Our school would gladly design some posters.'],
+      ['Answer their doubts', 'What might they say? How will you reply?', ['You may feel that', 'While I understand that', 'Nevertheless,'], 'You may feel that bins are expensive. Nevertheless, they would cost far less than cleaning the park every weekend.'],
+      ['Ending', 'Say what you would like to happen. Finish formally.', ['I would be grateful if', 'I look forward to', 'Yours sincerely,'], 'I would be grateful if you would consider these suggestions. I look forward to your reply.\nYours sincerely,\nLeo Martins'],
+    ]),
+    leafletC: plan('A campaign leaflet', 'persuade', 'persuade', 'megaphone', 'People who are busy and need convincing', 'One Hour. No Screens.', [
+      ['Slogan', 'Sum up your message. Try a pattern of three.', ['One', 'Think.', 'Together, we'], 'One hour. No screens. Big smiles.'],
+      ['Hook', 'Speak directly to the reader. Ask a question.', ['When did you last', 'You might be surprised', 'What if'], 'When did you last spend a whole hour without looking at a screen? You might be surprised by the answer.'],
+      ['Benefits', 'What will the reader gain?', ['Imagine', 'Not only', 'You could'], 'Imagine what you could do instead: build a den, bake a cake or beat your grandad at chess.'],
+      ['Proof', 'Add a quote, a fact or an example.', ['“It changed', 'Families who', 'According to'], '“We were bored for five minutes,” says Priya, aged eleven. “Then we invented the best game ever.”'],
+      ['Call to action', 'Tell the reader exactly what to do. Use short sentences.', ['Join', 'Start', 'Don’t wait'], 'Join our screen-free hour this Friday at six o’clock. Switch off. Look up. Have fun.'],
+    ]),
+    viewpointC: plan('A viewpoint article', 'discuss', 'discuss', 'message-circle', 'Readers who may not agree with you', 'A Classroom Without Walls', [
+      ['Introduction', 'State your viewpoint clearly.', ['In my view,', 'It is time that', 'There is no doubt that'], 'In my view, every school should have its own garden. It would be a classroom without walls.'],
+      ['Main reason', 'Give your strongest reason and explain it.', ['The most important reason is that', 'It is clear that', 'Evidence of this can be'], 'The most important reason is that gardens teach us where our food comes from. Pupils who grow their own vegetables may be more willing to try them.'],
+      ['Another reason', 'Add a new point. Link it to the last one.', ['Furthermore,', 'In addition to this,', 'Equally important is'], 'Furthermore, spending time outdoors can help us to feel calm. After a difficult lesson, ten minutes of digging might be exactly what a class needs.'],
+      ['Another viewpoint', 'What do others think? Show respect, then answer.', ['Some people argue that', 'While this is understandable,', 'Nevertheless,'], 'Some people argue that gardens take up too much time and space. While this is understandable, even a few pots on a windowsill would be a start.'],
+      ['Conclusion', 'Return to your viewpoint. End with a strong line.', ['For all these reasons,', 'I am convinced that', 'Ultimately,'], 'For all these reasons, I am convinced that a school garden is worth the effort. Who knows what might grow?'],
+    ]),
+    argumentC: plan('A balanced argument', 'discuss', 'discuss', 'scale', 'Readers who want to make up their own mind', 'Should Pupils Wear a School Uniform?', [
+      ['Introduction', 'What is the question? Don’t give your own opinion yet.', ['The question of whether', 'There has been much debate about', 'This text considers'], 'The question of whether pupils should wear a uniform has been discussed for many years. This text considers both sides of the argument.'],
+      ['For', 'What do people who agree say? Give reasons and examples.', ['Supporters believe that', 'It could be argued that', 'Furthermore,'], 'Supporters of uniform believe that it saves time. If every pupil is dressed in the same way, nobody needs to worry about fashion. Furthermore, it could be argued that a uniform helps pupils to feel part of a team.'],
+      ['Against', 'What do people who disagree say? Give reasons and examples.', ['On the other hand,', 'Opponents claim that', 'In addition,'], 'On the other hand, many people claim that uniforms prevent pupils from expressing themselves. In addition, they can be uncomfortable: stiff collars and heavy blazers are not ideal on a hot day.'],
+      ['Weigh it up', 'Which points are strongest? Is there a middle way?', ['Having considered both views,', 'While there is some truth in', 'A possible compromise'], 'Having considered both views, it is clear that there are strong points on each side. A possible compromise would be a simple uniform with comfortable shoes.'],
+      ['Conclusion', 'Now give a fair recommendation.', ['In conclusion,', 'On balance,', 'It would seem that'], 'In conclusion, a uniform may be useful, provided that it is affordable and practical. If pupils were to help design it, perhaps everyone would be satisfied.'],
+    ], { shape: 'columns' }),
+  };
+
+  const YEARS = {
+    y1: ['story1', 'poemA', 'recount1', 'instructionsA', 'info1', 'poster1'],
+    y2: ['story2', 'poemA', 'recount2', 'instructionsA', 'info2', 'explainA', 'poster2', 'opinionA'],
+    y3: ['storyB', 'descriptionB', 'limerickB', 'playscriptB', 'recountB', 'instructionsB', 'infoB', 'letterB', 'viewpointB'],
+    y4: ['storyDilemma', 'descriptionB', 'poemB', 'playscriptB', 'diaryB', 'newspaperB', 'explainB', 'advertB', 'letterB', 'viewpointB'],
+    y5: ['fableC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'explainC', 'letterC', 'leafletC', 'viewpointC'],
+    y6: ['flashbackC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'letterC', 'leafletC', 'argumentC'],
+  };
+
+  // [what to use, example, the Sentence Builder unit in that year]
+  const TOOLKIT = {
+    entertain: {
+      y1: [['Capital letters and full stops', 'The bear sat down.', 'sentences1'], ['Story words', 'Once upon a time, …', 'storylang1'], ['The joining word and', 'He was cold and wet.', 'and1'], ['Exclamation marks', 'Oh no!', 'endmarks1']],
+      y2: [['Noun phrases', 'a deep, dark cave', 'enp'], ['Time openers', 'Suddenly, …', 'timeopeners2'], ['Joining words', 'They hid because they were scared.', 'subord'], ['Apostrophe and s', 'the giant’s ear', 'possession2']],
+      y3: [['Sentence openers', 'Slowly and carefully, …', 'openers3'], ['Speech marks', '“Follow me!” shouted Mia.', 'speech3'], ['Joining clauses', 'They climbed until they felt fresh air.', 'joining3'], ['Noun phrases', 'dark, dripping rocks', 'nounphrases3']],
+      y4: [['Fronted adverbials', 'At the edge of the town, …', 'openings'], ['Expanded noun phrases', 'an old fairground with rusty gates', 'nounphrases4'], ['Speech punctuation', '“Run!” hissed Dev.', 'speech'], ['Pronouns', 'Idris stopped. He turned back.', 'pronouns4']],
+      y5: [['Past perfect', 'He had found a hidden spring.', 'pastperfect5'], ['Relative clauses', 'a heron who believed she was clever', 'relative5'], ['Brackets, dashes and commas', 'the tortoise (who was eighty)', 'parenthesis5'], ['Hyphenated adjectives', 'sugar-dusted pastries', 'advnp']],
+      y6: [['Sentences for effect', 'The river holds its breath.', 'effect'], ['Past perfect for flashbacks', 'He had promised.', 'flashback'], ['Ellipsis', 'She closed her eyes…', 'ellipsis'], ['Formal and informal voices', 'narrator and characters sound different', 'formal6']],
+    },
+    poem: {
+      y1: [['Rhyming words', 'hat and mat', 'rhyme1'], ['The joining word and', 'Splish and splash', 'and1'], ['Exclamation marks', 'the sky is turning blue!', 'endmarks1']],
+      y2: [['Noun phrases', 'the front door mat', 'enp'], ['Verbs with -ing', 'Water is tickling my feet.', 'progressive'], ['The joining word and', 'Splish and splash', 'coord']],
+      y3: [['Strong synonyms', 'wriggled is stronger than moved', 'synonyms3'], ['Sound effects', 'Pop! Crash! Whoosh!', 'sounds3'], ['Keep the same tense', 'He wriggled and they giggled.', 'tense3']],
+      y4: [['Expanded noun phrases', 'the passing ships', 'nounphrases4'], ['Fronted adverbials', 'When winter comes, …', 'openings'], ['Pronouns', 'The sea sleeps. It purrs.', 'pronouns4']],
+      y5: [['Sentences for effect', 'The streetlights shiver.', 'effect'], ['Commas in a poem', 'counting the days, waiting for spring', 'commas5'], ['Precise noun phrases', 'the last leaf from the oak', 'advnp']],
+      y6: [['Sentences for effect', 'The river holds its breath.', 'effect'], ['Ellipsis and dashes for a pause', 'And then… nothing.', 'ellipsis'], ['Precise noun phrases', 'the last leaf from the oak', 'advnp']],
+    },
+    play: {
+      y3: [['Playscript layout', 'MIA: (whispering) Who is there?', 'playscript'], ['No speech marks', 'Use a colon after the name.', 'playscript'], ['Different sentence types', 'Who ate it? Look over there!', 'types3']],
+      y4: [['Playscript layout', 'MIA: (whispering) Who is there?', 'playscript'], ['No speech marks', 'Use a colon after the name.', 'playscript'], ['Show what characters think', 'I believe it was you!', 'opinions']],
+      y5: [['Stage directions in brackets', '(stepping from the shadows)', 'parenthesis5'], ['Modal verbs', 'It must have been the thief.', 'modals'], ['Short sentences for tension', 'Nobody has left the palace.', 'effect']],
+      y6: [['Colons after names', 'FINN: Your Majesty!', 'colons'], ['Formal and informal voices', 'A queen and a messenger sound different.', 'formal6'], ['Stage directions in brackets', '(aside, to the audience)', 'parenthesis']],
+    },
+    recount: {
+      y1: [['Capital letter for I and names', 'I went with Ben.', 'capitals1'], ['Words for order', 'First, then, last', 'sequence1'], ['Verbs with -ed', 'We jumped and played.', 'endings1'], ['The joining word and', 'I felt happy and tired.', 'and1']],
+      y2: [['Past tense', 'We looked in the rock pools.', 'tense'], ['Was and were with -ing', 'I was holding the net.', 'progressive'], ['Joining words', 'We stopped because the sea came in.', 'subord'], ['Noun phrases', 'a huge, sandy castle', 'enp']],
+      y3: [['Time openers', 'After lunch, …', 'openers3'], ['Keep the same tense', 'We climbed and we looked.', 'tense3'], ['Speech marks', '“Welcome!” he boomed.', 'speech3'], ['Joining clauses', 'the great hall, where feasts were held', 'joining3']],
+      y4: [['Fronted adverbials', 'At around eight o’clock, …', 'openings'], ['Different verb forms', 'The gate has now been repaired.', 'verbforms'], ['Speech punctuation', '“It looked pleased,” said Mrs Costa.', 'speech'], ['Pronouns', 'The goat escaped. It ate some tulips.', 'pronouns4']],
+      y5: [['Past perfect', 'a reptile that had lived in the sea', 'pastperfect5'], ['Direct and reported speech', 'He admitted that he was surprised.', 'speech'], ['Relative clauses', 'The tree, which stands by the gates, …', 'relative5'], ['Links between paragraphs', 'Meanwhile, …', 'cohesion']],
+      y6: [['Passive voice', 'The plans were announced in March.', 'voice'], ['Reported speech', 'He admitted that he had been surprised.', 'reported'], ['Formal language', 'immediate protest', 'formal6'], ['Links between paragraphs', 'Meanwhile, …', 'connectives']],
+    },
+    instruct: {
+      y1: [['Capital letters and full stops', 'Wash the fruit.', 'sentences1'], ['Words for order', 'First, next, last', 'sequence1'], ['The joining word and', 'a cup and a spoon', 'and1']],
+      y2: [['Commands', 'Put it in the cup.', 'types'], ['Commas in a list', 'a banana, a cup and a spoon', 'list'], ['Words for order', 'First, next, then', 'timeopeners2']],
+      y3: [['Commands', 'Tie the string tightly.', 'types3'], ['Bullet points and numbers', '1. Tie the string.', 'lists4'], ['Prepositions', 'around the top, over the cone', 'prepositions3'], ['Joining clauses', 'Roll it until it is covered.', 'joining3']],
+    },
+    report: {
+      y1: [['Capital letters and full stops', 'Penguins eat fish.', 'sentences1'], ['More than one', 'two flippers', 'plurals1'], ['a, an and the', 'a penguin, an egg', 'articles1']],
+      y2: [['Questions as headings', 'What do foxes eat?', 'types'], ['Present tense', 'They eat mice.', 'tense'], ['Commas in a list', 'mice, birds, insects and fruit', 'list'], ['Comparing', 'the biggest, faster than', 'compare2']],
+      y3: [['Joining with although', 'Some are active, although others are quiet.', 'although3'], ['Prepositions', 'around the edge, under the sea', 'prepositions3'], ['Noun phrases', 'hot, melted rock', 'nounphrases3'], ['Lists', 'Use bullet points for short facts.', 'lists4']],
+    },
+    explain: {
+      y2: [['Present tense', 'A root grows down.', 'tense'], ['Words for order', 'First, next, finally', 'timeopeners2'], ['Joining words', 'It grows because it has water.', 'subord'], ['Questions as titles', 'How does a plant grow?', 'types']],
+      y4: [['Fronted adverbials', 'During the summer, …', 'openings'], ['Different names for the same thing', 'the bees, the insects, they', 'pronouns4'], ['Multi-clause sentences', 'They fan it so that it dries out.', 'effect'], ['Precise noun phrases', 'small wax cells', 'nounphrases4']],
+      y5: [['Relative clauses', 'It evaporates, which means that…', 'relative5'], ['Brackets for definitions', 'condenses (turns into liquid)', 'parenthesis5'], ['Cause and effect links', 'Consequently, …', 'cohesion'], ['Modal verbs', 'Some water may soak away.', 'modals']],
+    },
+    persuade: {
+      y1: [['Exclamation marks', 'Come to the fair!', 'endmarks1'], ['The joining word and', 'games and cakes', 'and1'], ['Capital letters for days', 'on Saturday', 'capitals1']],
+      y2: [['Questions', 'Do you love cake?', 'types'], ['Noun phrases', 'delicious cakes', 'enp'], ['Commas in a list', 'cakes, games and a slide', 'list'], ['Reasons', 'Come because it is fun.', 'subord']],
+      y3: [['Reasons', 'The playground is noisy, so it is hard to read.', 'joining3'], ['Present perfect', 'Our class has offered to help.', 'perfect3'], ['Sentence openers', 'Firstly, …', 'openers3'], ['Commands', 'Think about my idea.', 'types3']],
+      y4: [['Expanded noun phrases', 'a rainforest full of colourful birds', 'nounphrases4'], ['Fronted adverbials', 'After a busy day, …', 'openings'], ['Short and long sentences', 'Come and see it!', 'effect'], ['Pronouns', 'We could help. It would be ours.', 'pronouns4']],
+      y5: [['Modal verbs', 'You might be surprised.', 'modals'], ['Relative clauses', 'the litter, which is getting worse', 'relative5'], ['Links that show certainty', 'Surely, …', 'cohesion'], ['Short sentences for emphasis', 'This has to stop.', 'effect']],
+      y6: [['The subjunctive', 'If more bins were to be provided, …', 'subjunctive6'], ['Passive voice', 'The problem could be solved.', 'voice'], ['Formal language', 'I would be grateful if…', 'formal6'], ['Colons', 'Imagine what you could do: build a den.', 'colons']],
+    },
+    discuss: {
+      y2: [['Reasons with because', 'This is because it keeps us healthy.', 'subord'], ['Joining with but', 'Some people disagree, but…', 'coord'], ['Clear statements', 'We should play outside.', 'types']],
+      y3: [['Reasons', 'I think this because…', 'joining3'], ['Joining with although', 'Although some people disagree, …', 'although3'], ['Sentence openers', 'Firstly, … For example, …', 'openers3']],
+      y4: [['Opinion phrases', 'I believe that…', 'opinions'], ['Fronted adverbials', 'On Sundays, …', 'openings'], ['Multi-clause sentences', 'If you can cook, you can help.', 'effect'], ['Pronouns', 'Avoid repeating the same noun.', 'pronouns4']],
+      y5: [['Modal verbs', 'It might be exactly what we need.', 'modals'], ['Links between points', 'Furthermore, … Nevertheless, …', 'cohesion'], ['Relative clauses', 'Pupils who grow vegetables…', 'relative5'], ['Commas for clear meaning', 'While this is true, …', 'commas5']],
+      y6: [['Linking both sides', 'On the other hand, …', 'connectives'], ['The subjunctive', 'If pupils were to help, …', 'subjunctive6'], ['Passive voice', 'It could be argued that…', 'voice'], ['Colons and semi-colons', 'They can be uncomfortable: collars are stiff.', 'colons']],
+    },
+  };
+
+  // Cambridge Primary English (0058) codes
+  const PURPOSE_CODES = { y1: '1Wc.04', y2: '2Wc.04', y3: '3Wc.05 · 3Wc.06', y4: '4Wc.08 · 4Wc.09', y5: '5Wc.06 · 5Wc.07', y6: '6Wc.06 · 6Wc.07' };
+  const EXTRA_CODES = {
+    'y1/info1': '1Wc.05 · 1Ws.02', 'y2/info2': '2Wc.05 · 2Ws.02 · 2Ws.03', 'y3/infoB': '3Ws.02 · 3Ws.04', 'y3/instructionsB': '3Ws.04',
+    'y3/playscriptB': '3Wc.04', 'y4/playscriptB': '4Wc.07', 'y5/playscriptC': '5Wc.05', 'y6/playscriptC': '6Wc.05',
+    'y3/descriptionB': '3Wc.03', 'y4/descriptionB': '4Wc.04', 'y5/descriptionC': '5Wv.03', 'y6/descriptionC': '6Wc.03',
+    'y4/viewpointB': '4Wc.10', 'y5/viewpointC': '5Wc.08', 'y6/argumentC': '6Wc.08', 'y6/flashbackC': '6Wc.04 · 6Ws.01',
+  };
+  function codes(yearId, planId) {
+    const p = PLANS[planId];
+    const own = EXTRA_CODES[`${yearId}/${planId}`];
+    const base = p.purpose === 'entertain' ? `${yearId[1]}Wc.01` : PURPOSE_CODES[yearId];
+    if (p.purpose === 'entertain' && own && /Wc|Wv/.test(own)) return own.includes('6Wc.04') ? `${base} · ${own}` : own;
+    return own ? `${base} · ${own}` : base;
+  }
+
+  const list = (yearId, purpose) => (YEARS[yearId] || []).filter((id) => PLANS[id].purpose === purpose);
+  const toolkit = (yearId, planId) => (TOOLKIT[PLANS[planId].kit] || {})[yearId] || [];
+  /** the finished piece: the parts joined together (poems keep their lines close) */
+  const join = (planId, texts) => texts.map((t) => String(t || '').trim()).filter(Boolean).join(PLANS[planId].lines ? '\n' : '\n\n');
+  /** the last things to check, for every piece of writing */
+  const FINAL = {
+    entertain: 'My reader can picture the people and the place.',
+    inform: 'My reader will understand it, even if it is new to them.',
+    persuade: 'My reader will want to agree with me.',
+    discuss: 'I have given reasons for what I say.',
+  };
+
+  return { PURPOSES, PLANS, YEARS, TOOLKIT, codes, list, toolkit, join, FINAL };
+});

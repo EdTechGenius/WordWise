@@ -297,7 +297,7 @@
     safetyNote(field);
     safetyWarning(c.kind, field);
   }
-  const SAFETY_FREE = '#clear, #lu-clear, #nb-clear, [data-close], [data-sample], [data-lu-sample], [data-lu-sentence], [data-gmode]';
+  const SAFETY_FREE = '#clear, #lu-clear, #nb-clear, [data-close], [data-sample], [data-lu-sample], [data-lu-sentence], [data-gmode], #wr-clear';
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('button, [role="button"], input[type="submit"]');
     if (b && !b.matches(SAFETY_FREE)) safetyStop(e, b);
@@ -322,6 +322,7 @@
     else if (page === 'figurative') renderFigurative(decodeURIComponent(arg || ''));
     else if (page === 'peat') renderPeat(decodeURIComponent(arg || ''));
     else if (page === 'builder') renderBuilder(arg);
+    else if (page === 'writing') renderWriting(arg);
     else if (page === 'notebook') renderNotebook(arg);
     else if (page === 'bank') { location.replace('#/notebook'); return; }
     else renderHome();
@@ -347,7 +348,7 @@
   // ------------------------------------------------------------ main menu (3 areas)
   const AREAS = {
     explore: { label: '🔍 Explore words', pages: [['grammar', '✏️ Glorious Grammar'], ['vocab', '📖 Vivid Vocabulary']] },
-    write: { label: '✍️ Improve my writing', pages: [['levelup', '⚡ Level Up!'], ['figurative', '🎨 Figurative Language'], ['peat', '🧱 Alan Peat Sentences'], ['builder', '🧩 Sentence Builder']] },
+    write: { label: '✍️ Improve my writing', pages: [['levelup', '⚡ Level Up!'], ['figurative', '🎨 Figurative Language'], ['peat', '🧱 Alan Peat Sentences'], ['builder', '🧩 Sentence Builder'], ['writing', '📝 Writing for a Purpose']] },
   };
   function closeMenus(except) {
     $$('.nav-group').forEach((g) => {
@@ -458,6 +459,14 @@
           <div class="sample" aria-hidden="true"><span class="sb-demo c-determiner">The</span><span class="sb-demo c-adjective">friendly</span><span class="sb-demo c-noun">pilot</span><span class="sb-demo c-verb">waved</span></div>
           <p>Build sentences part by part with colour-coded, shaped pieces, then spot the parts in a sentence. From Early Years to Year 6.</p>
           <span class="go">Start building →</span>
+        </a>
+        <a class="corner writing" href="#/writing">
+          <span class="corner-icon">${Icons.svg('file-pen-line')}</span>
+          <div>
+            <h2>Writing for a Purpose</h2>
+            <p>Plan and write a whole text: stories, poems, letters, reports, instructions and arguments. Read an example, plan each part, then write and check your own. Years 1 to 6.</p>
+          </div>
+          <span class="go">Start writing →</span>
         </a>
       </section>
       <p class="home-foot">Tip for iPad: tap the Share button in Safari, then “Add to Home Screen” to use WordWise like an app.</p>`;
@@ -4506,6 +4515,196 @@
       });
       if (age < 2600) requestAnimationFrame(frame); else c.remove();
     })(start);
+  }
+
+  // ================================================================ WRITING FOR A PURPOSE
+  // Year → type of writing → Read, Plan, Write, Check. The content is in writing.js.
+  // Drafts are kept on this device under 'writing'; each box is safety-checked before it is kept.
+  const WR = window.Writing;
+  const WR_STEPS = [['read', 'Read', 'See an example', 'book-open'], ['plan', 'Plan', 'Collect your ideas', 'layers'], ['write', 'Write', 'One part at a time', 'pen-line'], ['check', 'Check', 'Read and improve', 'circle-check']];
+  const wrSafe = (t) => (window.Safety.check(t || '') ? '' : t || '');
+  function wrDraft(key) {
+    const d = (store.get('writing', {}) || {})[key] || {};
+    const n = WR.PLANS[key.split('/')[1]].parts.length;
+    const fill = (a) => Array.from({ length: n }, (_, i) => wrSafe(a && a[i]));
+    return { plan: fill(d.plan), text: fill(d.text), ticks: d.ticks || {} };
+  }
+  function wrSave(key, d) {
+    const all = store.get('writing', {}) || {};
+    if (d) all[key] = { plan: d.plan.map(wrSafe), text: d.text.map(wrSafe), ticks: d.ticks }; else delete all[key];
+    store.set('writing', all);
+  }
+  const wrStarted = (key) => { const d = (store.get('writing', {}) || {})[key]; return !!d && (d.plan || []).concat(d.text || []).some((t) => t && t.trim()); };
+  const wrYear = (id) => SB.YEARS.find((y) => y.id === id);
+
+  function renderWriting(arg) {
+    const [yearId, planId, step] = (arg || '').split('/');
+    if (!yearId) return renderWritingHome();
+    if (!WR.YEARS[yearId]) { location.replace('#/writing'); return; }
+    if (!planId) return renderWritingYear(wrYear(yearId));
+    if (!WR.YEARS[yearId].includes(planId)) { location.replace('#/writing/' + yearId); return; }
+    renderWritingPlan(wrYear(yearId), planId, WR_STEPS.some(([s]) => s === step) ? step : 'read');
+  }
+
+  function renderWritingHome() {
+    document.title = 'Writing for a Purpose · WordWise';
+    app.innerHTML = `
+      <div class="page-head"><div><h1>Writing for a Purpose</h1></div></div>
+      <p class="lead">Every piece of writing has a reader and a purpose. Read an example, plan your own, write it and check it.</p>
+      <h2 class="sb-h2">Choose a year group</h2>
+      <div class="sb-years wr-years">
+        ${Object.keys(WR.YEARS).map(wrYear).map((y) => `<a class="sb-year ready" href="#/writing/${y.id}"><span class="sb-year-ico" aria-hidden="true">${y.icon}</span><strong>${esc(y.name)}</strong><span class="sb-year-n">${WR.YEARS[y.id].length} types of writing</span></a>`).join('')}
+      </div>
+      <h2 class="sb-h2">Why do we write?</h2>
+      <div class="wr-why">
+        ${Object.values(WR.PURPOSES).map((p) => `<div class="card wr-why-card" style="--pc:${p.colour};--ps:${p.soft}"><span class="wr-ico">${Icons.svg(p.icon)}</span><div><h3>${p.name}</h3><p>${p.does}</p></div></div>`).join('')}
+      </div>`;
+  }
+
+  function renderWritingYear(year) {
+    document.title = `${year.name} · Writing for a Purpose · WordWise`;
+    app.innerHTML = `
+      <div class="page-head"><div>
+        <p class="crumbs"><a href="#/writing">Writing for a Purpose</a></p>
+        <h1>${esc(year.name)}</h1>
+      </div></div>
+      <p class="lead">What do you want your writing to do?</p>
+      ${Object.entries(WR.PURPOSES).map(([id, p]) => {
+        const plans = WR.list(year.id, id);
+        return plans.length ? `<section class="wr-group" style="--pc:${p.colour};--ps:${p.soft}" aria-labelledby="wr-h-${id}">
+          <h2 id="wr-h-${id}">${p.name}</h2><p class="muted">${p.does}</p>
+          <div class="wr-types">${plans.map((pid) => {
+            const pl = WR.PLANS[pid];
+            return `<a class="card wr-type" href="#/writing/${year.id}/${pid}"><span class="wr-ico">${Icons.svg(pl.icon)}</span>
+              <span><strong>${esc(pl.name)}</strong><small>Example: ${esc(pl.title)}</small>${wrStarted(year.id + '/' + pid) ? '<span class="wr-started">You’ve started this</span>' : ''}</span></a>`;
+          }).join('')}</div></section>` : '';
+      }).join('')}`;
+  }
+
+  function renderWritingPlan(year, planId, step) {
+    const key = `${year.id}/${planId}`, base = `#/writing/${key}`;
+    const pl = WR.PLANS[planId], pu = WR.PURPOSES[pl.purpose], kit = WR.toolkit(year.id, planId);
+    const at = WR_STEPS.findIndex(([s]) => s === step);
+    const go = (s) => { stopSpeaking(); location.hash = `${base}/${s}`; };
+    document.title = `${pl.name} · ${year.name} · Writing for a Purpose`;
+    app.innerHTML = `
+      <div class="wr-page" style="--pc:${pu.colour};--ps:${pu.soft}">
+      <div class="page-head"><div>
+        <p class="crumbs"><a href="#/writing">Writing for a Purpose</a><span aria-hidden="true">›</span><a href="#/writing/${year.id}">${esc(year.name)}</a></p>
+        <h1>${esc(pl.name)}</h1>
+        <p class="sb-codes">Curriculum objective: <strong>${esc(WR.codes(year.id, planId))}</strong></p>
+      </div></div>
+      <p class="wr-aim"><span><strong>Purpose:</strong> ${pu.name.toLowerCase()}</span><span><strong>Reader:</strong> ${esc(pl.reader.charAt(0).toLowerCase() + pl.reader.slice(1))}</span></p>
+      <div class="lu-modes wr-steps no-print" role="tablist" aria-label="Steps">
+        ${WR_STEPS.map(([s, name, sub, icon], i) => `<button role="tab" aria-selected="${s === step}" data-wrstep="${s}"><span>${Icons.svg(icon)} ${i + 1}. ${name}</span><span class="lu-count">${sub}</span></button>`).join('')}
+      </div>
+      <div id="wr-body"></div>
+      <div class="wr-next no-print">
+        ${at > 0 ? `<button class="btn ghost" data-wrstep="${WR_STEPS[at - 1][0]}">⬅️ Back: ${WR_STEPS[at - 1][1]}</button>` : ''}
+        ${at < 3 ? `<button class="btn primary" data-wrstep="${WR_STEPS[at + 1][0]}">➡️ Next: ${WR_STEPS[at + 1][1]}</button>` : ''}
+      </div></div>`;
+    $$('[data-wrstep]').forEach((b) => { b.onclick = () => go(b.dataset.wrstep); });
+    const body = $('#wr-body');
+    ({ read: wrRead, plan: wrPlan, write: wrWrite, check: wrCheck })[step](body, { key, year, planId, pl, kit, d: wrDraft(key) });
+  }
+
+  const wrKit = (x, open) => `<details class="card wr-kit no-print" ${open ? 'open' : ''}><summary>🛠️ Grammar to use</summary><ul>${x.kit.map(([name, eg, unit]) =>
+    `<li><a href="#/builder/${x.year.id}/${unit}">${esc(name)}</a><span>${esc(eg)}</span></li>`).join('')}</ul></details>`;
+
+  // ---- 1. Read
+  function wrRead(body, x) {
+    body.innerHTML = `
+      <div class="wr-cols"><article class="card wr-model" aria-labelledby="wr-model-h">
+        <div class="wr-model-top"><h2 id="wr-model-h">${esc(x.pl.title)}</h2><button class="btn small" id="wr-hear">🔊 Read aloud</button></div>
+        ${x.pl.parts.map((p) => `<section class="wr-mpart"><h3>${esc(p.title)}</h3><p>${esc(p.model)}</p></section>`).join('')}
+      </article>${wrKit(x, true)}</div>`;
+    readToggle($('#wr-hear'), () => x.pl.parts.map((p) => p.model).join('\n'));
+  }
+
+  // ---- 2. Plan
+  function wrPlan(body, x) {
+    body.innerHTML = `
+      <p class="wr-tip">Write notes, not full sentences. A few words in each box is enough.</p>
+      <div class="wr-planner ${x.pl.shape || ''}">
+        ${x.pl.parts.map((p, i) => `<section class="card wr-box"><h2><label for="wr-p${i}">${esc(p.title)}</label></h2><p id="wr-q${i}">${esc(p.ask)}</p>
+          <textarea id="wr-p${i}" data-i="${i}" rows="3" aria-describedby="wr-q${i}" placeholder=" " spellcheck="true">${esc(x.d.plan[i])}</textarea></section>`).join('')}
+      </div>
+      <div class="wr-tools no-print"><button class="btn small" id="wr-print">🖨️ Print this planner</button><button class="btn small ghost" id="wr-clear">🗑️ Start again</button></div>`;
+    $$('textarea', body).forEach((t) => { t.oninput = () => { x.d.plan[+t.dataset.i] = t.value; wrSave(x.key, x.d); wrFit(t); }; wrFit(t); });
+    $('#wr-print').onclick = () => window.print();
+    wrClear(x, 'plan');
+  }
+
+  // ---- 3. Write
+  function wrWrite(body, x) {
+    body.innerHTML = `
+      <p class="wr-tip">Use your plan. Tap a starter to add it to your writing, or begin in your own way.</p>
+      ${wrKit(x, false)}
+      ${x.pl.parts.map((p, i) => `<section class="card wr-part">
+        <h2><label for="wr-t${i}">${esc(p.title)}</label></h2>
+        ${x.d.plan[i].trim() ? `<p class="wr-note"><strong>My plan:</strong> ${esc(x.d.plan[i])}</p>` : `<p class="wr-ask">${esc(p.ask)}</p>`}
+        <div class="chips no-print" role="group" aria-label="Sentence starters">${p.starters.map((s) => `<button class="chip" data-wrstart="${i}" data-s="${esc(s)}">${esc(s)}${/^[•(]|:$/.test(s) ? '' : ' …'}</button>`).join('')}</div>
+        <textarea id="wr-t${i}" data-i="${i}" rows="${x.pl.lines ? 3 : 4}" spellcheck="true" placeholder="Write here…">${esc(x.d.text[i])}</textarea>
+        <details class="wr-eg no-print"><summary>See the example</summary><p>${esc(p.model)}</p></details>
+      </section>`).join('')}
+      <div class="wr-tools no-print"><span class="wr-count" id="wr-count" role="status"></span><button class="btn small ghost" id="wr-clear">🗑️ Start again</button></div>`;
+    const count = () => { const n = (x.d.text.join(' ').match(/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu) || []).length; $('#wr-count').textContent = `${n} word${n === 1 ? '' : 's'}`; };
+    const keep = (t) => { x.d.text[+t.dataset.i] = t.value; wrSave(x.key, x.d); wrFit(t); count(); };
+    $$('textarea', body).forEach((t) => { t.oninput = () => keep(t); wrFit(t); });
+    $$('[data-wrstart]', body).forEach((b) => {
+      b.onclick = () => {
+        const t = $('#wr-t' + b.dataset.wrstart), v = t.value;
+        const gap = !v || /\s$/.test(v) ? '' : x.pl.lines || /^(\d\.|•|\()/.test(b.dataset.s) ? '\n' : ' ';
+        t.value = v + gap + b.dataset.s + ' ';
+        keep(t); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+      };
+    });
+    count(); wrClear(x, 'text');
+  }
+
+  // ---- 4. Check
+  function wrCheck(body, x) {
+    const text = WR.join(x.planId, x.d.text);
+    if (!text) { body.innerHTML = '<div class="card wr-empty"><p>You haven’t written anything yet. Go back to step 3 and write your first part.</p></div>'; return; }
+    const missing = x.pl.parts.filter((p, i) => !x.d.text[i].trim()).map((p) => p.title);
+    const items = [['I read it aloud and it makes sense.', ''], ['I checked my capital letters, punctuation and spelling.', ''], [WR.FINAL[x.pl.purpose], '']]
+      .concat(x.kit.map(([name, eg]) => [name, eg]));
+    const tick = ([t, eg], i) => `<label class="wr-tick"><input type="checkbox" data-i="${i}" ${x.d.ticks[i] ? 'checked' : ''}><span>${esc(t)}${eg ? `<small>${esc(eg)}</small>` : ''}</span></label>`;
+    body.innerHTML = `
+      <div class="wr-cols"><article class="card wr-final"><h2 class="no-print">My writing</h2><div class="wr-text">${esc(text)}</div></article>
+      <section class="card wr-list no-print" aria-labelledby="wr-list-h"><h2 id="wr-list-h">Check it yourself</h2>
+        ${missing.length ? `<p class="wr-missing">Still to write: ${esc(missing.join(', '))}.</p>` : ''}
+        ${items.map(tick).slice(0, 3).join('')}
+        <h3>Grammar I have used</h3>
+        ${items.map(tick).slice(3).join('')}
+      </section></div>
+      <div class="wr-tools no-print">
+        <button class="btn" id="wr-hear">🔊 Read aloud</button><button class="btn" id="wr-punct">✏️ Check the punctuation</button><button class="btn" id="wr-level">⚡ Level up my words</button>
+        <button class="btn" id="wr-copy">📋 Copy</button><button class="btn" id="wr-print">🖨️ Print</button></div>`;
+    readToggle($('#wr-hear'), () => text);
+    $$('input[type="checkbox"]', body).forEach((c) => { c.onchange = () => { x.d.ticks[c.dataset.i] = c.checked; wrSave(x.key, x.d); }; });
+    $('#wr-copy').onclick = (e) => copyText(text, e.currentTarget);
+    $('#wr-print').onclick = () => window.print();
+    $('#wr-level').onclick = () => { if (!LEVELS[store.get('level', null)]) store.set('level', /y[123]/.test(x.year.id) ? 'lower' : 'upper'); startLevelUp(text); lu.editing = false; location.hash = '#/levelup'; };
+    $('#wr-punct').onclick = () => {
+      state.text = text; store.set('text', text); analyseGrammarText(text);
+      state.filter.clear(); state.pfilter.clear(); state.editing = false;
+      state.gmode = 'language'; store.set('gmode', state.gmode); location.hash = '#/grammar';
+    };
+  }
+
+  /** grow a box to fit what is in it */
+  function wrFit(t) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 4}px`; }
+  /** Start again: a second tap is needed, so nothing is lost by accident */
+  function wrClear(x, part) {
+    const b = $('#wr-clear'); let sure = 0;
+    b.onclick = () => {
+      if (!sure) { sure = setTimeout(() => { sure = 0; if (b.isConnected) b.innerHTML = '🗑️ Start again'; }, 4000); b.textContent = `Tap again to clear ${part === 'plan' ? 'this plan' : 'this writing'}`; return; }
+      clearTimeout(sure);
+      x.d[part] = x.d[part].map(() => ''); if (part === 'text') x.d.ticks = {};
+      wrSave(x.key, x.d.plan.concat(x.d.text).some((t) => t.trim()) ? x.d : null);
+      route();
+    };
   }
 
   // ================================================================ NOTEBOOK

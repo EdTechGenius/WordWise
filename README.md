@@ -390,6 +390,12 @@ node tests/dictionary-check.mjs
 
 Units show their Cambridge Primary English (0058) codes. Some units have no code because the school teaches the skill earlier than Cambridge does, or in addition: question and exclamation marks (Year 1), contractions and singular possession (Year 2), present perfect (Year 3), pronouns for cohesion (Year 4), parenthesis, past perfect and relative clauses (Year 5), hyphens and the subjunctive (Year 6). Parenthesis and relative clauses are also in Year 6, where Cambridge places them, with different sentences. The skill's other years are linked in `STRANDS`, which makes the “Also in” line.
 
+## Writing for a Purpose
+
+`#/writing/<year>/<type>/<step>`: Years 1 to 6, 52 types of writing grouped by purpose (to entertain, inform, persuade, discuss). Each has four steps: **Read** an original example with its parts labelled, **Plan** (a planner laid out to suit the text: a chain, a web, or For and Against side by side; it prints on one page of A4 when blank), **Write** one part at a time with sentence starters and the pupil's own plan beside it, and **Check** with a checklist, read aloud, copy, print, and buttons that send the text to Glorious Grammar's punctuation check or Level Up!. The toolkit links to the Sentence Builder unit for that year.
+
+The content is in `js/writing.js` (no dependencies). Drafts are kept on the device in localStorage under `wtw.writing`, separate from the notebook; a box with an unsuitable word is never stored. Two taps on Start again clear a plan or a piece of writing.
+
 ## Interface effects
 
 All plain CSS and a little JavaScript; with the device's Reduce motion setting on, each becomes an instant change.
@@ -411,8 +417,8 @@ All plain CSS and a little JavaScript; with the device's Reduce motion setting o
 
 ## Home page cards
 
-The six home cards are white with a soft shadow. Hovering with a mouse (or pressing with a finger on an iPad) brings up a soft spotlight in the area's colour that follows the pointer, and the card's icon does a little action: the pencil writes, the book opens, the lightning flashes, the palette spins, the bricks bounce and the puzzle piece clicks in. With the device's Reduce motion setting on, the icons stay still.
+The home cards are white (Writing for a Purpose is a wide card under the other six) with a soft shadow. Hovering with a mouse (or pressing with a finger on an iPad) brings up a soft spotlight in the area's colour that follows the pointer, and the card's icon does a little action: the pencil writes, the book opens, the lightning flashes, the palette spins, the bricks bounce and the puzzle piece clicks in. With the device's Reduce motion setting on, the icons stay still.
 
 ## Interface icons
 
-Menus, tabs, buttons and headings use line icons from [Lucide](https://lucide.dev) (ISC licence). Only the 75 icons WordWise uses are included, in `js/icons.js` (about 21 KB, 6 KB compressed); they work offline. Labels in the code still start with an emoji (e.g. `🔊 Hear it`), and `Icons.watch()` swaps that emoji for its icon, or removes it if it is only decoration. Emoji that are pictures for children – jigsaw pieces, picture cards, word mats, the year-group pictures – are left as they are.
+Menus, tabs, buttons and headings use line icons from [Lucide](https://lucide.dev) (ISC licence). Only the icons WordWise uses are included, in `js/icons.js` (about 21 KB, 6 KB compressed); they work offline. Labels in the code still start with an emoji (e.g. `🔊 Hear it`), and `Icons.watch()` swaps that emoji for its icon, or removes it if it is only decoration. Emoji that are pictures for children – jigsaw pieces, picture cards, word mats, the year-group pictures – are left as they are.

@@ -214,7 +214,8 @@ console.log('Alan Peat sentence checks passed.');
   const seen = new Set();
   const walk = (x) => { if (typeof x === 'string') seen.add(x.replace(/<[^>]+>/g, ' ').replace(/\*\*|\[\[|\]\]/g, '')); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
   const SB = require('../js/sentencebuilder.js');
-  [SB.YEARS, SB.MATS, F.DEVICES, P.TYPES, LU.ENTRIES].forEach(walk);
+  const W = require('../js/writing.js');
+  [SB.YEARS, SB.MATS, F.DEVICES, P.TYPES, LU.ENTRIES, W.PLANS, W.TOOLKIT, W.PURPOSES].forEach(walk);
   seen.forEach((t) => assert.strictEqual(S.check(t), null, t));
   console.log(`Safety checks passed (${seen.size} pieces of WordWise’s own text).`);
 }
@@ -391,6 +392,30 @@ const known = new Set(['petrify', 'happy', 'unhappy', 'hope', 'port', 'transport
   assert.strictEqual(await show('table'), '');
   console.log('Word part checks passed.');
 })().catch((e) => { console.error(e); process.exit(1); });
+
+// ---- Writing for a Purpose
+{
+  const W = require('../js/writing.js'), SB = require('../js/sentencebuilder.js'), PU = require('../js/punctuation.js');
+  let n = 0;
+  for (const y of Object.keys(W.YEARS)) {
+    for (const p of ['entertain', 'inform', 'persuade', 'discuss']) if (y !== 'y1' || p !== 'discuss') assert.ok(W.list(y, p).length, `${y} needs a text to ${p}`);
+    for (const id of W.YEARS[y]) {
+      n += 1; const pl = W.PLANS[id];
+      assert.ok(pl.parts.length >= 3 && pl.parts.every((x) => x.title && x.ask && x.starters.length >= 2 && x.model), id);
+      assert.ok(W.toolkit(y, id).length >= 3, `${y} ${id} toolkit`);
+      W.toolkit(y, id).forEach(([, , u]) => assert.ok(SB.unit(y, u), `${y} has no unit ${u}`));
+      assert.match(W.codes(y, id), new RegExp('^' + y[1] + 'W'));
+      if (/playscript/.test(id)) { assert.ok(!/[“”]/.test(JSON.stringify(pl)), 'no speech marks in a playscript'); assert.ok(!W.toolkit(y, id).some(([, , u]) => /^speech|^direct/.test(u)), id); }
+    }
+  }
+  assert.ok(Object.values(W.PLANS).every((p) => !/ – /.test(JSON.stringify(p))));
+  // the only things the checker may say about the examples are about titles, lists and labels, which have no full stop
+  for (const [id, p] of Object.entries(W.PLANS)) {
+    if (p.lines || /playscript/.test(id)) continue;
+    PU.analyse(W.join(id, p.parts.map((x) => x.model)), G).checks.forEach((c) => assert.match(c.message, /doesn’t end with|‘den:’/, `${id}: ${c.message}`));
+  }
+  console.log(`Writing for a Purpose checks passed (${n} types of writing in 6 year groups).`);
+}
 
 if (fails) { console.log(fails + ' word class check(s) failed'); process.exit(1); }
 console.log('All grammar checks passed (' + a.tokens.length + ' words).');
