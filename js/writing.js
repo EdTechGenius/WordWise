@@ -23,7 +23,7 @@
     discuss: { name: 'To discuss', does: 'Share opinions and give reasons.', icon: 'scale', colour: '#237032', soft: '#EBFBEE' },
   };
 
-  // name, purpose, toolkit, icon, who it is for, title of the example, parts. shape: how the plan is laid out.
+  // name, purpose, toolkit, icon, who it is for, title of the example, parts. shape: how the plan is laid out. note: shown under the example's title.
   const plan = (name, purpose, kit, icon, reader, title, parts, more) => Object.assign({ name, purpose, kit, icon, reader, title,
     parts: parts.map(([t, ask, starters, model]) => ({ title: t, ask, starters, model })) }, more);
 
@@ -278,15 +278,140 @@
       ['Weigh it up', 'Which points are strongest? Is there a middle way?', ['Having considered both views,', 'While there is some truth in', 'A possible compromise'], 'Having considered both views, it is clear that there are strong points on each side. A possible compromise would be a simple uniform with comfortable shoes.'],
       ['Conclusion', 'Now give a fair recommendation.', ['In conclusion,', 'On balance,', 'It would seem that'], 'In conclusion, a uniform may be useful, provided that it is affordable and practical. If pupils were to help design it, perhaps everyone would be satisfied.'],
     ], { shape: 'columns' }),
+    // ------------------------------------------------------------ reviews, science, instructions, reports and discussions
+    reviewA: plan('A book review', 'discuss', 'review', 'star', 'A friend who is choosing a book', 'The Three Little Pigs', [
+      ['The book', 'What is the book called? What is it about?', ['This book is called', 'It is about', 'The story is about'], 'This book is called The Three Little Pigs. It is about three pigs who build their own houses.'],
+      ['What I liked', 'Which part did you like best? Why?', ['I liked', 'My favourite part is', 'It is funny when'], 'My favourite part is when the wolf huffs and puffs but the brick house does not fall down. I liked it because the third pig is clever.'],
+      ['Who should read it?', 'Who would enjoy this book?', ['You will like it if', 'I think', 'Read this book because'], 'You will like it if you enjoy funny, noisy stories. Do you want to know what happens to the wolf? Then read the book!'],
+    ]),
+    reviewB: plan('A book review', 'discuss', 'review', 'star', 'Someone who is choosing a book', 'Jack and the Beanstalk', [
+      ['Introduction', 'What is the title? What kind of story is it?', ['If you like', 'This is a', 'The story is about'], 'If you like giants and magic, Jack and the Beanstalk is the book for you. It is a traditional tale that has been told for hundreds of years.'],
+      ['What happens?', 'Tell the start of the story. Don’t give away the ending.', ['At the beginning,', 'The main character is', 'Soon,'], 'At the beginning, Jack swaps his cow for some beans. During the night, they grow into an enormous beanstalk, so Jack decides to climb it.'],
+      ['My opinion', 'What did you like? Was there anything you didn’t like?', ['The best part is', 'I enjoyed', 'Although'], 'The best part is when Jack hides from the giant, because you never know if he will be found. Although I enjoyed the story, I felt a little sorry for the giant.'],
+      ['Who should read it?', 'Who would like it? How many stars would you give it?', ['I would recommend', 'It is perfect for', 'I give it'], 'I would recommend this book to anyone who likes exciting stories. I give it four stars out of five.'],
+    ]),
+    filmB: plan('A film review', 'discuss', 'review', 'clapperboard', 'Someone deciding what to watch', 'The Clockwork Whale', [
+      ['Introduction', 'What is the film called? What kind of film is it?', ['If you enjoy', 'This week I watched', 'Set in'], 'If you enjoy mysteries, you will love The Clockwork Whale. It is an animated film for all the family.'],
+      ['What is it about?', 'Tell the start of the story. Keep the ending a secret.', ['The film begins when', 'The main character,', 'Before long,'], 'The film begins when a girl called Ines finds a golden key on the beach. Before long, she discovers a mechanical whale beneath the harbour.'],
+      ['What worked well?', 'Think about the characters, music, setting and jokes.', ['The most exciting scene', 'Throughout the film,', 'What makes it special is'], 'Throughout the film, the music is gentle and mysterious. The most exciting scene is the storm, when Ines has to steer the whale through giant waves.'],
+      ['What could be better?', 'Be fair. Give a reason.', ['However,', 'At times,', 'Some people might feel that'], 'However, the middle of the film is rather slow. Some people might feel that there are too many songs.'],
+      ['Verdict', 'Would you recommend it? Who is it for?', ['Overall,', 'I would recommend it to', 'Don’t miss'], 'Overall, it is a beautiful film with a brave main character. I would recommend it to anyone over the age of six.'],
+    ], { note: 'This film is made up.' }),
+    reviewC: plan('A book review', 'discuss', 'review', 'star', 'Readers of a school magazine', 'The Secret Garden', [
+      ['Introduction', 'Give the title, the author and your first impression.', ['Written by', 'Few books', 'From the very first page,'], 'Written by Frances Hodgson Burnett more than a hundred years ago, The Secret Garden is a story that still feels fresh today.'],
+      ['The story so far', 'Sum up the beginning. Don’t give away the ending.', ['The story follows', 'who', 'Everything changes when'], 'The story follows Mary Lennox, a lonely and bad-tempered girl who is sent to live in her uncle’s huge house in Yorkshire. Everything changes when she finds the key to a garden that has been locked for ten years.'],
+      ['Characters and style', 'How does the author make it interesting? Give an example.', ['The author', 'One of the strengths is', 'For example,'], 'One of the book’s strengths is the way that Mary changes. At first, she might seem difficult to like; by the middle of the book, you will be on her side.'],
+      ['A balanced opinion', 'What might some readers find difficult?', ['Some readers may', 'Nevertheless,', 'Admittedly,'], 'Some readers may find the old-fashioned language tricky, and some of the characters speak in a strong Yorkshire dialect. Nevertheless, it is worth taking your time.'],
+      ['Recommendation', 'Who would enjoy it, and why?', ['I would highly recommend', 'This is a book for', 'Perhaps the greatest'], 'I would highly recommend this book to anyone who loves nature, friendship or secrets. Perhaps, like Mary, you will want to plant something of your own.'],
+    ]),
+
+    scienceB: plan('A science write-up', 'inform', 'science', 'flask-conical', 'Someone who wants to try the same test', 'Which Paper Soaks Up the Most Water?', [
+      ['Question', 'What did you want to find out? What did you predict?', ['We wanted to find out', 'I predicted that', 'Our question was'], 'We wanted to find out which paper soaks up the most water. I predicted that the kitchen paper would be best because it is thick and soft.'],
+      ['Equipment', 'What did you use? Write a list.', ['We used:', '• a', '• some'], 'We used:\n• kitchen paper, writing paper and tissue paper\n• three bowls of water\n• a measuring jug'],
+      ['Method', 'What did you do, in order? How did you make it a fair test?', ['First,', 'After that,', 'To make it a fair test,'], 'First, we cut each type of paper to the same size. After that, we dipped each piece into 100 ml of water for ten seconds. To make it a fair test, we used the same amount of water each time.'],
+      ['Results', 'What happened? What did you measure or see?', ['We found that', 'The most', 'The least'], 'We found that the kitchen paper soaked up the most water. The writing paper soaked up the least.'],
+      ['Conclusion', 'What did you learn? Why do you think it happened?', ['This shows that', 'My prediction was', 'I think this happened because'], 'My prediction was correct. I think this happened because kitchen paper has lots of tiny spaces that hold the water.'],
+    ], { shape: 'chain' }),
+    scienceC: plan('A science write-up', 'inform', 'science', 'flask-conical', 'Another scientist, who may repeat the test', 'Which Material Is the Best Insulator?', [
+      ['Aim and prediction', 'What was being investigated? What did you predict, and why?', ['The aim of this investigation was', 'It was predicted that', 'The question was'], 'The aim of this investigation was to find out which material keeps water warm for longest. It was predicted that wool would be the best insulator because it traps air.'],
+      ['Equipment', 'List what was needed, with amounts.', ['The following equipment was used:', '• four', '• a'], 'The following equipment was used:\n• four identical cups with lids\n• wool, foil and paper\n• a thermometer and a timer\n• 800 ml of warm water'],
+      ['Method', 'Explain each step. Which variables were kept the same?', ['Each', 'The temperature was', 'In order to make the test fair,'], 'Three cups were wrapped in different materials, and one was left uncovered. Each cup was filled with 200 ml of warm water. The temperature was measured every five minutes for half an hour. In order to make the test fair, the water was the same temperature at the start.'],
+      ['Results', 'What do the results show? Describe any pattern.', ['The results show that', 'In contrast,', 'After thirty minutes,'], 'After thirty minutes, the water in the wool-covered cup was the warmest. In contrast, the water in the uncovered cup had cooled the most.'],
+      ['Conclusion', 'Was the prediction right? How could the test be improved?', ['It can be concluded that', 'The prediction was supported by', 'The test could be improved by'], 'It can be concluded that wool was the best insulator of the materials tested. The test could be improved by repeating it, so that the results are more reliable.'],
+    ], { shape: 'chain' }),
+
+    explain3: plan('A question and answer page', 'inform', 'explain', 'circle-help', 'Someone who asks “How?” or “Why?”', 'Day and Night', [
+      ['Title and introduction', 'What are you explaining?', ['Have you ever wondered', 'This page explains', 'Every day,'], 'Day and Night\nHave you ever wondered where the Sun goes at night? This page answers your questions.'],
+      ['First question', 'Write a question as a subheading. Then answer it.', ['Why do', 'This happens because', 'When'], 'Why do we have day and night?\nThe Earth is always spinning. When our side of the Earth faces the Sun, it is day. When our side faces away, it is night.'],
+      ['Next question', 'What might your reader ask next?', ['How long', 'It takes', 'After'], 'How long does it take?\nThe Earth takes about 24 hours to spin around once. That is why a day has 24 hours.'],
+      ['Last question', 'Finish with a surprising question.', ['Does', 'Although', 'So,'], 'Does the Sun move across the sky?\nAlthough the Sun seems to move, it is really the Earth that is turning. So, when you go to bed, it is morning somewhere else.'],
+    ], { shape: 'web' }),
+    explain6: plan('An explanation', 'inform', 'explain', 'lightbulb', 'Readers of a science magazine', 'How Does the Heart Work?', [
+      ['Introduction', 'What are you explaining? Start with a general statement.', ['is one of the most', 'In order to', 'Although it is only'], 'How Does the Heart Work?\nAlthough it is only about the size of a fist, the heart is one of the hardest-working muscles in the body.'],
+      ['First stage', 'What happens first? Use technical words and explain them.', ['The process begins when', 'is carried', 'known as'], 'The heart has two sides, which work together. Blood that needs oxygen (a gas found in the air) is pumped from the right side of the heart to the lungs.'],
+      ['Next stage', 'What happens next? Try the passive voice.', ['Here,', 'is then', 'As a result,'], 'Here, oxygen is picked up by the blood. The blood is then returned to the left side of the heart, where it is pumped to the rest of the body.'],
+      ['Final stage', 'What does this lead to?', ['Consequently,', 'Once', 'During exercise,'], 'Once the oxygen has been used by the muscles and organs, the blood travels back to the heart. During exercise, the muscles need more oxygen; consequently, the heart beats faster.'],
+      ['Conclusion', 'Sum up why it matters.', ['In short,', 'Without', 'This remarkable'], 'In short, the heart never takes a day off. Without this remarkable pump, no other part of the body could do its job.'],
+    ], { shape: 'chain' }),
+
+    instructions4: plan('Rules for a game', 'inform', 'instruct', 'list-ordered', 'Children who have never played it', 'How to Play Shadow Tag', [
+      ['Title and aim', 'What is the game? How do you win?', ['How to play', 'The aim of the game is', 'This game is for'], 'How to Play Shadow Tag\nThe aim of the game is to keep your shadow safe. It is for four or more players.'],
+      ['You will need', 'What do the players need? Use bullet points.', ['You will need:', '• a', '• at least'], 'You will need:\n• a sunny day\n• a large, open space\n• at least four players'],
+      ['How to play', 'Number the steps. Use pronouns so you don’t repeat nouns.', ['1. First,', '2. When', '3. As soon as'], '1. Choose one player to be the catcher.\n2. When the catcher shouts “Go!”, everyone else runs away.\n3. The catcher tries to step on a shadow. If they succeed, the owner of the shadow joins them.\n4. As soon as only one shadow is left, the game is over.'],
+      ['Other ways to play', 'What could the players change? Start with If.', ['If you would like', 'For a harder game,', 'If there are'], 'If you would like a harder game, you could play in a smaller space. If there are lots of players, choose two catchers.'],
+      ['Final words', 'End with a reminder or an encouraging sentence.', ['Remember to', 'Now', 'Always'], 'Remember to look where you are running. Now go outside and enjoy the sunshine!'],
+    ], { shape: 'chain' }),
+    instructions5: plan('A recipe', 'inform', 'instruct', 'list-ordered', 'Someone your age who likes cooking', 'Rainbow Fruit Lollies', [
+      ['Title and introduction', 'What are you making? Why will the reader want to try it?', ['These', 'Perfect for', 'If you are looking for'], 'Rainbow Fruit Lollies\nPerfect for a hot afternoon, these colourful lollies are easy to make.'],
+      ['Ingredients and equipment', 'List everything, with amounts.', ['Ingredients:', '• 200 g of', 'Equipment:'], 'Ingredients:\n• 200 g of strawberries\n• two kiwi fruits\n• 300 ml of orange juice\nEquipment:\n• six lolly moulds and sticks'],
+      ['Method', 'Number the steps. Add advice in brackets and use relative clauses.', ['1. Carefully', '2. Add the', '3. Pour'], '1. Wash the strawberries and peel the kiwi fruits.\n2. Slice the fruit thinly (ask an adult to help with the knife).\n3. Drop the slices into the moulds, which should be clean and dry.\n4. Pour in the juice and add the sticks.\n5. Freeze the lollies for at least six hours.'],
+      ['Tips', 'What might the reader want to change? Use modal verbs.', ['You could', 'You might want to', 'If the'], 'You might want to use different fruit, such as blueberries or mango. If the lollies are stuck, you should hold the moulds under warm water for a few seconds.'],
+      ['Final words', 'End with a sentence about the finished result.', ['Serve', 'Now', 'Finally,'], 'Serve them straight from the freezer. Now sit back, relax and enjoy your rainbow.'],
+    ], { shape: 'chain' }),
+    instructions6: plan('A user manual', 'inform', 'instruct', 'wrench', 'Someone who has just bought the machine', 'TidyBot: User Manual', [
+      ['Introduction', 'What is the product? What does it do?', ['Thank you for choosing', 'This manual explains', 'is designed to'], 'TidyBot: User Manual\nThank you for choosing TidyBot, the robot that is designed to tidy even the messiest bedroom. Please read this manual before use.'],
+      ['Parts', 'Name the parts. Use a colon and bullet points.', ['Your box should contain:', '• one', '• two'], 'Your box should contain:\n• one TidyBot\n• two collecting arms\n• one charging cable'],
+      ['Setting up', 'Number the steps. Keep the language formal and exact.', ['1. Ensure that', '2. Attach', '3. Once'], '1. Ensure that the robot is switched off.\n2. Attach the collecting arms, which click into place.\n3. Connect the charging cable; a green light will appear.\n4. Once the robot is fully charged, press the start button.'],
+      ['Safety', 'What must the user do, or never do?', ['Do not', 'must be kept', 'Under no circumstances'], 'Do not use TidyBot near water. Small objects must be kept out of its path. Under no circumstances should it be asked to tidy a pet.'],
+      ['Solving problems', 'What could go wrong? What should the user do?', ['Should', 'If the', 'If this were to'], 'If the red light flashes, the collecting tray is full. Should the robot start to tidy your homework into the bin, press the stop button at once.'],
+    ], { shape: 'chain', note: 'This robot is made up. You could invent your own machine.' }),
+
+    report4: plan('A magazine article', 'inform', 'report', 'newspaper', 'Readers of a wildlife magazine', 'Eight Arms and Three Hearts', [
+      ['Headline and introduction', 'What is it? Say which group it belongs to.', ['Meet the', 'is a kind of', 'Found in'], 'Eight Arms and Three Hearts\nMeet the octopus, one of the cleverest animals in the sea. It belongs to the same group as squid and cuttlefish.'],
+      ['Appearance', 'What does it look like? Use exact noun phrases.', ['This creature has', 'Its', 'Along each'], 'What does it look like?\nThis soft-bodied creature has eight bendy arms and no bones at all. Along each arm are rows of powerful suckers.'],
+      ['Habitat and food', 'Where does it live? What does it eat?', ['Most of them live', 'At night,', 'During the day,'], 'Where does it live?\nMany octopuses live in dens on the sea floor. At night, these skilful hunters search for crabs, shellfish and small fish.'],
+      ['Staying safe', 'How does it protect itself?', ['When it is', 'To escape,', 'In a few seconds,'], 'How does it stay safe?\nWhen it is frightened, the animal can change colour to match the rocks. It can also squirt a cloud of dark ink and swim away.'],
+      ['Amazing fact', 'Finish with a fact your reader will want to share.', ['Did you know', 'Even more surprisingly,', 'Believe it or not,'], 'Did you know?\nAn octopus has three hearts, and its blood is blue.'],
+    ], { shape: 'web' }),
+    report5: plan('A report comparing two places', 'inform', 'report', 'map', 'Someone who is studying geography', 'Deserts and Rainforests', [
+      ['Introduction', 'What are you comparing? Give a general statement about each.', ['are very different', 'Both', 'This report compares'], 'Deserts and Rainforests\nThis report compares two of the most extreme places on Earth: hot deserts and tropical rainforests.'],
+      ['Climate', 'What is the weather like in each place?', ['In contrast,', 'whereas', 'On average,'], 'Climate\nA desert usually has less than 250 mm of rain in a year, whereas a tropical rainforest may have more than 2,000 mm. In deserts, the days can be scorching; the nights are often cold.'],
+      ['Plants and animals', 'What lives there? How has it adapted?', ['such as', 'which', 'Similarly,'], 'Plants and animals\nDesert plants, such as cacti, store water in their thick stems. In contrast, rainforest trees (some of which grow taller than 50 metres) compete for sunlight.'],
+      ['People', 'How do people live there?', ['Many people', 'For thousands of years,', 'Although'], 'People\nFor thousands of years, some desert peoples have moved from place to place to find water. Although life can be hard, both deserts and rainforests are home to millions of people.'],
+      ['Conclusion', 'What is the most important similarity or difference?', ['In conclusion,', 'Despite', 'Both'], 'Conclusion\nDespite their differences, both places are full of living things that have adapted to survive. Both need to be protected.'],
+    ]),
+    guide5: plan('A tourist guidebook page', 'inform', 'report', 'map-pin', 'Visitors who have never been there', 'A Day in York', [
+      ['Introduction', 'Where is it? What is it known for?', ['Situated in', 'Visitors to', 'is famous for'], 'A Day in York\nSituated in the north of England, York is a historic city that is famous for its Roman, Viking and medieval past.'],
+      ['Must-see sight', 'What is the main attraction? Add extra facts in brackets.', ['No visit is complete without', 'which', 'Built'], 'York Minster\nNo visit is complete without a trip to York Minster, which is one of the largest medieval cathedrals in northern Europe. It took about 250 years to build!'],
+      ['Things to do', 'What else can visitors see or do?', ['Why not', 'If you', 'Nearby,'], 'Things to do\nIf you enjoy a walk with a view, follow the old city walls. Nearby, you could explore the Shambles: a narrow, crooked street where butchers once hung their meat outside.'],
+      ['Useful tips', 'What should visitors know before they go?', ['Remember to', 'The best time to', 'You should'], 'Useful tips\n• You should wear comfortable shoes, as many streets are cobbled.\n• The best time to visit is early in the morning, when it might be quieter.'],
+    ]),
+    report6: plan('An encyclopaedia entry', 'inform', 'report', 'library', 'Someone who needs exact facts', 'Sea Turtles', [
+      ['Definition', 'Say exactly what it is. Give its classification.', ['are reptiles that', 'belong to', 'There are'], 'Sea Turtles\nSea turtles are reptiles that spend almost all of their lives in the ocean. There are seven species.'],
+      ['Description', 'Describe the parts and what they do.', ['Unlike', 'are protected by', 'Their'], 'Description\nTheir bodies are protected by a hard shell. Unlike most tortoises, they cannot pull their heads inside it. Long front flippers are used for swimming.'],
+      ['Habitat and diet', 'Where can it be found? What does it eat?', ['can be found in', 'is eaten by', 'The diet of'], 'Habitat and diet\nSea turtles can be found in warm and mild seas around the world. Their diet depends on the species: green turtles mostly eat seagrass, while leatherbacks feed on jellyfish.'],
+      ['Life cycle', 'What happens from birth to adulthood?', ['Eggs are', 'Once', 'It is thought that'], 'Life cycle\nEggs are buried in sand by the female. Once they have hatched, the young turtles crawl towards the sea. Many females return to nest in the area where they were born.'],
+      ['Threats', 'Why is it in danger? What is being done?', ['are threatened by', 'As a result,', 'have been'], 'Threats\nTurtles are threatened by plastic waste, fishing nets and the loss of nesting beaches. As a result, protected areas have been created in many countries.'],
+    ], { shape: 'web' }),
+
+    discussion4: plan('A balanced discussion', 'discuss', 'discuss', 'scale', 'Readers who haven’t decided yet', 'Should Every Class Have a Pet?', [
+      ['Introduction', 'What is the question? Say that people have different opinions.', ['Some people have argued that', 'People have different opinions about', 'This is a question that'], 'Should every class have a pet? Some people have argued that animals make school happier. However, not everyone agrees.'],
+      ['For', 'Why do some people say yes? Give reasons.', ['Firstly,', 'In addition,', 'For example,'], 'Firstly, looking after an animal teaches children to be responsible. For example, they have to feed it and clean its home every day. In addition, a pet can help shy children to feel calm.'],
+      ['Against', 'Why do some people say no? Give reasons.', ['However,', 'On the other hand,', 'Another problem is that'], 'On the other hand, a noisy classroom might frighten a small animal. Some children have allergies. Another problem is that somebody has to look after the pet in the holidays.'],
+      ['Conclusion', 'Sum up both sides. What do you recommend?', ['To sum up,', 'After thinking about both sides,', 'Therefore,'], 'To sum up, there are good reasons on both sides. Therefore, a class should only have a pet if it can be cared for properly all year round.'],
+    ], { shape: 'columns' }),
+    discussion5: plan('A balanced discussion', 'discuss', 'discuss', 'scale', 'Readers who want to hear both sides', 'Should Homework Be Banned?', [
+      ['Introduction', 'What is the issue? Preview both sides.', ['Homework, which', 'has been discussed by', 'This article looks at'], 'Homework, which is given in many schools around the world, often causes arguments. This article looks at both sides of the question.'],
+      ['For', 'What do supporters of the idea say? Give evidence or examples.', ['It could be argued that', 'Furthermore,', 'Those who agree say that'], 'Those who would like to ban homework say that children need time to rest and play. Furthermore, it could be argued that homework is unfair, because some pupils don’t have a quiet place to work.'],
+      ['Against', 'What do people on the other side say?', ['In opposition,', 'However,', 'It may also be true that'], 'In opposition to this, many teachers believe that a little practice helps pupils to remember what they have learned. It may also be true that homework teaches pupils to organise their time.'],
+      ['Conclusion', 'Which side is stronger? What would be a sensible answer?', ['In conclusion,', 'Perhaps', 'A sensible answer might be'], 'In conclusion, both sides have strong points. Perhaps a sensible answer might be to keep homework short, useful and enjoyable.'],
+    ], { shape: 'columns' }),
+    job6: plan('A job application', 'persuade', 'job', 'mail', 'The person who will choose', 'Applying to Be Head Librarian', [
+      ['Greeting and purpose', 'Which job do you want? Where did you hear about it?', ['I am writing to apply for', 'I was delighted to see', 'Dear'], 'Dear Miss Okafor,\nI am writing to apply for the position of Head Librarian, which was announced in assembly on Monday.'],
+      ['Experience', 'What have you done that shows you can do it?', ['For the past year, I have', 'This has taught me', 'I have also been'], 'For the past year, I have helped in the library every Tuesday. This has taught me how to sort books, solve problems and stay calm at busy times.'],
+      ['Skills and qualities', 'What are you like? Give proof.', ['I am a', 'My teachers would say', 'For example,'], 'I am a careful, well-organised person. For example, I was chosen to look after the timetable for our class play; not one rehearsal was missed.'],
+      ['Ideas', 'What would you do if you were chosen?', ['If I were chosen,', 'I would', 'This would'], 'If I were chosen, I would start a lunchtime story club for younger children. This would help them to discover books that they might never have picked up.'],
+      ['Ending', 'Thank the reader. Finish formally.', ['Thank you for considering', 'I would welcome the chance to', 'Yours sincerely,'], 'Thank you for considering my application. I would welcome the chance to discuss it with you.\nYours sincerely,\nHana Lewis'],
+    ]),
   };
 
   const YEARS = {
     y1: ['story1', 'poemA', 'recount1', 'instructionsA', 'info1', 'poster1'],
-    y2: ['story2', 'poemA', 'recount2', 'instructionsA', 'info2', 'explainA', 'poster2', 'opinionA'],
-    y3: ['storyB', 'descriptionB', 'limerickB', 'playscriptB', 'recountB', 'instructionsB', 'infoB', 'letterB', 'viewpointB'],
-    y4: ['storyDilemma', 'descriptionB', 'poemB', 'playscriptB', 'diaryB', 'newspaperB', 'explainB', 'advertB', 'letterB', 'viewpointB'],
-    y5: ['fableC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'explainC', 'letterC', 'leafletC', 'viewpointC'],
-    y6: ['flashbackC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'letterC', 'leafletC', 'argumentC'],
+    y2: ['story2', 'poemA', 'recount2', 'instructionsA', 'info2', 'explainA', 'poster2', 'opinionA', 'reviewA'],
+    y3: ['storyB', 'descriptionB', 'limerickB', 'playscriptB', 'recountB', 'instructionsB', 'infoB', 'letterB', 'viewpointB', 'explain3', 'scienceB', 'reviewB'],
+    y4: ['storyDilemma', 'descriptionB', 'poemB', 'playscriptB', 'diaryB', 'newspaperB', 'explainB', 'advertB', 'letterB', 'viewpointB', 'instructions4', 'report4', 'scienceB', 'filmB', 'discussion4'],
+    y5: ['fableC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'explainC', 'letterC', 'leafletC', 'viewpointC', 'instructions5', 'report5', 'guide5', 'scienceC', 'reviewC', 'discussion5'],
+    y6: ['flashbackC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'letterC', 'leafletC', 'argumentC', 'explain6', 'instructions6', 'report6', 'scienceC', 'job6', 'reviewC'],
   };
 
   // [what to use, example, the Sentence Builder unit in that year]
@@ -325,16 +450,40 @@
       y1: [['Capital letters and full stops', 'Wash the fruit.', 'sentences1'], ['Words for order', 'First, next, last', 'sequence1'], ['The joining word and', 'a cup and a spoon', 'and1']],
       y2: [['Commands', 'Put it in the cup.', 'types'], ['Commas in a list', 'a banana, a cup and a spoon', 'list'], ['Words for order', 'First, next, then', 'timeopeners2']],
       y3: [['Commands', 'Tie the string tightly.', 'types3'], ['Bullet points and numbers', '1. Tie the string.', 'lists4'], ['Prepositions', 'around the top, over the cone', 'prepositions3'], ['Joining clauses', 'Roll it until it is covered.', 'joining3']],
+      y4: [['Pronouns', 'Choose a catcher. They shout “Go!”', 'pronouns4'], ['Openers with if', 'If you would like a harder game, …', 'openings'], ['Bullet points and numbers', '1. Choose one player.', 'lists4']],
+      y5: [['Brackets for advice', '(ask an adult to help)', 'parenthesis5'], ['Relative clauses', 'the moulds, which should be clean', 'relative5'], ['Modal verbs', 'You might want to use mango.', 'modals'], ['Bullet points and numbers', '• 200 g of strawberries', 'lists5']],
+      y6: [['Formal language', 'Ensure that it is switched off.', 'formal6'], ['Passive voice', 'Small objects must be kept away.', 'voice'], ['Colons and bullet points', 'Your box should contain: …', 'lists'], ['Semi-colons', 'Connect the cable; a light will appear.', 'colons']],
     },
     report: {
       y1: [['Capital letters and full stops', 'Penguins eat fish.', 'sentences1'], ['More than one', 'two flippers', 'plurals1'], ['a, an and the', 'a penguin, an egg', 'articles1']],
       y2: [['Questions as headings', 'What do foxes eat?', 'types'], ['Present tense', 'They eat mice.', 'tense'], ['Commas in a list', 'mice, birds, insects and fruit', 'list'], ['Comparing', 'the biggest, faster than', 'compare2']],
       y3: [['Joining with although', 'Some are active, although others are quiet.', 'although3'], ['Prepositions', 'around the edge, under the sea', 'prepositions3'], ['Noun phrases', 'hot, melted rock', 'nounphrases3'], ['Lists', 'Use bullet points for short facts.', 'lists4']],
+      y4: [['Different names for the same thing', 'the octopus, this creature, it', 'pronouns4'], ['Fronted adverbials', 'At night, …', 'openings'], ['Precise noun phrases', 'rows of powerful suckers', 'nounphrases4'], ['The verb to be', 'It is clever. They are clever.', 'tobe']],
+      y5: [['Brackets, dashes and commas', 'trees (some taller than 50 metres)', 'parenthesis5'], ['Relative clauses', 'a city that is famous for its past', 'relative5'], ['Comparing', 'larger, hotter, the most extreme', 'compare'], ['Linking words', 'In contrast, … Similarly, …', 'cohesion']],
+      y6: [['Passive voice', 'Eggs are buried in sand.', 'voice'], ['Colons', 'It depends on the species: some eat seagrass.', 'colons'], ['Formal language', 'Their diet depends on the species.', 'formal6'], ['Linking connectives', 'As a result, …', 'connectives']],
     },
     explain: {
       y2: [['Present tense', 'A root grows down.', 'tense'], ['Words for order', 'First, next, finally', 'timeopeners2'], ['Joining words', 'It grows because it has water.', 'subord'], ['Questions as titles', 'How does a plant grow?', 'types']],
+      y3: [['Questions as headings', 'Why do we have day and night?', 'types3'], ['Joining clauses', 'When our side faces the Sun, it is day.', 'joining3'], ['Joining with although', 'Although the Sun seems to move, …', 'although3'], ['Prepositions', 'around the Earth, across the sky', 'prepositions3']],
       y4: [['Fronted adverbials', 'During the summer, …', 'openings'], ['Different names for the same thing', 'the bees, the insects, they', 'pronouns4'], ['Multi-clause sentences', 'They fan it so that it dries out.', 'effect'], ['Precise noun phrases', 'small wax cells', 'nounphrases4']],
       y5: [['Relative clauses', 'It evaporates, which means that…', 'relative5'], ['Brackets for definitions', 'condenses (turns into liquid)', 'parenthesis5'], ['Cause and effect links', 'Consequently, …', 'cohesion'], ['Modal verbs', 'Some water may soak away.', 'modals']],
+      y6: [['Passive voice', 'Blood is pumped to the lungs.', 'voice'], ['Brackets for definitions', 'oxygen (a gas found in the air)', 'parenthesis'], ['Semi-colons', 'The muscles need oxygen; the heart beats faster.', 'colons'], ['Linking connectives', 'Consequently, … As a result, …', 'connectives']],
+    },
+    science: {
+      y3: [['Keep to the past tense', 'We cut the paper and we dipped it.', 'tense3'], ['Words for order', 'First, … After that, …', 'openers3'], ['Reasons', 'It was best because it is thick.', 'joining3'], ['Bullet points', '• a measuring jug', 'lists4']],
+      y4: [['Fronted adverbials', 'To make it a fair test, …', 'openings'], ['Different verb forms', 'We found that… This shows that…', 'verbforms'], ['Bullet points', '• a measuring jug', 'lists4'], ['How many or how much', 'the most water, the least water', 'quantifiers']],
+      y5: [['Comparing', 'the warmest, warmer than', 'compare'], ['Past perfect', 'The water had cooled the most.', 'pastperfect5'], ['Linking words', 'In contrast, …', 'cohesion'], ['Bullet points', '• a thermometer', 'lists5']],
+      y6: [['Passive voice', 'The temperature was measured.', 'voice'], ['Formal language', 'It can be concluded that…', 'formal6'], ['Colons and bullet points', 'The following equipment was used: …', 'lists'], ['Hyphens', 'the wool-covered cup', 'hyphens6']],
+    },
+    review: {
+      y2: [['Reasons with because', 'I liked it because it is funny.', 'subord'], ['Noun phrases', 'funny, noisy stories', 'enp'], ['Questions', 'Do you want to know more?', 'types']],
+      y3: [['Reasons', 'It is exciting because Jack might be found.', 'joining3'], ['Joining with although', 'Although I enjoyed it, …', 'although3'], ['Present perfect', 'It has been told for hundreds of years.', 'perfect3'], ['Noun phrases', 'an enormous beanstalk', 'nounphrases3']],
+      y4: [['Opinions', 'I would recommend it.', 'opinions'], ['Expanded noun phrases', 'a beautiful film with a brave main character', 'nounphrases4'], ['Fronted adverbials', 'Throughout the film, …', 'openings'], ['Pronouns', 'Ines finds a key. She keeps it.', 'pronouns4']],
+      y5: [['Relative clauses', 'a girl who is sent to Yorkshire', 'relative5'], ['Modal verbs', 'Some readers may find it tricky.', 'modals'], ['Linking words', 'Nevertheless, …', 'cohesion'], ['Precise noun phrases', 'a lonely, bad-tempered girl', 'advnp']],
+      y6: [['Semi-colons', 'At first she is difficult; later you will like her.', 'colons'], ['Linking connectives', 'Nevertheless, … Admittedly, …', 'connectives'], ['Extra information', 'The author, who loved gardens, …', 'relative'], ['Formal language', 'I would highly recommend this book.', 'formal6']],
+    },
+    job: {
+      y6: [['Formal language', 'I am writing to apply for…', 'formal6'], ['The subjunctive', 'If I were chosen, …', 'subjunctive6'], ['Relative clauses', 'the position, which was announced on Monday', 'relative'], ['Semi-colons', 'I made the timetable; nothing was missed.', 'colons']],
     },
     persuade: {
       y1: [['Exclamation marks', 'Come to the fair!', 'endmarks1'], ['The joining word and', 'games and cakes', 'and1'], ['Capital letters for days', 'on Saturday', 'capitals1']],
@@ -359,6 +508,8 @@
     'y1/info1': '1Wc.05 · 1Ws.02', 'y2/info2': '2Wc.05 · 2Ws.02 · 2Ws.03', 'y3/infoB': '3Ws.02 · 3Ws.04', 'y3/instructionsB': '3Ws.04',
     'y3/playscriptB': '3Wc.04', 'y4/playscriptB': '4Wc.07', 'y5/playscriptC': '5Wc.05', 'y6/playscriptC': '6Wc.05',
     'y3/descriptionB': '3Wc.03', 'y4/descriptionB': '4Wc.04', 'y5/descriptionC': '5Wv.03', 'y6/descriptionC': '6Wc.03',
+    'y4/instructions4': '4Ws.04', 'y5/instructions5': '5Ws.03', 'y6/instructions6': '6Ws.04', 'y4/report4': '4Ws.02', 'y5/report5': '5Ws.02', 'y6/report6': '6Ws.02',
+    'y4/filmB': '4Wc.10', 'y5/reviewC': '5Wc.08', 'y4/discussion4': '4Wc.10', 'y5/discussion5': '5Wc.08', 'y3/scienceB': '3Ws.04', 'y4/scienceB': '4Ws.04', 'y5/scienceC': '5Ws.03', 'y6/scienceC': '6Ws.04',
     'y4/viewpointB': '4Wc.10', 'y5/viewpointC': '5Wc.08', 'y6/argumentC': '6Wc.08', 'y6/flashbackC': '6Wc.04 · 6Ws.01',
   };
   function codes(yearId, planId) {

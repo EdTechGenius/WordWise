@@ -4616,6 +4616,7 @@
     body.innerHTML = `
       <div class="wr-cols"><article class="card wr-model" aria-labelledby="wr-model-h">
         <div class="wr-model-top"><h2 id="wr-model-h">${esc(x.pl.title)}</h2><button class="btn small" id="wr-hear">🔊 Read aloud</button></div>
+        ${x.pl.note ? `<p class="muted">${esc(x.pl.note)}</p>` : ''}
         ${x.pl.parts.map((p) => `<section class="wr-mpart"><h3>${esc(p.title)}</h3><p>${esc(p.model)}</p></section>`).join('')}
       </article>${wrKit(x, true)}</div>`;
     readToggle($('#wr-hear'), () => x.pl.parts.map((p) => p.model).join('\n'));

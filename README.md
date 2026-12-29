@@ -392,7 +392,7 @@ Units show their Cambridge Primary English (0058) codes. Some units have no code
 
 ## Writing for a Purpose
 
-`#/writing/<year>/<type>/<step>`: Years 1 to 6, 52 types of writing grouped by purpose (to entertain, inform, persuade, discuss). Each has four steps: **Read** an original example with its parts labelled, **Plan** (a planner laid out to suit the text: a chain, a web, or For and Against side by side; it prints on one page of A4 when blank), **Write** one part at a time with sentence starters and the pupil's own plan beside it, and **Check** with a checklist, read aloud, copy, print, and buttons that send the text to Glorious Grammar's punctuation check or Level Up!. The toolkit links to the Sentence Builder unit for that year.
+`#/writing/<year>/<type>/<step>`: Years 1 to 6, 73 types of writing grouped by purpose (to entertain, inform, persuade, discuss). Each has four steps: **Read** an original example with its parts labelled, **Plan** (a planner laid out to suit the text: a chain, a web, or For and Against side by side; it prints on one page of A4 when blank), **Write** one part at a time with sentence starters and the pupil's own plan beside it, and **Check** with a checklist, read aloud, copy, print, and buttons that send the text to Glorious Grammar's punctuation check or Level Up!. The toolkit links to the Sentence Builder unit for that year.
 
 The content is in `js/writing.js` (no dependencies). Drafts are kept on the device in localStorage under `wtw.writing`, separate from the notebook; a box with an unsuitable word is never stored. Two taps on Start again clear a plan or a piece of writing.
 
