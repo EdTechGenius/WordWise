@@ -172,7 +172,7 @@
         const rep = repeats.filter((r) => r.para === pi).map((r) => q(r.word));
         if (rep.length) links.push(`It repeats key words from earlier: ${rep.slice(0, 4).join(', ')}.`);
         const speech = /^\s*["“‘']/.test(p.tokens[0].pre + p.tokens[0].text);
-        if (speech) links.unshift('It starts on a new line because it is direct speech. In stories, each new speaker starts a new line – this helps the reader follow the conversation.');
+        if (speech) links.unshift('It starts on a new line because it is direct speech. In stories, each new speaker starts a new line. This helps the reader follow the conversation.');
         if (!links.length) links.push('There is no obvious link to the paragraph before. Could you add a linking word or phrase at the start?');
       }
       return {
@@ -224,12 +224,12 @@
       tips.push('All of this text is in one paragraph. Start a new paragraph when the time, place, topic or person changes (remember TiPToP: Time, Place, Topic, Person).');
     }
     if (sentences.length >= 4 && shapes.simple === sentences.length) tips.push('All the sentences are simple sentences. Try joining some with a conjunction (and, but, so, because, when…) to make compound or complex sentences.');
-    if (sentences.length >= 4 && shapes.simple === 0) tips.push('There are no short, simple sentences. A short sentence can add impact – for example, to build tension.');
+    if (sentences.length >= 4 && shapes.simple === 0) tips.push('There are no short, simple sentences. A short sentence can add impact, for example to build tension.');
     const openers = sentences.map((s) => s.opener && s.opener.first).filter(Boolean);
     const counts = {};
     openers.forEach((o) => { counts[o] = (counts[o] || 0) + 1; });
     const repeated = Object.entries(counts).filter(([w, n]) => n >= 3 && n / openers.length >= 0.3);
-    repeated.forEach(([w, n]) => tips.push(`${n} sentences start with ${q(w === 'i' ? 'I' : w.charAt(0).toUpperCase() + w.slice(1))}. Try varying your sentence openers – for example, with a fronted adverbial or a different subject.`));
+    repeated.forEach(([w, n]) => tips.push(`${n} sentences start with ${q(w === 'i' ? 'I' : w.charAt(0).toUpperCase() + w.slice(1))}. Try varying your sentence openers, for example with a fronted adverbial or a different subject.`));
     if (paragraphs.length > 1 && paragraphs.slice(1).some((p) => p.links[0] && /no obvious link/.test(p.links[0]))) {
       tips.push('Some paragraphs don’t clearly link to the one before. Linking words and phrases (such as ‘Later that day’, ‘However’ or ‘As a result’) help the reader follow the text.');
     }
@@ -238,7 +238,7 @@
   }
 
   const SHAPES = {
-    simple: { name: 'Simple sentence', explain: 'has one main clause – one main verb with its subject.', example: 'The dog barked.' },
+    simple: { name: 'Simple sentence', explain: 'has one main clause: one main verb with its subject.', example: 'The dog barked.' },
     compound: { name: 'Compound sentence', explain: 'has two main clauses joined by a coordinating conjunction (and, but, or, so, yet). Each part could be a sentence on its own.', example: 'The dog barked, and the cat ran away.' },
     complex: { name: 'Complex sentence', explain: 'has a main clause and a subordinate clause (starting with a word such as because, when, if, although or who/which). The subordinate clause doesn’t make sense on its own.', example: 'When the dog barked, the cat ran away.' },
   };

@@ -102,26 +102,72 @@
   let playing = null;
   fetch('audio/index.json').then((r) => (r.ok ? r.json() : null)).then((d) => { if (d && d.clips) clips = d.clips; }).catch(() => {});
 
-  function speak(text) {
+  // onEnd (optional) runs once when the reading finishes, is stopped, or another reading starts
+  let pendingEnd = null;
+  function finishSpeech() { const f = pendingEnd; pendingEnd = null; if (f) f(); }
+  function speak(text, onEnd) {
+    finishSpeech();
     if (playing) { playing.pause(); playing = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
+    let done = false;
+    const end = () => { if (done) return; done = true; if (pendingEnd === end) pendingEnd = null; if (onEnd) onEnd(); };
+    pendingEnd = onEnd ? end : null;
     const file = window.AudioClips && clips[window.AudioClips.key(text)];
     if (file) {
       playing = new Audio('audio/' + file);
-      playing.play().catch(() => { playing = null; speakWithDevice(text); });
+      playing.onended = end;
+      playing.play().catch(() => { playing = null; speakWithDevice(text, end); });
       return;
     }
-    speakWithDevice(text);
+    speakWithDevice(text, end);
+  }
+  function stopSpeaking() {
+    if (playing) { playing.pause(); playing = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    finishSpeech();
   }
 
-  function speakWithDevice(text) {
-    if (!('speechSynthesis' in window)) { toast('Sorry, this device can’t read aloud.'); return; }
+  function speakWithDevice(text, end) {
+    if (!('speechSynthesis' in window)) { toast('Sorry, this device can’t read aloud.'); if (end) end(); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     if (voice) u.voice = voice;
     u.lang = voice ? voice.lang : 'en-GB';
     u.rate = 0.85;
-    speechSynthesis.speak(u);
+    if (end) { u.onend = end; u.onerror = end; }
+    try { speechSynthesis.speak(u); } catch (err) { if (end) end(); }
+  }
+
+  // ------------------------------------------------------------ small interface effects
+  const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** swap a button's content: the old content blurs away as the new one sharpens in */
+  function swapContent(btn, html) {
+    $$('.fx-out', btn).forEach((x) => x.remove());
+    if (calm()) { btn.innerHTML = html; return; }
+    const out = document.createElement('span');
+    out.className = 'fx-out'; out.setAttribute('aria-hidden', 'true');
+    out.innerHTML = btn.innerHTML;
+    btn.innerHTML = `<span class="fx-in">${html}</span>`;
+    btn.appendChild(out);
+    out.addEventListener('animationend', () => out.remove());
+  }
+  /** a little press, and a green ring when something has been saved or checked */
+  function pulse(btn, good) {
+    if (!btn || calm()) return;
+    btn.classList.remove('fx-press', 'fx-pulse'); void btn.offsetWidth;
+    btn.classList.add('fx-press'); if (good) btn.classList.add('fx-pulse');
+    setTimeout(() => btn.classList.remove('fx-press', 'fx-pulse'), 800);
+  }
+  /** a Read aloud button that turns into Stop while it is reading */
+  function readToggle(btn, getText) {
+    if (!btn) return;
+    const label = btn.innerHTML;
+    const reset = () => { if (!btn.classList.contains('reading-now')) return; btn.classList.remove('reading-now'); swapContent(btn, label); };
+    btn.onclick = () => {
+      if (btn.classList.contains('reading-now')) { stopSpeaking(); reset(); return; }
+      btn.classList.add('reading-now'); swapContent(btn, '⏹️ Stop'); pulse(btn);
+      speak(getText(), reset);
+    };
   }
 
   // ------------------------------------------------------------ notebook (stored as 'bank')
@@ -160,12 +206,12 @@
     if (bank.has(entry.word, entry.cls)) {
       bank.remove(entry.word, entry.cls);
       btn.classList.remove('saved');
-      btn.innerHTML = '☆ Add to notebook';
+      swapContent(btn, '☆ Add to notebook'); pulse(btn);
       toast(`Removed from your notebook`);
     } else {
       bank.add(entry);
       btn.classList.add('saved');
-      btn.innerHTML = '✓ In my notebook';
+      swapContent(btn, '✓ In my notebook'); pulse(btn, true);
       toast(entry.word.length > 30 ? '📓 Added to your notebook' : `📓 “${entry.word}” added to your notebook`);
     }
     if (location.hash.startsWith('#/notebook')) renderNotebook(location.hash.split('/')[2]);
@@ -457,11 +503,28 @@
     $('#edit').onclick = () => { state.editing = true; renderGrammarInput(); $('#text-in').focus(); };
     $('#smaller').onclick = () => { state.size = Math.max(16, state.size - 3); store.set('size', state.size); applyView(); };
     $('#bigger').onclick = () => { state.size = Math.min(56, state.size + 3); store.set('size', state.size); applyView(); };
-    $('#read-all').onclick = () => speak(state.text);
+    readToggle($('#read-all'), () => state.text);
     $('#to-levelup').onclick = () => { startLevelUp(state.text); lu.editing = false; location.hash = '#/levelup'; };
     $('#print').onclick = () => window.print();
     const lab = $('#labels'); if (lab) lab.onclick = () => { state.labels = !state.labels; store.set('labels', state.labels); applyView(); };
-    const col = $('#colour'); if (col) col.onclick = () => { state.colour = !state.colour; applyView(); };
+    const col = $('#colour'); if (col) col.onclick = () => {
+      const reading = $('#reading.reading');
+      if (!reading || calm()) { state.colour = !state.colour; applyView(); return; }
+      // a plain copy of the text sits on top and is wiped away (colours on) or wiped in (colours off)
+      $$('.fx-sweep, .fx-marker', reading).forEach((x) => x.remove());
+      const on = !state.colour, cs = getComputedStyle(reading);
+      const ov = document.createElement('div');
+      ov.className = 'fx-sweep'; ov.setAttribute('aria-hidden', 'true');
+      ov.style.padding = cs.padding; ov.style.background = cs.backgroundColor;
+      ov.innerHTML = reading.innerHTML;
+      const mk = document.createElement('span'); mk.className = 'fx-marker';
+      reading.append(ov, mk);
+      const ease = 'cubic-bezier(.65, 0, .35, 1)', ms = on ? 1000 : 750;
+      if (on) { state.colour = true; applyView(); }
+      ov.animate(on ? [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }] : [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: ms, easing: ease, fill: 'forwards' })
+        .onfinish = () => { if (!on) { state.colour = false; applyView(); } ov.remove(); };
+      mk.animate([{ left: '0%', opacity: 1 }, { left: '100%', opacity: 1, offset: .92 }, { left: '100%', opacity: 0 }], { duration: ms, easing: ease, fill: 'forwards' }).onfinish = () => mk.remove();
+    };
 
     if (mode === 'language') renderLanguageView();
     else if (mode === 'structure') renderStructureView();
@@ -818,6 +881,7 @@
     back.addEventListener('click', (e) => { if (e.target === back) closeModal(); });
     $$('[data-close]', modalRoot).forEach((b) => { b.onclick = closeModal; });
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('staged');
     const first = $('[data-close]', modalRoot);
     if (first) first.focus();
     return $('.modal', modalRoot);
@@ -826,6 +890,7 @@
     if (!modalRoot.innerHTML) return;
     modalRoot.innerHTML = '';
     document.body.style.overflow = '';
+    document.body.classList.remove('staged');
     $$('.w.sel').forEach((x) => x.classList.remove('sel'));
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
@@ -1571,6 +1636,7 @@
           word: info.word, cls: tok.cls, sentence: text,
           definition: meaning ? meaning.definitions[0].definition : '', example: '', synonyms: meaning ? meaning.synonyms.slice(0, 6) : [],
         };
+        pulse($('#check-sentence'), true);
         res.innerHTML = `<div class="feedback good">🎉 ${SentenceBuilder.yayLine()} You used “${esc(tok.text)}” as ${a} <strong>${esc(label)}</strong>. ${esc(ex.reasons[0] || '')}</div>
           ${sentenceHtml}${tipHtml}
           <div style="margin-top:10px">${bankButton(entry, { small: true })}</div>`;
@@ -1939,7 +2005,7 @@
         </section>` : ''}`;
 
     $('#lu-edit').onclick = () => { lu.editing = true; renderLevelUp(); $('#lu-in').focus(); };
-    $('#lu-hear').onclick = () => speak(buildLevelUp('plain'));
+    readToggle($('#lu-hear'), () => buildLevelUp('plain'));
     $('#lu-undo').onclick = () => {
       if (!confirm('Undo all your changes?')) return;
       lu.units = lu.units.filter((u) => !u.extra);
@@ -1959,8 +2025,8 @@
       }
     });
     if (changes) {
-      $('#lu-hear-new').onclick = () => speak(buildLevelUp('plain'));
-      $('#lu-copy').onclick = () => copyText(buildLevelUp('plain'));
+      readToggle($('#lu-hear-new'), () => buildLevelUp('plain'));
+      $('#lu-copy').onclick = (e) => copyText(buildLevelUp('plain'), e.currentTarget);
       $('#lu-save').onclick = () => {
         const whole = buildLevelUp('plain');
         const done = lu.units.filter((u) => u.chosen);
@@ -1985,8 +2051,15 @@
     return (parts.find((s) => s.includes(word)) || whole).trim();
   }
 
-  function copyText(text) {
-    const done = () => toast('📋 Copied! You can paste it into your work.');
+  function copyText(text, btn) {
+    const done = () => {
+      toast('📋 Copied! You can paste it into your work.');
+      if (btn && !btn.classList.contains('copied')) {
+        const label = btn.innerHTML; btn.classList.add('copied');
+        swapContent(btn, '✓ Copied'); pulse(btn, true);
+        setTimeout(() => { btn.classList.remove('copied'); swapContent(btn, label); }, 1800);
+      }
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
     } else fallbackCopy(text, done);
@@ -2621,7 +2694,7 @@
       <p class="small muted" style="margin-top:24px">Your sentences are saved on this device, in this browser.</p>`;
     if (total) {
       $('#peat-print').onclick = () => window.print();
-      $('#peat-copy').onclick = () => copyText(types.map((t) => `${t.name}\n` + all[t.id].map((m) => `• ${m.text}`).join('\n')).join('\n\n'));
+      $('#peat-copy').onclick = (e) => copyText(types.map((t) => `${t.name}\n` + all[t.id].map((m) => `• ${m.text}`).join('\n')).join('\n\n'), e.currentTarget);
     }
   }
 
@@ -3591,11 +3664,17 @@
         </div>
       </div>`;
     const page = $('.hb-page', el);
-    const turn = (d, keyboard) => {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stretch = (d, from = 0) => {   // nothing before the first page (or after the last): stretch, then spring back
+      if (reduce || !page.animate) { page.style.transform = ''; return; }
+      const tilt = d < 0 ? 9 : -9;
+      page.animate([{ transform: `rotateY(${from}deg)` }, { transform: `rotateY(${from || tilt}deg)`, offset: from ? 0 : 0.28 }, { transform: 'rotateY(0deg)' }], { duration: 650, easing: 'cubic-bezier(.34, 1.6, .5, 1)' }).onfinish = () => { page.style.transform = ''; };
+    };
+    const turn = (d, keyboard, fromDeg = 0) => {
       const next = st.page + d;
-      if (next < 0 || next >= B.length) return;
-      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (next < 0 || next >= B.length) return stretch(d, fromDeg);
       const old = page.cloneNode(true);
+      old.style.transform = '';
       st.page = next; st.shown = {};
       drawHomoBook(year, unit, key);
       const fresh = $('.hb-page', el);
@@ -3605,11 +3684,12 @@
       const book = $('.hb-book', el);
       if (d > 0) {
         book.appendChild(old);   // the old page lifts away over the new one
-        old.animate([{ transform: 'rotateY(0deg)', filter: 'brightness(1)' }, { transform: 'rotateY(-100deg)', filter: 'brightness(.85)' }], { duration: 650, easing: 'cubic-bezier(.4,.1,.3,1)' }).onfinish = () => old.remove();
+        old.animate([{ transform: `rotateY(${Math.min(0, fromDeg)}deg)`, filter: 'brightness(1)' }, { transform: 'rotateY(-178deg)', filter: 'brightness(.7)' }], { duration: 760, easing: 'cubic-bezier(.55, .05, .3, 1)' }).onfinish = () => old.remove();
+        fresh.animate([{ boxShadow: 'inset 90px 0 70px -40px rgba(0, 0, 0, .28)' }, { boxShadow: 'inset 0 0 0 0 rgba(0, 0, 0, 0)' }], { duration: 760, easing: 'ease-out' });
       } else {
         old.style.zIndex = 1; fresh.style.zIndex = 2;   // the earlier page swings back down on top
         book.insertBefore(old, fresh);
-        fresh.animate([{ transform: 'rotateY(-100deg)', filter: 'brightness(.85)' }, { transform: 'rotateY(0deg)', filter: 'brightness(1)' }], { duration: 650, easing: 'cubic-bezier(.4,.1,.3,1)' }).onfinish = () => { old.remove(); fresh.style.zIndex = ''; };
+        fresh.animate([{ transform: 'rotateY(-178deg)', filter: 'brightness(.7)' }, { transform: 'rotateY(0deg)', filter: 'brightness(1)' }], { duration: 760, easing: 'cubic-bezier(.55, .05, .3, 1)' }).onfinish = () => { old.remove(); fresh.style.zIndex = ''; };
       }
     };
     $$('[data-hb-turn]', el).forEach((b) => { b.onclick = () => turn(+b.dataset.hbTurn); });
@@ -3621,14 +3701,27 @@
     }; });
     $$('[data-hb-say]', el).forEach((b) => { b.onclick = () => speak(words[+b.dataset.hbSay][2]); });
     page.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); turn(1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1, true); } });
-    let sx = null, sy = 0;
-    page.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    // swipe: the page follows the finger, then turns (or springs back)
+    let sx = null, sy = 0, deg = 0, swiping = false;
+    page.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a, input, select')) return; sx = e.clientX; sy = e.clientY; deg = 0; swiping = false; });
+    page.addEventListener('pointermove', (e) => {
+      if (sx == null || reduce) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!swiping && (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.5)) return;
+      if (!swiping) { swiping = true; try { page.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ } }
+      const atEnd = (dx > 0 && st.page === 0) || (dx < 0 && st.page === B.length - 1);
+      deg = Math.max(-70, Math.min(atEnd ? 6 : 16, dx * (atEnd ? 0.06 : 0.28)));
+      if (atEnd && dx < 0) deg = Math.max(-6, deg);
+      page.style.transform = `rotateY(${deg}deg)`;
+    });
     page.addEventListener('pointerup', (e) => {
       if (sx == null) return;
       const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1, false, deg);
+      else if (swiping) stretch(dx < 0 ? 1 : -1, deg);
+      swiping = false;
     });
-    page.addEventListener('pointercancel', () => { sx = null; });
+    page.addEventListener('pointercancel', () => { sx = null; if (swiping) stretch(1, deg); swiping = false; });
   }
 
   // ---- Year 2 FANBOYS rainbow: all seven bands, with and / but / or bright and tappable
@@ -3831,6 +3924,11 @@
       </div>`;
 
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // a piece that doesn't fit stretches back to the tray and settles with a little bounce
+    const springFrom = (piece, from) => {
+      const r = piece.getBoundingClientRect(), dx = from.left - r.left, dy = from.top - r.top;
+      piece.animate([{ transform: `translate(${dx}px, ${dy}px) rotate(-3deg) scale(1.05)` }, { transform: `translate(${-dx * 0.07}px, ${-dy * 0.07}px) scale(.97, 1.04)`, offset: 0.72 }, { transform: 'none' }], { duration: 640, easing: 'cubic-bezier(.3, .9, .4, 1)' });
+    };
     const tryMatch = (id, target, fromRect) => {
       if (id[0] === '~') {
         const real = trickOf(id);
@@ -3838,7 +3936,7 @@
         st.wrong = S.trickMsg ? S.trickMsg(id.slice(1), real) : `‘${id.slice(1)}’ is a trickster. It isn’t a real word. The past tense of ‘${real[0]}’ is ‘${real[1]}’. Keep the tricksters in the tray.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
-        if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });
+        if (back && back.animate && !reduce) { if (fromRect) springFrom(back, fromRect); else back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 }); }
         return;
       }
       if (id === target) {
@@ -3848,6 +3946,7 @@
         if (placed && placed.animate && !reduce) {
           if (fromRect) { const r = placed.getBoundingClientRect(); placed.animate([{ transform: `translate(${fromRect.left - r.left}px, ${fromRect.top - r.top}px)` }, { transform: 'translate(0, 0)' }], { duration: 320, easing: 'cubic-bezier(.3,.7,.4,1)' }); }
           [placed, now].forEach((p) => p && p.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, delay: fromRect ? 300 : 0, easing: 'ease-out' }));
+          [placed, now].forEach((p) => p && p.animate([{ filter: 'drop-shadow(0 0 0 rgba(47, 158, 68, 0))' }, { filter: 'drop-shadow(0 0 14px rgba(47, 158, 68, .95))' }, { filter: 'drop-shadow(0 0 0 rgba(47, 158, 68, 0))' }], { duration: 700, delay: fromRect ? 300 : 0 }));
         }
         if (st.round.every((x) => st.placed[x])) setTimeout(celebrate, 350);
       } else {
@@ -3857,7 +3956,7 @@
           : st.set === 'tricky' ? `${SentenceBuilder.nopeLine('try')} ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Try again.` : `${SentenceBuilder.nopeLine('look')} ‘${chosenPast}’ is the past tense of ‘${chosenNow}’. Look for the verb hiding at the start.`;
         drawJigsaw(year, unit, key);
         const back = $(`.jz-tray [data-jz-past="${id}"]`, el);
-        if (back && back.animate && !reduce) back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 });
+        if (back && back.animate && !reduce) { if (fromRect) springFrom(back, fromRect); else back.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px) rotate(-3deg)' }, { transform: 'translateX(10px) rotate(3deg)' }, { transform: 'translateX(0)' }], { duration: 400 }); }
       }
     };
 
@@ -3887,6 +3986,7 @@
         const slot = cancel ? null : $$('[data-jz-slot], [data-jz-now]', el).find((s) => { const r = s.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
         $$('.jz-slot', el).forEach((s) => s.classList.remove('over'));
         if (slot) { const target = slot.dataset.jzSlot || slot.dataset.jzNow; if (!st.placed[target]) return tryMatch(p.dataset.jzPast, target, gr); }
+        if (p.animate && !reduce) springFrom(p, gr);   // dropped somewhere else: back to the tray
       };
       p.addEventListener('pointerup', (e) => end(e, false));
       p.addEventListener('pointercancel', (e) => end(e, true));
@@ -4405,9 +4505,9 @@
     };
     const pr = $('#nb-print'); if (pr) pr.onclick = () => window.print();
     const cp = $('#nb-copy');
-    if (cp) cp.onclick = () => copyText(tab === 'words'
+    if (cp) cp.onclick = (e) => copyText(tab === 'words'
       ? list.map((e) => `${e.word} (${(e.sub || clsInfo(e.cls).label).toLowerCase()})${e.definition ? `: ${e.definition}` : ''}`).join('\n')
-      : list.map((e) => `• ${e.word}`).join('\n'));
+      : list.map((e) => `• ${e.word}`).join('\n'), e.currentTarget);
     const clr = $('#nb-clear');
     if (clr) clr.onclick = () => {
       if (!confirm(`Remove everything from your ${tab === 'words' ? 'word bank' : 'sentences page'}? This can’t be undone.`)) return;

@@ -29,7 +29,7 @@
     },
     exclamation: {
       name: 'Exclamation mark', symbol: '!', colour: '#C92A2A', soft: '#FFF5F5',
-      what: 'An exclamation mark shows strong feeling – such as surprise, excitement, anger or fear – or that something is said loudly. It can also end a strong command.',
+      what: 'An exclamation mark shows strong feeling (such as surprise, excitement, anger or fear), or that something is said loudly. It can also end a strong command.',
       example: 'What a fantastic goal! Stop right there!',
     },
     comma: {
@@ -89,7 +89,7 @@
     },
     capital: {
       name: 'Capital letter', symbol: 'A', colour: '#C2410C', soft: '#FFF4E6',
-      what: 'Capital letters are used at the start of a sentence, for the pronoun ‘I’, and at the start of proper nouns – the names of particular people, places, days, months and titles.',
+      what: 'Capital letters are used at the start of a sentence, for the pronoun ‘I’, and at the start of proper nouns: the names of particular people, places, days, months and titles.',
       example: 'On Monday, Priya and I visited London.',
     },
   };
@@ -233,7 +233,7 @@
         continue;
       }
       if (c === '!') {
-        if (t[i + 1] === '!') checks.push({ start: i, end: i + 2, message: 'One exclamation mark is enough – especially in non-fiction and formal writing.' });
+        if (t[i + 1] === '!') checks.push({ start: i, end: i + 2, message: 'One exclamation mark is enough, especially in non-fiction and formal writing.' });
         add(1, 'exclamation', exclamationReason(S, t, i, quoteRole, tokAt), { inSpeech: insideSpeech(i, quoteRole) });
         continue;
       }
@@ -360,8 +360,8 @@
     if (words.length <= 2 && INTERJECTIONS.has(first)) why = `It comes after an interjection (${q(words.join(' '))}), which shows a sudden feeling.`;
     else if ((first === 'what' || first === 'how') && !/\?/.test(part)) why = `This is an exclamation sentence: it starts with ${q(words[0])} and shows strong feeling or amazement (${q(trimWords(part, 6))}).`;
     else if (words.length <= 2 && /^[A-Z]+$/.test(words[0] || '') || /^(crash|bang|boom|splash|pop|whoosh|smash|thud|crack|wham|zap|kaboom)$/i.test(first) && words.length <= 2) why = `It makes the sound word ${q(words.join(' '))} loud and sudden, so the reader can almost hear it.`;
-    else if (words.length <= 3 && /^(help|stop|run|look|wait|quick|hurry|go|come|watch|duck|listen|careful)$/i.test(first)) why = `It shows an urgent command or a shout – ${q(words.join(' '))} – so the reader knows it is said loudly and quickly.`;
-    else why = 'It shows strong feeling – such as surprise, excitement, anger or fear – so the reader knows how this should sound.';
+    else if (words.length <= 3 && /^(help|stop|run|look|wait|quick|hurry|go|come|watch|duck|listen|careful)$/i.test(first)) why = `It shows an urgent command or a shout (${q(words.join(' '))}), so the reader knows it is said loudly and quickly.`;
+    else why = 'It shows strong feeling (such as surprise, excitement, anger or fear), so the reader knows how this should sound.';
     if (speech) why += ' It belongs to the spoken words, so it goes inside the inverted commas.';
     return why;
   }
@@ -485,7 +485,7 @@
     if (role === 'open') {
       const close = Array.from(roles.entries()).find(([k, r]) => r === 'close' && k > i);
       const spoken = close ? t.slice(i + 1, close[0]) : '';
-      return `These inverted commas open direct speech – the exact words a character says${spoken ? `: ${q(trimWords(spoken, 8))}` : ''}. The spoken words start with a capital letter.`;
+      return `These inverted commas open direct speech: the exact words a character says${spoken ? `: ${q(trimWords(spoken, 8))}` : ''}. The spoken words start with a capital letter.`;
     }
     const prevMark = t[i - 1];
     const what = { ',': 'a comma', '.': 'a full stop', '!': 'an exclamation mark', '?': 'a question mark' }[prevMark];
@@ -544,7 +544,7 @@
         const tok = tokAt(pos);
         reason = word.length >= 4 && tok && tok.cls !== 'propernoun'
           ? `${q(word)} is written all in capital letters to make it stand out, as if it is said loudly.`
-          : `${q(word)} is an acronym or abbreviation – the first letters of several words – so it is written in capital letters.`;
+          : `${q(word)} is an acronym or abbreviation (the first letters of several words), so it is written in capital letters.`;
       } else if (word === 'I' || /^I[’'](m|ve|ll|d)$/.test(word)) {
         reason = 'The pronoun ‘I’ is always a capital letter, wherever it is in a sentence.';
         if (sentStarts.has(pos)) reason += ' It is also the start of a sentence.';

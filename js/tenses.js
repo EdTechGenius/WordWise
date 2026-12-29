@@ -267,7 +267,7 @@
     const speech = p.inSpeech ? ' It is in direct speech, so it shows what the character is saying at that moment.' : '';
     switch (p.key) {
       case 'simple-past':
-        return `${q(p.text)} tells us about an action that is finished – it happened in the past.${speech}`;
+        return `${q(p.text)} tells us about an action that is finished. It happened in the past.${speech}`;
       case 'simple-present':
         if (p.inSpeech) return `${q(p.text)} is in the present tense because a character is speaking about now.`;
         if (textHasPast) return `${q(p.text)} is in the present tense. Most of this text is in the past tense, so check: is this a fact that is always true, or should it be in the past tense too?`;
@@ -289,13 +289,13 @@
         return `${q(p.text)} looks ahead to something that hasn’t happened yet.${speech}`;
       case 'modal': {
         const m = p.words[0];
-        const meaning = { can: 'ability (being able to do something)', could: 'ability in the past or a possibility', may: 'a possibility or permission', might: 'a possibility – it is not certain', must: 'something that is necessary or certain', should: 'advice, or what ought to happen', would: 'something that depends on something else, or a polite request' }[m] || 'how likely or necessary something is';
+        const meaning = { can: 'ability (being able to do something)', could: 'ability in the past or a possibility', may: 'a possibility or permission', might: 'a possibility, but it is not certain', must: 'something that is necessary or certain', should: 'advice, or what ought to happen', would: 'something that depends on something else, or a polite request' }[m] || 'how likely or necessary something is';
         return `The modal verb ${q(m)} shows ${meaning}.`;
       }
       case 'modal-perfect':
         return `${q(p.text)} talks about what was possible or expected in the past.`;
       case 'command':
-        return `${q(p.text)} tells someone to do something. There is no subject – the person being told is ‘you’.`;
+        return `${q(p.text)} tells someone to do something. There is no subject: the person being told is ‘you’.`;
       default: return '';
     }
   }
@@ -314,7 +314,7 @@
     else if (groups.command > narr) { main = 'command'; message = 'This text is mostly commands (imperative verbs), like instructions or a recipe.'; }
     else if (narr && groups.past / narr >= 0.6) { main = 'past'; message = 'This text is mostly written in the past tense. That is usual for stories, recounts, diaries and reports about things that have happened.'; }
     else if (narr && groups.present / narr >= 0.6) { main = 'present'; message = 'This text is mostly written in the present tense. That is usual for information texts, explanations and descriptions of how things are.'; }
-    else if (narr && groups.future / narr >= 0.6) { main = 'future'; message = 'This text is mostly about the future – plans, predictions or promises.'; }
+    else if (narr && groups.future / narr >= 0.6) { main = 'future'; message = 'This text is mostly about the future: plans, predictions or promises.'; }
     else message = 'This text uses a mix of tenses. That can be fine (for example, a story with speech in it), but check that each change of tense is on purpose.';
     const speechCount = phrases.filter((p) => p.inSpeech).length;
     const notes = [];
@@ -322,7 +322,7 @@
     if (main === 'past') {
       const odd = phrases.filter((p) => !p.inSpeech && TENSES[p.key].group === 'present' && p.key === 'simple-present');
       if (odd.length) notes.push(`Check these present-tense verbs in a past-tense text: ${odd.map((p) => q(p.text)).join(', ')}. Are they facts that are always true, or should they be in the past tense?`);
-      if (counts['past-perfect']) notes.push('The past perfect (had + past participle) is used to show what happened earlier – a sign of confident writing!');
+      if (counts['past-perfect']) notes.push('The past perfect (had + past participle) is used to show what happened earlier. It is a sign of confident writing.');
     }
     if (phrases.some((p) => p.passive)) notes.push('Some verbs are in the passive voice (e.g. ‘was eaten’): the subject has something done to it, rather than doing the action.');
     return { counts, groups, main, message, notes };

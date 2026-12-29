@@ -228,7 +228,7 @@ button.chip:hover, a.chip:hover { border-color: var(--ink-soft); }
   animation: pop .18s ease;
 }
 @keyframes fade { from { opacity: 0; } }
-@keyframes pop { from { transform: translateY(12px) scale(.98); opacity: 0; } }
+@keyframes pop { from { transform: translateY(28px) scale(.92); opacity: 0; } 60% { transform: translateY(-3px) scale(1.01); opacity: 1; } }
 @media (max-width: 600px) {
   .modal-backdrop { align-items: end; padding: 0; }
   .modal { border-radius: 26px 26px 0 0; max-height: 92vh; border-bottom: 0; box-shadow: none; padding-bottom: env(safe-area-inset-bottom); }
@@ -1591,3 +1591,49 @@ button.sb-tile:active { transform: translateY(1px); }
 @keyframes ic-click { 0%, 100% { transform: translate(0, 0) rotate(0); } 30% { transform: translate(-5px, -5px) rotate(-10deg); } 55% { transform: translate(1px, 1px) rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .corner .corner-icon .ico { animation: none !important; } .corner:hover .corner-icon { transform: none; } }
 .jz-how { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+
+/* ---- interface effects (all calm down with Reduce motion) */
+.btn { position: relative; }
+.fx-in { display: inline-flex; align-items: center; justify-content: center; animation: fx-in .36s cubic-bezier(.34, 1.56, .64, 1); }
+.fx-out { position: absolute; inset: 0; display: inline-flex; align-items: center; justify-content: center; pointer-events: none; animation: fx-out .3s ease forwards; }
+@keyframes fx-in { from { opacity: 0; filter: blur(4px); transform: scale(.82); } }
+@keyframes fx-out { to { opacity: 0; filter: blur(4px); transform: scale(.82); } }
+.fx-press { animation: fx-press .3s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes fx-press { 40% { transform: scale(.94); } }
+.fx-pulse::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; animation: fx-ring .7s ease-out; }
+@keyframes fx-ring { from { box-shadow: 0 0 0 0 rgba(47, 158, 68, .55); } to { box-shadow: 0 0 0 14px rgba(47, 158, 68, 0); } }
+.reading-now { border-color: var(--accent); color: var(--accent-ink); }
+
+/* stage the focus: the page steps back while a card is open */
+main, .section-tabs, .topbar { transition: filter .35s ease, transform .35s ease, opacity .35s ease; }
+body.staged main, body.staged .section-tabs { filter: blur(3px) saturate(.85); transform: scale(.985); opacity: .7; }
+body.staged .topbar { filter: blur(2px); opacity: .75; }
+
+/* Glorious Grammar colour sweep */
+.reading { position: relative; }
+.fx-sweep { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-sizing: border-box; }
+.fx-sweep .w { background: transparent !important; box-shadow: none !important; }
+.fx-marker { position: absolute; top: 10px; bottom: 10px; width: 16px; z-index: 3; margin-left: -8px; border-radius: 8px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 212, 59, 0), rgba(255, 212, 59, .95)); }
+
+/* Teach me (and other fold-out cards) spread open from the corner */
+details.card[open] > :not(summary) { animation: fx-reveal .55s cubic-bezier(.65, 0, .35, 1); }
+@keyframes fx-reveal { from { clip-path: circle(0 at 24px 0); } to { clip-path: circle(150% at 24px 0); } }
+
+/* homophone notebook: the page follows a swipe */
+.hb-page { touch-action: pan-y; }
+
+/* liquid glass: the top bar and drop-down menus */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar { background: linear-gradient(180deg, rgba(255, 252, 247, .72), rgba(255, 248, 239, .55));
+    backdrop-filter: blur(18px) saturate(1.8); -webkit-backdrop-filter: blur(18px) saturate(1.8);
+    border-bottom: 1px solid rgba(255, 255, 255, .65); box-shadow: inset 0 -1px 0 rgba(20, 33, 61, .07), 0 6px 22px rgba(20, 33, 61, .05); }
+  .nav-menu { background: rgba(255, 255, 255, .66); backdrop-filter: blur(22px) saturate(1.8); -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    border: 1px solid rgba(255, 255, 255, .8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), var(--shadow-lift); }
+}
+@media (prefers-reduced-transparency: reduce) { .topbar, .nav-menu { background: #FFF8EF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-in, .fx-out, .fx-press, .fx-pulse::after, details.card[open] > :not(summary) { animation: none !important; }
+  body.staged main, body.staged .section-tabs, body.staged .topbar { filter: none; transform: none; opacity: 1; }
+  .modal { animation: none; }
+}

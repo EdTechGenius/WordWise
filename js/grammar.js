@@ -510,7 +510,7 @@
         if (tok.sub === 'plural') {
           const single = tok.root && tok.root !== w ? tok.root : null;
           if (/s$/.test(w)) reasons.push(`It is plural (more than one). The ${q('-s')} ending is a clue.${single ? ` One of them would be a ${q(single)}.` : ''}`);
-          else reasons.push(`It is an irregular plural – it means more than one${single ? ` ${q(single)}` : ''}.`);
+          else reasons.push(`It is an irregular plural. It means more than one${single ? ` ${q(single)}` : ''}.`);
           subLabel = 'plural noun';
         }
         if (tok.sub === 'possessive') {
@@ -567,7 +567,7 @@
           const base = tok.root && tok.root !== w ? tok.root : null;
           reasons.push(/ed$/.test(w)
             ? `It is in the past tense. The ${q('-ed')} ending shows it has already happened.`
-            : `It is in the past tense – it has already happened.${base ? ` It is the past tense of ${q(base)}.` : ''}`);
+            : `It is in the past tense. It has already happened.${base ? ` It is the past tense of ${q(base)}.` : ''}`);
         }
         if (tok.sub === 'present') subLabel = 'present tense verb';
         if (tok.sub === 'ing') {
@@ -631,7 +631,7 @@
         } else if (tok.sub === 'negative') {
           reasons.push('It turns the meaning into the opposite. It says something is NOT so.');
         } else {
-          reasons.push(`It tells us more about ${verb ? `the verb ${q(clean(verb))}` : 'the action'}${typeText ? ` – it tells us ${typeText}` : ''}.`);
+          reasons.push(`It tells us more about ${verb ? `the verb ${q(clean(verb))}` : 'the action'}${typeText ? `, telling us ${typeText}` : ''}.`);
         }
         if (tok.sub) subLabel = tok.sub === 'negative' ? 'adverb' : `adverb of ${tok.sub === 'frequency' ? 'frequency' : tok.sub === 'manner' ? 'manner (how)' : tok.sub === 'degree' ? 'degree' : tok.sub === 'question' ? 'question' : tok.sub}`;
         if (tok.sub === 'question') subLabel = 'question adverb';
@@ -693,12 +693,12 @@
           reasons.push(`It points out which ${n ? q(clean(n)) : 'thing'} (this/that one, these/those ones).`);
         } else if (s === 'quantifier') {
           subLabel = 'quantifier';
-          reasons.push(`It tells us how many or how much${n ? ` – which ${q(clean(n))}` : ''}.`);
+          reasons.push(`It tells us how many or how much${n ? `: which ${q(clean(n))}` : ''}.`);
         } else if (s === 'question') {
           subLabel = 'question determiner';
           reasons.push(`It asks which ${n ? q(clean(n)) : 'thing'}.`);
         }
-        if (n) reasons.push(`It comes before the noun ${q(clean(n))} – determiners always come before a noun${findNext(ts, i, (t) => t.cls === 'adjective', 1) ? ' (and before any adjectives)' : ''}.`);
+        if (n) reasons.push(`It comes before the noun ${q(clean(n))}. Determiners always come before a noun${findNext(ts, i, (t) => t.cls === 'adjective', 1) ? ' (and before any adjectives)' : ''}.`);
         break;
       }
       case 'preposition': {
@@ -714,7 +714,7 @@
           break;
         }
         const kind = tok.sub === 'place' ? 'where' : tok.sub === 'time' ? 'when' : null;
-        reasons.push(`It links ${phrase.length ? q(phrase.join(' ')) : 'a noun'} to the rest of the sentence${kind ? ` – it tells us ${kind}` : ''}.`);
+        reasons.push(`It links ${phrase.length ? q(phrase.join(' ')) : 'a noun'} to the rest of the sentence${kind ? `, telling us ${kind}` : ''}.`);
         if (phrase.length) reasons.push(`Together they make a prepositional phrase: ${q(w + ' ' + phrase.join(' '))}.`);
         if (tok.sub === 'place') reasons.push(`Test it: think of a box (in, on, under, behind…). Words that tell you the position of something are often prepositions.`);
         if (tok.sub) subLabel = `preposition of ${tok.sub}`;

@@ -201,7 +201,7 @@
       shapeName: 'box with a thick line on the right', shapeWhy: 'The object usually comes after the verb, so its thick line is at the end.',
       explain: 'The object is who or what the action is done to in an active sentence. In the passive voice, the object becomes the subject.',
       example: [['The fox', 'subject'], ['chased', 'verb'], ['the hens', 'object'], ['.', 'punct']],
-      test: 'Ask “who or what?” after the verb: chased what? – the hens.',
+      test: 'Ask “who or what?” after the verb: chased what? The hens.',
     },
     relpron: {
       name: 'relative pronoun', kid: 'who, which, whose, where, when, that', group: 'words', shape: 'tagl', colour: 'pronoun',
@@ -5878,7 +5878,7 @@
     const an = (x) => (/^[aeiou]/i.test(x) ? 'an' : 'a');
     const aName = (x) => (/[^s]s$/.test(x) ? x : `${an(x)} ${x}`);   // 'spoken words', not 'a spoken words'
     if (/[.!?;:,]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave off the punctuation at the end. It has its own circle in the sentence.' };
-    if (/^[“"‘'(]|[”"’')]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave out the inverted commas or brackets – they have their own circles.' };
+    if (/^[“"‘'(]|[”"’')]$/.test(w) && part !== 'punct') return { ok: false, msg: 'Leave out the inverted commas or brackets. They have their own circles.' };
     const lower = w.toLowerCase();
     const before = chosen.slice(0, i).filter(Boolean);
     // tag the words in the context of the sentence so far
@@ -5916,7 +5916,7 @@
     const hasSubject = cls('noun') || cls('propernoun') || cls('pronoun');
     let bad = null;
     switch (part) {
-      case 'noun': if (!one) bad = 'Just one word here – a noun.'; else if (!cls('noun') && !cls('propernoun')) bad = `‘${w}’ doesn’t look like a noun here. A noun names a person, animal, place or thing.`; break;
+      case 'noun': if (!one) bad = 'Just one word here: a noun.'; else if (!cls('noun') && !cls('propernoun')) bad = `‘${w}’ doesn’t look like a noun here. A noun names a person, animal, place or thing.`; break;
       case 'propernoun': if (!/^[A-Z]/.test(w)) bad = 'A proper noun starts with a capital letter.'; break;
       case 'adjective': case 'adverb': case 'pronoun': case 'determiner': {
         // an adjective is easier to recognise in front of a noun
@@ -5925,7 +5925,7 @@
           try { isAdj = G.analyse(`the ${lower} thing`).tokens[1].cls === 'adjective'; } catch (e) { isAdj = false; }
           isAdj = isAdj || (/(ous|ful|ic|al|ive|less|able|ible|ish|ant|ent|y|ed|ing)$/.test(lower) && !/ly$/.test(lower) && !cls('verb'));
         }
-        if (!one && !(part === 'adverb' && words.length <= 3)) bad = `Just one word here – ${an(name)} ${name}.`;
+        if (!one && !(part === 'adverb' && words.length <= 3)) bad = `Just one word here: ${an(name)} ${name}.`;
         else if (!isAdj && !cls(part) && !(part === 'determiner' && /^(the|a|an|my|your|his|her|its|our|their|this|that|these|those|some|every|each|no|few|fewer|less|many|much|several|all|both|one|two|three)$/.test(lower))) bad = `‘${w}’ doesn’t look like ${an(name)} ${name} here. ${P.explain || ''}`;
         break;
       }
@@ -5940,15 +5940,15 @@
       case 'relpron': if (!RELPRON.has(lower)) bad = 'A relative pronoun is one of: who, which, whose, where, when, that.'; break;
       case 'qword': if (!QWORD.has(lower)) bad = 'A question word is one of: who, what, where, when, why, how.'; break;
       case 'starter': if (!/^(what|how)$/.test(lower)) bad = 'In Year 2, an exclamation sentence starts with ‘What’ or ‘How’.'; break;
-      case 'fronted': if (!FRONTED_ORDER.some((k) => FRONTED[k].words.some((x) => lower === x.toLowerCase())) && !LINK_WORDS.has(lower) && !PREPS.has(words[0]) && !CONJS.has(words[0]) && !/ly$/.test(words[0]) && !/ing$/.test(words[0]) && !TIME_RE.test(lower)) bad = 'A fronted adverbial tells us when, where, how, how often or how likely – e.g. In the distance, Nervously, Every day, Perhaps.'; break;
+      case 'fronted': if (!FRONTED_ORDER.some((k) => FRONTED[k].words.some((x) => lower === x.toLowerCase())) && !LINK_WORDS.has(lower) && !PREPS.has(words[0]) && !CONJS.has(words[0]) && !/ly$/.test(words[0]) && !/ing$/.test(words[0]) && !TIME_RE.test(lower)) bad = 'A fronted adverbial tells us when, where, how, how often or how likely, e.g. In the distance, Nervously, Every day, Perhaps.'; break;
       case 'linker': if (!LINK_WORDS.has(lower) && !COHESION_ORDER.some((k) => COHESION[k].words.some((x) => lower === x || lower.startsWith(x + ' '))) && !PREPS.has(words[0])) bad = 'Try a linking word or phrase such as However, Furthermore, As a result or On the other hand.'; break;
       case 'time': if (!TIME_RE.test(lower) && !cls('adverb')) bad = 'Time words tell us when, e.g. yesterday, every day, last week, three years earlier.'; break;
       case 'nounphrase': case 'subject': case 'object':
         if (!hasSubject) bad = `A ${name} needs a noun at its heart, e.g. the shiny robot.`;
-        else if (verbs.length && !toks.every((t) => t.cls !== 'verb' || /ing$|ed$/.test(t.text.toLowerCase())) && words.length > 1) bad = `That looks like a whole clause (it has a verb). Here we just need ${aName(name)} – a group of words about a noun.`;
+        else if (verbs.length && !toks.every((t) => t.cls !== 'verb' || /ing$|ed$/.test(t.text.toLowerCase())) && words.length > 1) bad = `That looks like a whole clause (it has a verb). Here we just need ${aName(name)}: a group of words about a noun.`;
         break;
       case 'prepphrase': if (!PREPS.has(words[0]) && !/^(than|to)$/.test(words[0])) bad = 'A preposition phrase starts with a preposition, e.g. in the park, under the bridge, to school.'; break;
-      case 'parenthesis': if (words.length > 12) bad = 'Keep the parenthesis short – it is a little bit of extra information.'; break;
+      case 'parenthesis': if (words.length > 12) bad = 'Keep the parenthesis short. It is a little bit of extra information.'; break;
       case 'speech': break;
       case 'contraction': {
         const key = lower.replace(/’/g, "'");

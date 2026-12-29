@@ -376,6 +376,17 @@ node tests/dictionary-check.mjs
 * Everything else (looked-up words, students' own writing) is read by the device's own voice, choosing a British voice when one is available.
 * After adding or changing example sentences, record the new ones with `tools/make-audio.mjs` (instructions at the top of that file). Sentences without a recording simply use the device's voice.
 
+## Interface effects
+
+All plain CSS and a little JavaScript; with the device's Reduce motion setting on, each becomes an instant change.
+
+- **Pulse and crossfade:** Add to notebook, Copy, Check my sentence and Read aloud (which turns into Stop while it reads) swap their icon and label with a soft blur, and a green ring pulses out when something is saved or checked (`swapContent`, `pulse`, `readToggle` in `js/app.js`).
+- **Rubber-band:** a jigsaw piece dropped on the wrong partner, or anywhere else, stretches back to the tray and settles with a bounce; the right partner clicks in with a green glow.
+- **Mask reveals:** turning Glorious Grammar's colours on sweeps them across the text behind a highlighter edge (off wipes them away); Teach me and other fold-out cards spread open from the corner.
+- **Stage the focus:** while a word card is open, the page behind blurs and steps back, and the card rises in front.
+- **Book flip:** homophone notebook pages turn over from the rings, follow a finger when swiped, and stretch and spring back at the first and last page.
+- **Liquid glass:** the top bar and drop-down menus are frosted glass, so the page shows through softly as it scrolls (solid with Reduce transparency).
+
 ## Writing style for on-screen text
 
 - No spaced dashes ( – ) in instructions, feedback or teaching notes: use a full stop, comma, colon or brackets. Dashes stay in example sentences, in the Year 6 dash and parenthesis lessons, and where a task is about the dash.
