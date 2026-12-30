@@ -116,13 +116,14 @@ Students type or paste their writing and choose **Lower** or **Upper primary** (
   * **📰 Non-fiction:** facts, instructions and a recount, each labelled (*Cheetahs run very fast.*, *Cut the bread into small pieces.*, *We saw a big dinosaur at the museum.*…)
   * Tapping a sentence opens it straight away in Level Up. Every sentence has at least one plain word to swap and a ＋ for an opener and a conjunction; all but *Elephants are very big animals.* have one for an adverb.
 
-Level Up! has **four ways to level up**, as tabs:
+Level Up! has **four ways to level up**, as tabs, and a fifth for upper primary:
 | Tab | What students do | Lower primary | Upper primary |
 | --- | --- | --- | --- |
 | 🔁 Swap words | swap underlined plain words | more exciting words | ✨ ambitious and 🚀 challenge words |
 | ➕ Add adverbs | tap a ＋ next to a verb to add an adverb (one per sentence, placed before or after the verb) | *quietly, carefully, happily…* | *hesitantly, stealthily, ravenously…*, chosen to suit the verb (speaking, moving, eating, looking). Feeling verbs (*like, love, hate, enjoy…*) get “how much” adverbs instead, placed before the verb: *really, absolutely, totally* / *utterly, completely, wholeheartedly* |
 | 🎬 Sentence openers | tap a ＋ at the start of a sentence to add a fronted adverbial (*when / where / how*), or write their own. The comma is added and the next letter becomes lower case, except for names (*Goldilocks*, *Red Riding Hood*) | *Later that day, In the distance, Slowly*, plus non-fiction openers such as *Every day, In the wild, Around the world* | *In the dead of night, Beneath the flickering streetlight, With trembling hands*, plus *Every spring, In hot countries, In their natural habitat* |
-| 🔗 Conjunctions | tap a ＋ at the end of a sentence to **join** it to the next one, or **add** a clause in their own words | *and, but, so, or* + *because, when, if, until* | coordinating (FANBOYS) + subordinating (*although, while, unless, whereas, even though…*) |
+| 🔗 Conjunctions | tap a ＋ at the end of a sentence to **join** it to the next one, or **add** a clause in their own words | *and, but, so, or* + *because, when, if, until* | coordinating (*and, but, so, or, yet*) and subordinating (*although, while, unless, whereas, even though…*), in two labelled groups |
+| 🧩 Relative clauses | tap a ＋ after a noun, choose a relative pronoun and finish the clause | not shown | *who, which, whose, where, when* and *that*. Pupils decide whether the clause adds extra information (commas) or says which one they mean (no commas, and *that* is allowed). The sentence updates as they type, and a clause with no verb gets a reminder |
 
 Each tab shows how many upgrades have been made. Every upgrade can be tapped again to change or remove it.
 * Swapped words are highlighted, with stars to show progress and a **Before / After** comparison. Students can hear, copy, undo, or save their new words to the notebook.

@@ -638,7 +638,62 @@
     return out;
   }
 
+  // names that the tagger misses at the start of a sentence
+  const STORY_NAMES = ['goldilocks', 'cinderella', 'rapunzel', 'pinocchio', 'rumpelstiltskin', 'aladdin', 'hansel', 'gretel', 'anansi', 'thumbelina', 'paddington', 'gruffalo'];
+
+  // ---- relative clauses (upper primary)
+  const REL_PERSON = new Set(L('giant, mermaid, witch, wizard, king, queen, prince, princess, knight, pirate, fairy, elf, dwarf, troll, ogre, monster, hero, heroine, villain, thief, stranger, boy, girl, man, woman, child, children, baby, people, person, friend, neighbour, teacher, pupil, student, doctor, nurse, farmer, chef, baker, driver, pilot, sailor, soldier, captain, explorer, scientist, artist, author, player, coach, runner, swimmer, winner, visitor, passenger, guard, servant, gardener, mum, dad, mother, father, sister, brother, uncle, aunt, cousin, grandma, grandad, grandfather, grandmother, granny, parent, parents, twins, family, crowd, team, men, women, villager, inventor, detective, builder, engineer, dentist, vet, astronaut, dancer, singer, musician, actor, emperor, pharaoh, gladiator, viking'));
+  const REL_PLACE = new Set(L('place, house, home, castle, palace, forest, wood, woods, garden, park, museum, school, classroom, library, village, town, city, country, island, beach, cave, mountain, hill, valley, river, lake, sea, ocean, desert, jungle, farm, field, cottage, tower, dungeon, attic, cellar, kitchen, bedroom, room, street, road, path, shop, market, station, harbour, airport, zoo, playground, theatre, stadium, temple, church, tunnel, bridge, corner, world, planet, kingdom, land'));
+  const REL_TIME = new Set(L('day, night, morning, afternoon, evening, week, weekend, month, year, summer, winter, spring, autumn, moment, hour, minute, time, birthday, holiday, midnight, century, monday, tuesday, wednesday, thursday, friday, saturday, sunday'));
+  // 'name' is a proper noun that is probably a character, such as Goldilocks: start with ‘who’
+  function relKind(tok, proper) {
+    const w = bare(tok.text);
+    const has = (set) => set.has(w) || set.has(w.replace(/ies$/, 'y')) || set.has(w.replace(/es$/, '')) || set.has(w.replace(/s$/, ''));
+    if (has(REL_TIME)) return 'time';
+    if (proper) return tok.tags.has('Place') ? 'place' : tok.tags.has('Person') ? 'person' : 'name';
+    if (has(REL_PLACE) || tok.tags.has('Place')) return 'place';
+    if (has(REL_PERSON) || tok.tags.has('Person') || tok.tags.has('Actor')) return 'person';
+    return 'thing';
+  }
+  /** Nouns that a relative clause could follow: { tokenIndex: { at, sentence, kind, proper } } */
+  function relativeSlots(analysis) {
+    const tokens = analysis.tokens;
+    const inQ = quoteMap(tokens);
+    const isNoun = (t) => t.cls === 'noun' || t.cls === 'propernoun';
+    const out = {};
+    sentences(analysis).forEach((idx, s) => {
+      const last = tokens[idx[idx.length - 1]];
+      if (idx.length < 3 || /\?/.test(last.post)) return;
+      idx.forEach((i, k) => {
+        const t = tokens[i];
+        // “the angry giant jumped”: the tagger can read giant as an adjective
+        const hidden = t.cls === 'adjective' && REL_PERSON.has(bare(t.text)) && (k + 1 >= idx.length || tokens[idx[k + 1]].cls === 'verb');
+        if (!(isNoun(t) || hidden) || inQ[i] || /["“”)]/.test(t.post) || /[’']s?$/.test(t.text) || t.text.length < 2) return;
+        const next = k + 1 < idx.length ? tokens[idx[k + 1]] : null;
+        const open = next && !/[,.;:!–—]/.test(t.post);   // the next word follows straight on
+        if (open && (isNoun(next) || next.cls === 'preposition' || /^[-‑]/.test(t.post) || /^(of|who|whom|which|whose|that|where|when|and|or)$/i.test(next.text))) return;
+        if (next && /^(who|whom|which|whose|where|when)$/i.test(next.text)) return;
+        const proper = t.cls === 'propernoun' || STORY_NAMES.includes(bare(t.text)) || (/^[A-Z]/.test(t.text) && k > 0);
+        if (!proper && !t.tags.has('Plural')) {   // “the old house” can have one, but not “bed” in “out of bed”
+          let j = k - 1;
+          while (j >= 0 && !/,/.test(tokens[idx[j]].post) && (['adjective', 'adverb'].includes(tokens[idx[j]].cls) || isNoun(tokens[idx[j]])) && !/[’']s?$/.test(tokens[idx[j]].text)) j--;
+          const d = j >= 0 ? tokens[idx[j]] : null;
+          if (!d || !(d.cls === 'determiner' || /^(my|your|his|her|its|our|their|the|an?|this|that|each|every|one|another)$/i.test(d.text) || /[’']s?$/.test(d.text))) return;
+        }
+        out[i] = { at: i, sentence: s, kind: relKind(t, proper), proper };
+      });
+    });
+    return out;
+  }
+  /** The clause with its commas. next: the text that follows it ('' at the very end). */
+  function relativeText(add, next) {
+    const clause = `${add.pron} ${add.clause}`;
+    if (!add.commas) return { before: ' ', clause, after: '' };
+    return { before: ', ', clause, after: !next || /^\s*[,.;:!?]/.test(next) ? '' : ',' };
+  }
+
   return {
+    relativeSlots, relativeText, STORY_NAMES,
     ENTRIES, findUnits, suggestions, shape, entryFor,
     adverbsFor, openersFor, conjunctionsFor, adverbSlots, openerSlots, conjunctionSlots, COMMA_BEFORE,
   };

@@ -117,6 +117,17 @@ const LU = require('../js/levelup.js');
   const cj = LU.conjunctionSlots(b);
   assert.ok(Object.values(cj).some((x) => T[x.last].text === 'house' && x.join));
   assert.ok(LU.conjunctionsFor('upper').subordinating.includes('although'));
+  // relative clauses: where they can go, which pronoun to start with, and the commas
+  const rel = (text) => { const x = G.analyse(text); return Object.values(LU.relativeSlots(x)).map((r) => `${x.tokens[r.at].text}:${r.kind}`); };
+  assert.deepStrictEqual(rel('The angry giant jumped out of bed.'), ['giant:person']);
+  assert.deepStrictEqual(rel('The little mermaid swam in the cold sea.'), ['mermaid:person', 'sea:place']);
+  assert.deepStrictEqual(rel('Goldilocks ate the hot porridge.'), ['Goldilocks:name', 'porridge:thing']);
+  assert.deepStrictEqual(rel('The girl who lives next door has a cat.'), ['cat:thing'], 'girl already has a relative clause');
+  assert.deepStrictEqual(rel('Who is at the old door?'), []);
+  const rt = (add, next) => { const r = LU.relativeText(Object.assign({ pron: 'who', clause: 'was tired' }, add), next); return r.before + r.clause + r.after; };
+  assert.strictEqual(rt({ commas: true }, ' jumped'), ', who was tired,');
+  assert.strictEqual(rt({ commas: true }, '.'), ', who was tired');
+  assert.strictEqual(rt({ commas: false }, ' jumped'), ' who was tired');
   console.log('Level Up checks passed.');
 }
 

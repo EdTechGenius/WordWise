@@ -1822,13 +1822,18 @@
       label: '🔗 Conjunctions',
       tip: { lower: '<strong>Conjunctions</strong> join words and sentences together: <em>and</em>, <em>but</em>, <em>so</em> and <em>because</em>. Tap a ＋ to join two sentences or to add more to a sentence.', upper: '<strong>Coordinating conjunctions</strong> (FANBOYS) join two equal clauses. <strong>Subordinating conjunctions</strong> (because, although, while…) add a subordinate clause with extra information. Tap a ＋ to join sentences or extend one.' },
     },
+    relative: {   // upper primary only
+      label: '🧩 Relative clauses',
+      tip: { upper: 'A <strong>relative clause</strong> tells the reader more about a noun. It starts with a relative pronoun, such as <em>who</em>, <em>which</em> or <em>where</em>. Tap a ＋ after a noun to add one. One in a sentence is usually enough.' },
+    },
   };
+  const luModes = (level) => Object.keys(LU_MODES).filter((m) => LU_MODES[m].tip[level]);
   const lu = {
     text: savedText('lutext'),
     analysis: null,
     units: [],
-    adds: { adverb: {}, opener: {}, conj: {} },
-    slots: { adverb: {}, opener: {}, conj: {} },
+    adds: { adverb: {}, opener: {}, conj: {}, relative: {} },
+    slots: { adverb: {}, opener: {}, conj: {}, relative: {} },
     mode: 'swap',
     editing: true,
   };
@@ -1863,7 +1868,7 @@
   function renderLevelUpInput(level) {
     app.innerHTML = `
       ${luHead(level)}
-      <p class="lead">Type or paste your writing, then level it up in four ways: <strong>swap plain words</strong>, <strong>add adverbs</strong>, <strong>add sentence openers</strong> and <strong>join sentences with conjunctions</strong>.${level === 'upper' ? ' You’ll get ✨ ambitious and 🚀 challenge choices.' : ''}</p>
+      <p class="lead">Type or paste your writing, then level it up in ${level === 'upper' ? 'five' : 'four'} ways: <strong>swap plain words</strong>, <strong>add adverbs</strong>, <strong>add sentence openers</strong>${level === 'upper' ? ', <strong>join sentences with conjunctions</strong> and <strong>add relative clauses</strong>' : ' and <strong>join sentences with conjunctions</strong>'}.${level === 'upper' ? ' You’ll get ✨ ambitious and 🚀 challenge choices.' : ''}</p>
       <div class="card input-card">
         <textarea id="lu-in" placeholder="Type or paste your writing here…" spellcheck="true">${esc(lu.text)}</textarea>
         <div class="input-actions">
@@ -1914,12 +1919,18 @@
     store.set('lutext', text);
     lu.analysis = window.Grammar.analyse(text);
     lu.units = window.LevelUp.findUnits(lu.analysis).map((u) => Object.assign(u, { chosen: null, tier: null }));
-    lu.adds = { adverb: {}, opener: {}, conj: {} };
+    lu.adds = { adverb: {}, opener: {}, conj: {}, relative: {} };
     lu.slots = {
       adverb: window.LevelUp.adverbSlots(lu.analysis),
       opener: window.LevelUp.openerSlots(lu.analysis),
       conj: window.LevelUp.conjunctionSlots(lu.analysis),
+      relative: window.LevelUp.relativeSlots(lu.analysis),
     };
+    // leave out nouns that an adverb follows (“said Sam nervously”) or that are part of a longer phrase to swap
+    Object.keys(lu.slots.relative).forEach((k) => {
+      const i = +k, a = lu.slots.adverb[lu.slots.relative[k].sentence];
+      if ((a && a.pos === 'after' && a.at === i) || lu.units.some((u) => u.ids.includes(i) && (u.kind === 'fronted' || u.ids[u.ids.length - 1] !== i))) delete lu.slots.relative[k];
+    });
   }
 
   // the text of a unit as the student wrote it ("very big")
@@ -1947,7 +1958,7 @@
   // A capital at the start of a sentence that must stay when an opener or conjunction comes first:
   // names the tagger misses (Goldilocks), names of more than one word (Red Riding Hood) and
   // words written with a capital somewhere else in the middle of a sentence.
-  const STORY_NAMES = ['goldilocks', 'cinderella', 'rapunzel', 'pinocchio', 'rumpelstiltskin', 'aladdin', 'hansel', 'gretel', 'anansi', 'thumbelina', 'paddington', 'gruffalo'];
+  const STORY_NAMES = window.LevelUp.STORY_NAMES;
   function keepsCapital(tokens, i) {
     const t = tokens[i];
     if (t.cls === 'propernoun' || t.tags.has('Person') || t.tags.has('Place')) return true;
@@ -1957,6 +1968,9 @@
     if (next && next.sentence === t.sentence && /^[A-Z]/.test(next.text) && next.text !== 'I' && !['determiner', 'pronoun', 'preposition', 'conjunction'].includes(t.cls)) return true;
     return tokens.some((x, k) => k !== i && x.text === t.text && k > 0 && tokens[k - 1].sentence === x.sentence && /^[A-Z]/.test(x.text));
   }
+
+  // the relative clause already added to a sentence (one is enough)
+  const relIn = (s) => Object.keys(lu.adds.relative).find((k) => lu.slots.relative[k] && lu.slots.relative[k].sentence === s);
 
   function buildLevelUp(mode) {
     const tokens = lu.analysis.tokens;
@@ -2064,7 +2078,18 @@
           conjHtml = ' ' + plus('conj', s, 'Add a conjunction');
         }
       }
-      out.push(e(pre) + before + advBefore + core + advAfter + conjHtml + e(post));
+      // ---- relative clause after a noun
+      let relHtml = '';
+      if (lu.slots.relative[endI]) {
+        const r = lu.adds.relative[endI];
+        if (r) {
+          const c = lu.adds.conj[s];
+          const next = conjHtml && c ? (window.LevelUp.COMMA_BEFORE.includes(c.conj) ? ',' : ' ') : endI === tokens.length - 1 && !post.trim() ? '' : post || ' ';
+          const x = window.LevelUp.relativeText(r, next);
+          relHtml = e(x.before) + added('relative', endI, x.clause, r.tier) + e(x.after);
+        } else if (mode === 'html' && lu.mode === 'relative' && relIn(s) == null) relHtml = ' ' + plus('relative', endI, `Add a relative clause after ${t.text}`);
+      }
+      out.push(e(pre) + before + advBefore + core + relHtml + advAfter + conjHtml + e(post));
     }
     const joined = out.join('');
     return mode === 'plain' ? joined.replace(/[ \t]+\n/g, '\n').trim() : '<p>' + joined + '</p>';
@@ -2079,14 +2104,16 @@
       adverb: Object.keys(lu.adds.adverb).length,
       opener: Object.keys(lu.adds.opener).filter((s) => !joinedInto(+s)).length,
       conj: Object.keys(lu.adds.conj).length,
+      relative: Object.keys(lu.adds.relative).length,
       tiers: [].concat(lu.units.filter((u) => u.chosen).map((u) => u.tier),
-        ...['adverb', 'opener', 'conj'].map((k) => Object.values(lu.adds[k]).map((a) => a.tier))),
+        ...['adverb', 'opener', 'conj', 'relative'].map((k) => Object.values(lu.adds[k]).map((a) => a.tier))),
     };
   }
 
   function renderLevelUpResult(level) {
+    if (!LU_MODES[lu.mode].tip[level]) lu.mode = 'swap';
     const c = luCounts();
-    const changes = c.swaps + c.adverb + c.opener + c.conj;
+    const changes = c.swaps + c.adverb + c.opener + c.conj + c.relative;
     const challenge = c.tiers.filter((x) => x === 'challenge').length;
     const ambitious = c.tiers.filter((x) => x === 'ambitious').length;
     const slotCount = {
@@ -2094,8 +2121,10 @@
       adverb: Object.keys(lu.slots.adverb).length,
       opener: Object.keys(lu.slots.opener).length,
       conj: Object.keys(lu.slots.conj).length,
+      relative: new Set(Object.values(lu.slots.relative).map((x) => x.sentence)).size,
     };
-    const doneCount = { swap: c.levelled, adverb: c.adverb, opener: c.opener, conj: c.conj };
+    const addName = { adverb: 'an adverb', opener: 'a sentence opener', conj: 'a conjunction', relative: 'a relative clause' }[lu.mode];
+    const doneCount = { swap: c.levelled, adverb: c.adverb, opener: c.opener, conj: c.conj, relative: c.relative };
     const stars = c.plain.length ? c.plain.map((u) => (u.chosen ? '⭐' : '☆')).join('') : '';
 
     app.innerHTML = `
@@ -2106,8 +2135,8 @@
         <button class="btn small ghost" id="lu-hear">🔊 Read aloud</button>
         <button class="btn small ghost" id="lu-undo" ${changes ? '' : 'disabled'}>↩️ Undo all</button>
       </div>
-      <div class="lu-modes" role="tablist" aria-label="Ways to level up">
-        ${Object.keys(LU_MODES).map((m) => `<button role="tab" aria-selected="${lu.mode === m}" data-mode="${m}">${LU_MODES[m].label}
+      <div class="lu-modes n${luModes(level).length}" role="tablist" aria-label="Ways to level up">
+        ${luModes(level).map((m) => `<button role="tab" aria-selected="${lu.mode === m}" data-mode="${m}">${LU_MODES[m].label}
           <span class="lu-count">${doneCount[m]}${slotCount[m] ? '/' + slotCount[m] : ''}</span></button>`).join('')}
       </div>
       <p class="lu-tip">💡 ${LU_MODES[lu.mode].tip[level]}</p>
@@ -2115,9 +2144,9 @@
         ${lu.mode === 'swap' ? (c.plain.length
           ? `<span class="stars" aria-hidden="true">${stars}</span> We found <strong>${c.plain.length}</strong> plain word${c.plain.length === 1 ? '' : 's'}. You’ve levelled up <strong>${c.levelled}</strong>!${c.levelled === c.plain.length ? ' 🎉' : ''}`
           : '🌟 No plain words found. You can still tap any word to look for an upgrade.')
-          : slotCount[lu.mode] ? `Tap a <span class="lu-plus-demo">＋</span> to add ${{ adverb: 'an adverb', opener: 'a sentence opener', conj: 'a conjunction' }[lu.mode]}. ${doneCount[lu.mode] ? `You’ve added <strong>${doneCount[lu.mode]}</strong> so far!` : ''}`
-            : `There’s nowhere obvious to add ${{ adverb: 'an adverb', opener: 'a sentence opener', conj: 'a conjunction' }[lu.mode]} in this writing. Try another way to level up!`}
-        ${changes ? `<div class="lu-tally">🔁 ${c.swaps} swapped · ➕ ${c.adverb} adverb${c.adverb === 1 ? '' : 's'} · 🎬 ${c.opener} opener${c.opener === 1 ? '' : 's'} · 🔗 ${c.conj} conjunction${c.conj === 1 ? '' : 's'}${level === 'upper' ? ` <span class="muted">· 🚀 ${challenge} challenge · ✨ ${ambitious} ambitious</span>` : ''}</div>` : ''}
+          : slotCount[lu.mode] ? `Tap a <span class="lu-plus-demo">＋</span> to add ${addName}. ${doneCount[lu.mode] ? `You’ve added <strong>${doneCount[lu.mode]}</strong> so far!` : ''}`
+            : `There’s nowhere obvious to add ${addName} in this writing. Try another way to level up!`}
+        ${changes ? `<div class="lu-tally">🔁 ${c.swaps} swapped · ➕ ${c.adverb} adverb${c.adverb === 1 ? '' : 's'} · 🎬 ${c.opener} opener${c.opener === 1 ? '' : 's'} · 🔗 ${c.conj} conjunction${c.conj === 1 ? '' : 's'}${c.relative ? ` · 🧩 ${c.relative} relative clause${c.relative === 1 ? '' : 's'}` : ''}${level === 'upper' ? ` <span class="muted">· 🚀 ${challenge} challenge · ✨ ${ambitious} ambitious</span>` : ''}</div>` : ''}
       </div>
       <article class="reading lu-reading mode-${lu.mode}" id="lu-reading" lang="en">${buildLevelUp('html')}</article>
       ${changes ? `
@@ -2137,7 +2166,7 @@
       if (!confirm('Undo all your changes?')) return;
       lu.units = lu.units.filter((u) => !u.extra);
       lu.units.forEach((u) => { u.chosen = null; u.tier = null; });
-      lu.adds = { adverb: {}, opener: {}, conj: {} };
+      lu.adds = { adverb: {}, opener: {}, conj: {}, relative: {} };
       renderLevelUp();
     };
     $$('[data-mode]').forEach((b) => { b.onclick = () => { lu.mode = b.dataset.mode; renderLevelUp(); }; });
@@ -2308,12 +2337,82 @@
     });
   }
 
-  // ---- adding an adverb, opener or conjunction
+  // ---- adding a relative clause after the noun at token `at` (upper primary)
+  const REL_PRONOUNS = [
+    ['who', 'people', 'was afraid of nothing'], ['which', 'things, animals', 'glittered in the sunlight'], ['whose', 'belonging', 'eyes shone like lanterns'],
+    ['where', 'places', 'nobody dared to go'], ['when', 'times', 'the streets were empty'], ['that', 'people or things', 'had been hidden for years'],
+  ];
+  function relativePicker(at, foot) {
+    const tokens = lu.analysis.tokens;
+    const slot = lu.slots.relative[at];
+    const old = lu.adds.relative[at];
+    const noun = tokens[at].text;
+    let commas = old ? old.commas : true;
+    let pron = old ? old.pron : { person: 'who', name: 'who', place: 'where', time: 'when', thing: 'which' }[slot.kind];
+    let warned = '';
+    const why = `Add a <strong>relative clause</strong> to say more about <strong>${esc(noun)}</strong>. It needs a relative pronoun and a verb.`;
+    const body = `
+      ${slot.proper ? '' : `<h3 id="lu-rel-job">What will your clause do?</h3>
+      <div class="lu-rel-jobs" role="group" aria-labelledby="lu-rel-job">
+        <button data-commas="1"><strong>Add extra information</strong><span>Use commas. The sentence makes sense without it.</span></button>
+        <button data-commas="0"><strong>Say which one I mean</strong><span>No commas. The reader needs it.</span></button>
+      </div>`}
+      <h3 id="lu-rel-pron">Choose a relative pronoun</h3>
+      <div class="lu-rel-prons" role="group" aria-labelledby="lu-rel-pron">${REL_PRONOUNS.map(([p, use]) => `<button data-pron="${p}"><strong>${p}</strong><span>${use}</span></button>`).join('')}</div>
+      <h3>Finish the clause</h3>
+      <div class="lu-own">
+        <span class="lu-own-conj rel" id="lu-own-pron"></span>
+        <input id="lu-own-text" type="text" autocomplete="off" aria-label="Finish the relative clause" value="${old ? esc(old.clause) : ''}">
+        <button class="btn primary" id="lu-own-add">${old ? 'Change' : 'Add'}</button>
+      </div>
+      <div class="lu-rel-msg" aria-live="polite"></div>`;
+    const modal = openModal(pickerShell('Add a relative clause', 'relative', 'Relative clause', why, '<span class="lu-rel-see"></span>', body, foot), 'relative');
+    const input = $('#lu-own-text', modal);
+    const tidy = () => input.value.trim().replace(/^[,\s]+/, '').replace(/^(who|which|whose|where|when|that)\s+/i, (m, p) => (p.toLowerCase() === pron ? '' : m)).replace(/[\s,.;:!?]+$/, '');
+    const show = () => {
+      if (commas && pron === 'that') pron = ['person', 'name'].includes(slot.kind) ? 'who' : 'which';
+      $$('[data-commas]', modal).forEach((b) => b.setAttribute('aria-pressed', (b.dataset.commas === '1') === commas));
+      $$('[data-pron]', modal).forEach((b) => { b.setAttribute('aria-pressed', b.dataset.pron === pron); if (b.dataset.pron === 'that') b.hidden = commas; });
+      $('#lu-own-pron', modal).textContent = pron;
+      input.placeholder = 'e.g. ' + REL_PRONOUNS.find((p) => p[0] === pron)[2];
+      const words = tokens.map((t, i) => [t, i]).filter(([t]) => t.sentence === slot.sentence);
+      $('.lu-rel-see', modal).innerHTML = words.map(([t, i], k) => {
+        const post = k === words.length - 1 ? t.post.trimEnd() : t.post;
+        let add = '';
+        if (i === at) { const x = window.LevelUp.relativeText({ pron, commas, clause: tidy() || '…' }, k === words.length - 1 ? post : post || ' '); add = esc(x.before) + `<mark class="add">${esc(x.clause)}</mark>` + esc(x.after); }
+        return esc(k ? t.pre : t.pre.trimStart()) + (i === at ? `<mark class="c-relative">${esc(t.text)}</mark>` : esc(t.text)) + add + esc(post);
+      }).join('');
+      $('.lu-rel-msg', modal).innerHTML = slot.kind === 'person' && pron === 'which' ? '<p>Use ‘who’ for people and characters. ‘which’ is for things and animals.</p>'
+        : slot.kind !== 'time' && pron === 'when' ? '<p>Use ‘when’ after a time, such as ‘the day’ or ‘midnight’.</p>'
+          : slot.kind === 'person' && pron === 'where' ? '<p>Use ‘where’ after a place, such as ‘the forest’.</p>' : '';
+    };
+    $$('[data-commas]', modal).forEach((b) => { b.onclick = () => { commas = b.dataset.commas === '1'; show(); }; });
+    $$('[data-pron]', modal).forEach((b) => { b.onclick = () => { pron = b.dataset.pron; warned = ''; show(); input.focus(); }; });
+    input.addEventListener('input', () => { warned = ''; show(); });
+    $('#lu-own-add', modal).onclick = () => {
+      const clause = tidy();
+      const say = (html) => { $('.lu-rel-msg', modal).innerHTML = `<p>${html}</p>`; input.focus(); };
+      if (!clause) { say('Finish the clause first.'); return; }
+      const start = ['who', 'which', 'that'].includes(pron) ? 'It ' : pron === 'whose' ? 'Its ' : '';
+      const hasVerb = window.Grammar.analyse(start + clause + '.').tokens.some((t) => t.cls === 'verb');
+      if (!hasVerb && warned !== clause) { warned = clause; say('A relative clause needs a verb, such as ‘was’, ‘had’ or ‘lived’. If yours has one, tap the button again.'); return; }
+      const other = relIn(slot.sentence);
+      if (other != null) delete lu.adds.relative[other];
+      lu.adds.relative[at] = { pron, clause, commas, tier: 'challenge' };
+      closeModal(); renderLevelUp();
+      toast(`🧩 Added “${pron} ${clause}”`);
+    };
+    input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); $('#lu-own-add', modal).click(); } });
+    show();
+    return modal;
+  }
+
+  // ---- adding an adverb, opener, conjunction or relative clause
   function openAddPicker(kind, s, level) {
     const LU = window.LevelUp;
     const tokens = lu.analysis.tokens;
     const existing = lu.adds[kind][s];
-    const removeBtn = existing ? `<button class="btn" id="lu-remove">🗑️ Remove “${esc(kind === 'conj' ? existing.conj : existing.word || existing.text)}”</button>` : '<button class="btn" data-close>Not now</button>';
+    const removeBtn = existing ? `<button class="btn" id="lu-remove">🗑️ Remove “${esc(kind === 'conj' ? existing.conj : kind === 'relative' ? existing.pron + ' ' + existing.clause : existing.word || existing.text)}”</button>` : '<button class="btn" data-close>Not now</button>';
     const foot = `<button class="btn" id="lu-hear-sentence">🔊 Hear my writing</button>${removeBtn}`;
     let modal;
 
@@ -2382,17 +2481,21 @@
         <h3>➡️ Join it to the next sentence</h3>
         <p class="small muted" style="margin-top:0">Next sentence: “${nextText}”</p>
         ${optionGroups([{ title: coordTitle, tier, words: sets.coordinating }, { title: subTitle, tier: level === 'upper' ? 'challenge' : 'lower', words: sets.subordinating }], 'join')}` : '';
+      const pickChips = (words) => `<div class="chips lu-conj-pick">${words.map((c2) => `<button class="chip${c2 === 'because' ? ' on' : ''}" aria-pressed="${c2 === 'because'}" data-pick-conj="${esc(c2)}">${esc(c2)}</button>`).join('')}</div>`;
       const extendPart = `
         <h3>✍️ ${slot.join ? 'Or add' : 'Add'} more to this sentence</h3>
         <p class="small muted" style="margin-top:0">Choose a conjunction, then finish the sentence in your own words.</p>
-        <div class="chips lu-conj-pick">${sets.coordinating.concat(sets.subordinating).map((c2) => `<button class="chip" data-pick-conj="${esc(c2)}">${esc(c2)}</button>`).join('')}</div>
+        ${level === 'upper' ? `
+        <div class="lu-conj-set co" role="group" aria-labelledby="lu-co"><h4 id="lu-co">Coordinating conjunctions</h4><p>These join two equal clauses.</p>${pickChips(sets.coordinating)}</div>
+        <div class="lu-conj-set sub" role="group" aria-labelledby="lu-sub"><h4 id="lu-sub">Subordinating conjunctions</h4><p>These start a clause that adds extra information.</p>${pickChips(sets.subordinating)}</div>`
+        : pickChips(sets.coordinating.concat(sets.subordinating))}
         <div class="lu-own">
           <span class="lu-own-conj" id="lu-own-conj">because</span>
           <input id="lu-own-text" type="text" placeholder="…what happens next or why?" autocomplete="off" aria-label="Finish the sentence">
           <button class="btn primary" id="lu-own-add">Add</button>
         </div>`;
       const why = level === 'upper'
-        ? 'Use a <strong>coordinating conjunction</strong> to join two equal clauses, or a <strong>subordinating conjunction</strong> to add a clause with extra information. Read it aloud afterwards to check it makes sense!'
+        ? 'Use a <strong>coordinating conjunction</strong> to join two equal clauses, or a <strong>subordinating conjunction</strong> to add a clause with extra information. Read it aloud afterwards to check it makes sense.'
         : 'Use a conjunction to make a longer sentence. Read it aloud afterwards to check it makes sense.';
       modal = openModal(pickerShell('Add a conjunction', 'conjunction', 'Conjunction', why, luSentenceHtml(s, [slot.last], 'conjunction'), joinPart + extendPart, foot), 'conjunction');
       let pickedConj = 'because';
@@ -2400,7 +2503,7 @@
         b.onclick = () => {
           pickedConj = b.dataset.pickConj;
           $('#lu-own-conj', modal).textContent = pickedConj;
-          $$('[data-pick-conj]', modal).forEach((x) => x.classList.toggle('on', x === b));
+          $$('[data-pick-conj]', modal).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
           $('#lu-own-text', modal).focus();
         };
       });
@@ -2421,6 +2524,8 @@
         toast(`🔗 Added “${pickedConj} ${v}”`);
       };
     }
+
+    if (kind === 'relative') modal = relativePicker(s, foot);
 
     $('#lu-hear-sentence', modal).onclick = () => speak(buildLevelUp('plain'));
     const rm = $('#lu-remove', modal);
