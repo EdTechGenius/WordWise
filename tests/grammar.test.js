@@ -472,3 +472,26 @@ console.log('All grammar checks passed (' + a.tokens.length + ' words).');
   }));
   console.log(`Correct terms checks passed (${files.length} files).`);
 }
+
+// ---- topic word banks
+{
+  const T = require('../js/topics.js'), S = require('../js/safety.js'); let n = 0;
+  Object.entries(T.BANKS).forEach(([id, b]) => {
+    const ws = T.words(id), names = ws.map((w) => w.w);
+    assert.strictEqual(new Set(names).size, 16, `${id}: 16 different words fit the printed mat`);
+    assert(T.ART[id] && T.YEARS.some(([y]) => y === b.year) && b.prompt && b.starters.length === 3 && b.quiz.length === 5, `${id}: something is missing`);
+    ws.forEach((w) => { n++;
+      assert(T.used(w.sentence, w.w), `${id}: “${w.sentence}” does not use ${w.w}`);
+      w.with.forEach((g) => assert(T.used(g, w.w), `${id}: “${g}” does not use ${w.w}`));
+      assert(/y[12]/.test(b.year) ? w.pic : w.with.length === 2, `${id}: ${w.w} needs a picture or two partners`);
+      [w.w, w.meaning, w.sentence, ...w.with].forEach((t) => assert(!S.check(t) && S.okText(t), `${id}: unsuitable “${t}”`));
+    });
+    b.quiz.forEach(([q, right, wrong]) => {
+      assert(q.split('____').length === 2, `${id}: ${q}`);
+      [right, ...wrong].forEach((w) => assert(names.includes(w), `${id}: ${w} is not in the bank`));
+      assert(!S.check(q) && S.okText(q), `${id}: unsuitable “${q}”`);
+    });
+  });
+  assert(T.used('They carried on and buried it.', 'bury') && T.used('She was digging.', 'dig') && !T.used('The seal swam.', 'sea') && !T.used('digital', 'dig'));
+  console.log(`Topic Words checks passed (${Object.keys(T.BANKS).length} topics, ${n} words).`);
+}

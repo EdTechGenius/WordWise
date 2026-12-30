@@ -375,7 +375,7 @@
         }
       }
 
-      // "was" before an adjective is a being verb, not a helping verb
+      // "was" before an adjective is the main verb (to be), not a helping verb
       if (t.cls === 'verb' && t.sub === 'auxiliary' && has(t, 'Copula') && next && next.cls === 'adjective') t.sub = 'being';
 
       // "the fishing boats needed help": determiner + noun + [-s word tagged as a verb] + [-ed word] -> noun, verb
@@ -554,7 +554,7 @@
           subLabel = 'helping (auxiliary) verb';
           reasons.push(`It is a helping verb${mainVerb ? ` for the main verb ${q(clean(mainVerb))}` : ''}. Helping verbs (like be, have and do) work with another verb to show tense.`);
         } else if (tok.sub === 'being') {
-          subLabel = 'being verb';
+          subLabel = 'form of ‘to be’';
           reasons.push(`It is a form of the verb ${q('to be')} (am, is, are, was, were). It tells us what someone or something is, not an action.`);
           reasons.push(`It links ${subj ? q(clean(subj)) : 'the subject'} to more information about ${subj && subj.cls === 'pronoun' ? 'them' : 'it'}.`);
         } else {

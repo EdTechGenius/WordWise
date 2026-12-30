@@ -430,3 +430,11 @@ The home cards are white (Writing for a Purpose is a wide card under the other s
 ## Interface icons
 
 Menus, tabs, buttons and headings use line icons from [Lucide](https://lucide.dev) (ISC licence). Only the icons WordWise uses are included, in `js/icons.js` (about 21 KB, 6 KB compressed); they work offline. Labels in the code still start with an emoji (e.g. `🔊 Hear it`), and `Icons.watch()` swaps that emoji for its icon, or removes it if it is only decoration. Emoji that are pictures for children – jigsaw pieces, picture cards, word mats, the year-group pictures – are left as they are.
+
+## Topic Words
+
+`#/topics` has 13 word banks for Years 1 to 6 (Cambridge 1Wv.01 to 6Wv.01). It is on the home page, in the Explore words menu, and inside the Write step of Writing for a Purpose, where tapping a word adds it to the writing.
+
+Each topic has 16 words sorted into nouns, adjectives and verbs, and four activities: Word bank (meaning, example sentence, hear it, add to my words), Which word?, Write (words are ticked off as they are used) and Word mat (one upright A4 page). Years 1 and 2 have pictures; Years 3 to 6 have meanings and phrases that the word goes well with.
+
+The content and each topic's border drawing are in `js/topics.js` (no dependencies). Collected words and writing are kept on the device in localStorage under `wtw.topics`, separate from the notebook; writing with an unsuitable word is never stored.

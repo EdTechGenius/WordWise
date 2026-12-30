@@ -297,7 +297,7 @@
     safetyNote(field);
     safetyWarning(c.kind, field);
   }
-  const SAFETY_FREE = '#clear, #lu-clear, #nb-clear, [data-close], [data-sample], [data-lu-sample], [data-lu-sentence], [data-gmode], #wr-clear';
+  const SAFETY_FREE = '#clear, #lu-clear, #nb-clear, [data-close], [data-sample], [data-lu-sample], [data-lu-sentence], [data-gmode], #wr-clear, #tp-clear';
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('button, [role="button"], input[type="submit"]');
     if (b && !b.matches(SAFETY_FREE)) safetyStop(e, b);
@@ -323,6 +323,7 @@
     else if (page === 'peat') renderPeat(decodeURIComponent(arg || ''));
     else if (page === 'builder') renderBuilder(arg);
     else if (page === 'writing') renderWriting(arg);
+    else if (page === 'topics') renderTopics(arg);
     else if (page === 'notebook') renderNotebook(arg);
     else if (page === 'bank') { location.replace('#/notebook'); return; }
     else renderHome();
@@ -347,7 +348,7 @@
 
   // ------------------------------------------------------------ main menu (3 areas)
   const AREAS = {
-    explore: { label: '🔍 Explore words', pages: [['grammar', '✏️ Glorious Grammar'], ['vocab', '📖 Vivid Vocabulary']] },
+    explore: { label: '🔍 Explore words', pages: [['grammar', '✏️ Glorious Grammar'], ['vocab', '📖 Vivid Vocabulary'], ['topics', '🧭 Topic Words']] },
     write: { label: '✍️ Improve my writing', pages: [['levelup', '⚡ Level Up!'], ['figurative', '🎨 Figurative Language'], ['peat', '🧱 Alan Peat Sentences'], ['builder', '🧩 Sentence Builder'], ['writing', '📝 Writing for a Purpose']] },
   };
   function closeMenus(except) {
@@ -459,6 +460,14 @@
           <div class="sample" aria-hidden="true"><span class="sb-demo c-determiner">The</span><span class="sb-demo c-adjective">friendly</span><span class="sb-demo c-noun">pilot</span><span class="sb-demo c-verb">waved</span></div>
           <p>Build sentences part by part with colour-coded, shaped pieces, then spot the parts in a sentence. From Early Years to Year 6.</p>
           <span class="go">Start building →</span>
+        </a>
+        <a class="corner topics" href="#/topics">
+          <span class="corner-icon">${Icons.svg('compass')}</span>
+          <div>
+            <h2>Topic Words</h2>
+            <p>Collect words for your topic, from pirates and pharaohs to the Tudors. See what each word means, play Which word?, use your words in writing and print a word mat.</p>
+          </div>
+          <span class="go">Choose a topic →</span>
         </a>
         <a class="corner writing" href="#/writing">
           <span class="corner-icon">${Icons.svg('file-pen-line')}</span>
@@ -4612,6 +4621,24 @@
   const wrKit = (x, open) => `<details class="card wr-kit no-print" ${open ? 'open' : ''}><summary>🛠️ Grammar to use</summary><ul>${x.kit.map(([name, eg, unit]) =>
     `<li><a href="#/builder/${x.year.id}/${unit}">${esc(name)}</a><span>${esc(eg)}</span></li>`).join('')}</ul></details>`;
 
+  // topic words beside the writing: choose a topic, then tap a word to add it where you were last writing
+  const wrTopics = (x) => `<details class="card wr-kit wr-topics no-print"><summary>🧭 Topic words</summary>
+    <div class="chips" role="group" aria-label="Topics">${TP.list(x.year.id).map((id) => `<button class="chip" data-wrtopic="${id}" aria-pressed="false">${esc(TP.BANKS[id].name)}</button>`).join('')}</div><div id="wr-twords"></div></details>`;
+  function wrTopicsWire(body, keep) {
+    let last = $('textarea', body);
+    $$('textarea', body).forEach((t) => t.addEventListener('focus', () => { last = t; }));
+    $$('[data-wrtopic]', body).forEach((b) => { b.onclick = () => {
+      const id = b.dataset.wrtopic;
+      $$('[data-wrtopic]', body).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      $('#wr-twords').innerHTML = `<p>Tap a word to add it to your writing.</p><div class="tp-tags">${TP.words(id).map((w) => `<button class="tp-tag" style="${tpCol(w.cls)}" data-tw="${esc(w.w)}" title="${esc(w.meaning)}">${esc(w.w)}</button>`).join('')}</div><p><a href="#/topics/${id}">See what the words mean</a></p>`;
+      $$('[data-tw]', body).forEach((t) => { t.onclick = () => {
+        const at = last.selectionStart, a = last.value.slice(0, at), z = last.value.slice(at), add = (a && !/\s$/.test(a) ? ' ' : '') + t.dataset.tw + (/^\s/.test(z) ? '' : ' ');
+        last.value = a + add + z; last.setSelectionRange(at + add.length, at + add.length); keep(last);
+        toast(`Added ‘${t.dataset.tw}’ to ${$('label[for="' + last.id + '"]').textContent}`);
+      }; });
+    }; });
+  }
+
   // ---- 1. Read
   function wrRead(body, x) {
     body.innerHTML = `
@@ -4642,6 +4669,7 @@
     body.innerHTML = `
       <p class="wr-tip">Use your plan. Tap a starter to add it to your writing, or begin in your own way.</p>
       ${wrKit(x, false)}
+      ${wrTopics(x)}
       ${x.pl.parts.map((p, i) => `<section class="card wr-part">
         <h2><label for="wr-t${i}">${esc(p.title)}</label></h2>
         ${x.d.plan[i].trim() ? `<p class="wr-note"><strong>My plan:</strong> ${esc(x.d.plan[i])}</p>` : `<p class="wr-ask">${esc(p.ask)}</p>`}
@@ -4661,7 +4689,7 @@
         keep(t); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
       };
     });
-    count(); wrClear(x, 'text');
+    count(); wrClear(x, 'text'); wrTopicsWire(body, keep);
   }
 
   // ---- 4. Check
@@ -4707,6 +4735,162 @@
       wrSave(x.key, x.d.plan.concat(x.d.text).some((t) => t.trim()) ? x.d : null);
       route();
     };
+  }
+
+  // ================================================================ TOPIC WORDS
+  // Topic → word bank, Which word?, Write, Word mat. The words are in topics.js.
+  // Collected words and writing are kept on this device under 'topics'; writing is safety-checked before it is kept.
+  const TP = window.Topics;
+  const TP_MODES = [['words', 'Word bank', 'book-open'], ['play', 'Which word?', 'gamepad-2'], ['write', 'Write', 'pen-line'], ['mat', 'Word mat', 'layout-grid']];
+  const tpCol = (cls) => `--c:var(--${cls});--l:var(--${cls}-line)`;
+  const tpPic = (e) => (e ? `<span class="tp-e" aria-hidden="true">${e}</span>` : '');
+  const tpYear = (id) => TP.YEARS.find(([y]) => y === TP.BANKS[id].year);
+  function tpGet(id) {
+    const d = (store.get('topics', {}) || {})[id] || {};
+    return { mine: (d.mine || []).filter((w) => TP.find(id, w)), text: window.Safety.check(d.text || '') ? '' : d.text || '' };
+  }
+  function tpSet(id, d) {
+    const all = store.get('topics', {}) || {};
+    all[id] = { mine: d.mine, text: window.Safety.check(d.text) ? '' : d.text };
+    store.set('topics', all);
+  }
+
+  function renderTopics(arg) {
+    const [id, mode] = (arg || '').split('/');
+    if (!id) return renderTopicsHome();
+    if (!Object.prototype.hasOwnProperty.call(TP.BANKS, id)) { location.replace('#/topics'); return; }
+    renderTopic(id, TP_MODES.some(([m]) => m === mode) ? mode : 'words');
+  }
+
+  function renderTopicsHome() {
+    document.title = 'Topic Words · WordWise';
+    app.innerHTML = `
+      <div class="page-head"><div><h1>Topic Words</h1></div></div>
+      <p class="lead">Choose a topic. Find out what each word means, collect the ones you like and use them in your writing.</p>
+      ${TP.YEARS.map(([y, name]) => `<section class="tp-year" aria-labelledby="tp-${y}"><h2 id="tp-${y}">${name}</h2><div class="tp-topics">
+        ${TP.list(y).map((id) => { const b = TP.BANKS[id], n = tpGet(id).mine.length;
+          return `<a class="tp-topic" href="#/topics/${id}" style="--tc:${b.colour};--ts:${b.soft}"><span class="tp-top">${TP.band(id, '', 240)}</span><strong>${esc(b.name)}</strong><span>${n ? `${n} word${n === 1 ? '' : 's'} collected` : '16 words'}</span></a>`; }).join('')}
+      </div></section>`).join('')}`;
+  }
+
+  function renderTopic(id, mode) {
+    const b = TP.BANKS[id], [, year, code] = tpYear(id), d = tpGet(id);
+    document.title = `${b.name} · ${year} · Topic Words`;
+    app.innerHTML = `
+      <div class="tp-page" style="--tc:${b.colour};--ts:${b.soft}">
+      <div class="tp-screen">
+        <p class="crumbs"><a href="#/topics">Topic Words</a><span aria-hidden="true">›</span><span>${year}</span></p>
+        <h1>${esc(b.name)}</h1>
+        <p class="sb-codes">Curriculum objective: <strong>${code}</strong></p>
+        ${TP.band(id, 'wide')}
+        <div class="tp-modes" role="group" aria-label="Activities">${TP_MODES.map(([m, l, i]) => `<a href="#/topics/${id}/${m}" ${m === mode ? 'aria-current="page"' : ''}>${Icons.svg(i)}<span>${l}</span></a>`).join('')}</div>
+      </div>
+      <div id="tp-body"></div></div>`;
+    ({ words: tpWords, play: tpPlay, write: tpWrite, mat: tpMat })[mode]($('#tp-body'), id, b, d);
+  }
+
+  // ---- Word bank: tap a word and its meaning opens straight under that row
+  function tpWords(body, id, b, d) {
+    const all = TP.words(id), pics = !!all[0].pic; let open = -1;
+    const mark = (w) => { const i = w.sentence.toLowerCase().indexOf(w.w.toLowerCase()); return `${esc(w.sentence.slice(0, i))}<mark>${esc(w.sentence.slice(i, i + w.w.length))}</mark>${esc(w.sentence.slice(i + w.w.length))}`; };
+    body.innerHTML = TP.classes(id).map((cls) => `<section class="tp-group" style="${tpCol(cls)}"><h2><span class="tp-dot" aria-hidden="true"></span>${TP.NAMES[cls]}</h2>
+      <div class="tp-grid ${pics ? 'pics' : ''}">${all.map((w, i) => (w.cls === cls ? `<button class="tp-w" data-tp="${i}" aria-expanded="false">${tpPic(w.pic)}<strong>${esc(w.w)}</strong>${pics ? '' : `<span class="m">${esc(w.meaning)}</span>`}<span class="got">${Icons.svg('check')}<span class="sr">in my words</span></span></button>` : '')).join('')}</div></section>`).join('')
+      + '<section class="tp-tray no-print" aria-label="My words"><div id="tp-mine"></div></section>';
+    const cards = $$('.tp-w', body);
+    const tray = () => {
+      cards.forEach((c, i) => c.classList.toggle('mine', d.mine.includes(all[i].w)));
+      $('#tp-mine').innerHTML = `<b>My words</b><div class="tp-list">${d.mine.length ? d.mine.map((w) => `<button class="tp-tag" style="${tpCol(TP.find(id, w).cls)}" data-del="${esc(w)}" aria-label="Remove ${esc(w)}">${esc(w)}${Icons.svg('x')}</button>`).join('') : '<span>Tap a word, then add it here.</span>'}</div>${d.mine.length ? `<a class="btn small primary" href="#/topics/${id}/write">Write with ${d.mine.length === 1 ? 'it' : 'them'}</a>` : ''}`;
+      $$('[data-del]', body).forEach((t) => { t.onclick = () => toggle(t.dataset.del); });
+    };
+    const toggle = (w) => { const i = d.mine.indexOf(w); if (i < 0) d.mine.push(w); else d.mine.splice(i, 1); tpSet(id, d); tray(); if (open >= 0) addButton(); };
+    const addButton = () => { const a = $('#tp-add'); if (!a) return; const has = d.mine.includes(all[open].w); a.className = 'btn small' + (has ? '' : ' primary'); a.innerHTML = `${Icons.svg(has ? 'check' : 'plus')} ${has ? 'In my words' : 'Add to my words'}`; };
+    const place = () => {
+      const old = $('.tp-more', body); if (old) old.remove();
+      cards.forEach((c, i) => { c.classList.toggle('on', i === open); c.setAttribute('aria-expanded', String(i === open)); });
+      if (open < 0) return;
+      const w = all[open], card = cards[open], row = cards.filter((c) => c.parentNode === card.parentNode && Math.abs(c.offsetTop - card.offsetTop) < 4);
+      const m = document.createElement('div'); m.className = 'tp-more'; m.style.cssText = tpCol(w.cls);
+      m.innerHTML = `${tpPic(w.pic)}<div><h3>${esc(w.w)}</h3><p>${esc(w.meaning)}</p><p class="s">${mark(w)}</p>${w.with.length ? `<p class="goes"><b>Goes well with</b>${w.with.map((g) => `<span>${esc(g)}</span>`).join('')}</p>` : ''}<div class="acts"><button class="btn small" id="tp-hear">🔊 Hear it</button><button id="tp-add"></button></div></div>`;
+      row[row.length - 1].after(m); addButton();
+      $('#tp-hear').onclick = () => speak(`${w.w}. ${w.sentence}`);
+      $('#tp-add').onclick = () => toggle(w.w);
+    };
+    cards.forEach((c, i) => { c.onclick = () => { open = open === i ? -1 : i; place(); if (open >= 0 && pics) speak(all[i].w); }; });
+    let wide = innerWidth;
+    const size = () => { if (!body.isConnected) { removeEventListener('resize', size); return; } if (innerWidth !== wide) { wide = innerWidth; place(); } };
+    addEventListener('resize', size);
+    tray();
+  }
+
+  // ---- Which word?
+  function tpPlay(body, id, b) {
+    const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+    let n = 0, first = 0, tried = false; const qs = mix(b.quiz);
+    const draw = () => {
+      if (n >= qs.length) {
+        body.innerHTML = `<div class="card tp-panel"><p class="q" tabindex="-1">You got ${first} of ${qs.length} right first time.</p><div class="acts"><button class="btn primary" id="tp-again">🔁 Play again</button><a class="btn" href="#/topics/${id}/write">Now write with the words</a></div></div>`;
+        $('#tp-again').onclick = () => renderTopic(id, 'play'); $('.q', body).focus(); return;
+      }
+      const [text, right, wrong] = qs[n]; tried = false;
+      body.innerHTML = `<div class="card tp-panel"><p class="muted">Question ${n + 1} of ${qs.length}</p><p class="q" tabindex="-1">${esc(text).replace('____', '<span class="tp-gap"><span class="sr">missing word</span></span>')}</p>
+        <div class="tp-opts">${mix([right, ...wrong]).map((w) => `<button data-o="${esc(w)}">${tpPic(TP.find(id, w).pic)}${esc(w)}</button>`).join('')}</div><p class="tp-fb" role="status"></p></div>`;
+      if (n) $('.q', body).focus({ preventScroll: true });
+      $$('[data-o]', body).forEach((o) => { o.onclick = () => {
+        const w = o.dataset.o, info = TP.find(id, w), fb = $('.tp-fb', body);
+        if (w !== right) { tried = true; o.classList.add('no'); o.disabled = true; fb.innerHTML = `Not this one. <strong>${esc(cap(w))}</strong>: ${esc(info.meaning)} Try another word.`; return; }
+        if (!tried) first++;
+        o.classList.add('ok'); $$('[data-o]', body).forEach((x) => { x.disabled = true; }); $('.tp-gap', body).textContent = right;
+        fb.innerHTML = `Yes. <strong>${esc(cap(right))}</strong>: ${esc(info.meaning)} <button class="btn small primary" id="tp-next">${n + 1 < qs.length ? 'Next question' : 'See how you did'}</button>`;
+        $('#tp-next').onclick = () => { n++; draw(); };
+      }; });
+    };
+    draw();
+  }
+
+  // ---- Write: each word is ticked off as it is used
+  function tpWrite(body, id, b, d) {
+    const mine = d.mine.length ? d.mine : TP.words(id).filter((w, i) => i === 0 || i === 8 || i === 12).map((w) => w.w);
+    body.innerHTML = `<div class="card tp-panel tp-write"><h2><label for="tp-text">${esc(b.prompt)}</label></h2>
+      <div class="tp-tags" id="tp-ticks" role="status"></div>
+      ${d.mine.length ? '' : `<p class="muted">Here are three words to begin with. You can choose your own in the <a href="#/topics/${id}/words">word bank</a>.</p>`}
+      <div class="chips" role="group" aria-label="Sentence starters">${b.starters.map((s) => `<button class="chip" data-st="${esc(s)}">${esc(s)} …</button>`).join('')}</div>
+      <textarea id="tp-text" rows="7" spellcheck="true" placeholder="Write here…">${esc(d.text)}</textarea>
+      <div class="acts"><button class="btn small" id="tp-read">🔊 Read aloud</button><button class="btn small" id="tp-copy">📋 Copy</button><button class="btn small ghost" id="tp-clear">🗑️ Start again</button></div>
+      <p class="muted">Writing something longer? <a href="#/writing/${b.year}">Plan it in Writing for a Purpose</a>.</p></div>`;
+    const t = $('#tp-text'); let was = '';
+    const tick = () => {
+      const got = mine.map((w) => TP.used(t.value, w)), key = got.join(); if (key === was) return; was = key;
+      $('#tp-ticks').innerHTML = `<b>${got.filter(Boolean).length} of ${mine.length} used</b>` + mine.map((w, i) => `<span class="tp-tag ${got[i] ? 'used' : ''}" style="${tpCol(TP.find(id, w).cls)}">${got[i] ? Icons.svg('check') + '<span class="sr">used: </span>' : ''}${esc(w)}</span>`).join('');
+    };
+    const keep = () => { d.text = t.value; tpSet(id, d); tick(); };
+    t.oninput = keep; tick();
+    $$('[data-st]', body).forEach((s) => { s.onclick = () => { t.value += (t.value && !/\s$/.test(t.value) ? ' ' : '') + s.dataset.st + ' '; keep(); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }; });
+    readToggle($('#tp-read'), () => t.value);
+    $('#tp-copy').onclick = () => { if (!t.value.trim()) { toast('Write something first.'); return; } navigator.clipboard.writeText(t.value).then(() => toast('Copied'), () => toast('Sorry, this device can’t copy.')); };
+    const c = $('#tp-clear'); let sure = 0;
+    c.onclick = () => {
+      if (!sure) { sure = setTimeout(() => { sure = 0; if (c.isConnected) c.innerHTML = '🗑️ Start again'; }, 4000); c.textContent = 'Tap again to clear this writing and my words'; return; }
+      clearTimeout(sure); tpSet(id, { mine: [], text: '' }); renderTopic(id, 'write');
+    };
+  }
+
+  // ---- Word mat: one A4 page, upright, with the topic's own border
+  function tpMat(body, id, b) {
+    const all = TP.words(id), pics = !!all[0].pic, [, year] = tpYear(id);
+    const group = (cls) => { const ws = all.filter((w) => w.cls === cls);
+      return `<section class="${ws.length > 4 ? 'big' : ''}"><h3><span class="tp-dot" style="${tpCol(cls)}" aria-hidden="true"></span>${TP.NAMES[cls]}</h3><ul>${ws.map((w) => `<li>${pics ? `<span class="ring">${tpPic(w.pic)}</span>` : ''}<strong>${esc(w.w)}</strong>${pics ? '' : `<span>${esc(w.meaning)}</span><em>${w.with.map(esc).join(' · ')}</em>`}</li>`).join('')}</ul></section>`; };
+    body.innerHTML = `<style>@page { size: A4 portrait; margin: 8mm; }</style><p class="tp-bar no-print"><button class="btn primary" id="tp-print">🖨️ Print this word mat</button><span class="muted">One A4 page, upright</span></p>
+      <div class="tp-paper"><article class="tp-mat ${pics ? 'pics' : ''}" aria-label="${esc(b.name)} word mat">
+        ${TP.band(id)}
+        <header><h2>${esc(b.name)}</h2><p>${year} topic words</p></header>
+        <div class="tp-cols">${TP.classes(id).map(group).join('')}</div>
+        <section class="own"><h3>My own words</h3><div><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+        ${TP.band(id)}
+      </article></div>`;
+    $('#tp-print').onclick = () => window.print();
+    const paper = $('.tp-paper', body), mat = $('.tp-mat', body);
+    const fit = () => { if (!mat.isConnected) { removeEventListener('resize', fit); return; } const k = Math.min(1, paper.clientWidth / mat.offsetWidth); mat.style.setProperty('--k', k); paper.style.height = mat.offsetHeight * k + 'px'; };
+    addEventListener('resize', fit); fit(); if (document.fonts) document.fonts.ready.then(fit);
   }
 
   // ================================================================ NOTEBOOK
