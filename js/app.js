@@ -2474,21 +2474,22 @@
       const slot = lu.slots.conj[s];
       const sets = LU.conjunctionsFor(level);
       const nextText = slot.join ? luSentenceHtml(slot.next, [], 'conjunction') : '';
-      const coordTitle = level === 'upper' ? '🔗 Coordinating conjunctions (FANBOYS)' : '🔗 Conjunctions';
+      const coordTitle = level === 'upper' ? '🔗 Coordinating conjunctions' : '🔗 Conjunctions';
       const subTitle = level === 'upper' ? '🧩 Subordinating conjunctions' : '🧩 Conjunctions that explain';
       const tier = level === 'upper' ? 'ambitious' : 'lower';
       const joinPart = slot.join ? `
         <h3>➡️ Join it to the next sentence</h3>
         <p class="small muted" style="margin-top:0">Next sentence: “${nextText}”</p>
-        ${optionGroups([{ title: coordTitle, tier, words: sets.coordinating }, { title: subTitle, tier: level === 'upper' ? 'challenge' : 'lower', words: sets.subordinating }], 'join')}` : '';
+        ${optionGroups([{ title: coordTitle, tier, words: sets.coordinating.filter((w) => w !== 'nor') }, { title: subTitle, tier: level === 'upper' ? 'challenge' : 'lower', words: sets.subordinating }], 'join')}` : '';
       const pickChips = (words) => `<div class="chips lu-conj-pick">${words.map((c2) => `<button class="chip${c2 === 'because' ? ' on' : ''}" aria-pressed="${c2 === 'because'}" data-pick-conj="${esc(c2)}">${esc(c2)}</button>`).join('')}</div>`;
       const extendPart = `
         <h3>✍️ ${slot.join ? 'Or add' : 'Add'} more to this sentence</h3>
         <p class="small muted" style="margin-top:0">Choose a conjunction, then finish the sentence in your own words.</p>
         ${level === 'upper' ? `
-        <div class="lu-conj-set co" role="group" aria-labelledby="lu-co"><h4 id="lu-co">Coordinating conjunctions</h4><p>These join two equal clauses.</p>${pickChips(sets.coordinating)}</div>
+        <div class="lu-conj-set co" role="group" aria-labelledby="lu-co"><h4 id="lu-co">Coordinating conjunctions (FANBOYS)</h4><p>These join two equal clauses.</p>${pickChips(sets.coordinating)}</div>
         <div class="lu-conj-set sub" role="group" aria-labelledby="lu-sub"><h4 id="lu-sub">Subordinating conjunctions</h4><p>These start a clause that adds extra information.</p>${pickChips(sets.subordinating)}</div>`
         : pickChips(sets.coordinating.concat(sets.subordinating))}
+        <div class="lu-rel-msg" id="lu-conj-msg" aria-live="polite"></div>
         <div class="lu-own">
           <span class="lu-own-conj" id="lu-own-conj">because</span>
           <input id="lu-own-text" type="text" placeholder="…what happens next or why?" autocomplete="off" aria-label="Finish the sentence">
@@ -2499,11 +2500,20 @@
         : 'Use a conjunction to make a longer sentence. Read it aloud afterwards to check it makes sense.';
       modal = openModal(pickerShell('Add a conjunction', 'conjunction', 'Conjunction', why, luSentenceHtml(s, [slot.last], 'conjunction'), joinPart + extendPart, foot), 'conjunction');
       let pickedConj = 'because';
+      let norWarned = '';
+      const conjSay = (text) => { $('#lu-conj-msg', modal).innerHTML = text ? `<p>${text}</p>` : ''; };
+      const CONJ_HELP = {
+        for: ['e.g. he was very tired', 'Here, ‘for’ means ‘because’. It gives a reason.'],
+        nor: ['e.g. did he look back', `‘nor’ adds another negative idea. Put the verb first: nor <strong>did he</strong> look back.${LU.isNegative(luSentenceHtml(s, [], 'conjunction')) ? '' : ' It works best after a sentence with a word such as ‘not’ or ‘never’.'}`],
+      };
       $$('[data-pick-conj]', modal).forEach((b) => {
         b.onclick = () => {
           pickedConj = b.dataset.pickConj;
           $('#lu-own-conj', modal).textContent = pickedConj;
           $$('[data-pick-conj]', modal).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+          const help = CONJ_HELP[pickedConj] || ['…what happens next or why?', ''];
+          $('#lu-own-text', modal).placeholder = help[0];
+          conjSay(help[1]);
           $('#lu-own-text', modal).focus();
         };
       });
@@ -2518,6 +2528,7 @@
       $('#lu-own-add', modal).onclick = () => {
         const v = $('#lu-own-text', modal).value.trim().replace(/[.!?]+$/, '');
         if (!v) { toast('Finish the sentence first!'); $('#lu-own-text', modal).focus(); return; }
+        if (pickedConj === 'nor' && !LU.norOrder(v) && norWarned !== v) { norWarned = v; conjSay('After ‘nor’, the verb comes before the subject: nor <strong>did he</strong> look back. If yours is right, tap Add again.'); $('#lu-own-text', modal).focus(); return; }
         const sub = sets.subordinating.includes(pickedConj);
         lu.adds.conj[s] = { kind: 'extend', conj: pickedConj, clause: v, tier: level === 'upper' ? (sub ? 'challenge' : 'ambitious') : 'lower' };
         closeModal(); renderLevelUp();

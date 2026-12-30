@@ -117,6 +117,10 @@ const LU = require('../js/levelup.js');
   const cj = LU.conjunctionSlots(b);
   assert.ok(Object.values(cj).some((x) => T[x.last].text === 'house' && x.join));
   assert.ok(LU.conjunctionsFor('upper').subordinating.includes('although'));
+  assert.strictEqual(LU.conjunctionsFor('upper').coordinating.map((w) => w[0]).join(''), 'fanboys');
+  assert.ok(!LU.conjunctionsFor('lower').coordinating.includes('nor'));
+  assert.ok(LU.norOrder('did he look back') && !LU.norOrder('he looked back'));
+  assert.ok(LU.isNegative('He didn’t stop.') && LU.isNegative('She never slept.') && !LU.isNegative('He knew the way.'));
   // relative clauses: where they can go, which pronoun to start with, and the commas
   const rel = (text) => { const x = G.analyse(text); return Object.values(LU.relativeSlots(x)).map((r) => `${x.tokens[r.at].text}:${r.kind}`); };
   assert.deepStrictEqual(rel('The angry giant jumped out of bed.'), ['giant:person']);

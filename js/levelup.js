@@ -521,11 +521,14 @@
   const CONJUNCTIONS = {
     lower: { coordinating: L('and, but, so, or'), subordinating: L('because, when, if, until') },
     upper: {
-      coordinating: L('and, but, so, or, yet'),
+      coordinating: L('for, and, nor, but, or, yet, so'),   // FANBOYS
       subordinating: L('because, although, while, when, until, since, unless, whereas, even though, as soon as'),
     },
   };
-  const COMMA_BEFORE = ['but', 'so', 'yet', 'whereas'];
+  const COMMA_BEFORE = ['for', 'nor', 'but', 'so', 'yet', 'whereas'];
+  // after ‘nor’ the verb comes before the subject: nor did he look back
+  const norOrder = (clause) => /^(am|is|are|was|were|do|does|did|has|have|had|can|could|will|would|shall|should|may|might|must)\s+\S+/i.test(clause);
+  const isNegative = (text) => /\b(not|never|no|none|nobody|nothing|nowhere|neither|cannot|hardly|barely)\b|n[’']t\b/i.test(text);
 
   function tiersFor(lists, level) {
     return (level === 'upper' ? ['challenge', 'ambitious'] : ['lower']).map((tier) => ({ tier, words: lists[tier] }));
@@ -693,7 +696,7 @@
   }
 
   return {
-    relativeSlots, relativeText, STORY_NAMES,
+    relativeSlots, relativeText, STORY_NAMES, norOrder, isNegative,
     ENTRIES, findUnits, suggestions, shape, entryFor,
     adverbsFor, openersFor, conjunctionsFor, adverbSlots, openerSlots, conjunctionSlots, COMMA_BEFORE,
   };
