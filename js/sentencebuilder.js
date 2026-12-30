@@ -78,9 +78,9 @@
       test: 'Can you put ‘I’, ‘he’ or ‘they’ in front of it? Can you change it to the past or present?',
     },
     aux: {
-      name: 'helping verb', kid: 'helper for the main verb', group: 'words', shape: 'notch', colour: 'verb',
-      shapeName: 'arrow with a notch', shapeWhy: 'A helping verb is a small arrow that pushes the main verb along.',
-      explain: 'A helping verb works with the main verb, e.g. is, are, was, were, did, does. ‘Was running’ and ‘is singing’ use helping verbs.',
+      name: 'auxiliary verb', kid: 'works with the main verb', group: 'words', shape: 'notch', colour: 'verb',
+      shapeName: 'arrow with a notch', shapeWhy: 'An auxiliary verb is a small arrow that pushes the main verb along.',
+      explain: 'An auxiliary verb works with the main verb, e.g. is, are, was, were, did, does. ‘Was running’ and ‘is singing’ use auxiliary verbs.',
       example: [['The', 'determiner'], ['birds', 'noun'], ['were', 'aux'], ['singing', 'verb'], ['.', 'punct']],
       test: 'Does it come just before another verb and help it?',
     },
@@ -293,7 +293,7 @@
       id: 'types', title: 'Statements, questions, exclamations and commands', short: 'Sentence types', icon: '❓', mats: ['sentencetypes2'],
       teach: [
         'A <strong>statement</strong> tells you something. It ends with a full stop.',
-        'A <strong>question</strong> asks something. It often starts with a question word or a helping verb, and ends with a question mark.',
+        'A <strong>question</strong> asks something. It often starts with a question word or an auxiliary verb, and ends with a question mark.',
         'An <strong>exclamation</strong> shows surprise or strong feeling. In Year 2 it starts with ‘What’ or ‘How’, has a verb, and ends with an exclamation mark.',
         'A <strong>command</strong> tells someone to do something. It starts with an <strong>imperative verb</strong> and ends with a full stop, or an exclamation mark if it is urgent.',
       ],
@@ -483,15 +483,15 @@
       teach: [
         '<strong>Tenses</strong> tell us <strong>when</strong> something happens: in the past, now (the present) or in the future.',
         'The <strong>progressive</strong> form shows an action that is going on (or was going on) for a while.',
-        'It has three parts: <strong>who</strong> is doing it (the subject) + a form of the verb <strong>‘to be’</strong> (the helping verb) + a verb ending in <strong>-ing</strong>.',
+        'It has three parts: <strong>who</strong> is doing it (the subject) + a form of the verb <strong>‘to be’</strong> (the auxiliary verb) + a verb ending in <strong>-ing</strong>.',
         '<strong>Present progressive</strong> (happening <strong>now</strong>): <em>am, is</em> or <em>are</em> + -ing. <em>I <strong>am</strong> practising my spellings. She <strong>is</strong> feeding the lambs. We <strong>are</strong> going on holiday.</em>',
         '<strong>Past progressive</strong> (was happening in the <strong>past</strong>): <em>was</em> or <em>were</em> + -ing. <em>He <strong>was</strong> talking to the teacher. They <strong>were</strong> playing in the tree house.</em>',
-        'Match the helping verb to who is doing it: <em>I am / I was</em> · <em>he, she, it is / was</em> · <em>you, we, they are / were</em>. Use <em>is</em> and <em>was</em> for one thing; <em>are</em> and <em>were</em> for more than one.',
-        'The <strong>-ing verb stays the same</strong> in both tenses. Only the helping verb changes: <em>She is singing → She was singing.</em>',
+        'Match the auxiliary verb to who is doing it: <em>I am / I was</em> · <em>he, she, it is / was</em> · <em>you, we, they are / were</em>. Use <em>is</em> and <em>was</em> for one thing; <em>are</em> and <em>were</em> for more than one.',
+        'The <strong>-ing verb stays the same</strong> in both tenses. Only the auxiliary verb changes: <em>She is singing → She was singing.</em>',
       ],
       patterns: [
         {
-          id: 'prog', name: 'Helping verb + -ing verb', blurb: 'The helping verb and the -ing verb work together.',
+          id: 'prog', name: 'Auxiliary verb + -ing verb', blurb: 'The auxiliary verb and the -ing verb work together.',
           slots: [
             { part: 'determiner', opts: each(['The', 'My']) },
             { part: 'noun', opts: [o('dog', { emoji: '🐶', num: 1 }), o('baby', { emoji: '👶', num: 1 }), o('farmer', { emoji: '🧑‍🌾', num: 1 }), o('children', { emoji: '🧒', num: 2 }), o('birds', { emoji: '🐦', num: 2 })] },
@@ -2135,7 +2135,7 @@
           id: 'active', name: 'Active', blurb: 'The subject does the action.',
           slots: [
             { part: 'subject', opts: VOICE.map((v) => o(v.agent)) },
-            { part: 'verb', opts: merge(VOICE.flatMap((v) => [o(v.past, { need: [v.agent] })].concat(v.past !== v.pp ? [o(v.pp, { need: [v.agent], wrong: [{ if: ['*'], msg: `‘${v.pp}’ needs a helping verb (has ${v.pp}, was ${v.pp}). In a simple active sentence, use ‘${v.past}’.` }] })] : []))) },
+            { part: 'verb', opts: merge(VOICE.flatMap((v) => [o(v.past, { need: [v.agent] })].concat(v.past !== v.pp ? [o(v.pp, { need: [v.agent], wrong: [{ if: ['*'], msg: `‘${v.pp}’ needs an auxiliary verb (has ${v.pp}, was ${v.pp}). In a simple active sentence, use ‘${v.past}’.` }] })] : []))) },
             { part: 'object', opts: VOICE.map((v) => o(v.obj, { need: [v.agent] })) },
             stop('Subject → verb → object: the active voice.'),
           ],
@@ -2189,7 +2189,7 @@
         ]),
         change('The window was broken by a gust of wind.', 'Change it into the active voice.', [
           ['subject', 'A gust of wind', [['The window', 'In the active voice, the subject is the one doing the action. Who (or what) broke the window?']]],
-          ['verb', 'broke', [['broken', '‘broken’ needs a helping verb. In the active voice, use ‘broke’.'], ['was broken', '‘was broken’ is passive. In the active voice, use ‘broke’.']]],
+          ['verb', 'broke', [['broken', '‘broken’ needs an auxiliary verb. In the active voice, use ‘broke’.'], ['was broken', '‘was broken’ is passive. In the active voice, use ‘broke’.']]],
           ['object', 'the window'],
           ['punct', '.'],
         ]),
@@ -3737,7 +3737,7 @@
         { key: 'question', name: 'Question', title: 'Question', colour: '#B3470B', soft: '#FFF4E6', build: 'question', buildLabel: 'a question', wordKind: 'a question word',
           rule: 'A question asks something. It needs an answer.',
           examples: [['**Where** is my reading book?'], ['**Can** we play outside?'], ['It **is** raining.', '**Is** it raining?']],
-          note: 'Questions often start with a question word (what, where, when, who, why or how) or a helping verb (is, can, do). They always end with a question mark.',
+          note: 'Questions often start with a question word (what, where, when, who, why or how) or an auxiliary verb (is, can, do). They always end with a question mark.',
           words: { What: 'What is your name?', Where: 'Where is my reading book?', When: 'When is lunch?', Who: 'Who took my pencil?', Why: 'Why is the sky blue?', How: 'How do you spell your name?' } },
         { key: 'command', name: 'Command', title: 'Command', colour: '#1864AB', soft: '#E7F5FF', build: 'command', buildLabel: 'a command', wordKind: 'an imperative verb',
           rule: 'A command tells someone to do something.',
@@ -4044,7 +4044,7 @@
       },
     },
     progtable2: {
-      title: '🔄 am, is, are / was, were', intro: 'Who is doing it? Tap a pair to see it in a sentence. The -ing verb stays the same. Only the helping verb changes.',
+      title: '🔄 am, is, are / was, were', intro: 'Who is doing it? Tap a pair to see it in a sentence. The -ing verb stays the same. Only the auxiliary verb changes.',
       types: {
         now: { label: 'Present progressive: happening now', does: 'uses am, is or are + -ing, so it is happening now', colour: '#1971C2', soft: '#E7F5FF', words: ['I am', 'you are', 'he is', 'she is', 'it is', 'we are', 'they are'] },
         past: { label: 'Past progressive: in the past', does: 'uses was or were + -ing, so it was happening in the past', colour: '#C2255C', soft: '#FFF0F6', words: ['I was', 'you were', 'he was', 'she was', 'it was', 'we were', 'they were'] },
@@ -4068,13 +4068,13 @@
           ['sleep', 'sleeping', '😴', 'The puppy is sleeping in its basket.'], ['climb', 'climbing', '🧗', 'The cat is climbing the tree.'],
           ['paint', 'painting', '🎨', 'I am painting a rainbow.'], ['drink', 'drinking', '🥤', 'We are drinking some milk.'],
         ] },
-        nowpast: { label: '⏪ Now → in the past', tip: 'Change the helping verb: am, is → was and are → were. The -ing verb stays the same.', trayLabel: 'Past progressive pieces:', slotWord: 'past progressive',
+        nowpast: { label: '⏪ Now → in the past', tip: 'Change the auxiliary verb: am, is → was and are → were. The -ing verb stays the same.', trayLabel: 'Past progressive pieces:', slotWord: 'past progressive',
           wrongMsg: (now, past) => `${nopeLine('look')} ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`, pairs: PROG2_PAIRS },
-        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: their helping verb doesn’t match who is doing it, like ‘We was swimming’. Keep them in the tray.',
+        tricks: { label: '🕵️ Spot the tricksters', tip: 'Two pieces are tricksters: their auxiliary verb doesn’t match who is doing it, like ‘We was swimming’. Keep them in the tray.',
           trayLabel: 'Past progressive pieces:', slotWord: 'past progressive', decoys: true,
           wrongMsg: (now, past) => `${nopeLine('look')} ‘${past}’ is the past progressive of ‘${now}’. Look at who is doing it and the -ing verb.`,
-          trickMsg: (fake, real) => `‘${fake}’ is a trickster: the helping verb doesn’t match who is doing it. It should be ‘${real[1]}’. Keep the tricksters in the tray.`,
-          trickEnd: ' have the wrong helping verb.', pairs: PROG2_PAIRS },
+          trickMsg: (fake, real) => `‘${fake}’ is a trickster: the auxiliary verb doesn’t match who is doing it. It should be ‘${real[1]}’. Keep the tricksters in the tray.`,
+          trickEnd: ' have the wrong auxiliary verb.', pairs: PROG2_PAIRS },
       },
     },
     jigsawend3: {
@@ -4174,7 +4174,7 @@
     [[['road', '🛣️', 'Look both ways before you cross the road.', 'a way for cars to travel on', 'noun'], ['rode', '🚴', 'Maya rode her bike to the park.', 'travelled on a bike or horse (from ‘ride’)', 'verb'], ['rowed', '🚣', 'We rowed the boat across the lake.', 'moved a boat with oars (from ‘row’)', 'verb']], 'rode is the past of ride. rowed is the past of row.'],
     [[['wait', '⏳', 'Please wait in the line.', 'to stay until something happens', 'verb'], ['weight', '⚖️', 'The vet checked the puppy’s weight.', 'how heavy something is', 'noun']], 'weight goes with eight. Both have ‘eigh’.'],
     [[['week', '📅', 'There are seven days in a week.', 'seven days', 'noun'], ['weak', '🥀', 'The flower looked weak without water.', 'not strong', 'adjective']], ''],
-    [[['wood', '🪵', 'The table is made of wood.', 'what trees are made of', 'noun'], ['would', '💭', 'I would like a glass of water, please.', 'a helping verb, as in ‘I would like…’', 'modal']], 'would goes with could and should.'],
+    [[['wood', '🪵', 'The table is made of wood.', 'what trees are made of', 'noun'], ['would', '💭', 'I would like a glass of water, please.', 'a modal verb, as in ‘I would like…’', 'modal']], 'would goes with could and should.'],
     [[['hour', '🕐', 'The film lasted for an hour.', 'sixty minutes', 'noun'], ['our', '🏡', 'Our house has a red door.', 'belonging to us', 'determiner']], 'hour has a silent h.'],
     [[['by', '🚌', 'We went to the zoo by bus.', 'next to, or using', 'preposition'], ['buy', '🛒', 'I want to buy some new trainers.', 'to pay money for something', 'verb'], ['bye', '👋', 'We waved bye to Grandma.', 'a short way to say goodbye', 'noun']], 'buy has a u. You need money to buy things!'],
     [[['allowed', '✅', 'We are allowed to play outside today.', 'let someone do something', 'verb'], ['aloud', '📢', 'Mr Khan read the poem aloud.', 'so that people can hear', 'adverb']], 'aloud has ‘loud’ inside it.'],
@@ -5031,7 +5031,7 @@
       changes: [
         change('Last night, I seed a fox in the garden.', 'Correct the verb.', [
           ['time', 'Last night'], ['punct', ','], ['subject', 'I'],
-          ['verb', 'saw', [['seed', '‘see’ is irregular. The past tense is ‘saw’, not ‘seed’.'], ['seen', '‘seen’ needs a helper: I have seen. On its own, use ‘saw’.']]],
+          ['verb', 'saw', [['seed', '‘see’ is irregular. The past tense is ‘saw’, not ‘seed’.'], ['seen', '‘seen’ needs an auxiliary verb: I have seen. On its own, use ‘saw’.']]],
           ['object', 'a fox'], ['prepphrase', 'in the garden'], ['punct', '.'],
         ]),
       ],
@@ -6927,7 +6927,7 @@
     teach: [
       '<strong>Adverbs of possibility</strong> show how sure we are: <em>perhaps, maybe, possibly, probably, certainly, definitely</em>.',
       '<strong>Perhaps</strong> and <strong>maybe</strong> usually go at the <strong>start</strong>. They don’t need a comma: <em>Perhaps it will snow.</em>',
-      'The others often go <strong>after</strong> a modal or helping verb: <em>It will <strong>probably</strong> snow.</em> They go <strong>before</strong> ‘won’t’ and ‘can’t’: <em>It <strong>probably</strong> won’t snow.</em>',
+      'The others often go <strong>after</strong> a modal or auxiliary verb: <em>It will <strong>probably</strong> snow.</em> They go <strong>before</strong> ‘won’t’ and ‘can’t’: <em>It <strong>probably</strong> won’t snow.</em>',
       'Choose a word that matches your <strong>evidence</strong>.',
     ],
     patterns: [
@@ -7053,7 +7053,7 @@
         ? 'Keep your bullet points consistent. The first one starts in lower case with no full stop, so this one should too.'
         : 'Keep your bullet points consistent. The first one starts with a capital letter and ends with a full stop, so this one should too.';
     }
-    // singular / plural with helping verbs
+    // singular / plural with auxiliary verbs
     if (opt.num) {
       const n = before.find((c) => c.num && c !== opt);
       if (n && n.num !== opt.num) {
@@ -7221,7 +7221,7 @@
         else if (!cls('verb') && !cls('noun')) bad = `‘${w}’ doesn’t look like a verb. ${P.explain}`;
         else if (/-ing/.test(slot.label || '') && !/ing$/.test(lower)) bad = 'This needs a verb ending in -ing.';
         break;
-      case 'aux': if (!AUX.has(lower)) bad = 'A helping verb is a word like is, are, was, were, has, had, did or will.'; break;
+      case 'aux': if (!AUX.has(lower)) bad = 'An auxiliary verb is a word like is, are, was, were, has, had, did or will.'; break;
       case 'conjc': if (!CONJC.has(lower)) bad = 'A co-ordinating conjunction is one of: and, but, or, so, yet (or nor, for).'; break;
       case 'conjs': if (!CONJS.has(lower)) bad = 'A subordinating conjunction is a word like when, if, because, although, while, until or after.'; break;
       case 'relpron': if (!RELPRON.has(lower)) bad = 'A relative pronoun is one of: who, which, whose, where, when, that.'; break;

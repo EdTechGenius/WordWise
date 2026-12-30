@@ -717,7 +717,7 @@
         <div class="chips">${keys.map((k) => `<span class="chip tense-chip" style="--tc:${T[k].colour};--ts:${T[k].soft}"><span class="tdot"></span>${esc(T[k].name)} <strong>${r.summary.counts[k]}</strong></span>`).join('') || '<span class="muted">No verbs found.</span>'}</div>
         ${r.summary.notes.length ? `<ul class="gm-notes">${r.summary.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       </section>
-      <p class="legend-hint">Each verb (and its helping verbs) is highlighted in the colour of its tense. Tap one to find out how the tense is made and why it is used.</p>
+      <p class="legend-hint">Each verb (and its auxiliary verbs) is highlighted in the colour of its tense. Tap one to find out how the tense is made and why it is used.</p>
       <article class="reading tense-reading" id="reading" lang="en">${body}</article>`;
     $('#reading').addEventListener('click', (ev) => {
       const b = ev.target.closest('.tv');

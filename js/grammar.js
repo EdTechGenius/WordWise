@@ -375,7 +375,7 @@
         }
       }
 
-      // "was" before an adjective is the main verb (to be), not a helping verb
+      // "was" before an adjective is the main verb (to be), not an auxiliary verb
       if (t.cls === 'verb' && t.sub === 'auxiliary' && has(t, 'Copula') && next && next.cls === 'adjective') t.sub = 'being';
 
       // "the fishing boats needed help": determiner + noun + [-s word tagged as a verb] + [-ed word] -> noun, verb
@@ -551,8 +551,8 @@
           reasons.push('It is a modal verb. Modal verbs show how likely, possible or necessary something is (can, could, will, would, should, might, must…).');
           if (mainVerb) reasons.push(`It works with the main verb ${q(clean(mainVerb))}.`);
         } else if (tok.sub === 'auxiliary') {
-          subLabel = 'helping (auxiliary) verb';
-          reasons.push(`It is a helping verb${mainVerb ? ` for the main verb ${q(clean(mainVerb))}` : ''}. Helping verbs (like be, have and do) work with another verb to show tense.`);
+          subLabel = 'auxiliary verb';
+          reasons.push(`It is an auxiliary verb${mainVerb ? ` for the main verb ${q(clean(mainVerb))}` : ''}. Auxiliary verbs (like be, have and do) work with another verb to show tense.`);
         } else if (tok.sub === 'being') {
           subLabel = 'form of ‘to be’';
           reasons.push(`It is a form of the verb ${q('to be')} (am, is, are, was, were). It tells us what someone or something is, not an action.`);
@@ -766,7 +766,7 @@
       label: info.label,
       subLabel,
       emoji: info.emoji,
-      meaning: `${q(word)} is ${article(subLabel || info.label)} ${subLabel || info.label.toLowerCase()}. ${info.kid}`,
+      meaning: `${q(word)} is ${article(subLabel || info.label)} ${subLabel || info.label.toLowerCase()}.${['auxiliary', 'modal'].includes(tok.sub) ? '' : ' ' + info.kid}`,   // the reasons explain what an auxiliary or modal verb does
       reasons,
       note,
       sentence: sentenceText(all, tok),
@@ -805,7 +805,7 @@
   }
 
   // The subject of the verb at index i: the noun/pronoun just before it,
-  // allowing helping verbs, adverbs and 'not' in between.
+  // allowing auxiliary verbs, adverbs and 'not' in between.
   function subjectOf(ts, i) {
     for (let k = i - 1; k >= 0 && k >= i - 4; k--) {
       const t = ts[k];
