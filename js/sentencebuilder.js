@@ -3152,6 +3152,8 @@
     'never in my life': 'Never in my life have I seen such an enormous footprint!',
     'never before': 'Never before had the villagers seen a dragon so close.',
   };
+  // the school's rule: no comma after ‘perhaps’ or ‘maybe’ at the start of a sentence
+  const NO_COMMA = new Set(['perhaps', 'maybe']);
   // an example sentence for a word-mat entry
   function matExample(types, order, extra, word) {
     const w = word.toLowerCase();
@@ -3162,7 +3164,7 @@
         for (const [advs, second] of links) {
           for (const x of advs) {
             const lx = x.toLowerCase();
-            const sent = `${first ? first + '. ' : ''}${x}, ${second}.`;
+            const sent = `${first ? first + '. ' : ''}${x}${NO_COMMA.has(lx) ? '' : ','} ${second}.`;
             if (lx === w) return sent;
             if (!longer && lx.startsWith(w + ' ') && !all.has(lx)) longer = sent;
           }
@@ -3174,17 +3176,26 @@
   function frontedPattern(k) {
     const F = FRONTED[k];
     const lab = F.label.toLowerCase();
-    const links = F.scenes[0][1];
+    const links = F.scenes[0][1].map(([advs, main]) => [advs.filter((a) => !NO_COMMA.has(a.toLowerCase())), main]);
     return {
       id: 'fa-' + k, name: `Fronted adverbial: ${F.label}`, blurb: `Open the story with a fronted adverbial that ${F.does}.`,
       slots: [
         { part: 'fronted', label: `${lab} adverbial`, opts: links.flatMap(([advs]) => advs.map((a) => o(a, { note: `‘${a}’ is a fronted adverbial of ${lab}: it ${F.does}.` }))) },
-        { part: 'punct', label: 'comma', opts: [o(',', { note: 'Always put a comma after a fronted adverbial.' }), o('.', bad('The adverbial isn’t a sentence on its own. Put a comma after it and carry on.'))] },
+        { part: 'punct', label: 'comma', opts: [o(',', { note: 'Put a comma after a fronted adverbial.' }), o('.', bad('The adverbial isn’t a sentence on its own. Put a comma after it and carry on.'))] },
         { part: 'mainclause', opts: merge(links.map(([advs, main]) => o(main, { need: advs }))) },
         stop('A fronted adverbial makes a great story opener!'),
       ],
     };
   }
+
+  const PERHAPS4 = {
+    id: 'fa-perhaps', name: 'Perhaps and maybe: no comma', blurb: 'These two openers show that you aren’t sure. They don’t need a comma.',
+    slots: [
+      { part: 'fronted', label: 'opener', opts: [o('Perhaps', { note: '‘Perhaps’ shows that something is possible. No comma is needed.' }), o('Maybe', { note: '‘Maybe’ shows that something is possible. No comma is needed.' })] },
+      { part: 'mainclause', opts: each(['the treasure is hidden somewhere on this island', 'the old map was a trick', 'someone had left the gate open']) },
+      stop('Carry straight on after ‘perhaps’ or ‘maybe’, without a comma.'),
+    ],
+  };
 
   // ------------------------------------------------------------------ Year 4
   const VF_TIMES = [
@@ -3412,7 +3423,7 @@
         'There are lots of ways to <strong>begin</strong> a story: describe the <strong>setting</strong>, jump straight into <strong>action</strong>, start with <strong>dialogue</strong>, or ask the reader a <strong>question</strong>.',
         'Try writing <strong>alternative beginnings</strong> for the same story, then choose the one that hooks the reader best.',
         'Endings can be <strong>happy</strong> (the problem is solved), a <strong>cliffhanger</strong> (the reader wants to know more…) or a <strong>twist</strong> (a surprise!).',
-        'A <strong>fronted adverbial</strong> is a word, phrase or clause at the start of a sentence that tells us more about the action: <strong>when</strong> (time), <strong>how often</strong> (frequency), <strong>where</strong> (place), <strong>how</strong> (manner) or <strong>how likely</strong> (possibility). Always put a <strong>comma</strong> after it.',
+        'A <strong>fronted adverbial</strong> is a word, phrase or clause at the start of a sentence that tells us more about the action: <strong>when</strong> (time), <strong>how often</strong> (frequency), <strong>where</strong> (place), <strong>how</strong> (manner) or <strong>how likely</strong> (possibility). Put a <strong>comma</strong> after it. <strong>Perhaps</strong> and <strong>maybe</strong> are different: they don’t need a comma.',
       ],
       patterns: [
         {
@@ -3472,7 +3483,7 @@
             stop('The problem is solved: a satisfying ending.'),
           ],
         },
-      ].concat(FRONTED_ORDER.map(frontedPattern)),
+      ].concat(FRONTED_ORDER.map(frontedPattern), PERHAPS4),
       changes: [
         change('A lonely wolf howled in the distance.', 'Move the adverbial to the front of the sentence.', [
           ['fronted', 'In the distance', [['A lonely wolf', 'Which words tell us where? Move those to the front.', 'nounphrase']]],
@@ -4134,7 +4145,7 @@
     },
     fronted: {
       title: '🚩 Fronted adverbials', intro: 'Words, phrases or clauses at the start of a sentence that tell us more about the action. Tap any one to see it in a story sentence.',
-      types: FRONTED, order: FRONTED_ORDER, example: (w) => matExample(FRONTED, FRONTED_ORDER, FRONTED_EXTRA, w), patternId: (k) => 'fa-' + k, what: (l) => `a fronted adverbial of ${l}`,
+      types: FRONTED, order: FRONTED_ORDER, example: (w) => matExample(FRONTED, FRONTED_ORDER, FRONTED_EXTRA, w), patternId: (k, w) => 'fa-' + (NO_COMMA.has(String(w || '').toLowerCase()) ? 'perhaps' : k), what: (l) => `a fronted adverbial of ${l}`,
     },
   };
 
@@ -6915,7 +6926,7 @@
     id: 'possibility5', title: 'Adverbs of possibility: perhaps, probably, certainly', short: 'Adverbs of possibility', icon: '🎚️', mats: ['possibility5'],
     teach: [
       '<strong>Adverbs of possibility</strong> show how sure we are: <em>perhaps, maybe, possibly, probably, certainly, definitely</em>.',
-      '<strong>Perhaps</strong> and <strong>maybe</strong> usually go at the <strong>start</strong>. A comma after them is optional, and most writers leave it out: <em>Perhaps it will snow.</em>',
+      '<strong>Perhaps</strong> and <strong>maybe</strong> usually go at the <strong>start</strong>. They don’t need a comma: <em>Perhaps it will snow.</em>',
       'The others often go <strong>after</strong> a modal or helping verb: <em>It will <strong>probably</strong> snow.</em> They go <strong>before</strong> ‘won’t’ and ‘can’t’: <em>It <strong>probably</strong> won’t snow.</em>',
       'Choose a word that matches your <strong>evidence</strong>.',
     ],

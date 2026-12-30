@@ -422,6 +422,10 @@
     if (/^\s*(however|therefore|meanwhile|of course|for example|for instance|in fact|though)\s*,/i.test(after)) return `It is one of a pair of commas around the linking word ${q(after.trim().split(',')[0])}.`;
     if (/,\s*(however|therefore|meanwhile|of course|for example|for instance|in fact|though)\s*$/i.test(before)) return `It closes the pair of commas around the linking word ${q(lastB)}.`;
     // 6. opening clause or fronted adverbial (checked before lists: "After lunch, we bought eggs, flour…")
+    // the school's rule: no comma after ‘perhaps’ or ‘maybe’, unless it is the first of a pair (Perhaps, like Mary, …)
+    if (bw.length === 1 && commasBefore === 0 && /^(perhaps|maybe)$/i.test(bw[0]) && !after.includes(',')) {
+      return `${q(bw[0])} doesn’t need a comma after it. You can take this one out.`;
+    }
     const opener = openerReason(bw, before, S, tokAt, commasBefore, tokens.some((x) => x.start >= S.start && x.end <= i && x.cls === 'verb'));
     if (opener) return opener;
     // 7. list

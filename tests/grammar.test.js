@@ -446,3 +446,18 @@ console.log('All grammar checks passed (' + a.tokens.length + ' words).');
   });
   console.log(`Spelling checks passed (${pairs} jigsaw pairs).`);
 }
+
+// ---- no comma after ‘perhaps’ or ‘maybe’
+{
+  const SB = require('../js/sentencebuilder.js'); const PU = require('../js/punctuation.js');
+  const u = SB.unit('y4', 'openings');
+  ['Perhaps', 'Maybe'].forEach((w) => {
+    assert(SB.MATS.fronted.example(w).startsWith(w + ' the'), w + ' has no comma on the word mat');
+    assert.strictEqual(SB.MATS.fronted.patternId('possibility', w), 'fa-perhaps');
+  });
+  assert(SB.MATS.fronted.example('Possibly').startsWith('Possibly, the'), 'other openers keep the comma');
+  assert(u.patterns.some((q) => q.id === 'fa-perhaps'), 'perhaps can be built');
+  const said = (t) => JSON.stringify(PU.analyse(t, G));
+  assert(/doesn’t need a comma/.test(said('Perhaps, it will snow.')) && !/doesn’t need a comma/.test(said('Perhaps, like Mary, you will plant a seed.')), 'checker explains the comma after perhaps');
+  console.log('Perhaps and maybe checks passed.');
+}
