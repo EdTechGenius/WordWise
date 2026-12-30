@@ -59,7 +59,7 @@
     instructionsA: plan('Instructions: how to…', 'inform', 'instruct', 'list-ordered', 'Someone who wants to make it', 'How to Make a Fruit Cup', [
       ['What you will make', 'What are you telling the reader how to do?', ['How to make', 'How to play', 'How to grow'], 'How to make a fruit cup'],
       ['What you need', 'What does the reader need? Write a list.', ['You will need', 'Find', 'Get'], 'You will need a banana, some strawberries, a cup and a spoon.'],
-      ['What to do', 'What are the steps? Start with a bossy verb.', ['First,', 'Next,', 'Then'], 'First, wash the strawberries. Next, ask a grown-up to cut up the fruit. Then put it in the cup.'],
+      ['What to do', 'What are the steps? Start with an imperative verb, such as wash or mix.', ['First,', 'Next,', 'Then'], 'First, wash the strawberries. Next, ask a grown-up to cut up the fruit. Then put it in the cup.'],
       ['The end', 'What happens when it is finished?', ['Last of all,', 'Now you can', 'Finally,'], 'Last of all, mix it with a spoon. Now you can eat it.'],
     ], { shape: 'chain' }),
     info1: plan('An information page', 'inform', 'report', 'info', 'Someone who wants to find out more', 'Penguins', [
@@ -417,16 +417,16 @@
   // [what to use, example, the Sentence Builder unit in that year]
   const TOOLKIT = {
     entertain: {
-      y1: [['Capital letters and full stops', 'The bear sat down.', 'sentences1'], ['Story words', 'Once upon a time, …', 'storylang1'], ['The joining word and', 'He was cold and wet.', 'and1'], ['Exclamation marks', 'Oh no!', 'endmarks1']],
-      y2: [['Noun phrases', 'a deep, dark cave', 'enp'], ['Time openers', 'Suddenly, …', 'timeopeners2'], ['Joining words', 'They hid because they were scared.', 'subord'], ['Apostrophe and s', 'the giant’s ear', 'possession2']],
+      y1: [['Capital letters and full stops', 'The bear sat down.', 'sentences1'], ['Story words', 'Once upon a time, …', 'storylang1'], ['The conjunction and', 'He was cold and wet.', 'and1'], ['Exclamation marks', 'Oh no!', 'endmarks1']],
+      y2: [['Noun phrases', 'a deep, dark cave', 'enp'], ['Time openers', 'Suddenly, …', 'timeopeners2'], ['Conjunctions', 'They hid because they were scared.', 'subord'], ['Apostrophe and s', 'the giant’s ear', 'possession2']],
       y3: [['Sentence openers', 'Slowly and carefully, …', 'openers3'], ['Speech marks', '“Follow me!” shouted Mia.', 'speech3'], ['Joining clauses', 'They climbed until they felt fresh air.', 'joining3'], ['Noun phrases', 'dark, dripping rocks', 'nounphrases3']],
       y4: [['Fronted adverbials', 'At the edge of the town, …', 'openings'], ['Expanded noun phrases', 'an old fairground with rusty gates', 'nounphrases4'], ['Speech punctuation', '“Run!” hissed Dev.', 'speech'], ['Pronouns', 'Idris stopped. He turned back.', 'pronouns4']],
       y5: [['Past perfect', 'He had found a hidden spring.', 'pastperfect5'], ['Relative clauses', 'a heron who believed she was clever', 'relative5'], ['Brackets, dashes and commas', 'the tortoise (who was eighty)', 'parenthesis5'], ['Hyphenated adjectives', 'sugar-dusted pastries', 'advnp']],
       y6: [['Sentences for effect', 'The river holds its breath.', 'effect'], ['Past perfect for flashbacks', 'He had promised.', 'flashback'], ['Ellipsis', 'She closed her eyes…', 'ellipsis'], ['Formal and informal voices', 'narrator and characters sound different', 'formal6']],
     },
     poem: {
-      y1: [['Rhyming words', 'hat and mat', 'rhyme1'], ['The joining word and', 'Splish and splash', 'and1'], ['Exclamation marks', 'the sky is turning blue!', 'endmarks1']],
-      y2: [['Noun phrases', 'the front door mat', 'enp'], ['Verbs with -ing', 'Water is tickling my feet.', 'progressive'], ['The joining word and', 'Splish and splash', 'coord']],
+      y1: [['Rhyming words', 'hat and mat', 'rhyme1'], ['The conjunction and', 'Splish and splash', 'and1'], ['Exclamation marks', 'the sky is turning blue!', 'endmarks1']],
+      y2: [['Noun phrases', 'the front door mat', 'enp'], ['Verbs with -ing', 'Water is tickling my feet.', 'progressive'], ['The conjunction and', 'Splish and splash', 'coord']],
       y3: [['Strong synonyms', 'wriggled is stronger than moved', 'synonyms3'], ['Sound effects', 'Pop! Crash! Whoosh!', 'sounds3'], ['Keep the same tense', 'He wriggled and they giggled.', 'tense3']],
       y4: [['Expanded noun phrases', 'the passing ships', 'nounphrases4'], ['Fronted adverbials', 'When winter comes, …', 'openings'], ['Pronouns', 'The sea sleeps. It purrs.', 'pronouns4']],
       y5: [['Sentences for effect', 'The streetlights shiver.', 'effect'], ['Commas in a poem', 'counting the days, waiting for spring', 'commas5'], ['Precise noun phrases', 'the last leaf from the oak', 'advnp']],
@@ -439,15 +439,15 @@
       y6: [['Colons after names', 'FINN: Your Majesty!', 'colons'], ['Formal and informal voices', 'A queen and a messenger sound different.', 'formal6'], ['Stage directions in brackets', '(aside, to the audience)', 'parenthesis']],
     },
     recount: {
-      y1: [['Capital letter for I and names', 'I went with Ben.', 'capitals1'], ['Words for order', 'First, then, last', 'sequence1'], ['Verbs with -ed', 'We jumped and played.', 'endings1'], ['The joining word and', 'I felt happy and tired.', 'and1']],
-      y2: [['Past tense', 'We looked in the rock pools.', 'tense'], ['Was and were with -ing', 'I was holding the net.', 'progressive'], ['Joining words', 'We stopped because the sea came in.', 'subord'], ['Noun phrases', 'a huge, sandy castle', 'enp']],
+      y1: [['Capital letter for I and names', 'I went with Ben.', 'capitals1'], ['Words for order', 'First, then, last', 'sequence1'], ['Verbs with -ed', 'We jumped and played.', 'endings1'], ['The conjunction and', 'I felt happy and tired.', 'and1']],
+      y2: [['Past tense', 'We looked in the rock pools.', 'tense'], ['Was and were with -ing', 'I was holding the net.', 'progressive'], ['Conjunctions', 'We stopped because the sea came in.', 'subord'], ['Noun phrases', 'a huge, sandy castle', 'enp']],
       y3: [['Time openers', 'After lunch, …', 'openers3'], ['Keep the same tense', 'We climbed and we looked.', 'tense3'], ['Speech marks', '“Welcome!” he boomed.', 'speech3'], ['Joining clauses', 'the great hall, where feasts were held', 'joining3']],
       y4: [['Fronted adverbials', 'At around eight o’clock, …', 'openings'], ['Different verb forms', 'The gate has now been repaired.', 'verbforms'], ['Speech punctuation', '“It looked pleased,” said Mrs Costa.', 'speech'], ['Pronouns', 'The goat escaped. It ate some tulips.', 'pronouns4']],
       y5: [['Past perfect', 'a reptile that had lived in the sea', 'pastperfect5'], ['Direct and reported speech', 'He admitted that he was surprised.', 'speech'], ['Relative clauses', 'The tree, which stands by the gates, …', 'relative5'], ['Links between paragraphs', 'Meanwhile, …', 'cohesion']],
       y6: [['Passive voice', 'The plans were announced in March.', 'voice'], ['Reported speech', 'He admitted that he had been surprised.', 'reported'], ['Formal language', 'immediate protest', 'formal6'], ['Links between paragraphs', 'Meanwhile, …', 'connectives']],
     },
     instruct: {
-      y1: [['Capital letters and full stops', 'Wash the fruit.', 'sentences1'], ['Words for order', 'First, next, last', 'sequence1'], ['The joining word and', 'a cup and a spoon', 'and1']],
+      y1: [['Capital letters and full stops', 'Wash the fruit.', 'sentences1'], ['Words for order', 'First, next, last', 'sequence1'], ['The conjunction and', 'a cup and a spoon', 'and1']],
       y2: [['Commands', 'Put it in the cup.', 'types'], ['Commas in a list', 'a banana, a cup and a spoon', 'list'], ['Words for order', 'First, next, then', 'timeopeners2']],
       y3: [['Commands', 'Tie the string tightly.', 'types3'], ['Bullet points and numbers', '1. Tie the string.', 'lists4'], ['Prepositions', 'around the top, over the cone', 'prepositions3'], ['Joining clauses', 'Roll it until it is covered.', 'joining3']],
       y4: [['Pronouns', 'Choose a catcher. They shout “Go!”', 'pronouns4'], ['Openers with if', 'If you would like a harder game, …', 'openings'], ['Bullet points and numbers', '1. Choose one player.', 'lists4']],
@@ -463,7 +463,7 @@
       y6: [['Passive voice', 'Eggs are buried in sand.', 'voice'], ['Colons', 'It depends on the species: some eat seagrass.', 'colons'], ['Formal language', 'Their diet depends on the species.', 'formal6'], ['Linking connectives', 'As a result, …', 'connectives']],
     },
     explain: {
-      y2: [['Present tense', 'A root grows down.', 'tense'], ['Words for order', 'First, next, finally', 'timeopeners2'], ['Joining words', 'It grows because it has water.', 'subord'], ['Questions as titles', 'How does a plant grow?', 'types']],
+      y2: [['Present tense', 'A root grows down.', 'tense'], ['Words for order', 'First, next, finally', 'timeopeners2'], ['Conjunctions', 'It grows because it has water.', 'subord'], ['Questions as titles', 'How does a plant grow?', 'types']],
       y3: [['Questions as headings', 'Why do we have day and night?', 'types3'], ['Joining clauses', 'When our side faces the Sun, it is day.', 'joining3'], ['Joining with although', 'Although the Sun seems to move, …', 'although3'], ['Prepositions', 'around the Earth, across the sky', 'prepositions3']],
       y4: [['Fronted adverbials', 'During the summer, …', 'openings'], ['Different names for the same thing', 'the bees, the insects, they', 'pronouns4'], ['Multi-clause sentences', 'They fan it so that it dries out.', 'effect'], ['Precise noun phrases', 'small wax cells', 'nounphrases4']],
       y5: [['Relative clauses', 'It evaporates, which means that…', 'relative5'], ['Brackets for definitions', 'condenses (turns into liquid)', 'parenthesis5'], ['Cause and effect links', 'Consequently, …', 'cohesion'], ['Modal verbs', 'Some water may soak away.', 'modals']],
@@ -486,7 +486,7 @@
       y6: [['Formal language', 'I am writing to apply for…', 'formal6'], ['The subjunctive', 'If I were chosen, …', 'subjunctive6'], ['Relative clauses', 'the position, which was announced on Monday', 'relative'], ['Semi-colons', 'I made the timetable; nothing was missed.', 'colons']],
     },
     persuade: {
-      y1: [['Exclamation marks', 'Come to the fair!', 'endmarks1'], ['The joining word and', 'games and cakes', 'and1'], ['Capital letters for days', 'on Saturday', 'capitals1']],
+      y1: [['Exclamation marks', 'Come to the fair!', 'endmarks1'], ['The conjunction and', 'games and cakes', 'and1'], ['Capital letters for days', 'on Saturday', 'capitals1']],
       y2: [['Questions', 'Do you love cake?', 'types'], ['Noun phrases', 'delicious cakes', 'enp'], ['Commas in a list', 'cakes, games and a slide', 'list'], ['Reasons', 'Come because it is fun.', 'subord']],
       y3: [['Reasons', 'The playground is noisy, so it is hard to read.', 'joining3'], ['Present perfect', 'Our class has offered to help.', 'perfect3'], ['Sentence openers', 'Firstly, …', 'openers3'], ['Commands', 'Think about my idea.', 'types3']],
       y4: [['Expanded noun phrases', 'a rainforest full of colourful birds', 'nounphrases4'], ['Fronted adverbials', 'After a busy day, …', 'openings'], ['Short and long sentences', 'Come and see it!', 'effect'], ['Pronouns', 'We could help. It would be ours.', 'pronouns4']],

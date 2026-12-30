@@ -413,9 +413,9 @@
     },
     {
       id: 'pc', name: 'P.C. sentences (paired conjunctions)', set: 'green',
-      plain: 'Use joining words that come in pairs, like both… and.',
+      plain: 'Use conjunctions that come in pairs, like both… and.',
       formula: '<b>both</b> … <b>and</b> / <b>neither</b> … <b>nor</b> / <b>not so</b> … <b>as</b> / <b>as</b> … <b>as</b>',
-      what: 'P.C. is short for <strong>paired conjunctions</strong>: two joining words that work together. Both / and, neither / nor, not so / as, as / as.',
+      what: 'P.C. is short for <strong>paired conjunctions</strong>: two conjunctions that work together. Both / and, neither / nor, not so / as, as / as.',
       parts: ['first conjunction', '…', 'its partner'],
       examples: [
         'It was [[both]] cold [[and]] unpleasant for him to work there.',

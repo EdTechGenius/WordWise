@@ -35,7 +35,7 @@
     },
     propernoun: {
       label: 'Proper noun', short: 'PN', emoji: '🏷️',
-      kid: 'It is the special name of one particular person, place or thing, so it starts with a capital letter.',
+      kid: 'It is the name of one particular person, place or thing, so it starts with a capital letter.',
     },
     verb: {
       label: 'Verb', short: 'V', emoji: '🏃',
@@ -63,7 +63,7 @@
     },
     conjunction: {
       label: 'Conjunction', short: 'Conj', emoji: '🔗',
-      kid: 'It is a joining word. It joins words, phrases or clauses together.',
+      kid: 'It joins words, phrases or clauses together.',
     },
     interjection: {
       label: 'Interjection', short: 'Int', emoji: '❗',
@@ -579,7 +579,7 @@
         }
         if (tok.sub === 'command') {
           subLabel = 'command (imperative) verb';
-          reasons.push('It is giving an order or instruction. It is a bossy (imperative) verb.');
+          reasons.push('It is giving an order or instruction. It is an imperative verb.');
         }
         if (prev && bare(prev.normal) === 'to' && (!tok.sub || tok.sub === 'base')) {
           reasons.push(`With ${q('to')} in front it makes the infinitive ${q('to ' + w)}.`);

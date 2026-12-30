@@ -1820,7 +1820,7 @@
     },
     conj: {
       label: '🔗 Conjunctions',
-      tip: { lower: '<strong>Conjunctions</strong> are joining words like <em>and</em>, <em>but</em>, <em>so</em> and <em>because</em>. Tap a ＋ to join two sentences or to add more to a sentence.', upper: '<strong>Coordinating conjunctions</strong> (FANBOYS) join two equal clauses. <strong>Subordinating conjunctions</strong> (because, although, while…) add a subordinate clause with extra information. Tap a ＋ to join sentences or extend one.' },
+      tip: { lower: '<strong>Conjunctions</strong> join words and sentences together: <em>and</em>, <em>but</em>, <em>so</em> and <em>because</em>. Tap a ＋ to join two sentences or to add more to a sentence.', upper: '<strong>Coordinating conjunctions</strong> (FANBOYS) join two equal clauses. <strong>Subordinating conjunctions</strong> (because, although, while…) add a subordinate clause with extra information. Tap a ＋ to join sentences or extend one.' },
     },
   };
   const lu = {
@@ -2375,8 +2375,8 @@
       const slot = lu.slots.conj[s];
       const sets = LU.conjunctionsFor(level);
       const nextText = slot.join ? luSentenceHtml(slot.next, [], 'conjunction') : '';
-      const coordTitle = level === 'upper' ? '🔗 Coordinating conjunctions (FANBOYS)' : '🔗 Joining words';
-      const subTitle = level === 'upper' ? '🧩 Subordinating conjunctions' : '🧩 Joining words that explain';
+      const coordTitle = level === 'upper' ? '🔗 Coordinating conjunctions (FANBOYS)' : '🔗 Conjunctions';
+      const subTitle = level === 'upper' ? '🧩 Subordinating conjunctions' : '🧩 Conjunctions that explain';
       const tier = level === 'upper' ? 'ambitious' : 'lower';
       const joinPart = slot.join ? `
         <h3>➡️ Join it to the next sentence</h3>
@@ -2393,7 +2393,7 @@
         </div>`;
       const why = level === 'upper'
         ? 'Use a <strong>coordinating conjunction</strong> to join two equal clauses, or a <strong>subordinating conjunction</strong> to add a clause with extra information. Read it aloud afterwards to check it makes sense!'
-        : 'Use a joining word to make a longer sentence. Read it aloud afterwards to check it makes sense!';
+        : 'Use a conjunction to make a longer sentence. Read it aloud afterwards to check it makes sense.';
       modal = openModal(pickerShell('Add a conjunction', 'conjunction', 'Conjunction', why, luSentenceHtml(s, [slot.last], 'conjunction'), joinPart + extendPart, foot), 'conjunction');
       let pickedConj = 'because';
       $$('[data-pick-conj]', modal).forEach((b) => {

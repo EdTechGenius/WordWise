@@ -466,7 +466,7 @@ console.log('All grammar checks passed (' + a.tokens.length + ' words).');
 {
   const fs = require('fs'); const path = require('path'); const root = path.join(__dirname, '..');
   const files = ['index.html', 'README.md'].concat(fs.readdirSync(path.join(root, 'js')).map((f) => 'js/' + f));
-  const nick = new RegExp('\\b(nam|describ|do|be)ing(</?\\w+>|[ -])+(or being )?(word|noun|verb)s?\\b|\\b(action|feeling) words?\\b', 'i');
+  const nick = new RegExp('\\b(nam|describ|do|be)ing(</?\\w+>|[ -])+(or being )?(word|noun|verb)s?\\b|\\b(action|feeling|joining|position|pointer|pointing|stand-in|asking) words?\\b|\\bbossy( \\(imperative\\))?(</?\\w+>| )+verbs?\\b|\\bspecial names?\\b', 'i');
   files.forEach((f) => fs.readFileSync(path.join(root, f), 'utf8').split('\n').forEach((line, i) => {
     const m = line.match(nick); assert(!m, `${f}:${i + 1} says “${m && m[0]}”`);
   }));

@@ -175,7 +175,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
 * **Year 1 skills** (from the Cambridge Primary English Stage 1 objectives; short words, big pictures and Hear it buttons for early readers):
   * simple sentences with a capital letter and a full stop (1Wg.01 · 1Wg.02 · 1Wg.04)
   * capital letters for I, names and places (1Wg.03): *sam → Sam*, *i → I*, *london → London*, with **🧩 capital letter jigsaws**: fix each word written in small letters (*sam – a boy’s name → Sam*), in two sets – Names and I, and Capital or not? (which mixes in ordinary words like *dog* that don’t need a capital) – with three trickster pieces (*sam*, *Dog*, *i*) to keep in the tray
-  * joining words and short sentences with *and* (1Wg.05), with **🧩 joining with and jigsaws**: things that go together (*fish and ___ → chips*, *bucket and ___ → spade*) and two short sentences joined into one (*The dog barked and ___ → the cat ran away*, with a picture of the second part)
+  * using *and* to join words and short sentences (1Wg.05), with **🧩 joining with and jigsaws**: things that go together (*fish and ___ → chips*, *bucket and ___ → spade*) and two short sentences joined into one (*The dog barked and ___ → the cat ran away*, with a picture of the second part)
   * *a, an* and *the* (1Wg.06), with a picture mat (*a cat, an apple, the sun*) and the a/an check in Build it, and **🧩 a or an? jigsaws**: match each picture (*🍎 apple*) to the right phrase (*an apple*), keeping three trickster pieces with the wrong word (*a apple*, *an cat*) in the tray
   * prepositions, with the animated **Where is the cat?** scene (place prepositions only)
   * plurals with -s and -es (1Ww.04), with **🧩 plural jigsaws** (add -s, add -es, spot the tricksters)
@@ -185,7 +185,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   * story language: *Once upon a time… happily ever after* (1Wv.02), with a story language mat
   * retelling a familiar story with picture captions (1Wc.03 · 1Wc.02), with a **🧩 caption jigsaw**: read each caption and drag in the matching picture (The Three Little Pigs, Goldilocks, The Gingerbread Man)
 * **Year 2 skills** (from the Cambridge Primary English Stage 2 objectives; each unit shows its objective code):
-  * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04), with the same **four sentence types** panel as Year 3 (tap a type, then its question words or bossy verbs) using Year 2 sentences
+  * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04), with the same **four sentence types** panel as Year 3 (tap a type, then its question words or imperative verbs) using Year 2 sentences
   * statements, questions, exclamations and commands (2Wg.01 · 2Wg.04)
   * expanded noun phrases (2Wv.02 · 2Wv.04)
   * co-ordinating conjunctions (and, or, but) (2Wg.05), with a colourful **🌈 FANBOYS rainbow**: all seven bands so children see the whole word, but only **and**, **but** and **or** are bright and tappable (each shows what it does, a Year 2 sentence, Hear it and Build with it); the other four are pale, for later years
@@ -230,7 +230,7 @@ All 22 sentence types from the school's sentence-type cards, in the same colour 
   Own words show a ✍️ above them in the sentence. The automatic checker can't be perfect, so when it isn't sure there is a **Use it anyway** button.
 * **🔍 Spot it:** students tap a part of a sentence, then tap its label in the key, until every part is matched. A wrong answer gets a clue, and the end shows how many were right first time.
 * **Year 3 skills** (from the Stage 3 writing objectives, including spelling objectives chosen by the school):
-  * the four sentence types – statement, question, command, exclamation – with end punctuation (3Wg.01 · 3Wg.04). A tabbed **four sentence types** poster shows each type's definition, examples and a tip, with question words, bossy verbs and What/How to tap. There is a Build it pattern for each type (including a command with a fronted adverbial), “Which type? Which mark?”, and a Change it task for turning a statement into a question
+  * the four sentence types – statement, question, command, exclamation – with end punctuation (3Wg.01 · 3Wg.04). A tabbed **four sentence types** poster shows each type's definition, examples and a tip, with question words, imperative verbs and What/How to tap. There is a Build it pattern for each type (including a command with a fronted adverbial), “Which type? Which mark?”, and a Change it task for turning a statement into a question
   * apostrophes for missing letters, with the full form shown (3Wg.02)
   * speech marks and speech verbs, with a ⭐ SEAT taster (S + E) and the SEAT poster (3Wg.03 · 3Wv.03)
   * joining clauses with connectives of time, place and cause, with a word mat (3Wg.05)
