@@ -164,7 +164,7 @@
       challenge: L('melancholy, despondent, forlorn, crestfallen, woeful, disheartened'),
     },
     scared: {
-      cls: 'adjective', why: 'How scared? Build tension with a stronger feeling word.',
+      cls: 'adjective', why: 'How scared? Build tension with a stronger adjective.',
       lower: L('afraid, frightened, nervous, worried, terrified'),
       ambitious: L('petrified, alarmed, fearful, shaken, anxious'),
       challenge: L('panic-stricken, horrified, apprehensive, aghast, unnerved'),

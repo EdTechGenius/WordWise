@@ -14,7 +14,7 @@
 
   const SETS = {
     red: { label: 'Red set', blurb: 'starter sentences', colour: '#C92A2A', soft: '#FFF5F5' },
-    lightblue: { label: 'Light blue set', blurb: 'describing and -ly words', colour: '#0B7285', soft: '#E3FAFC' },
+    lightblue: { label: 'Light blue set', blurb: 'adjectives and adverbs', colour: '#0B7285', soft: '#E3FAFC' },
     blue: { label: 'Blue set', blurb: 'new ways to start and build sentences', colour: '#1864AB', soft: '#E7F5FF' },
     green: { label: 'Green set', blurb: 'expert sentences with clever punctuation', colour: '#237032', soft: '#EBFBEE' },
   };
@@ -45,7 +45,7 @@
     // ------------------------------------------------------------------ red
     {
       id: '2a', name: '2A sentences', set: 'red',
-      plain: 'Two describing words before a thing.',
+      plain: 'Two adjectives before a noun.',
       formula: '<b>adjective</b>, <b>adjective</b> noun',
       what: 'A 2A sentence has <strong>two adjectives before a noun</strong>, with a comma between them. You can have two pairs in the same sentence!',
       parts: ['adjective', 'comma', 'adjective', 'noun'],
@@ -101,7 +101,7 @@
     // ------------------------------------------------------------ light blue
     {
       id: '3ed', name: '3 ___ed, sentences', set: 'lightblue',
-      plain: 'Start with three feeling words that end in -ed.',
+      plain: 'Start with three adjectives for feelings that end in -ed.',
       formula: '<b>___ed, ___ed, ___ed,</b> rest of sentence',
       what: '3 ___ed sentences <strong>begin with three related adjectives, each ending in “ed”</strong>, with a comma after each one.',
       parts: ['-ed adjective', 'comma', '-ed adjective', 'comma', '-ed adjective', 'comma', 'rest of the sentence'],
@@ -118,7 +118,7 @@
     },
     {
       id: 'doublely', name: 'Double ly ending sentences', set: 'lightblue',
-      plain: 'Finish with two -ly words that say how something was done.',
+      plain: 'Finish with two adverbs that end in -ly and say how something was done.',
       formula: 'verb … <b>___ly and ___ly</b>.',
       what: 'Double ly sentences <strong>end with two adverbs (ending in -ly) after a verb</strong>, joined by “and”. You can also start with them, followed by a comma.',
       parts: ['verb', 'adverb (-ly)', 'and', 'adverb (-ly)'],
@@ -155,7 +155,7 @@
     },
     {
       id: 'verbperson', name: 'Verb, person sentences', set: 'blue',
-      plain: 'Start with an action word and a comma, then say who did it.',
+      plain: 'Start with a verb and a comma, then say who did it.',
       formula: '<b>Verb,</b> person + rest of the sentence.',
       what: 'These sentences <strong>start with a verb, followed by a comma</strong>, then the <strong>name of a person</strong> (or he / she / they) and the rest of the sentence.',
       parts: ['verb', 'comma', 'person', 'rest of the sentence'],
@@ -172,9 +172,9 @@
     },
     {
       id: 'emotion', name: 'Emotion word, (comma) sentences', set: 'blue',
-      plain: 'Start with one feeling word and a comma.',
+      plain: 'Start with one adjective for a feeling and a comma.',
       formula: '<b>Emotion word,</b> rest of the sentence.',
-      what: 'Emotion word sentences <strong>begin with a feeling word (an adjective), followed by a comma</strong>.',
+      what: 'Emotion word sentences <strong>begin with an adjective for a feeling, followed by a comma</strong>.',
       parts: ['emotion word (adjective)', 'comma', 'rest of the sentence'],
       examples: [
         '[[Desperate,]] she screamed for help.',
@@ -230,7 +230,7 @@
     },
     {
       id: 'adsame', name: 'Ad, same ad', set: 'blue',
-      plain: 'Use the same describing word twice, then explain why.',
+      plain: 'Use the same adjective twice, then explain why.',
       formula: '… <b>adjective</b> noun, <b>same adjective</b> because …',
       what: 'This sentence has <strong>two identical adjectives</strong>, one repeated shortly after the other, after a comma, and usually followed by <strong>because</strong>.',
       parts: ['adjective', 'noun', 'comma', 'adjective repeated', 'because …'],
@@ -360,7 +360,7 @@
     },
     {
       id: '2pairs', name: '2 pairs sentences', set: 'green',
-      plain: 'Start with two pairs of describing words.',
+      plain: 'Start with two pairs of adjectives.',
       formula: '<b>___ and ___, ___ and ___,</b> rest of the sentence.',
       what: '2 pairs sentences <strong>begin with two pairs of related adjectives</strong>, each joined by “and”, with a comma after each pair. Then explain what they relate to.',
       parts: ['adjective and adjective', 'comma', 'adjective and adjective', 'comma', 'explanation'],

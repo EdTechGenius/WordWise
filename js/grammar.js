@@ -19,7 +19,7 @@
 })(typeof self !== 'undefined' ? self : this, function (nlp, WF) {
   'use strict';
 
-  // Describing words that the tagger's dictionary is missing or gets wrong
+  // Adjectives that the tagger's dictionary is missing or gets wrong
   try {
     const extra = {};
     ('stormy snowy leafy shadowy crumbly rugged minuscule terrified blustery deserted desolate stony bony scaly ' +
@@ -39,7 +39,7 @@
     },
     verb: {
       label: 'Verb', short: 'V', emoji: '🏃',
-      kid: 'It is a doing, being or having word. It tells us what is happening.',
+      kid: 'It tells us what someone or something does, is or has.',
     },
     adjective: {
       label: 'Adjective', short: 'Adj', emoji: '🎨',
@@ -276,7 +276,7 @@
       }
     }
 
-    // "-ed" feeling words after a being verb: "He was petrified of spiders", "She felt exhausted."
+    // "-ed" adjectives after the verb to be: "He was petrified of spiders", "She felt exhausted."
     if (has(t, 'PastTense') && /ed$/.test(w) && prev && /^(am|is|are|was|were|be|been|being|feel|feels|felt|seem|seems|seemed|look|looks|looked|became|become|becomes|appeared|grew)$/.test(bare(prev.normal)) &&
         (!next || endsClause(t) || /^(of|about|with|at|and|but|that|when|because)$/.test(bare(next.normal)))) {
       return r('adjective');
@@ -310,7 +310,7 @@
     }
 
     if (has(t, 'Noun')) {
-      // "stormy evening": a describing word the tagger mistook for a noun
+      // "stormy evening": an adjective the tagger mistook for a noun
       if (!has(t, 'Possessive') && next && has(next, 'Noun') && !has(next, 'Pronoun') && !endsClause(t) && isAdjectiveWord(w)) {
         return r('adjective');
       }
@@ -555,7 +555,7 @@
           reasons.push(`It is a helping verb${mainVerb ? ` for the main verb ${q(clean(mainVerb))}` : ''}. Helping verbs (like be, have and do) work with another verb to show tense.`);
         } else if (tok.sub === 'being') {
           subLabel = 'being verb';
-          reasons.push(`It is a form of the verb ${q('to be')} (am, is, are, was, were). It is a ${q('being')} verb rather than a doing verb.`);
+          reasons.push(`It is a form of the verb ${q('to be')} (am, is, are, was, were). It tells us what someone or something is, not an action.`);
           reasons.push(`It links ${subj ? q(clean(subj)) : 'the subject'} to more information about ${subj && subj.cls === 'pronoun' ? 'them' : 'it'}.`);
         } else {
           reasons.push(subj
@@ -601,7 +601,7 @@
         } else if (described && described.cls !== 'pronoun') {
           reasons.push(`It describes the noun ${q(clean(described))}. It answers the question: what kind of ${clean(described).replace(/s$/, '')}?`);
         } else {
-          reasons.push('It is a describing word. It tells us what something is like.');
+          reasons.push('It tells us what something is like.');
         }
         if (tok.sub === 'comparative') {
           subLabel = 'comparative adjective';

@@ -461,3 +461,14 @@ console.log('All grammar checks passed (' + a.tokens.length + ' words).');
   assert(/doesn’t need a comma/.test(said('Perhaps, it will snow.')) && !/doesn’t need a comma/.test(said('Perhaps, like Mary, you will plant a seed.')), 'checker explains the comma after perhaps');
   console.log('Perhaps and maybe checks passed.');
 }
+
+// ---- children learn the real terms: noun, verb and adjective, never a nickname
+{
+  const fs = require('fs'); const path = require('path'); const root = path.join(__dirname, '..');
+  const files = ['index.html', 'README.md'].concat(fs.readdirSync(path.join(root, 'js')).map((f) => 'js/' + f));
+  const nick = new RegExp('\\b(nam|describ|do|be)ing(</?\\w+>|[ -])+(or being )?(word|noun|verb)s?\\b|\\b(action|feeling) words?\\b', 'i');
+  files.forEach((f) => fs.readFileSync(path.join(root, f), 'utf8').split('\n').forEach((line, i) => {
+    const m = line.match(nick); assert(!m, `${f}:${i + 1} says “${m && m[0]}”`);
+  }));
+  console.log(`Correct terms checks passed (${files.length} files).`);
+}

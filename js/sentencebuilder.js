@@ -36,7 +36,7 @@
   // shape: the CSS shape class. group: where it sits in the key.
   const PARTS = {
     noun: {
-      name: 'noun', kid: 'naming word', group: 'words', shape: 'rect', colour: 'noun',
+      name: 'noun', kid: 'a person, animal, place or thing', group: 'words', shape: 'rect', colour: 'noun',
       shapeName: 'square box', shapeWhy: 'Nouns are solid things, like a box you could hold.',
       explain: 'A noun names a person, animal, place, thing or idea.',
       example: [['The', 'determiner'], ['dog', 'noun'], ['chased', 'verb'], ['the', 'determiner'], ['ball', 'noun'], ['.', 'punct']],
@@ -64,16 +64,16 @@
       test: 'Does it come just before a noun (or before an adjective and a noun)?',
     },
     adjective: {
-      name: 'adjective', kid: 'describing word', group: 'words', shape: 'leaf', colour: 'adjective',
+      name: 'adjective', kid: 'tells us more about a noun', group: 'words', shape: 'leaf', colour: 'adjective',
       shapeName: 'leaf shape', shapeWhy: 'Adjectives decorate nouns, like leaves on a tree.',
       explain: 'An adjective describes a noun: what it looks, sounds, feels or seems like.',
       example: [['The', 'determiner'], ['fluffy', 'adjective'], ['kitten', 'noun'], ['slept', 'verb'], ['.', 'punct']],
       test: 'Does it tell you more about a noun? Can you put ‘very’ in front of it?',
     },
     verb: {
-      name: 'verb', kid: 'doing or being word', group: 'words', shape: 'arrow', colour: 'verb',
-      shapeName: 'arrow', shapeWhy: 'Verbs are action words: the arrow moves the sentence forward.',
-      explain: 'A verb is a doing or being word. Every sentence needs one. A command starts with a verb (sometimes called a ‘bossy verb’).',
+      name: 'verb', kid: 'what someone or something does or is', group: 'words', shape: 'arrow', colour: 'verb',
+      shapeName: 'arrow', shapeWhy: 'Verbs show the action: the arrow moves the sentence forward.',
+      explain: 'A verb tells us what someone or something does or is. Every sentence needs one. A command starts with a verb (sometimes called a ‘bossy verb’).',
       example: [['The', 'determiner'], ['frog', 'noun'], ['jumped', 'verb'], ['.', 'punct']],
       test: 'Can you put ‘I’, ‘he’ or ‘they’ in front of it? Can you change it to the past or present?',
     },
@@ -136,7 +136,7 @@
     nounphrase: {
       name: 'noun phrase', kid: 'a group of words about a noun', group: 'groups', shape: 'phrase', colour: 'noun',
       shapeName: 'dashed box', shapeWhy: 'A dashed box holds a group of words (a phrase).',
-      explain: 'A noun phrase is a group of words built around a noun, e.g. a hat, some boots, the tiny mouse in the barn. An expanded noun phrase adds describing words.',
+      explain: 'A noun phrase is a group of words built around a noun, e.g. a hat, some boots, the tiny mouse in the barn. An expanded noun phrase adds adjectives and other details.',
       example: [['I', 'pronoun'], ['packed', 'verb'], ['a warm hat', 'nounphrase'], ['.', 'punct']],
       test: 'Is there a noun at the heart of the group of words?',
     },
@@ -1538,7 +1538,7 @@
     ['Sadly, my answer was', 'incorrect', 'adjective', 'this time', 'uncorrect', 'We don’t say uncorrect. The prefix in- means not: incorrect.'],
     ['The children squealed with', 'excitement', 'noun', 'at the fair', 'excitness', 'Use -ment to make the noun: excite → excitement.'],
     ['Thank you for your', 'kindness', 'noun', 'today', 'kindment', 'Use -ness to make a noun from ‘kind’: kindness.'],
-    ['Leaving the gate open was', 'careless', 'adjective', 'of me', 'careness', '‘careness’ isn’t a word. We need a describing word that means ‘without care’: careless.'],
+    ['Leaving the gate open was', 'careless', 'adjective', 'of me', 'careness', '‘careness’ isn’t a word. We need an adjective that means ‘without care’: careless.'],
     ['The magic cloak made the wizard', 'invisible', 'adjective', 'to the guards', 'unvisible', 'We don’t say unvisible. The prefix in- means not: invisible.']];
   const AFFIX3 = {
     're-': ['means ‘again’', 'We had to redo the puzzle when it fell on the floor.', 'redo'],
@@ -1603,7 +1603,7 @@
     id: 'advnp', title: 'Advanced expanded noun phrases', short: 'Advanced noun phrases', icon: '🔍', mats: ['compoundadj'],
     teach: [
       'An <strong>expanded noun phrase</strong> adds detail to a noun. The whole phrase includes the <strong>determiner</strong>, any <strong>adjectives</strong> and any detail <strong>after</strong> the noun: <em>the beautiful, star-soaked skies</em>.',
-      'Advanced writers use <strong>compound adjectives</strong>: two or more words joined with <strong>hyphens</strong> to make one describing word, such as <em>bad-tempered, world-famous, midnight-black, once-in-a-lifetime</em>.',
+      'Advanced writers use <strong>compound adjectives</strong>: two or more words joined with <strong>hyphens</strong> to make one adjective, such as <em>bad-tempered, world-famous, midnight-black, once-in-a-lifetime</em>.',
       'Detail can come <strong>before</strong> the noun (adjectives) or <strong>after</strong> it (a preposition phrase): <em>the large, googly-eyed monster</em> · <em>the large monster with googly eyes</em>.',
       'Use a <strong>comma</strong> between two adjectives if you could put ‘and’ between them: <em>the beautiful, star-soaked skies</em>.',
       'An expanded noun phrase doesn’t always need two adjectives. One well-chosen adjective can be enough!',
@@ -1615,7 +1615,7 @@
         brackets: [{ from: 0, to: 2, part: 'nounphrase', label: 'expanded noun phrase' }],
         slots: [
           { part: 'determiner', opts: [o('The')] },
-          { part: 'adjective', label: 'compound adjective', opts: ADVNP_ROWS.flatMap(([, adjs]) => adjs.map((a) => o(a, { note: `‘${a}’ is a compound adjective. The hyphen joins the words into one describing word.` })))
+          { part: 'adjective', label: 'compound adjective', opts: ADVNP_ROWS.flatMap(([, adjs]) => adjs.map((a) => o(a, { note: `‘${a}’ is a compound adjective. The hyphen joins the words into one adjective.` })))
             .concat([o('bad tempered', bad('Join the two words with a hyphen so they work as one adjective: bad-tempered.')), o('world famous', bad('Join the two words with a hyphen so they work as one adjective: world-famous.'))]) },
           { part: 'noun', opts: ADVNP_ROWS.map(([n, adjs]) => o(n, { need: adjs })) },
           { part: 'mainclause', label: 'what happened', opts: ADVNP_ROWS.map(([n, , r]) => o(r, { need: [n], part: 'verb' })) },
@@ -4188,7 +4188,7 @@
     [[['toe', '🦶', 'I stubbed my toe on the chair.', 'one of the five parts at the end of your foot', 'noun'], ['tow', '🚛', 'The truck will tow the broken car.', 'to pull along with a rope or chain', 'verb']], ''],
   ];
   const HOMO_BOOK5 = [
-    [[['affect', '🌧️', 'The rain will affect our sports day.', 'to change something (a doing word)', 'verb'], ['effect', '✨', 'The magic trick had an amazing effect.', 'the result of a change (a thing)', 'noun']], 'Affect is an Action. Effect is the End result.'],
+    [[['affect', '🌧️', 'The rain will affect our sports day.', 'to change something', 'verb'], ['effect', '✨', 'The magic trick had an amazing effect.', 'the result of a change (a thing)', 'noun']], 'Affect is an Action. Effect is the End result.'],
     [[['past', '🕰️', 'In the past, people wrote with quills.', 'the time before now, or beyond', 'noun'], ['passed', '🏃', 'The runner passed me on the last lap.', 'went by (from ‘pass’)', 'verb']], 'passed is a verb. It ends in -ed.'],
     [[['guessed', '🤔', 'I guessed the answer to the riddle.', 'gave an answer without being sure (from ‘guess’)', 'verb'], ['guest', '🛎️', 'Our guest stayed for dinner.', 'a visitor', 'noun']], 'guessed comes from guess.'],
     [[['led', '🧭', 'The guide led us through the cave.', 'showed the way (from ‘lead’)', 'verb'], ['lead', '🪨', 'Old water pipes were made of lead.', 'a heavy grey metal (said ‘led’)', 'noun']], 'The past of ‘to lead’ is led.'],
@@ -4282,7 +4282,7 @@
       teach: [
         '<strong>Homophones</strong> are words that <strong>sound the same</strong> but have <strong>different meanings and spellings</strong>: <em>weather</em> and <em>whether</em>.',
         year === 'y4' ? 'To choose the right spelling, think about what the word <strong>means</strong> in the sentence.' : '<strong>Near-homophones</strong> sound <strong>almost</strong> the same, so they are easy to mix up: <em>affect</em> and <em>effect</em>, <em>practice</em> and <em>practise</em>.',
-        'Spot the clue: is it a <strong>noun</strong> (a thing) or a <strong>verb</strong> (a doing word)? Is it a short form like <em>he’ll</em> or <em>it’s</em>, with an apostrophe for missing letters?',
+        'Spot the clue: is it a <strong>noun</strong> (a thing) or a <strong>verb</strong> (an action)? Is it a short form like <em>he’ll</em> or <em>it’s</em>, with an apostrophe for missing letters?',
         'Make up a memory trick for the tricky ones. The notebook has some to get you started.',
       ],
       patterns: sets.map(([id, set, rows]) => bookPattern(id, set, rows)),
@@ -5122,7 +5122,7 @@
       changes: [
         change('The castle loomed over the village.', 'Add an adjective and a preposition phrase to describe the castle.', [
           ['determiner', 'The'],
-          ['adjective', 'crumbling', [['crumbled', '‘crumbled’ is a verb. Choose a describing word (adjective).']]],
+          ['adjective', 'crumbling', [['crumbled', '‘crumbled’ is a verb. Choose an adjective.']]],
           ['noun', 'castle'],
           ['prepphrase', 'on top of the hill', [['quickly', '‘quickly’ tells us how, not where. Choose a phrase that tells us where the castle is.']]],
           ['verb', 'loomed'], ['prepphrase', 'over the village'], ['punct', '.'],
@@ -5454,7 +5454,7 @@
   const PLURALS1 = {
     id: 'plurals1', codes: '1Ww.04', title: 'More than one: -s and -es', short: 'Plurals -s, -es', icon: '🐱',
     teach: [
-      'A <strong>noun</strong> is a naming word: <em>cat, box, book</em>.',
+      'A <strong>noun</strong> is the name of a person, animal, place or thing: <em>cat, box, book</em>.',
       'For <strong>more than one</strong>, most nouns just add <strong>-s</strong>: <em>one cat → two cat<strong>s</strong></em>.',
       'If the word ends in <strong>s, x, sh</strong> or <strong>ch</strong>, add <strong>-es</strong>: <em>one box → two box<strong>es</strong></em>.',
     ],
@@ -5534,7 +5534,7 @@
   const ENDINGS1 = {
     id: 'endings1', codes: '1Rw.04', title: 'Verb endings: -s, -ed, -ing', short: 'Verb endings', icon: '🏃', mats: ['jigsawend1'],
     teach: [
-      'A <strong>verb</strong> is a doing word: <em>jump, kick, play</em>.',
+      'A <strong>verb</strong> tells us what someone does: <em>jump, kick, play</em>.',
       'Add <strong>-s</strong> when it happens again and again: <em>Every day, Mia kick<strong>s</strong> a ball.</em>',
       'Add <strong>-ed</strong> when it has already happened: <em>Yesterday, Sam jump<strong>ed</strong>.</em>',
       'Add <strong>-ing</strong> when it is happening now: <em>The dog is play<strong>ing</strong>.</em>',
@@ -6027,11 +6027,11 @@
       { part: 'noun', label: 'main noun', opts: merge(NP4.flatMap(([, ns]) => ns.map(([w, n]) => o(n, need(w))))) },
       { part: 'prepphrase', opts: NP4.flatMap(([adj, , pp]) => pp.map((w) => o(w, need(adj, { note: 'This adds detail after the noun.' })))) },
       { part: 'mainclause', label: 'what happened', opts: NP4.flatMap(([adj, , , ends]) => ends.map((w) => o(w, need(adj)))) }, stop('The whole noun phrase is the subject of the sentence.')] }],
-    changes: [change('The dog barked.', 'Expand the noun phrase: add an adjective, a describing noun and a preposition phrase.', [['determiner', 'The'], ['adjective', 'enormous', [['loudly', '‘loudly’ is an adverb. You need an adjective.']]], ['noun', 'guard', [['guarding', 'You need a noun that tells us what kind of dog.', 'verb']], 'noun that describes'], ['noun', 'dog'], ['prepphrase', 'with sharp teeth', [['it had sharp teeth', 'That is a whole clause. Use a preposition phrase that starts with ‘with’.', 'mainclause']]], ['verb', 'barked'], ['punct', '.']])],
+    changes: [change('The dog barked.', 'Expand the noun phrase: add an adjective, a second noun and a preposition phrase.', [['determiner', 'The'], ['adjective', 'enormous', [['loudly', '‘loudly’ is an adverb. You need an adjective.']]], ['noun', 'guard', [['guarding', 'You need a noun that tells us what kind of dog.', 'verb']], 'noun that describes'], ['noun', 'dog'], ['prepphrase', 'with sharp teeth', [['it had sharp teeth', 'That is a whole clause. Use a preposition phrase that starts with ‘with’.', 'mainclause']]], ['verb', 'barked'], ['punct', '.']])],
   };
   MATS.nounphrases4 = tabMat('🏰 Grow a noun phrase', 'Start with a noun. Then add detail before it and after it.', [
     ['An adjective', 'Add an adjective before the noun.', [['the boat', 'the **battered** boat'], ['the tree', 'the **ancient** tree']], 'Adjectives tell us what it is like.', 'build', 'an expanded noun phrase'],
-    ['Another noun', 'Add a noun before the noun to say what kind.', [['the boat', 'the **fishing** boat'], ['the tree', 'the **oak** tree']], 'The describing noun goes right next to the main noun.', 'build', 'an expanded noun phrase'],
+    ['Another noun', 'Add a noun before the noun to say what kind.', [['the boat', 'the **fishing** boat'], ['the tree', 'the **oak** tree']], 'The extra noun goes right next to the main noun.', 'build', 'an expanded noun phrase'],
     ['After the noun', 'Add a preposition phrase after the noun.', [['the boat', 'the boat **with a torn sail**'], ['the tree', 'the tree **at the end of the lane**']], 'Use words like with, in, at, on and beside.', 'build', 'an expanded noun phrase'],
     ['All together', 'Use all three.', [['the teacher', 'the **strict maths** teacher **with curly hair**']], 'Choose details that help the reader picture it.', 'build', 'an expanded noun phrase'],
   ]);
@@ -6777,34 +6777,34 @@
   const SUFFIXES2 = {
     id: 'suffixes2', title: 'Suffixes: -ment and -ness', short: '-ment and -ness', icon: '🧩', mats: ['jigsawsuf2', 'suffixes2'],
     teach: [
-      'The suffixes <strong>-ment</strong> and <strong>-ness</strong> turn a word into a <strong>noun</strong> (a naming word).',
-      'We often add <strong>-ment</strong> to a doing word: <em>pay → pay<strong>ment</strong></em>.',
-      'We often add <strong>-ness</strong> to a describing word: <em>kind → kind<strong>ness</strong></em>.',
+      'The suffixes <strong>-ment</strong> and <strong>-ness</strong> turn a word into a <strong>noun</strong>.',
+      'We often add <strong>-ment</strong> to a <strong>verb</strong>: <em>pay → pay<strong>ment</strong></em>.',
+      'We often add <strong>-ness</strong> to an <strong>adjective</strong>: <em>kind → kind<strong>ness</strong></em>.',
     ],
     patterns: [spellPattern('suffix', 'Choose the right word', 'Does the word need -ment or -ness?', [
-      ['Thank you for your', 'kindness', 'kindment', 'today', '‘kind’ is a describing word, so add -ness: kindness.'],
-      ['The owl flew into the', 'darkness', 'darkment', 'of the wood', '‘dark’ is a describing word, so add -ness: darkness.'],
-      ['The children jumped with', 'excitement', 'exciteness', 'at the news', '‘excite’ is a doing word, so add -ment: excitement.'],
-      ['I saw a', 'movement', 'moveness', 'behind the curtain', '‘move’ is a doing word, so add -ment: movement.'],
-      ['We made an', 'agreement', 'agreeness', 'to share the swing', '‘agree’ is a doing word, so add -ment: agreement.'],
-      ['I love the', 'softness', 'softment', 'of my blanket', '‘soft’ is a describing word, so add -ness: softness.'],
+      ['Thank you for your', 'kindness', 'kindment', 'today', '‘kind’ is an adjective, so add -ness: kindness.'],
+      ['The owl flew into the', 'darkness', 'darkment', 'of the wood', '‘dark’ is an adjective, so add -ness: darkness.'],
+      ['The children jumped with', 'excitement', 'exciteness', 'at the news', '‘excite’ is a verb, so add -ment: excitement.'],
+      ['I saw a', 'movement', 'moveness', 'behind the curtain', '‘move’ is a verb, so add -ment: movement.'],
+      ['We made an', 'agreement', 'agreeness', 'to share the swing', '‘agree’ is a verb, so add -ment: agreement.'],
+      ['I love the', 'softness', 'softment', 'of my blanket', '‘soft’ is an adjective, so add -ness: softness.'],
     ], 'The root word stays the same when you add -ment or -ness to these words.')],
-    changes: [change('The queen was kind. Everyone loved it.', 'Turn ‘kind’ into a noun.', [['mainclause', 'Everyone loved'], ['determiner', 'the queen’s'], ['noun', 'kindness', [['kindment', '‘kind’ is a describing word, so add -ness: kindness.'], ['kindly', '‘kindly’ tells us how. The noun ends in -ness: kindness.']]], ['punct', '.']])],
+    changes: [change('The queen was kind. Everyone loved it.', 'Turn ‘kind’ into a noun.', [['mainclause', 'Everyone loved'], ['determiner', 'the queen’s'], ['noun', 'kindness', [['kindment', '‘kind’ is an adjective, so add -ness: kindness.'], ['kindly', '‘kindly’ tells us how. The noun ends in -ness: kindness.']]], ['punct', '.']])],
   };
   MATS.jigsawsuf2 = spellJigsaw('Suffix jigsaws', 'Match each word to its noun.', 'suffix', 'noun', {
-    ment: ['Add -ment', 'Add -ment to a doing word to make a noun.', [
+    ment: ['Add -ment', 'Add -ment to a verb to make a noun.', [
       ['pay', 'payment', '💷', 'The payment was ten pounds.', 'pay + ment', 'payness'], ['move', 'movement', '💃', 'Her movement was slow and smooth.', 'move + ment', 'moveness'],
       ['enjoy', 'enjoyment', '😀', 'He clapped with enjoyment.', 'enjoy + ment', 'enjoyness'], ['agree', 'agreement', '🤝', 'We shook hands on our agreement.', 'agree + ment', 'agreeness'],
       ['treat', 'treatment', '🩹', 'The vet gave the cat some treatment.', 'treat + ment', 'treatness'], ['excite', 'excitement', '🎉', 'I could not sleep with excitement.', 'excite + ment', 'exciteness']]],
-    ness: ['Add -ness', 'Add -ness to a describing word to make a noun.', [
+    ness: ['Add -ness', 'Add -ness to an adjective to make a noun.', [
       ['kind', 'kindness', '💛', 'Kindness makes people smile.', 'kind + ness', 'kindment'], ['dark', 'darkness', '🌑', 'A torch shone in the darkness.', 'dark + ness', 'darkment'],
       ['soft', 'softness', '🐑', 'Feel the softness of the wool.', 'soft + ness', 'softment'], ['sad', 'sadness', '😢', 'A hug can help with sadness.', 'sad + ness', 'sadment'],
       ['ill', 'illness', '🤒', 'Rest helps you get over an illness.', 'ill + ness', 'illment'], ['good', 'goodness', '🍎', 'Fruit is full of goodness.', 'good + ness', 'goodment']]],
   }, 'Look closely.');
-  Object.assign(MATS.jigsawsuf2.sets.tricks, { tip: 'Two pieces are tricksters: they aren’t real words. Is it a doing word or a describing word?', trickMsg: (fake, real) => `‘${fake}’ is a trickster. The real word is ‘${real[1]}’.`, trickEnd: ' aren’t real words.' });
+  Object.assign(MATS.jigsawsuf2.sets.tricks, { tip: 'Two pieces are tricksters: they aren’t real words. Is it a verb or an adjective?', trickMsg: (fake, real) => `‘${fake}’ is a trickster. The real word is ‘${real[1]}’.`, trickEnd: ' aren’t real words.' });
   MATS.suffixes2 = tabMat('🧩 Make a noun', 'Tap a suffix to see how it works.', [
-    ['-ment', 'Add it to a doing word.', [['pay', 'pay**ment**'], ['enjoy', 'enjoy**ment**'], ['agree', 'agree**ment**']], 'Keep every letter of the root word: excite + ment = excitement.', 'suffix', 'a sentence'],
-    ['-ness', 'Add it to a describing word.', [['kind', 'kind**ness**'], ['dark', 'dark**ness**'], ['sad', 'sad**ness**']], 'If the word ends in y, change y to i: happy, happiness.', 'suffix', 'a sentence'],
+    ['-ment', 'Add it to a verb.', [['pay', 'pay**ment**'], ['enjoy', 'enjoy**ment**'], ['agree', 'agree**ment**']], 'Keep every letter of the root word: excite + ment = excitement.', 'suffix', 'a sentence'],
+    ['-ness', 'Add it to an adjective.', [['kind', 'kind**ness**'], ['dark', 'dark**ness**'], ['sad', 'sad**ness**']], 'If the word ends in y, change y to i: happy, happiness.', 'suffix', 'a sentence'],
   ]);
 
   // ---- Year 3: word families
@@ -6816,7 +6816,7 @@
       'Be careful with <strong>look-alikes</strong>: <em>cactus</em> has the letters <em>act</em> in it, but it has nothing to do with acting.',
     ],
     patterns: [spellPattern('family', 'Use the right family member', 'All the choices are in the same family. Which one fits?', [
-      ['The kitten was very', 'playful', 'player', 'this morning', 'We need a describing word here: playful.', 'adjective'],
+      ['The kitten was very', 'playful', 'player', 'this morning', 'We need an adjective here: playful.', 'adjective'],
       ['Our new', 'teacher', 'teaching', 'reads us stories', 'We need the person who teaches: teacher.'],
       ['She found the', 'solution', 'solver', 'to the puzzle', 'We need the answer to a problem: solution. A solver is a person.'],
       ['Their', 'friendship', 'friendly', 'lasted for years', 'We need a noun here: friendship.'],
@@ -6878,7 +6878,7 @@
       ['she clapped the loudest', 'proud', '👏', 'Gran was proud, so she clapped the loudest.', 'We clap loudly for people we admire.', ''], ['he kept a close watch', 'suspicious', '🕵️', 'Theo was suspicious, so he kept a close watch.', 'We watch people closely when we don’t trust them.', '']]],
   });
   MATS.characterviews5 = tabMat('💬 Four ways to show an opinion', 'Tap one to see how it works.', [
-    ['Word choice', 'Pick describing words that match how the character feels.', [['Mina ran across the **warm, golden** sand.'], ['Idris trudged over the **damp, grey** sand.']], 'It is the same beach. Only the viewpoint has changed.', 'words', 'a viewpoint'],
+    ['Word choice', 'Pick adjectives and verbs that match how the character feels.', [['Mina ran across the **warm, golden** sand.'], ['Idris trudged over the **damp, grey** sand.']], 'It is the same beach. Only the viewpoint has changed.', 'words', 'a viewpoint'],
     ['Actions', 'What does the character do?', [['Tara **folded her arms** and looked away.'], ['The guards **stood a little taller**.']], 'Think about faces, hands and how people move.', 'show', 'an action'],
     ['Speech', 'What does the character say, and how?', [['“Another speech,” **muttered** Tara.'], ['“She’s the finest captain at sea!” **declared** Jonah.']], 'The reporting verb shows an opinion too.', 'words', 'a viewpoint'],
     ['Thoughts', 'Let the reader hear what the character is thinking.', [['Idris stared at the waves. **Why would anyone come here?**'], ['Nina gazed at the attic. **What treasures were waiting inside?**']], 'You don’t need ‘she thought’ every time.', 'words', 'a viewpoint'],
