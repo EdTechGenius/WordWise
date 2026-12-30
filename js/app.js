@@ -4254,6 +4254,93 @@
     };
   }
 
+  // ---- Climb the ladder: put words in order, weakest first
+  function drawLadder(year, unit, key, at) {
+    const el = $('#sb-mat-' + key), M = SB.MATS[key], n = at || 0, S = M.ladder[n];
+    const mix = () => { let a; do { a = S.words.map((w) => [Math.random(), w]).sort((p, q) => p[0] - q[0]).map((p) => p[1]); } while (a.every((w, i) => w === S.words[i])); return a; };
+    const pool = mix(), done = [];
+    const say = (html) => { $('.ld-msg', el).innerHTML = html; };
+    // each rung is a stronger tint of the ladder's colour; the text turns white once that is easier to read
+    const tint = (i) => { const t = 0.18 + (0.82 * i) / (S.words.length - 1); return [1, 3, 5].map((k) => Math.round(parseInt(S.colour.slice(k, k + 2), 16) * t + 255 * (1 - t))); };
+    const light = (rgb) => { const [r, g, b] = rgb.map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    el.innerHTML = `
+      <div class="jz-sets" role="group" aria-label="Choose a ladder">${M.ladder.map((s, i) => `<button class="chip" data-ld-set="${i}" aria-pressed="${i === n}">${esc(s.label)}</button>`).join('')}</div>
+      <div class="ld" style="--lc:${S.colour}">
+        <div class="ld-ladder"><p class="ld-end">${esc(S.high)}</p><ol class="ld-rungs" reversed>${S.words.map((_, i) => i).reverse().map((i) => `<li data-ld-rung="${i}"><span class="ld-n">${i + 1}</span></li>`).join('')}</ol><p class="ld-end">${esc(S.low)}</p></div>
+        <div class="ld-side"><div class="ld-pool" role="group" aria-label="Words to put in order">${pool.map((w) => `<button data-ld="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div><div class="ld-msg" aria-live="polite"><p>Which word is the <strong>${esc(S.low)}</strong>? Tap it first.</p></div></div>
+      </div>`;
+    const about = (w) => `<p><strong>${esc(w[0])}</strong>: ${esc(w[1])}</p><p class="ld-ex">${esc(w[2]).replace(new RegExp(`\\b${w[0]}\\b`, 'i'), '<mark>$&</mark>')}</p>`;
+    const finish = () => {
+      const pi = unit.patterns.findIndex((q) => q.id === M.build);
+      $('.ld-pool', el).innerHTML = `<button class="btn small" data-ld-again>🔁 Play again</button>${n + 1 < M.ladder.length ? '<button class="btn small primary" data-ld-next>➡️ Next ladder</button>' : ''}${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build a sentence</button>` : ''}`;
+      say('<p>The ladder is complete. Tap a word on the ladder to see what it means.</p>');
+      $('[data-ld-again]', el).onclick = () => drawLadder(year, unit, key, n);
+      const nx = $('[data-ld-next]', el); if (nx) nx.onclick = () => drawLadder(year, unit, key, n + 1);
+      wireBuild(el, year, unit);
+      celebrate();
+    };
+    $$('[data-ld-set]', el).forEach((b) => { b.onclick = () => { drawLadder(year, unit, key, +b.dataset.ldSet); const again = $(`[data-ld-set="${b.dataset.ldSet}"]`, el); if (again) again.focus({ preventScroll: true }); }; });
+    $$('[data-ld]', el).forEach((b) => { b.onclick = () => {
+      const w = S.words.find((x) => x[0] === b.dataset.ld), want = S.words[done.length];
+      if (w !== want) { b.classList.add('no'); say(`<p>Not yet. <strong>${esc(w[0])}</strong>: ${esc(w[1])}</p><p>Which word comes before it?</p>`); return; }
+      $$('[data-ld].no', el).forEach((x) => x.classList.remove('no'));
+      const i = done.length; done.push(w); b.disabled = true; b.classList.add('used');
+      const r = $(`[data-ld-rung="${i}"]`, el); r.classList.add('on'); const c = tint(i); r.style.background = `rgb(${c.join()})`; r.classList.toggle('dark', light(c) < 0.18);
+      r.innerHTML = `<button data-ld-word="${i}"><span class="ld-n">${i + 1}</span>${esc(w[0])}</button>`;
+      $('button', r).onclick = () => { say(about(w) + '<button class="btn small" data-ld-say>🔊 Hear it</button>'); $('[data-ld-say]', el).onclick = () => speak(`${w[0]}. ${w[2]}`); };
+      if (done.length === S.words.length) finish(); else say(`${about(w)}<p>Which word comes next?</p>`);
+    }; });
+  }
+  function wireBuild(el, year, unit) {
+    const go = $('[data-mat-build]', el);
+    if (go) go.onclick = () => {
+      sb.pattern = +go.dataset.matBuild; sb.chosen = []; sb.feedback = null;
+      if (!/\/(spot|change)$/.test(location.hash)) renderBuild(year, unit); else location.hash = `#/builder/${year.id}/${unit.id}`;
+      setTimeout(() => { const bb = $('.sb-build'); if (bb) bb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    };
+  }
+
+  // ---- Rule detective: look, work out the rule, test it, find the exception
+  function drawDetective(year, unit, key, at) {
+    const el = $('#sb-mat-' + key), M = SB.MATS[key], n = at || 0, C = M.detective[n];
+    const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+    const STEPS = ['Look', 'Work out the rule', 'Test it', 'Find the exception'];
+    const rule = C.rules.find((r) => r[1])[0]; let step = 0, t = 0;
+    el.innerHTML = `
+      <div class="jz-sets" role="group" aria-label="Choose a case">${M.detective.map((c, i) => `<button class="chip" data-dt-set="${i}" aria-pressed="${i === n}">${esc(c.name)}</button>`).join('')}</div>
+      <ol class="dt-steps">${STEPS.map((s) => `<li>${s}</li>`).join('')}</ol>
+      <div class="dt-look">${C.look.map((g, i) => `<div><b>Group ${i + 1}</b>${g.map((w) => `<span>${esc(w)}</span>`).join('')}</div>`).join('')}</div>
+      <div class="dt-rule" hidden></div><div class="dt-task"></div><div class="dt-fb" aria-live="polite"></div>`;
+    const task = $('.dt-task', el), fb = $('.dt-fb', el);
+    const mark = () => $$('.dt-steps li', el).forEach((li, i) => { li.className = i < step ? 'done' : i === step ? 'now' : ''; if (i === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    const next = (label, fn) => { const b = document.createElement('button'); b.className = 'btn small primary'; b.textContent = label; b.onclick = () => { fb.innerHTML = ''; fn(); }; fb.appendChild(b); };
+    const pick = (list, right, why, after) => {   // one question: a wrong choice explains itself, the right one moves on
+      $$('[data-dt]', task).forEach((b) => { b.onclick = () => {
+        const w = list[+b.dataset.dt], ok = right(w);
+        b.classList.add(ok ? 'ok' : 'no'); fb.innerHTML = `<p>${ok ? 'Yes. ' : 'Not this one. '}${esc(why(w))}</p>`;
+        if (!ok) { b.disabled = true; return; }
+        $$('[data-dt]', task).forEach((x) => { x.disabled = true; }); after();
+      }; });
+    };
+    const buttons = (list, text, cls) => `<div class="dt-opts ${cls || ''}">${list.map((x, i) => `<button data-dt="${i}">${esc(text(x))}</button>`).join('')}</div>`;
+    const look = () => { step = 0; mark(); task.innerHTML = '<p class="dt-q">What is different about the two groups? Look at the ends of the words.</p><button class="btn primary" data-dt-go>I have an idea</button>'; $('[data-dt-go]', el).onclick = find; };
+    const find = () => { step = 1; mark(); const l = mix(C.rules); task.innerHTML = `<p class="dt-q">Which rule fits every word?</p>${buttons(l, (r) => r[0], 'long')}`;
+      pick(l, (r) => r[1], (r) => r[2], () => { const r = $('.dt-rule', el); r.hidden = false; r.innerHTML = `<b>The rule</b> ${esc(rule)}`; next('Test the rule', test); }); };
+    const test = () => { step = 2; mark(); const [base, right, wrong, why] = C.tests[t], l = mix([right, wrong]);
+      task.innerHTML = `<p class="dt-q"><small>Test ${t + 1} of ${C.tests.length}</small>${esc(base)} → ?</p>${buttons(l, (x) => x)}`;
+      pick(l, (x) => x === right, () => why, () => { t++; if (t < C.tests.length) next('Next word', test); else next('Find the exception', odd); }); };
+    const odd = () => { step = 3; mark(); const [words, ans, why] = C.odd, l = mix(words); task.innerHTML = `<p class="dt-q">Which word breaks the rule?</p>${buttons(l, (x) => x)}`;
+      pick(l, (x) => x === ans, (x) => (x === ans ? why : `‘${x}’ follows the rule.`), () => {
+        step = 4; mark(); const pi = unit.patterns.findIndex((q) => q.id === M.build);
+        const box = document.createElement('div'); box.className = 'sb-actions';
+        box.innerHTML = `${n + 1 < M.detective.length ? '<button class="btn small primary" data-dt-next>➡️ Next case</button>' : ''}<button class="btn small" data-dt-again>🔁 Start again</button>${pi >= 0 ? `<button class="btn small" data-mat-build="${pi}">🧱 Build a sentence</button>` : ''}`;
+        fb.appendChild(box); const nx = $('[data-dt-next]', el); if (nx) nx.onclick = () => drawDetective(year, unit, key, n + 1);
+        $('[data-dt-again]', el).onclick = () => drawDetective(year, unit, key, n); wireBuild(el, year, unit); celebrate();
+      }); };
+    $$('[data-dt-set]', el).forEach((b) => { b.onclick = () => { drawDetective(year, unit, key, +b.dataset.dtSet); const again = $(`[data-dt-set="${b.dataset.dtSet}"]`, el); if (again) again.focus({ preventScroll: true }); }; });
+    look();
+  }
+
   function drawMat(year, unit, key, word) {
     const el = $('#sb-mat-' + key);
     if (!el) return;
@@ -4262,6 +4349,8 @@
     if (M.rainbow) return drawRainbow(year, unit, key, word);
     if (M.bus) return drawBus(year, unit, key, word);
     if (M.jigsaw) return drawJigsaw(year, unit, key);
+    if (M.ladder) return drawLadder(year, unit, key);
+    if (M.detective) return drawDetective(year, unit, key);
     if (M.pcards) return drawPronounCards(year, unit, key, word);
     if (M.qcards) return drawQuantCards(year, unit, key, word);
     if (M.bursts) return drawBursts(year, unit, key, word);

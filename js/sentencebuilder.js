@@ -6445,7 +6445,7 @@
 
   // ---- Year 4: plural rules
   const PLURALS4 = {
-    id: 'plurals4', codes: '4Ww.02 · 4Ww.07', title: 'Plural rules: -s, -es, -ies, -ves', short: 'Plural rules', icon: '🐱', mats: ['jigsawplur4', 'plurals4'],
+    id: 'plurals4', codes: '4Ww.02', title: 'Plural rules: -s, -es, -ies, -ves', short: 'Plural rules', icon: '🐱', mats: ['jigsawplur4', 'plurals4'],
     teach: [
       'Most nouns add <strong>-s</strong>. Nouns that end in <strong>s, x, ch, sh</strong> add <strong>-es</strong>: <em>foxes, dishes</em>.',
       'If a noun ends in a <strong>consonant + y</strong>, change y to <strong>-ies</strong>: <em>baby → babies</em>. If it ends in a <strong>vowel + y</strong>, just add -s: <em>toy → toys</em>.',
@@ -7000,8 +7000,294 @@
 
   Y2.push(SUFFIXES2); Y3.push(FAMILIES3); Y5.push(VIEWS5, COLONS5, POSSIBLE5); Y6.push(SYNONYMS6);
 
+  // ------------------------------------------------------------------ partly covered objectives: 4Wg.01, 4Wg.02, 4Ws.03, 4Wv.03, 4Ww.07, 5Wv.02, 5Ww.08, 6Ww.05
+  // ---- Year 4: end-of-sentence punctuation
+  const END4 = [['The museum opens at nine o’clock', '.', 'It tells us something, so it needs a full stop.'], ['Have you ever seen a comet', '?', 'It asks something. It starts with an auxiliary verb: Have you…'], ['What an enormous spider that is', '!', 'It starts with ‘What an’ and shows surprise, so it is an exclamation.'],
+    ['I wonder where my shoes are', '.', 'It sounds like a question, but it tells us what I am thinking. Use a full stop.'], ['Which path leads to the lake', '?', 'It asks something. It starts with the question word ‘Which’.'], ['How quickly the summer has gone', '!', 'It starts with ‘How’ but doesn’t ask anything. It shows a feeling, so it is an exclamation.'], ['Please close the gate behind you', '.', 'It is a polite command, so it needs a full stop.']];
+  const JOIN4 = [['The bell rang', 'Everyone ran outside'], ['It was raining hard', 'We stayed in the tent'], ['Amir opened the box', 'It was empty'], ['The train was late', 'Nobody seemed to mind']];
+  const SAYEND4 = [['Dad asked,', '“Where is the map?”', '“Where is the map.”', 'Dad is asking something, so the question mark goes inside the speech marks.'], ['Priya whispered,', '“I can hear footsteps.”', '“I can hear footsteps”.', 'The full stop goes inside the speech marks.'], ['The guide asked,', '“Is everybody ready?”', '“Is everybody ready”?', 'The question mark goes inside the speech marks.'], ['Sam shouted,', '“Look out!”', '“Look out”!', 'The exclamation mark goes inside the speech marks.']];
+  const ENDMARKS4 = {
+    id: 'endmarks4', codes: '4Wg.01', title: 'Ending every sentence correctly', short: 'End punctuation', icon: '❓', mats: ['endmarks4'],
+    teach: [
+      'Every sentence ends with a <strong>full stop</strong>, a <strong>question mark</strong> or an <strong>exclamation mark</strong>.',
+      'A sentence that starts with <em>What</em> or <em>How</em> isn’t always a question: <em>What a surprise!</em>',
+      'A comma can’t join two sentences. Use a full stop and a capital letter: <em>The bell rang. Everyone ran outside.</em>',
+      'In speech, the punctuation goes <strong>inside</strong> the speech marks: <em>Dad asked, “Where is the map?”</em>',
+    ],
+    patterns: [
+      { id: 'mark', name: 'Choose the end mark', blurb: 'Does it tell, ask or show surprise?', slots: [
+        { part: 'mainclause', label: 'sentence', opts: END4.map(([s]) => o(s)) },
+        { part: 'punct', label: 'end mark', opts: END4.flatMap(([s, m, why]) => ['.', '?', '!'].map((p) => (p === m ? o(p, need(s, { note: why })) : o(p, badFor(s, why))))) }] },
+      { id: 'two', name: 'Two sentences', blurb: 'Where does the first sentence end?', slots: [
+        { part: 'mainclause', label: 'first sentence', opts: JOIN4.map(([a]) => o(a)) },
+        { part: 'punct', label: 'punctuation', opts: [o('.', { note: 'The first sentence is finished. The next one starts with a capital letter.' }), o(',', bad('A comma isn’t strong enough to end a sentence. Use a full stop.'))] },
+        { part: 'mainclause', label: 'second sentence', opts: JOIN4.map(([a, b]) => o(b, need(a))) }, stop('Both parts are complete sentences.')] },
+      { id: 'speech', name: 'End marks in speech', blurb: 'Put the end mark inside the speech marks.', slots: [
+        { part: 'reporting', label: 'who is speaking', opts: SAYEND4.map(([a]) => o(a)) },
+        { part: 'speech', label: 'spoken words', opts: SAYEND4.flatMap(([a, right, wrong, why]) => [o(right, need(a, { note: why })), o(wrong, badFor(a, why))]) }] },
+    ],
+    changes: [
+      change('The lights went out, everyone gasped.', 'This is two sentences. Punctuate them correctly.', [['mainclause', 'The lights went out'], ['punct', '.', [[',', 'A comma can’t join two sentences.']]], ['mainclause', 'Everyone gasped', [['everyone gasped', 'A new sentence starts with a capital letter.']]], ['punct', '.']]),
+      change('What a brilliant idea that is?', 'Check the end mark.', [['mainclause', 'What a brilliant idea that is'], ['punct', '!', [['?', 'It isn’t asking anything. It shows how impressed the speaker is.'], ['.', 'It starts with ‘What a’ and shows a strong feeling, so use an exclamation mark.']]]]),
+    ],
+  };
+  MATS.endmarks4 = tabMat('❓ Which end mark?', 'Tap one to see when to use it.', [
+    ['Full stop .', 'It ends a statement or a polite command.', [['The museum opens at nine**.**'], ['I wonder where my shoes are**.**']], '‘I wonder…’ tells us something, so it ends with a full stop.', 'mark', 'a sentence'],
+    ['Question mark ?', 'It ends a sentence that needs an answer.', [['Which path leads to the lake**?**'], ['Have you seen my coat**?**']], 'Look for a question word or an auxiliary verb at the start.', 'mark', 'a sentence'],
+    ['Exclamation mark !', 'It ends a sentence that shows a strong feeling.', [['What a surprise**!**'], ['How quickly it grew**!**']], 'One exclamation mark is enough.', 'mark', 'a sentence'],
+    ['In speech “ ”', 'The end mark goes inside the speech marks.', [['Dad asked, “Where is the map**?**”']], 'You don’t need another full stop after the closing speech marks.', 'speech', 'some speech'],
+  ]);
+
+  // ---- Year 4: commas that help the reader
+  const COM4 = [['When the rain stopped', 'the match began again', 'When the rain stopped the match, …'], ['As we climbed higher', 'the path disappeared', ''], ['If you are cold', 'the blankets are in the cupboard', ''], ['After we had finished painting', 'Mum washed the brushes', 'After we had finished painting Mum, …'], ['Before you leave', 'your teacher would like to see you', 'Before you leave your teacher, …']];
+  const ACT4 = [['Leila', 'packed her bag, zipped up her coat', 'packed her bag zipped up her coat', 'and ran to the bus stop'], ['The fox', 'sniffed the air, crept forward', 'sniffed the air crept forward', 'and vanished into the bushes'], ['Our coach', 'blew the whistle, collected the balls', 'blew the whistle collected the balls', 'and waved goodbye'], ['The chef', 'tasted the soup, shook his head', 'tasted the soup shook his head', 'and added more salt']];
+  const COMMAS4 = {
+    id: 'commas4', codes: '4Wg.02', title: 'Commas that help the reader', short: 'Commas', icon: '📝', mats: ['commas4'],
+    teach: [
+      'A comma shows the reader where to <strong>pause</strong> and which words <strong>belong together</strong>.',
+      'When a <strong>subordinate clause</strong> comes first, put a comma after it: <em>When the rain stopped, the match began again.</em>',
+      'Use commas between <strong>actions in a list</strong>. Use <em>and</em> before the last one: <em>She packed her bag, zipped up her coat and ran.</em>',
+      'If the subordinate clause comes <strong>second</strong>, you don’t usually need a comma: <em>The match began again when the rain stopped.</em>',
+    ],
+    patterns: [
+      { id: 'first', name: 'After the first clause', blurb: 'Where does the first clause end?', slots: [
+        { part: 'subclause', opts: COM4.map(([s]) => o(s)) },
+        { part: 'punct', label: 'comma', opts: COM4.map(([s, , mis]) => o(',', need(s, { note: mis ? `Without the comma, the reader might think it says: ${mis}` : 'The comma shows where the main clause begins.' }))).concat(o('.', bad('The first clause can’t stand on its own. Use a comma.'))) },
+        { part: 'mainclause', opts: COM4.map(([s, m]) => o(m, need(s))) }, stop('The main clause makes sense on its own.')] },
+      { id: 'actions', name: 'A list of actions', blurb: 'Separate the actions with a comma.', slots: [
+        { part: 'subject', opts: ACT4.map(([s]) => o(s)) },
+        { part: 'verb', label: 'first two actions', opts: ACT4.flatMap(([s, a, b]) => [o(a, need(s, { note: 'The comma separates one action from the next.' })), o(b, badFor(s, 'The two actions run into each other. Put a comma between them.'))]) },
+        { part: 'verb', label: 'last action', opts: ACT4.map(([s, , , l]) => o(l, need(s))) }, stop('You don’t need a comma before ‘and’ in a short list.')] },
+    ],
+    changes: [
+      change('While Tom was washing the dog barked.', 'Tom wasn’t washing the dog. Make the meaning clear.', [['subclause', 'While Tom was washing', [['While Tom was washing the dog', 'Tom wasn’t washing the dog. End the first clause sooner.']]], ['punct', ',', [['.', 'The first clause can’t stand on its own. Use a comma.']]], ['mainclause', 'the dog barked', [['barked', 'Who barked? The main clause needs a subject.']]], ['punct', '.']]),
+      change('She grabbed the rope and pulled hard and climbed out.', 'Replace the first ‘and’ with a comma.', [['subject', 'She'], ['verb', 'grabbed the rope'], ['punct', ',', [['.', 'The list of actions hasn’t finished. Use a comma.']]], ['verb', 'pulled hard'], ['verb', 'and climbed out'], ['punct', '.']]),
+    ],
+  };
+  MATS.commas4 = tabMat('📝 Where does the comma go?', 'Read each example aloud and pause at the comma.', [
+    ['After a clause', 'Put a comma after a subordinate clause at the start.', [['When the rain stopped**,** the match began again.'], ['If you are cold**,** the blankets are in the cupboard.']], 'Look for if, when, as, after, before or although at the start.', 'first', 'a sentence'],
+    ['Actions', 'Put commas between actions in a list.', [['The fox sniffed the air**,** crept forward and vanished.']], 'Use ‘and’ before the last action.', 'actions', 'a list of actions'],
+    ['No comma', 'You don’t usually need one when the main clause comes first.', [['The match began again when the rain stopped.'], ['The blankets are in the cupboard if you are cold.']], 'Turn the sentence around to check.', 'first', 'a sentence'],
+  ]);
+
+  // ---- Year 4: links between paragraphs
+  const LINK4 = [
+    ['The cave was cold and silent.', 'Although it looked dangerous,', 'If it looked dangerous,', 'Mia stepped inside', '‘Although’ shows a contrast: it looked dangerous, but she still went in.'],
+    ['That is why bees are so important.', 'If we want to help them,', 'Although we want to help them,', 'we can plant more flowers', '‘If’ links a wish to what we can do about it.'],
+    ['At last, the coach reached the farm.', 'As soon as we arrived,', 'Unless we arrived,', 'the farmer showed us the lambs', '‘As soon as’ moves the reader on to the next event.'],
+    ['Cats can look after themselves for most of the day.', 'Dogs, however,', 'Dogs, therefore,', 'need a lot of company', '‘however’ shows that this paragraph is about a difference.'],
+    ['The river had burst its banks overnight.', 'Because of this,', 'Although this,', 'the school had to close', '‘Because of this’ links the result to the last paragraph.'],
+    ['Playing outside keeps your body healthy.', 'As well as keeping you fit,', 'Even if it keeps you fit,', 'it helps you to make friends', '‘As well as’ adds another reason.'],
+  ];
+  const PARALINKS4 = {
+    id: 'paralinks4', codes: '4Ws.03', title: 'Linking one paragraph to the next', short: 'Linking paragraphs', icon: '🔗', mats: ['paralinks4'],
+    teach: [
+      'A <strong>new paragraph</strong> starts when the time, the place, the speaker or the topic changes.',
+      'The first words of the new paragraph can <strong>link back</strong> to the last one: <em>Although it looked dangerous, …</em>',
+      'Choose a link that does the right job: <strong>contrast</strong> (although, however), <strong>condition</strong> (if, unless), <strong>time</strong> (as soon as, later), <strong>result</strong> (because of this) or <strong>adding</strong> (as well as).',
+      'Words such as <em>this</em>, <em>it</em> and <em>they</em> can point back to the last paragraph too.',
+    ],
+    patterns: [{ id: 'link', name: 'Start the next paragraph', blurb: 'Read how the last paragraph ends. Which link makes sense?', slots: [
+      { part: 'mainclause', label: 'end of the last paragraph', opts: LINK4.map(([s]) => o(s)) },
+      { part: 'fronted', label: 'start of the new paragraph', opts: LINK4.flatMap(([s, r, w, , why]) => [o(r, need(s, { note: why })), o(w, badFor(s, why))]) },
+      { part: 'mainclause', label: 'main clause', opts: LINK4.map(([s, , , m]) => o(m, need(s))) }, stop('When you write, begin a new line after the last paragraph.')] }],
+    changes: [
+      change('Everyone said the hill was too steep. Dev climbed it.', 'Start the new paragraph with a link that shows a contrast.', [['mainclause', 'Everyone said the hill was too steep.'], ['fronted', 'Although they had warned him,', [['Because they had warned him,', 'They warned him not to climb it, but he did. That is a contrast.']]], ['mainclause', 'Dev climbed it'], ['punct', '.']]),
+      change('Plastic is harmful to sea animals. Take your litter home.', 'Start the new paragraph with a link that shows a condition.', [['mainclause', 'Plastic is harmful to sea animals.'], ['fronted', 'If you visit the beach,', [['Although you visit the beach,', '‘Although’ shows a contrast. Choose a link that shows a condition.']]], ['mainclause', 'take your litter home'], ['punct', '.']]),
+    ],
+  };
+  MATS.paralinks4 = tabMat('🔗 Links for a new paragraph', 'What job does your link need to do?', [
+    ['Contrast', 'although, however, even though, on the other hand', [['**Although** it looked dangerous, Mia stepped inside.'], ['Dogs, **however**, need a lot of company.']], 'Use it when the new paragraph surprises the reader or changes sides.', 'link', 'a link'],
+    ['Condition', 'if, unless, as long as', [['**If** we want to help them, we can plant more flowers.']], 'Use it to say what needs to happen first.', 'link', 'a link'],
+    ['Time', 'as soon as, later that day, while, once', [['**As soon as** we arrived, the farmer showed us the lambs.']], 'Use it to move the story or recount on.', 'link', 'a link'],
+    ['Result and adding', 'because of this, as a result, as well as', [['**Because of this**, the school had to close.'], ['**As well as** keeping you fit, it helps you to make friends.']], 'Use it to show what happened next, or to add another reason.', 'link', 'a link'],
+  ]);
+
+  // ---- shades of meaning: words to put in order, weakest first. word: [word, meaning, sentence]
+  const SHADES4 = {
+    id: 'shades4', codes: '4Wv.03', title: 'Shades of meaning: from weak to strong', short: 'Shades of meaning', icon: '🎨', mats: ['ladder4', 'shades4'],
+    teach: [
+      'Words with a similar meaning can be <strong>weaker</strong> or <strong>stronger</strong>: <em>chilly, cold, freezing</em>. These are called <strong>shades of meaning</strong>.',
+      '<strong>Adjectives</strong> have shades: <em>tepid</em> water is only slightly warm, but <em>scorching</em> sand would burn your feet.',
+      '<strong>Adverbs</strong> have shades too: <em>quietly</em> is not the same as <em>silently</em>.',
+      'Choose the word that matches the picture in your head. The strongest word isn’t always the best one.',
+    ],
+    patterns: [spellPattern('shade', 'Choose the right strength', 'Which word fits the clue in the sentence?', [
+      ['The bath had been left for an hour, so the water was', 'tepid', 'scorching', '', 'After an hour, the water has cooled down. ‘tepid’ means slightly warm.', 'adjective'],
+      ['We hopped across the sand because it was', 'scorching', 'tepid', '', 'If it hurts your feet, it is much hotter than warm.', 'adjective'],
+      ['The baby was asleep, so we closed the door', 'silently', 'deafeningly', '', '‘silently’ means without any sound at all.', 'adverb'],
+      ['Ava was a little worried about the test. She felt', 'uneasy', 'terrified', '', '‘a little worried’ needs a weaker word than terrified.', 'adjective'],
+      ['From the aeroplane window, the cars looked', 'microscopic', 'gigantic', '', 'Things look much smaller from far away.', 'adjective'],
+      ['When the alarm rang, the firefighters moved', 'instantly', 'slowly', '', 'There is no time to waste. ‘instantly’ means straight away.', 'adverb'],
+    ], 'Try a weaker or a stronger word. How does the picture change?', 'adjective or adverb')],
+    changes: [
+      change('It was a cold morning and the lake was solid ice.', 'Choose a stronger adjective to match the ice.', [['nounphrase', 'It'], ['verb', 'was'], ['determiner', 'a'], ['adjective', 'freezing', [['chilly', '‘chilly’ is weaker than ‘cold’. The lake has turned to ice.']]], ['noun', 'morning'], ['mainclause', 'and the lake was solid ice'], ['punct', '.']]),
+      change('The crowd cheered loudly. The windows shook.', 'Choose a stronger adverb to match the shaking windows.', [['subject', 'The crowd'], ['verb', 'cheered'], ['adverb', 'deafeningly', [['quietly', '‘quietly’ is weaker. The windows were shaking.']]], ['punct', '.'], ['mainclause', 'The windows shook'], ['punct', '.']]),
+    ],
+  };
+  const ladder = (title, build, sets) => ({ title, intro: 'Tap the words in order. Start with the one at the bottom of the ladder.', build, ladder: sets.map(([label, low, high, colour, words]) => ({ label, low, high, colour, words })) });
+  MATS.ladder4 = ladder('🎨 Climb the word ladder', 'shade', [
+    ['Temperature', 'coldest', 'hottest', '#B53A08', [['freezing', 'So cold that water turns to ice.', 'The freezing wind stung our faces.'], ['chilly', 'A little cold.', 'It was a chilly evening, so we put on jumpers.'], ['tepid', 'Only slightly warm.', 'The tea was tepid by the time she drank it.'], ['hot', 'Having a high temperature.', 'We rested in the shade during the hot afternoon.'], ['scorching', 'So hot that it burns.', 'The scorching sand burned our feet.']]],
+    ['Size', 'smallest', 'largest', '#0C7A6B', [['microscopic', 'Too small to see without a microscope.', 'Microscopic creatures live in the pond.'], ['small', 'Not big.', 'A small bird landed on the wall.'], ['large', 'Big.', 'They moved to a large house.'], ['gigantic', 'Extremely big.', 'A gigantic wave crashed over the rocks.']]],
+    ['Fear', 'least afraid', 'most afraid', '#5B4BDB', [['calm', 'Not worried at all.', 'The pilot stayed calm.'], ['uneasy', 'Slightly worried that something is wrong.', 'The strange noise made him uneasy.'], ['frightened', 'Afraid.', 'The frightened rabbit ran into its hole.'], ['terrified', 'Extremely afraid.', 'She was terrified of the dark tunnel.']]],
+    ['Sound (adverbs)', 'quietest', 'loudest', '#A61E4D', [['silently', 'Without any sound.', 'The owl flew silently over the field.'], ['quietly', 'With only a little sound.', 'We talked quietly in the library.'], ['loudly', 'With a lot of sound.', 'He knocked loudly on the door.'], ['deafeningly', 'So loudly that you can’t hear anything else.', 'The engine roared deafeningly.']]],
+    ['Speed (adverbs)', 'slowest', 'fastest', '#1864AB', [['slowly', 'At a low speed.', 'The tortoise walked slowly up the hill.'], ['steadily', 'At an even speed that doesn’t change much.', 'The boat moved steadily across the lake.'], ['quickly', 'At a high speed.', 'She quickly hid the present.'], ['instantly', 'Straight away, with no wait.', 'The light came on instantly.']]],
+  ]);
+  MATS.shades4 = tabMat('🎨 Weak or strong?', 'Tap one to see how to choose.', [
+    ['Weaker words', 'Use them for small amounts or small feelings.', [['The water was **tepid**.'], ['He felt slightly **uneasy**.']], 'Look for clues such as ‘a little’ and ‘slightly’.', 'shade', 'a sentence'],
+    ['Stronger words', 'Use them for something extreme.', [['The sand was **scorching**.'], ['She was **terrified** of the tunnel.']], 'Don’t write ‘very terrified’. The word is already strong.', 'shade', 'a sentence'],
+    ['Adverbs', 'Adverbs can be weak or strong too.', [['He knocked **loudly**.'], ['The engine roared **deafeningly**.']], 'The adverb changes the picture of the verb.', 'shade', 'a sentence'],
+  ]);
+
+  // ---- Year 5: shades of meaning
+  const SHADES5 = {
+    id: 'shades5', codes: '5Wv.02', title: 'Synonyms and shades of meaning', short: 'Shades of meaning', icon: '🎨', mats: ['ladder5', 'shades5'],
+    teach: [
+      '<strong>Synonyms</strong> have similar meanings, but they are rarely exactly the same.',
+      'They can differ in <strong>strength</strong>: <em>irritated</em> is weaker than <em>livid</em>.',
+      'They can differ in <strong>detail</strong>: <em>stroll</em> and <em>march</em> both mean ‘walk’, but they show different moods.',
+      'Check that a synonym fits before you use it. A thesaurus gives you choices, but you have to choose.',
+    ],
+    patterns: [
+      spellPattern('strength', 'Match the strength', 'Which synonym is strong enough, but not too strong?', [
+        ['We had eaten breakfast late, so I was only', 'peckish', 'ravenous', '', '‘peckish’ means slightly hungry. ‘ravenous’ means extremely hungry.', 'adjective'],
+        ['After three days lost at sea, the sailors were', 'ravenous', 'peckish', '', 'After three days, they would be extremely hungry.', 'adjective'],
+        ['The snow was so bright that it was', 'dazzling', 'dim', '', '‘dazzling’ means so bright that it is hard to look at.', 'adjective'],
+        ['Mum sighed because she was slightly', 'irritated', 'livid', '', '‘slightly’ needs a weaker word than livid.', 'adjective'],
+      ], 'Look for clues, such as slightly, only and so.', 'synonym'),
+      spellPattern('detail', 'Match the detail', 'Both words have a similar meaning. Which one fits?', [
+        ['On Sunday afternoons, they', 'stroll', 'march', 'along the river', '‘stroll’ means walk slowly for pleasure. ‘march’ is firm and regular.', 'verb'],
+        ['The angry customer', 'marched', 'strolled', 'up to the desk', '‘marched’ shows that the customer is determined.', 'verb'],
+        ['“Is anybody there?” Ravi', 'whispered', 'bellowed', 'so the guards wouldn’t hear', 'He doesn’t want to be heard, so he speaks very softly.', 'verb'],
+        ['The old map was', 'fragile', 'feeble', 'and tore easily', 'Both mean weak. ‘fragile’ is for things that break; ‘feeble’ is for someone or something without strength.', 'adjective'],
+        ['The detective', 'examined', 'glimpsed', 'the letter for an hour', '‘examined’ means looked at very carefully. ‘glimpsed’ means saw for a moment.', 'verb'],
+      ], 'Ask yourself: how, why and how long?', 'synonym'),
+    ],
+    changes: [change('The boy walked to school. He was late.', 'Choose a verb that shows he was late.', [['subject', 'The boy'], ['verb', 'sprinted', [['strolled', '‘strolled’ is slow and relaxed, but he was late.'], ['crawled', '‘crawled’ is even slower than walking.']]], ['prepphrase', 'to school'], ['punct', '.'], ['mainclause', 'He was late'], ['punct', '.']]),
+      change('The desert was quite dry and nothing could grow.', 'Choose a stronger adjective to match the clue.', [['subject', 'The desert'], ['verb', 'was'], ['adjective', 'parched', [['damp', '‘damp’ means slightly wet.']]], ['mainclause', 'and nothing could grow'], ['punct', '.']])],
+  };
+  MATS.ladder5 = ladder('🎨 Climb the word ladder', 'strength', [
+    ['Anger', 'least angry', 'most angry', '#A3431A', [['composed', 'Calm and in control.', 'She remained composed throughout the argument.'], ['irritated', 'Slightly angry.', 'He was irritated by the tapping noise.'], ['angry', 'Feeling strong annoyance.', 'The angry neighbours signed a letter.'], ['livid', 'Extremely angry.', 'The captain was livid when he saw the damage.']]],
+    ['Hunger', 'least hungry', 'most hungry', '#0C7A6B', [['full', 'Unable to eat any more.', 'I was full after the main course.'], ['peckish', 'Slightly hungry.', 'I felt peckish, so I had an apple.'], ['hungry', 'Wanting food.', 'The hungry walkers stopped for lunch.'], ['ravenous', 'Extremely hungry.', 'After the race, the runners were ravenous.']]],
+    ['Light', 'darkest', 'brightest', '#5B4BDB', [['pitch-black', 'With no light at all.', 'The cellar was pitch-black.'], ['dim', 'With only a little light.', 'A dim lamp stood in the corner.'], ['bright', 'With a lot of light.', 'The bright moon lit the path.'], ['dazzling', 'So bright that it is hard to look at.', 'The dazzling sun bounced off the snow.']]],
+    ['Water', 'driest', 'wettest', '#1864AB', [['parched', 'Extremely dry.', 'The parched ground began to crack.'], ['damp', 'Slightly wet.', 'The towels were still damp.'], ['soaked', 'Very wet.', 'We were soaked by the storm.'], ['submerged', 'Completely under water.', 'The submerged ruins were discovered by divers.']]],
+    ['Movement (verbs)', 'slowest', 'fastest', '#A61E4D', [['crawl', 'To move very slowly, often on hands and knees.', 'The traffic began to crawl.'], ['stroll', 'To walk slowly for pleasure.', 'We like to stroll along the beach.'], ['jog', 'To run at a gentle speed.', 'They jog around the park before breakfast.'], ['sprint', 'To run as fast as you can.', 'She had to sprint to catch the bus.']]],
+    ['Liking (verbs)', 'like least', 'like most', '#2F6B1F', [['loathe', 'To hate something very much.', 'I loathe the smell of burnt toast.'], ['dislike', 'To not like something.', 'Many cats dislike water.'], ['like', 'To enjoy something or think it is good.', 'I like most kinds of fruit.'], ['adore', 'To love something or someone very much.', 'My grandparents adore gardening.']]],
+  ]);
+  MATS.shades5 = tabMat('🎨 Same meaning, different shade', 'How are these synonyms different?', [
+    ['Strength', 'One word is weaker or stronger.', [['irritated → angry → **livid**'], ['peckish → hungry → **ravenous**']], 'Match the strength to the clues in your sentence.', 'strength', 'a sentence'],
+    ['Detail', 'One word tells the reader more.', [['walked → **strolled** (relaxed)'], ['walked → **marched** (determined)']], 'A precise verb often means that you don’t need an adverb.', 'detail', 'a sentence'],
+    ['Where it is used', 'Some synonyms only go with certain words.', [['a **fragile** vase, a **feeble** excuse'], ['**tall** people, **high** mountains']], 'Say it aloud. Does it sound right?', 'detail', 'a sentence'],
+  ]);
+
+  // ---- spelling rules: look at the words, work out the rule, test it and find the exception
+  // case: [name, groups [[words…]…], rules [[text, right?, why]], tests [[start, right, wrong, why]], exception [words, the odd one, why]]
+  const detective = (title, build, cases) => ({ title, intro: 'Look at the words, work out the rule, test it, then find the word that breaks it.', build, detective: cases.map(([name, look, rules, tests, odd]) => ({ name, look, rules, tests, odd })) });
+  const RULES4 = {
+    id: 'rules4', codes: '4Ww.07', title: 'Spelling detectives: work out the rule', short: 'Work out the rule', icon: '🔍', mats: ['detective4'],
+    teach: [
+      'A <strong>spelling rule</strong> is a pattern that works for lots of words. You can work it out for yourself.',
+      '<strong>Look</strong> at a group of words. What is the same? What changes?',
+      '<strong>Say</strong> your rule in your own words: <em>When a word ends in…, I…</em>',
+      '<strong>Test</strong> it on new words. If a word breaks the rule, it is an <strong>exception</strong>.',
+    ],
+    patterns: [spellPattern('rule', 'Use the rules', 'Which spelling follows the rule?', [
+      ['The frog was', 'hopping', 'hoping', 'across the path', 'hop has one vowel and one consonant at the end, so double the consonant. ‘hoping’ comes from hope.', 'verb'],
+      ['We are', 'hoping', 'hopping', 'for good weather', 'hope ends in e, so drop the e. ‘hopping’ comes from hop.', 'verb'],
+      ['The bakery sells fresh', 'pastries', 'pastrys', 'every day', 'There is a consonant before the y, so change y to i and add -es.'],
+      ['The zoo has two new', 'monkeys', 'monkies', 'from Brazil', 'There is a vowel before the y, so just add -s.'],
+      ['My sister is', 'writing', 'writeing', 'a poem', 'write ends in e. Drop the e before -ing.', 'verb'],
+      ['Please be', 'careful', 'carful', 'on the ice', '-ful starts with a consonant, so keep the e in care.', 'adjective'],
+    ], 'Can you say the rule in your own words?')],
+    changes: [change('The children were runing and jumpping.', 'Correct the two spellings.', [['subject', 'The children'], ['verb', 'were'], ['verb', 'running', [['runing', 'run ends in one vowel and one consonant. Double the n.']]], ['conjc', 'and'], ['verb', 'jumping', [['jumpping', 'jump ends in two consonants. Don’t double the p.']]], ['punct', '.']])],
+  };
+  MATS.detective4 = detective('🔍 Rule detective', 'rule', [
+    ['Adding -ing', [['hop → hopping', 'run → running', 'clap → clapping'], ['jump → jumping', 'rain → raining', 'help → helping']], [
+      ['If a short word ends in one vowel and one consonant, double the consonant.', true, 'hop, run and clap all end in one vowel and one consonant.'], ['Always double the last letter.', false, 'Look at jumping and raining. The last letter isn’t doubled.'], ['Double the last letter if the word starts with a consonant.', false, 'jump and rain start with a consonant, but they don’t double.']],
+      [['swim', 'swimming', 'swiming', 'swim ends in one vowel and one consonant, so double the m.'], ['sleep', 'sleeping', 'sleepping', 'sleep has two vowels before the p, so don’t double it.'], ['grin', 'grinning', 'grining', 'grin ends in one vowel and one consonant, so double the n.'], ['pack', 'packing', 'packking', 'pack ends in two consonants, so don’t double.']],
+      [['stopping', 'digging', 'planning', 'snowing'], 'snowing', 'snow ends in one vowel and one consonant, but we never double w, x or y.']],
+    ['Words ending in y', [['cry → cries', 'baby → babies', 'party → parties'], ['play → plays', 'key → keys', 'boy → boys']], [
+      ['If there is a consonant before the y, change y to i and add -es.', true, 'cry, baby and party all have a consonant before the y.'], ['Always change y to i and add -es.', false, 'Look at plays and keys. The y doesn’t change.'], ['Change the y only if the word has two syllables.', false, 'cry has one syllable, but its y changes.']],
+      [['puppy', 'puppies', 'puppys', 'There is a consonant (p) before the y, so change it.'], ['donkey', 'donkeys', 'donkies', 'There is a vowel (e) before the y, so just add -s.'], ['story', 'stories', 'storys', 'There is a consonant (r) before the y, so change it.'], ['toy', 'toys', 'toies', 'There is a vowel (o) before the y, so just add -s.']],
+      [['carried', 'carries', 'carrier', 'carrying'], 'carrying', 'There is a consonant before the y in carry, but we keep the y before -ing. We don’t want two i’s together.']],
+    ['Words ending in e', [['bake → baking', 'hope → hoping', 'write → writer'], ['hope → hopeful', 'care → careless', 'use → useful']], [
+      ['Drop the e if the ending starts with a vowel.', true, '-ing and -er start with a vowel. -ful and -less start with a consonant.'], ['Always drop the e.', false, 'Look at hopeful and careless. They keep the e.'], ['Drop the e only before -ing.', false, 'writer drops the e as well.']],
+      [['make', 'making', 'makeing', '-ing starts with a vowel, so drop the e.'], ['care', 'careful', 'carful', '-ful starts with a consonant, so keep the e.'], ['drive', 'driver', 'driveer', '-er starts with a vowel, so drop the e.'], ['hope', 'hopeless', 'hopless', '-less starts with a consonant, so keep the e.']],
+      [['riding', 'smiling', 'dancing', 'seeing'], 'seeing', 'see ends in ee, and we keep both of them: seeing, agreeing.']],
+  ]);
+
+  const EXCEPTIONS5 = {
+    id: 'exceptions5', codes: '5Ww.08', title: 'Spelling rules and their exceptions', short: 'Rules and exceptions', icon: '🔍', mats: ['detective5'],
+    teach: [
+      'Most spelling rules work <strong>most</strong> of the time. Words that don’t follow the rule are called <strong>exceptions</strong>.',
+      '<strong>i before e, except after c</strong> works when the sound is ‘ee’: <em>field, receive</em>. Exceptions include <em>protein, seize</em> and <em>caffeine</em>.',
+      'Many words ending in <strong>-f</strong> or <strong>-fe</strong> change to <strong>-ves</strong>: <em>wolf, wolves</em>. Exceptions include <em>roofs, chiefs</em> and <em>beliefs</em>.',
+      'Learn the rule first, then learn the exceptions as a short list.',
+    ],
+    patterns: [spellPattern('exception', 'Rule or exception?', 'Which spelling is correct?', [
+      ['I was delighted to', 'receive', 'recieve', 'your letter', 'The sound is ‘ee’ and it comes after c, so write ei.', 'verb'],
+      ['Fish is a good source of', 'protein', 'protien', 'for athletes', 'protein is an exception. There is no c, but we still write ei.'],
+      ['The storm damaged several', 'roofs', 'rooves', 'in our street', 'roof is an exception. Just add -s.'],
+      ['Dad cut the sandwiches into', 'halves', 'halfs', 'for us', 'half follows the rule: change f to v and add -es.'],
+      ['We are', 'beginning', 'begining', 'a new topic', 'The stress is on the last syllable (be-GIN), so double the n.', 'verb'],
+      ['They have', 'travelled', 'traveled', 'across three continents', 'travel is an exception. In British spelling, we double the l.', 'verb'],
+      ['The', 'thieves', 'thiefs', 'escaped through a window', 'thief follows the rule: change f to v and add -es.'],
+    ], 'If it is an exception, add it to your own list.')],
+    changes: [change('The chieves beleived the message.', 'Correct the two spellings.', [['determiner', 'The'], ['noun', 'chiefs', [['chieves', 'chief is an exception. Just add -s.']]], ['verb', 'believed', [['beleived', 'The sound is ‘ee’ and there is no c, so write ie.']]], ['nounphrase', 'the message'], ['punct', '.']])],
+  };
+  MATS.detective5 = detective('🔍 Rule detective', 'exception', [
+    ['ie or ei?', [['field', 'piece', 'believe', 'shield'], ['receive', 'ceiling', 'deceive', 'receipt']], [
+      ['When the sound is ‘ee’, write ie, but write ei after c.', true, 'The words with ei all have a c just before it.'], ['Write ei at the end of a word.', false, 'ceiling and receipt have ei in the middle.'], ['Write ie in short words and ei in long words.', false, 'believe is as long as receive, but it has ie.']],
+      [['bel__f', 'belief', 'beleif', 'There is no c before it, so write ie.'], ['dec__t', 'deceit', 'deciet', 'It comes after c, so write ei.'], ['n__ce', 'niece', 'neice', 'The c comes after the letters, not before them, so write ie.'], ['conc__ted', 'conceited', 'concieted', 'It comes after c, so write ei.']],
+      [['chief', 'thief', 'protein', 'shriek'], 'protein', 'There is no c before the ‘ee’ sound, but we write ei. Seize and caffeine are exceptions too.']],
+    ['Words ending in f', [['leaf → leaves', 'wolf → wolves', 'half → halves'], ['knife → knives', 'wife → wives', 'life → lives']], [
+      ['Change f or fe to v and add -es.', true, 'It works for leaf (f) and for knife (fe).'], ['Just add -s.', false, 'leaf becomes leaves, not leafs.'], ['Change f to v and add -s only.', false, 'leavs would be missing an e.']],
+      [['shelf', 'shelves', 'shelfs', 'Change f to v and add -es.'], ['calf', 'calves', 'calfs', 'Change f to v and add -es.'], ['elf', 'elves', 'elfs', 'Change f to v and add -es.'], ['thief', 'thieves', 'thiefs', 'Change f to v and add -es.']],
+      [['loaves', 'knives', 'roofs', 'shelves'], 'roofs', 'roof just adds -s. Chiefs, beliefs and cliffs do too.']],
+    ['Double or not?', [['beGIN → beginning', 'forGET → forgetting', 'adMIT → admitted'], ['VISit → visiting', 'Open → opening', 'LISten → listened']], [
+      ['Double the last consonant if the last syllable is stressed.', true, 'The capital letters show the stressed syllable. Say the words aloud.'], ['Always double the last consonant.', false, 'visiting and opening have a single consonant.'], ['Double the last consonant before -ing, but not before -ed.', false, 'admitted doubles the t before -ed.']],
+      [['preFER', 'preferred', 'prefered', 'The stress is on the last syllable, so double the r.'], ['GARden', 'gardening', 'gardenning', 'The stress is on the first syllable, so don’t double.'], ['reGRET', 'regretted', 'regreted', 'The stress is on the last syllable, so double the t.'], ['OFfer', 'offered', 'offerred', 'The stress is on the first syllable, so don’t double.']],
+      [['happened', 'travelled', 'entered', 'opened'], 'travelled', 'The stress is on the first syllable (TRAvel), but in British spelling we still double the l. Cancelled and labelled are the same.']],
+  ]);
+
+  const EXCEPTIONS6 = {
+    id: 'exceptions6', codes: '6Ww.05', title: 'Exploring spelling rules and exceptions', short: 'Rules and exceptions', icon: '🔍', mats: ['detective6'],
+    teach: [
+      'By Year 6, you know lots of rules. Use them to <strong>predict</strong> a spelling, then <strong>check</strong> it in a dictionary.',
+      'If you can hear a <strong>whole root word</strong>, the ending is usually <strong>-able</strong>: <em>enjoyable</em>. If you can’t, it is often <strong>-ible</strong>: <em>visible</em>.',
+      'If the root word ends in <strong>-ce</strong>, the ending is usually <strong>-cious</strong>: <em>grace, gracious</em>. Otherwise it is often <strong>-tious</strong>: <em>caution, cautious</em>.',
+      'If there is a related word ending in <strong>-ation</strong>, use <strong>-ant</strong> or <strong>-ance</strong>: <em>hesitation, hesitant</em>.',
+    ],
+    patterns: [spellPattern('ending', 'Predict the ending', 'Use a rule, but watch out for exceptions.', [
+      ['The stars were clearly', 'visible', 'visable', 'from the hill', 'You can’t hear a whole root word, so use -ible.', 'adjective'],
+      ['We spent an', 'enjoyable', 'enjoyible', 'day at the coast', 'You can hear the whole word ‘enjoy’, so use -able.', 'adjective'],
+      ['The gymnast was amazingly', 'flexible', 'flexable', 'for her age', 'flexible is an exception. You can hear ‘flex’, but it ends in -ible.', 'adjective'],
+      ['The', 'cautious', 'caucious', 'driver slowed down', 'It comes from ‘caution’, so use -tious.', 'adjective'],
+      ['The new flat is light and', 'spacious', 'spatious', 'inside', 'It comes from ‘space’, so use -cious.', 'adjective'],
+      ['He was', 'hesitant', 'hesitent', 'about jumping in', 'There is a related word, ‘hesitation’, so use -ant.', 'adjective'],
+      ['The shop', 'assistant', 'assistent', 'found the right size', 'assistant is an exception. There isn’t an -ation word, but it ends in -ant.'],
+    ], 'Can you think of another word that follows the same rule?', 'word')],
+    changes: [change('The food was horrable but the waiter was tolerent.', 'Correct the two spellings.', [['subject', 'The food'], ['verb', 'was'], ['adjective', 'horrible', [['horrable', 'You can’t hear a whole root word, so use -ible.']]], ['mainclause', 'but the waiter was'], ['adjective', 'tolerant', [['tolerent', 'There is a related word, ‘toleration’, so use -ant.']]], ['punct', '.']])],
+  };
+  MATS.detective6 = detective('🔍 Rule detective', 'ending', [
+    ['-able or -ible?', [['enjoyable', 'comfortable', 'breakable', 'readable'], ['possible', 'horrible', 'visible', 'terrible']], [
+      ['If you can hear a whole root word before the ending, use -able.', true, 'enjoy, comfort, break and read are all whole words.'], ['Use -ible for negative words.', false, 'possible and visible aren’t negative.'], ['Use -able for long words.', false, 'readable is about the same length as terrible.']],
+      [['accept', 'acceptable', 'acceptible', '‘accept’ is a whole word, so use -able.'], ['incred', 'incredible', 'incredable', '‘incred’ isn’t a whole word, so use -ible.'], ['avoid', 'avoidable', 'avoidible', '‘avoid’ is a whole word, so use -able.'], ['aud', 'audible', 'audable', '‘aud’ isn’t a whole word, so use -ible.']],
+      [['suitable', 'flexible', 'washable', 'predictable'], 'flexible', '‘flex’ is a whole word, but we write -ible. Sensible, forcible and accessible need care too.']],
+    ['-cious or -tious?', [['grace → gracious', 'space → spacious', 'vice → vicious'], ['caution → cautious', 'ambition → ambitious', 'infection → infectious']], [
+      ['If the root word ends in -ce, use -cious. If it ends in -tion, use -tious.', true, 'grace, space and vice end in -ce. The others end in -tion.'], ['Use -cious for positive words.', false, 'vicious isn’t positive.'], ['Use -tious after a vowel.', false, 'infectious has a c before -tious.']],
+      [['malice', 'malicious', 'malitious', 'malice ends in -ce, so use -cious.'], ['nutrition', 'nutritious', 'nutricious', 'nutrition ends in -tion, so use -tious.'], ['superstition', 'superstitious', 'supersticious', 'superstition ends in -tion, so use -tious.'], ['office', 'officious', 'offitious', 'office ends in -ce, so use -cious.']],
+      [['cautious', 'gracious', 'anxious', 'ambitious'], 'anxious', 'It has the same sound, but it comes from ‘anxiety’ and is spelled with x. Obnoxious is the same.']],
+    ['-ant or -ent?', [['hesitation → hesitant', 'toleration → tolerant', 'observation → observant'], ['confident', 'obedient', 'innocent']], [
+      ['If there is a related word ending in -ation, use -ant.', true, 'There is no ‘confidation’, ‘obediation’ or ‘innocation’.'], ['Use -ant for people and -ent for things.', false, 'All of these words can describe people.'], ['Use -ent after a vowel.', false, 'confident has a d before -ent.']],
+      [['domination', 'dominant', 'dominent', 'domination ends in -ation, so use -ant.'], ['independ', 'independent', 'independant', 'There isn’t an -ation word, so use -ent.'], ['expectation', 'expectant', 'expectent', 'expectation ends in -ation, so use -ant.'], ['differ', 'different', 'differant', 'There isn’t an -ation word, so use -ent.']],
+      [['tolerant', 'observant', 'hesitant', 'assistant'], 'assistant', 'There isn’t a word ‘assistation’, but assistant still ends in -ant.']],
+  ]);
+
+  Y4.push(ENDMARKS4, COMMAS4, PARALINKS4, SHADES4, RULES4); Y5.push(SHADES5, EXCEPTIONS5); Y6.push(EXCEPTIONS6);
+
   /** units about spelling, shown under their own heading on each year's page */
-  const SPELLING = ['plurals1', 'rhyme1', 'endings1', 'homophones2', 'plurals2', 'affixes2', 'longvowels2', 'suffixes2', 'homophones3', 'endings3', 'affixes3', 'consonants3', 'prefixes3', 'families3', 'homophones4', 'silent4', 'plurals4', 'affixes4', 'families4', 'strings4', 'homophones5', 'unstressed5', 'homonyms5', 'strings5', 'affixes5', 'homophones6', 'affixes6'];
+  const SPELLING = ['plurals1', 'rhyme1', 'endings1', 'homophones2', 'plurals2', 'affixes2', 'longvowels2', 'suffixes2', 'homophones3', 'endings3', 'affixes3', 'consonants3', 'prefixes3', 'families3', 'homophones4', 'silent4', 'plurals4', 'affixes4', 'families4', 'strings4', 'rules4', 'homophones5', 'unstressed5', 'homonyms5', 'strings5', 'affixes5', 'exceptions5', 'homophones6', 'affixes6', 'exceptions6'];
 
   const YEARS = [
     { id: 'ey', name: 'Early Years', icon: '🌱', units: null },
@@ -7281,13 +7567,13 @@
 
   // ---- skills that appear in more than one year group: each strand lists its units in year order
   const STRANDS = [
-    { name: 'Sentences and capital letters', icon: '✏️', units: [['y1', 'sentences1'], ['y1', 'capitals1'], ['y1', 'endmarks1'], ['y2', 'types'], ['y3', 'types3']] },
+    { name: 'Sentences and capital letters', icon: '✏️', units: [['y1', 'sentences1'], ['y1', 'capitals1'], ['y1', 'endmarks1'], ['y2', 'types'], ['y3', 'types3'], ['y4', 'endmarks4']] },
     { name: 'Noun phrases and description', icon: '🔍', units: [['y1', 'articles1'], ['y2', 'enp'], ['y3', 'nounphrases3'], ['y4', 'nounphrases4'], ['y4', 'profiles'], ['y5', 'advnp'], ['y6', 'advnp']] },
     { name: 'Joining clauses', icon: '🔗', units: [['y1', 'and1'], ['y2', 'coord'], ['y2', 'subord'], ['y3', 'joining3'], ['y3', 'although3'], ['y4', 'effect'], ['y5', 'effect'], ['y6', 'effect']] },
     { name: 'Relative clauses', icon: '🔗', units: [['y5', 'relative5'], ['y6', 'relative']] },
     { name: 'Extra information', icon: '🫧', units: [['y5', 'parenthesis5'], ['y6', 'parenthesis']] },
     { name: 'Hyphens', icon: '➖', units: [['y5', 'advnp'], ['y6', 'hyphens6']] },
-    { name: 'Commas', icon: '📝', units: [['y2', 'list'], ['y5', 'commas5'], ['y6', 'parenthesis']] },
+    { name: 'Commas', icon: '📝', units: [['y2', 'list'], ['y4', 'commas4'], ['y5', 'commas5'], ['y6', 'parenthesis']] },
     { name: 'Verb tenses', icon: '⏰', units: [['y2', 'tense'], ['y2', 'progressive'], ['y3', 'tense3'], ['y3', 'irregular3'], ['y3', 'perfect3'], ['y4', 'verbforms'], ['y4', 'tobe'], ['y5', 'pastperfect5'], ['y6', 'flashback']] },
     { name: 'Adding -ed and -ing', icon: '✏️', units: [['y1', 'endings1'], ['y2', 'tense'], ['y2', 'progressive'], ['y3', 'endings3']] },
     { name: 'Lists', icon: '📝', units: [['y2', 'list'], ['y3', 'lists4'], ['y4', 'lists4'], ['y5', 'lists5'], ['y6', 'lists']] },
@@ -7300,6 +7586,9 @@
     { name: 'Prepositions', icon: '📍', units: [['y1', 'prepositions'], ['y2', 'prepositions'], ['y3', 'prepositions3']] },
     { name: 'Homophones', icon: '👂', units: [['y2', 'homophones2'], ['y3', 'homophones3'], ['y4', 'homophones4'], ['y5', 'homophones5'], ['y6', 'homophones6']] },
     { name: 'Prefixes and suffixes', icon: '🧩', units: [['y2', 'affixes2'], ['y2', 'suffixes2'], ['y3', 'affixes3'], ['y3', 'prefixes3'], ['y4', 'affixes4'], ['y5', 'affixes5'], ['y6', 'affixes6']] },
+    { name: 'Shades of meaning', icon: '🎨', units: [['y3', 'synonyms3'], ['y4', 'shades4'], ['y5', 'shades5'], ['y6', 'synonyms6']] },
+    { name: 'Spelling rules and exceptions', icon: '🔍', units: [['y4', 'rules4'], ['y5', 'exceptions5'], ['y6', 'exceptions6']] },
+    { name: 'Linking paragraphs', icon: '🔗', units: [['y4', 'paralinks4'], ['y5', 'cohesion'], ['y6', 'connectives']] },
     { name: 'Word families', icon: '👪', units: [['y3', 'families3'], ['y4', 'families4']] },
     { name: 'Characters’ opinions', icon: '💬', units: [['y4', 'opinions'], ['y5', 'characterviews5']] },
     { name: 'Semi-colons and colons', icon: '📝', units: [['y5', 'colons5'], ['y6', 'colons']] },

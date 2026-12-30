@@ -278,6 +278,93 @@
       ['Weigh it up', 'Which points are strongest? Is there a middle way?', ['Having considered both views,', 'While there is some truth in', 'A possible compromise'], 'Having considered both views, it is clear that there are strong points on each side. A possible compromise would be a simple uniform with comfortable shoes.'],
       ['Conclusion', 'Now give a fair recommendation.', ['In conclusion,', 'On balance,', 'It would seem that'], 'In conclusion, a uniform may be useful, provided that it is affordable and practical. If pupils were to help design it, perhaps everyone would be satisfied.'],
     ], { shape: 'columns' }),
+    // ------------------------------------------------------------ more genres and poems
+    fairytaleB: plan('A traditional tale', 'entertain', 'entertain', 'castle', 'Younger children who love stories', 'The Three Wishes', [
+      ['Opening', 'Introduce the character and the place. Use story language.', ['Once upon a time,', 'Long ago,', 'In a tiny cottage'], 'Once upon a time, a kind woodcutter lived at the edge of a deep, dark forest. He had very little, but he shared all of it.'],
+      ['The helper', 'Who does the character meet? What do they ask for or give?', ['One frosty morning,', 'Beside the path,', 'An old'], 'One frosty morning, he found a small bird caught in the brambles. He gently set it free. “Thank you,” sang the bird. “You may have three wishes.”'],
+      ['Three things', 'Traditional tales often use the number three. What happens each time?', ['First,', 'Next,', 'The third time,'], 'First, he wished for a warm coat for his neighbour. Next, he wished for bread for the whole village. That left just one wish.'],
+      ['The problem', 'Who or what causes trouble?', ['But', 'When the greedy', 'That night,'], 'But a greedy merchant had been listening. That night, he crept into the cottage and shouted, “I wish for all the gold in the world!”'],
+      ['Ending', 'Is the problem solved? What does the reader learn?', ['From that day on,', 'At last,', 'Everyone'], 'Gold fell from the roof until the merchant couldn’t move. He begged for help, and the woodcutter dug him out. From that day on, the merchant shared everything he had.'],
+    ], { shape: 'chain' }),
+    acrosticB: plan('An acrostic poem', 'entertain', 'poem', 'feather', 'Someone who likes puzzles', 'Storm', [
+      ['Choose your word', 'Write your topic down the page, one letter on each line. What will each line describe?', ['S', 'T', 'O'], 'Streetlights flicker in the wind,'],
+      ['The next lines', 'Begin each line with the next letter. Use strong verbs.', ['Trees', 'Over', 'Outside'], 'Trees bend and groan,\nOver the rooftops, thunder growls,'],
+      ['The last lines', 'How will the poem end?', ['Rain', 'Morning', 'My'], 'Rain hammers on the glass,\nMorning tiptoes in and hushes it all.'],
+    ], { lines: true }),
+    fantasyB: plan('A fantasy story', 'entertain', 'entertain', 'castle', 'Readers who enjoy magic and new worlds', 'The Door in the Library', [
+      ['The ordinary world', 'Where does your character begin? Make it feel real.', ['It was an ordinary', 'Every Tuesday,', 'At the back of the'], 'Every Tuesday, Zara helped to tidy the school library. At the back of the room, behind the dusty atlases, was a door that nobody ever used.'],
+      ['The way in', 'How does your character reach the other world?', ['With a soft click,', 'Behind it,', 'As she stepped'], 'With a soft click, the handle turned by itself. As she stepped through, the carpet became moss and the ceiling became a purple sky.'],
+      ['The other world', 'What is strange about it? Who lives there?', ['All around her,', 'High above,', 'A tiny'], 'All around her, books flapped from tree to tree like birds. A tiny man with a paper hat ran towards her. “The stories are escaping!” he cried.'],
+      ['The quest', 'What must your character do? What stands in the way?', ['If', 'Without wasting a second,', 'Suddenly,'], 'If the last book flew away, no one would ever read again. Without wasting a second, Zara opened her arms and began to read aloud. One by one, the books fluttered down to listen.'],
+      ['The return', 'How does your character get home? What proves that it was real?', ['When the bell rang,', 'Back in the', 'On her shoulder'], 'When the bell rang, she was back in the library. The door had gone. On her shoulder lay one small, purple feather.'],
+    ]),
+    historicalB: plan('A story set in the past', 'entertain', 'entertain', 'hourglass', 'Readers who like history', 'The Flint Seeker', [
+      ['Time and place', 'When is it? Show the reader with details, not just a date.', ['Smoke curled from', 'Long before', 'As the sun rose,'], 'Smoke curled from the roof of the shelter as Arn pulled on his deerskin boots. The ice had melted, and it was time to find new flint.'],
+      ['Daily life', 'What does your character do, wear, eat or use?', ['Every spring,', 'In his hand,', 'His mother'], 'Every spring, the tribe walked to the white cliffs to collect stone for their tools. In his hand, Arn carried the bone hammer that his grandfather had carved.'],
+      ['Problem', 'What could go wrong at that time in history?', ['Without warning,', 'From deep in the forest,', 'Before he could'], 'Without warning, the path crumbled beneath him. He slid down the bank and landed in front of a dark, narrow cave.'],
+      ['Solution', 'How does the character solve it, using things from that time?', ['By the light of', 'Using his', 'He remembered'], 'He remembered what his grandfather had taught him. Using his hammer, he cut steps in the chalk and climbed back, one step at a time.'],
+      ['Ending', 'What has your character learned or found?', ['That evening,', 'When he', 'Around the fire,'], 'That evening, Arn opened his bag beside the fire. Inside was the finest flint that the tribe had ever seen.'],
+    ]),
+    haikuB: plan('A haiku', 'entertain', 'poem', 'feather', 'A reader who enjoys nature', 'Frosty Morning', [
+      ['Line 1: five syllables', 'What do you see? Count the syllables on your fingers.', ['Silver', 'Early', 'On the'], 'Silver, silent grass'],
+      ['Line 2: seven syllables', 'What is happening? Add a detail.', ['crunches', 'a single', 'tiny'], 'crunches under tiny paws'],
+      ['Line 3: five syllables', 'Finish with a small surprise or a feeling.', ['then', 'the', 'and'], 'then the fox is gone'],
+    ], { lines: true, note: 'A haiku is a short Japanese poem, usually about nature. In English, it often has 5, 7 and 5 syllables.' }),
+    mysteryC: plan('A mystery story', 'entertain', 'entertain', 'search', 'Readers who like to solve puzzles', 'The Silent Bell', [
+      ['The puzzle', 'What has happened? What can’t anyone explain?', ['Nobody could explain', 'For the first time in', 'On the morning of'], 'For the first time in two hundred years, the bell of Saint Mark’s did not ring. When the caretaker climbed the tower, he found only an empty hook.'],
+      ['The detective', 'Who will solve it? What makes them good at noticing?', ['who had', 'While everyone else', 'There was one person'], 'While everyone else argued in the square, Noor, who never missed a detail, was looking at the ground.'],
+      ['Clues', 'Give the reader two or three clues. Hide one of them.', ['At the foot of the', 'Strangely,', 'It was only then that'], 'At the foot of the tower were two deep lines in the mud. Strangely, they led towards the river and not towards the road. A baker stood nearby, brushing the flour from his sleeves.'],
+      ['A false trail', 'Who seems guilty but isn’t?', ['Everyone suspected', 'It must have been', 'However,'], 'Everyone suspected the baker, who had always complained about the noise. However, his cart had only one wheel, and the tracks had been made by two.'],
+      ['The answer', 'How do the clues fit together?', ['“You see,”', 'All along,', 'Suddenly, it made sense:'], 'Suddenly, it made sense: the bell had been taken by boat. The bell-maker, embarrassed by a crack that only he had noticed, had carried it off in secret to mend it before the festival.'],
+    ]),
+    scifiC: plan('A science fiction story', 'entertain', 'entertain', 'rocket', 'Readers who wonder about the future', 'Station Nine', [
+      ['The setting', 'When and where are we? How is life different?', ['In the year', 'Far below,', 'On Station'], 'In the year 2190, nobody on Station Nine had ever felt rain. Water arrived in silver tanks, and the sky was a painted ceiling.'],
+      ['The character', 'Who are they? What do they want?', ['who had been', 'Every night,', 'More than anything,'], 'Every night, Kito, who had been born on the station, pressed his face to the only real window. More than anything, he wanted to see a tree.'],
+      ['The discovery', 'What new invention, signal or being changes everything?', ['One evening,', 'The screen flickered:', 'It was a'], 'One evening, a message flickered across his screen: “We are growing. Please help.” It had come from Deck Zero, which had been locked for fifty years.'],
+      ['The danger', 'What could go wrong? Use some technical words.', ['Alarms', 'The oxygen', 'If the'], 'Alarms wailed as he forced the door. The oxygen level was falling (only nine minutes remained), but something green was glowing in the darkness.'],
+      ['The ending', 'What has changed? Leave the reader with a question about the future.', ['Perhaps', 'By morning,', 'What if'], 'By morning, leaves were spreading along every corridor. Perhaps the station had never been a ship at all. Perhaps it had always been a seed.'],
+    ]),
+    retellC: plan('The same story, told by someone else', 'entertain', 'entertain', 'users', 'Readers who know the original story', 'The Wolf’s Side of the Story', [
+      ['Choose a new voice', 'Which story will you retell? Whose side has never been heard?', ['You think you know', 'Nobody ever asked', 'Let me tell you'], 'You think you know what happened to those three little pigs. Nobody ever asked me. I’m the wolf, and I had a terrible cold.'],
+      ['What they saw', 'Tell the first event. What does this character notice, think and feel?', ['All I wanted was', 'From where I stood,', 'As far as I could tell,'], 'All I wanted was to borrow a cup of sugar. From where I stood, the straw house looked rather wobbly already.'],
+      ['The same event, a new reason', 'Keep the event the same, but change the reason for it.', ['It wasn’t my fault that', 'What they didn’t see was', 'I had only'], 'It wasn’t my fault that the straw made me sneeze. What they didn’t see was how sorry I felt as I stood there, covered in dust.'],
+      ['A new scene', 'Add a scene that isn’t in the original. Where was your character before or after?', ['That afternoon,', 'What the story never tells you is', 'Meanwhile,'], 'What the story never tells you is that I went home and baked an apology cake. I carried it all the way to the brick house in the rain.'],
+      ['Ending', 'How does this character feel now? Will the reader change their mind?', ['So, the next time', 'Even now,', 'They will never'], 'They wouldn’t open the door. So, the next time you hear that story, spare a thought for the wolf, the sneeze and the soggy cake.'],
+    ], { note: 'You can use this planner for any story you know well.' }),
+    kenningC: plan('A kenning poem', 'entertain', 'poem', 'feather', 'Someone who enjoys riddles', 'Who Am I?', [
+      ['Plan your kennings', 'A kenning names something with two words, often a noun and a verb ending in -er. What does your subject do?', ['Mouse-', 'Sun-', 'Night-'], 'Mouse-chaser,\nSun-seeker,'],
+      ['Sounds and movement', 'How does it move? What sounds does it make?', ['-pouncer', '-leaper', '-singer'], 'Fence-walker,\nSoft-purrer,'],
+      ['Habits', 'What is it like at home? Add something funny.', ['-stealer', '-scratcher', '-ignorer'], 'Chair-stealer,\nName-ignorer,'],
+      ['The last line', 'Give the reader one more clue, or the answer.', ['Night-', 'Best', 'My'], 'Lap-warmer:\nMy cat.'],
+    ], { lines: true, note: 'Kennings were used in Old English and Viking poetry. For example, a ship could be a ‘wave-horse’.' }),
+    suspenseC: plan('A suspense story', 'entertain', 'entertain', 'eye', 'Readers who enjoy a shiver', 'The Last Bus', [
+      ['An ordinary start', 'Begin calmly. Hide one small thing that isn’t quite right.', ['The last', 'It was just after', 'Nothing seemed'], 'The last bus was always empty by the time it reached the harbour. Tonight, there was one other passenger, sitting very still at the back.'],
+      ['Something is wrong', 'Use sounds and shadows. Don’t show everything.', ['Somewhere behind her,', 'The lights', 'A slow'], 'The lights flickered. Somewhere behind her, a wet footstep slapped on the floor. Then another.'],
+      ['Slow it down', 'Make the reader wait. Mix long sentences with very short ones.', ['She counted', 'Slowly,', 'Nothing.'], 'She kept her eyes on the window, where her own pale face looked back, and tried to remember how many stops were left. Three. The footsteps stopped. Nothing.'],
+      ['The peak', 'What is the most frightening moment? Use an ellipsis if it helps.', ['A shadow', 'All at once,', 'She turned…'], 'A shadow fell across her seat. All at once, the engine died. She turned…'],
+      ['The release', 'Is it a relief, a surprise or a new question?', ['“You dropped', 'She laughed,', 'But when'], '“You dropped your glove,” said the old man, dripping with rainwater. She laughed and took it. But when the doors opened, both of her gloves were already in her pocket.'],
+    ]),
+    chaptersC: plan('A story in chapters', 'entertain', 'entertain', 'book-marked', 'Readers who want a longer story', 'The Map in the Attic', [
+      ['Plan your chapters', 'Give each chapter a title. What is the main event in each one? Which chapter goes back in time?', ['Chapter 1:', 'Chapter 2:', 'Chapter 3:'], 'The Map in the Attic\nChapter 1: The Loose Floorboard\nChapter 2: Seventy Years Earlier\nChapter 3: Low Tide\nChapter 4: What Rosa Left Behind'],
+      ['Chapter 1', 'Introduce the character and the mystery. End with a question or a surprise.', ['Chapter 1', 'It had rained', 'Under the'], 'Chapter 1: The Loose Floorboard\nIt had rained all week, and Leo had explored every room except the attic. Under the loose floorboard lay a map, folded into a tiny square. Across the top, someone had written: “For whoever is brave enough.”'],
+      ['Chapter 2', 'Use a new chapter to move to a different time or place. Tell the reader when it is.', ['Chapter 2', 'Seventy years earlier,', 'Nobody knew that'], 'Chapter 2: Seventy Years Earlier\nRosa had waited until the house was asleep. By candlelight, she drew the last line of the map, blew on the ink and lifted the floorboard. Tomorrow, her family would leave the island for good.'],
+      ['Chapter 3', 'Return to the main story. Make things harder for your character.', ['Chapter 3', 'By the time', 'According to the map,'], 'Chapter 3: Low Tide\nAccording to the map, the cave could be reached only at low tide. By the time Leo found the entrance, the waves were already licking at his heels.'],
+      ['Final chapter', 'Join the two stories. Link back to the first chapter.', ['Chapter 4', 'At last,', 'Inside the'], 'Chapter 4: What Rosa Left Behind\nInside the tin was a photograph of a girl on the attic steps, and a note: “Now it is your turn.” That night, Leo took out a pencil, a clean sheet of paper and the loose floorboard.'],
+    ], { shape: 'chain', note: 'Each part of this example is the opening of a chapter. Yours can be as long as you like.' }),
+    actionC: plan('An action scene', 'entertain', 'entertain', 'zap', 'Readers who like to be on the edge of their seats', 'Across the Rope Bridge', [
+      ['Setting', 'Show the danger through the setting. What can your character see, hear and feel?', ['Far below,', 'The wind', 'Ahead of them,'], 'Far below, the river roared over the rocks. The rope bridge swayed in the wind, and half of its planks were missing.'],
+      ['Character', 'Show how your character feels by what they do. Don’t name the feeling.', ['Her knuckles', 'He swallowed', 'Without looking down,'], 'Ama’s knuckles turned white around the rope. She swallowed, fixed her eyes on the far side and slid one foot forward.'],
+      ['Action', 'Use strong verbs and short sentences. One thing happens after another.', ['Crack!', 'She lunged', 'The rope'], 'Crack! The plank snapped. She lunged, grabbed the rope and swung. Her boot found wood. Behind her, Theo yelled.'],
+      ['Slow motion', 'Stretch the most important moment. Add details.', ['For a second,', 'Inch by inch,', 'Everything'], 'For a second, everything was silent. His hat tumbled past her, spinning, growing smaller and smaller until the white water swallowed it.'],
+      ['After the action', 'Let the reader breathe. What do the characters say or do?', ['On the other side,', 'Neither of them', 'At last,'], 'She stretched out her hand, and he took it. On the other side, neither of them spoke for a long time. “I liked that hat,” said Theo at last.'],
+    ], { shape: 'chain' }),
+    balladC: plan('A narrative poem', 'entertain', 'poem', 'feather', 'Listeners as well as readers', 'The Lighthouse Keeper’s Daughter', [
+      ['Verse 1: the beginning', 'Set the scene. Lines 2 and 4 rhyme.', ['The wind was', 'There lived a', 'The night was'], 'The wind was high, the lamp was out,\nThe waves were black as coal,\nAnd somewhere past the harbour wall\nA ship began to roll.'],
+      ['Verse 2: the problem', 'What goes wrong? Keep the same rhythm.', ['Her father', 'The captain', 'No light'], 'Her father lay with fever deep;\nHe could not climb the stair.\nSo Grace took up the heavy flame\nAnd held it in the air.'],
+      ['Verse 3: the action', 'What does your character do? Try repeating a line.', ['All night', 'She', 'And still'], 'All night she stood, all night it shone,\nAll night the wild wind blew,\nTill, one by one, the frightened men\nCame home, the captain too.'],
+      ['Verse 4: the ending', 'How is your character remembered?', ['And if you', 'Now', 'They say'], 'And if you pass that way tonight,\nLook up before you go:\nThey say a small and steady light\nStill guides the ships below.'],
+    ], { note: 'Leave a line between your verses.' }),
+
     // ------------------------------------------------------------ reviews, science, instructions, reports and discussions
     reviewA: plan('A book review', 'discuss', 'review', 'star', 'A friend who is choosing a book', 'The Three Little Pigs', [
       ['The book', 'What is the book called? What is it about?', ['This book is called', 'It is about', 'The story is about'], 'This book is called The Three Little Pigs. It is about three pigs who build their own houses.'],
@@ -408,10 +495,10 @@
   const YEARS = {
     y1: ['story1', 'poemA', 'recount1', 'instructionsA', 'info1', 'poster1'],
     y2: ['story2', 'poemA', 'recount2', 'instructionsA', 'info2', 'explainA', 'poster2', 'opinionA', 'reviewA'],
-    y3: ['storyB', 'descriptionB', 'limerickB', 'playscriptB', 'recountB', 'instructionsB', 'infoB', 'letterB', 'viewpointB', 'explain3', 'scienceB', 'reviewB'],
-    y4: ['storyDilemma', 'descriptionB', 'poemB', 'playscriptB', 'diaryB', 'newspaperB', 'explainB', 'advertB', 'letterB', 'viewpointB', 'instructions4', 'report4', 'scienceB', 'filmB', 'discussion4'],
-    y5: ['fableC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'explainC', 'letterC', 'leafletC', 'viewpointC', 'instructions5', 'report5', 'guide5', 'scienceC', 'reviewC', 'discussion5'],
-    y6: ['flashbackC', 'descriptionC', 'poemC', 'playscriptC', 'newspaperC', 'biographyC', 'letterC', 'leafletC', 'argumentC', 'explain6', 'instructions6', 'report6', 'scienceC', 'job6', 'reviewC'],
+    y3: ['storyB', 'fairytaleB', 'descriptionB', 'limerickB', 'acrosticB', 'playscriptB', 'recountB', 'instructionsB', 'infoB', 'letterB', 'viewpointB', 'explain3', 'scienceB', 'reviewB'],
+    y4: ['storyDilemma', 'fantasyB', 'historicalB', 'descriptionB', 'poemB', 'haikuB', 'playscriptB', 'diaryB', 'newspaperB', 'explainB', 'advertB', 'letterB', 'viewpointB', 'instructions4', 'report4', 'scienceB', 'filmB', 'discussion4'],
+    y5: ['fableC', 'mysteryC', 'scifiC', 'retellC', 'descriptionC', 'poemC', 'kenningC', 'playscriptC', 'newspaperC', 'biographyC', 'explainC', 'letterC', 'leafletC', 'viewpointC', 'instructions5', 'report5', 'guide5', 'scienceC', 'reviewC', 'discussion5'],
+    y6: ['flashbackC', 'suspenseC', 'chaptersC', 'actionC', 'descriptionC', 'poemC', 'balladC', 'playscriptC', 'newspaperC', 'biographyC', 'letterC', 'leafletC', 'argumentC', 'explain6', 'instructions6', 'report6', 'scienceC', 'job6', 'reviewC'],
   };
 
   // [what to use, example, the Sentence Builder unit in that year]
@@ -505,6 +592,7 @@
   // Cambridge Primary English (0058) codes
   const PURPOSE_CODES = { y1: '1Wc.04', y2: '2Wc.04', y3: '3Wc.05 · 3Wc.06', y4: '4Wc.08 · 4Wc.09', y5: '5Wc.06 · 5Wc.07', y6: '6Wc.06 · 6Wc.07' };
   const EXTRA_CODES = {
+    'y5/retellC': '5Wc.03', 'y6/chaptersC': '6Wc.02 · 6Ws.02', 'y6/actionC': '6Wc.03',
     'y1/info1': '1Wc.05 · 1Ws.02', 'y2/info2': '2Wc.05 · 2Ws.02 · 2Ws.03', 'y3/infoB': '3Ws.02 · 3Ws.04', 'y3/instructionsB': '3Ws.04',
     'y3/playscriptB': '3Wc.04', 'y4/playscriptB': '4Wc.07', 'y5/playscriptC': '5Wc.05', 'y6/playscriptC': '6Wc.05',
     'y3/descriptionB': '3Wc.03', 'y4/descriptionB': '4Wc.04', 'y5/descriptionC': '5Wv.03', 'y6/descriptionC': '6Wc.03',

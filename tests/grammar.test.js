@@ -495,3 +495,23 @@ console.log('All grammar checks passed (' + a.tokens.length + ' words).');
   assert(T.used('They carried on and buried it.', 'bury') && T.used('She was digging.', 'dig') && !T.used('The seal swam.', 'sea') && !T.used('digital', 'dig'));
   console.log(`Topic Words checks passed (${Object.keys(T.BANKS).length} topics, ${n} words).`);
 }
+
+// ---- word ladders and rule detectives
+{
+  const SB = require('../js/sentencebuilder.js'); const S = require('../js/safety.js'); let rungs = 0, cases = 0;
+  [['y4', 'endmarks4'], ['y4', 'commas4'], ['y4', 'paralinks4'], ['y4', 'shades4'], ['y4', 'rules4'], ['y5', 'shades5'], ['y5', 'exceptions5'], ['y6', 'exceptions6']].forEach(([y, id]) => {
+    const u = SB.unit(y, id);
+    u.changes.forEach((c) => c.slots.forEach((s) => assert(SB.PARTS[s.part], `${id}: part ${s.part}`)));
+    // every start has exactly one correct way to finish
+    u.patterns.forEach((p) => p.slots[0].opts.forEach((first) => { const c = [first];
+      for (let k = 1; k < p.slots.length; k++) { const good = p.slots[k].opts.filter((q) => SB.fits(q, c) && !SB.problem(p, k, q, c)); assert.strictEqual(good.length, 1, `${id}: ${first.w} (${p.slots[k].label || p.slots[k].part})`); c.push(good[0]); } }));
+    u.mats.map((m) => SB.MATS[m]).forEach((M) => {
+      (M.tabs || [M]).forEach((t) => assert(u.patterns.some((q) => q.id === t.build), `${id}: ${t.build} can be built`));
+      (M.ladder || []).forEach((l) => { assert.strictEqual(new Set(l.words.map((w) => w[0])).size, l.words.length); l.words.forEach(([w, , s]) => { rungs++; assert(new RegExp('\\b' + w + '\\b', 'i').test(s), `${w}: ${s}`); }); });
+      (M.detective || []).forEach((c) => { cases++;
+        assert.strictEqual(c.rules.filter((r) => r[1]).length, 1, c.name + ': one rule is right'); assert(c.odd[0].includes(c.odd[1]), c.name);
+        c.tests.forEach(([, right, wrong]) => assert(S.isApproved(right) && !S.isApproved(wrong), `${c.name}: ${right} / ${wrong}`)); });
+    });
+  });
+  console.log(`Ladder and detective checks passed (${rungs} words in order, ${cases} spelling cases).`);
+}
